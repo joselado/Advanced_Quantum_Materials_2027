@@ -1,20 +1,22 @@
 ## Neural network quantum states {#sec-10-3 number="10.3a"}
 
-Can a neural network take the place of the $2^L$ coefficients of a many-body wavefunction, and which loss do we train it with? We will now see that the network gives each coefficient when we ask for it, and that its loss is the variational energy [(10.3)](#eq-10-3), which is never below the ground-state energy $E_0$.
+Can a neural network take the place of the exponentially many coefficients of a many-body wavefunction, and which loss do we train it with? We will now see that the network gives each coefficient when we ask for it, and that its loss is the variational energy [(10.3)](#eq-10-3), which is never below the ground-state energy $E_0$.
 
 ::: {.recall eq="10.1"}
 This is the loss and the update of a network in Section [10.2](#sec-10-2). The network gives the output $f_\theta(x_n)$ for the input $x_n$, $y_n$ is the label that we want for it, $\theta$ holds the weights and the biases, and $\eta$ is the learning rate.
 :::
 
-These networks are called neural network quantum states (NNQS). We meet them here for the first time in the course, and we treat them directly with the machine-learning methods of Section [10.2](#sec-10-2). The idea in one sentence is that a neural network can take the place of the exponentially many coefficients of a many-body wavefunction. In this way it has its own place in the hierarchy of variational many-body states that this course has been building since the matrix product states of Section [7.4](#sec-7-4). In this section we make this idea precise. We will see what the network computes, which loss function is used to train it, and how it is related to the ansätze that we already know.
+A state that is given by a network in this way is called a neural network quantum state (NNQS). It is one more family in the hierarchy of variational many-body states that this course has been building since the matrix product states of Section [7.4](#sec-7-4). We will see what the network computes, which loss function is used to train it, and how it is related to the ansätze that we already know.
 
 We start from a difficulty that we have met before, most recently in the discussion of entanglement growth in Section [7.8b](#sec-7-8b). A wavefunction for $L$ spins,
 
 $$|\psi\rangle = \sum_{s_1,\dots,s_L} C(s_1,\dots,s_L)\, |s_1,\dots,s_L\rangle, \tag{10.2}$$
 
-is given by $2^L$ coefficients, and it is not possible to store them explicitly once $L$ is much bigger than 30 or 40. The idea of a neural network quantum state (NNQS) is to not store $C(s_1,\dots,s_L)$, and instead to *generate* it. We build a neural network $C_\theta$ that takes a spin configuration $(s_1,\dots,s_L)$ as input, which is formally an image of $L$ pixels, and returns the coefficient. For a wavefunction that is complex, it returns its real and imaginary parts as two output numbers, or in an equivalent way its modulus and phase. This is the same idea as the matrix product state of Section [10.4](#sec-10-4) below, where a compact generator takes the place of exponentially many numbers. Here, however, the generator is built from the parameters of a neural network and not from a chain of matrices.
+is given by $2^L$ coefficients, and it is not possible to store them explicitly once $L$ is much bigger than 30 or 40. The idea of an NNQS is to not store $C(s_1,\dots,s_L)$, and instead to *generate* it. We build a neural network $C_\theta$ that takes a spin configuration $(s_1,\dots,s_L)$ as input, which is formally an image of $L$ pixels, and returns the coefficient. For a wavefunction that is complex, the network returns the real and imaginary parts as two output numbers, or in an equivalent way the modulus and phase.
 
-![The memory of the table of [(10.2)](#eq-10-2), with $16$ bytes for each complex coefficient, against the number of spins $L$, in decimal units, with $1$ GB $=10^9$ bytes and $1$ TB $=10^{12}$ bytes. The open circles mark the largest tables that fit, so a laptop with 16 GB holds $L=29$ and a node with 1 TB holds $L=35$. A matrix product state with $D=10$ and $d=2$, which Section [10.4](#sec-10-4) introduces, needs $L\,d\,D^2$ numbers and stays below a megabyte up to $L=300$. This last value is computed and not drawn, since the plot ends at $L=60$. Look at the slope of the table, since on a logarithmic axis an exponential is a straight line.](figures/web/session10/memory.svg){#sch:s10:memory alt="Memory in bytes against the number of spins on a logarithmic axis, a straight red line for the full table with open circles at L equal to 29 and 35, an almost flat blue line for the matrix product state, and two dashed horizontal lines for a laptop and a large node."}
+You can think of the wavefunction as a function of the configuration, and a network is a flexible function with parameters. So we store only its weights and biases, and we compute a coefficient when we need it. This is the same idea as the matrix product state of Section [10.4](#sec-10-4) below, where a compact generator takes the place of exponentially many numbers. Here, however, the generator is built from the parameters of a neural network and not from a chain of matrices.
+
+![The memory of the table of [(10.2)](#eq-10-2), with $16$ bytes for each complex coefficient, against the number of spins $L$, in decimal units, with $1$ GB $=10^9$ bytes and $1$ TB $=10^{12}$ bytes. The open circles mark the largest tables that fit, so a laptop with 16 GB holds $L=29$ and a node with 1 TB holds $L=35$. The blue line is a matrix product state with $D=10$ and $d=2$, which Section [10.4](#sec-10-4) introduces, and it needs only $L\,d\,D^2$ numbers. Look at the slope of the table, since each spin more doubles the memory.](figures/web/session10/memory.svg){#sch:s10:memory alt="Memory in bytes against the number of spins on a logarithmic axis, a straight red line for the full table with open circles at L equal to 29 and 35, an almost flat blue line for the matrix product state, and two dashed horizontal lines for a laptop and a large node."}
 
 The question is then how to find the right $\theta$ for the ground state, and here the methods of Section [10.2](#sec-10-2) appear again with almost no change. The variational principle, which we used for DMRG in Section [7.10](#sec-7-10), gives the following bound.
 
@@ -26,7 +28,7 @@ $$E[\theta] \;=\; \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \p
 with $C_\theta(s)$ the coefficient that the network gives for the configuration $s$ and $H_{ss'}=\langle s|H|s'\rangle$. The variational energy is the loss of the network. It is never below the ground-state energy $E_0$, and it is equal to $E_0$ only when $|\psi_\theta\rangle$ is a ground state.
 :::
 
-In practice the training reaches the best state that the ansatz can give, and its energy is above $E_0$ unless the ansatz contains a ground state. Equation [(10.3)](#eq-10-3) *is* the loss function of [(10.1)](#eq-10-1), meaning that the quantity that the network is trained to minimize is the energy of the system.
+At best the training reaches the best state that the ansatz can give, and its energy is above $E_0$ unless the ansatz contains a ground state. The energy [(10.3)](#eq-10-3) takes the place of the squared error of [(10.1)](#eq-10-1). Note that it needs no labels $y_n$, since the Hamiltonian itself tells how good a state is.
 
 ::: {.steps title="From the expansion in eigenstates to the variational bound (10.3)"}
 Let us take the simplest case first, a Hamiltonian with two levels $E_0<E_1$ and the eigenstates $|0\rangle$ and $|1\rangle$. Any state is $|\psi\rangle=c_0|0\rangle+c_1|1\rangle$, and its energy is
@@ -57,6 +59,10 @@ $$|\psi\rangle = \sum_{s_1,\dots,s_L} C(s_1,\dots,s_L)\, |s_1,\dots,s_L\rangle.$
 
 We store every $C$ as a complex number in double precision, with $16$ bytes. How much memory does the table need for $L=40$?
 
+- [x] About $10^{12}$ numbers, which is about $17.6$ terabytes.
+
+    This is true. There are $2^{40}\approx1.1\times10^{12}$ coefficients of $16$ bytes, which is $1.8\times10^{13}$ bytes, roughly $16$ TiB. A network with a few thousand parameters avoids this table.
+
 - [ ] About $40^2$ numbers, which is about $26$ kilobytes.
 
     This is false. A product state of $40$ spins needs only $80$ numbers, but a generic entangled state has $2^{40}$ independent amplitudes. A table of $40^2$ numbers does not describe it.
@@ -64,26 +70,22 @@ We store every $C$ as a complex number in double precision, with $16$ bytes. How
 - [ ] About $10^6$ numbers, which is about $16$ megabytes.
 
     This is false. $10^6$ numbers is about $2^{20}$, so this table is the size for $20$ spins, about $16$ MB. For $40$ spins it is a factor $10^6$ too small.
-
-- [x] About $10^{12}$ numbers, which is about $17.6$ terabytes.
-
-    This is true. There are $2^{40}\approx1.1\times10^{12}$ coefficients of $16$ bytes, which is $1.8\times10^{13}$ bytes, roughly $16$ TiB. A network with a few thousand parameters avoids this table.
 :::
 
 ::: quiz
 The variational energy of a network state is
 
-$$E[\theta] = \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle} \geq E_0,$$
+$$E[\theta] = \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle}.$$
 
-with $E_0$ the ground-state energy of $H$. For a spin chain we know $E_0$ from an exact solution. A student finds $E[\theta]$ clearly below $E_0$, well beyond the statistical error. What should we conclude?
+For a spin chain we know the ground-state energy $E_0$ from an exact solution. A student finds $E[\theta]$ clearly below $E_0$, well beyond the statistical error. What should we conclude?
+
+- [x] There is a mistake in the calculation of the energy.
+
+    This is true. Every normalized state has $E\geq E_0$ by the variational principle. A value below $E_0$ beyond the error points to a bug in $H$, in the local energy or in the sampling.
 
 - [ ] The network has found a state that is better than the ground state.
 
     This is false. Expand the state in eigenstates, so $E=\sum_n|c_n|^2E_n\geq E_0$. For the two-site Heisenberg model $E_0=-3J/4$, so a value $-0.8J$ cannot be a state energy.
-
-- [x] There is a mistake, since $E[\theta]\geq E_0$ for any state.
-
-    This is true. Every normalized state has $E\geq E_0$ by the variational principle. A value below $E_0$ beyond the error points to a bug in $H$, in the local energy or in the sampling.
 
 - [ ] The network is too small, so it should be made larger.
 

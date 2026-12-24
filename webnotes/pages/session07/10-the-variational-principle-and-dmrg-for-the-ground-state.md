@@ -1,6 +1,6 @@
 ## The variational principle and DMRG for the ground state {#sec-7-10 number="7.10"}
 
-How do we find the best MPS without searching a space of size $2^L$? We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.
+How do we find the best matrix product state without searching a space of size $2^L$? We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.
 
 ::: {.recall eq="7.5"}
 This is the matrix product state of Section [7.4](#sec-7-4). Each $M^{s_i}_i$ is a $\chi\times \chi$ matrix for each value of the spin $s_i$, and $\chi$ is the bond dimension. These matrices are the variational parameters of this page.
@@ -13,11 +13,12 @@ The energy of a state $|\Psi\rangle$ is the Rayleigh quotient
 
 $$E[\Psi] = \frac{\langle \Psi | H | \Psi \rangle}{\langle \Psi | \Psi \rangle}, \tag{7.11}$$
 
-and $E[\Psi]\ge E_0$ for every state, where $E_0$ is the energy of the ground state. An update of one tensor that minimizes $E$ over that tensor cannot raise $E$, since the old tensor is one of the candidates. The two-site update, which changes two neighboring tensors at once and is the default of `dmrgpy`, truncates the bond after each step, so there $E$ can go up a little.
+and $E[\Psi]\ge E_0$ for every state, where $E_0$ is the energy of the ground state. An update of one tensor that minimizes $E$ over that tensor cannot raise $E$, since the old tensor is one of the candidates.
 :::
 
-In an equivalent way, we can introduce a Lagrange multiplier $\lambda$ for the normalization and minimize $\langle
-\Psi|H|\Psi\rangle - \lambda\left(\langle\Psi|\Psi\rangle - 1\right)$ with respect to every matrix in the network. In the diagrams, the derivative with respect to one tensor in the network, for example the matrix at site $k$, corresponds to erasing that tensor from the diagram. The reason is that each tensor appears once in the bra layer and once in the ket layer, so with the other tensors fixed the energy is a quadratic form in that tensor, and it is linear in the bra copy alone. When we erase the bra tensor of site $k$ from both the numerator and the denominator diagrams, what is left is a generalized eigenvalue problem for that single tensor, which becomes an ordinary one when the other tensors are chosen orthonormal. It involves an effective, reduced Hamiltonian that acts on the indices of site $k$, and its ground eigenvector is the locally optimal replacement for $M_k^{s_k}$. Figure [7.5](#fig:s07:dmrg) shows this erasure and the sweep that follows from it.
+To change all the tensors at once is a hard problem, so we change only one of them, for example the one of site $k$. Each tensor appears once in the bra layer and once in the ket layer. So with the other tensors fixed, the numerator and the denominator of the energy are quadratic forms in this tensor, and they are linear in its bra copy alone. In the diagrams, the derivative with respect to the bra copy then corresponds to erasing that tensor from the diagram.
+
+When we erase the bra tensor of site $k$ from both the numerator and the denominator, what is left is a generalized eigenvalue problem for that single tensor. It becomes an ordinary one when the other tensors are chosen orthonormal. You can think of the rest of the chain as an effective Hamiltonian for this one tensor. Its ground eigenvector is the locally optimal replacement for $M_k^{s_k}$. Figure [7.5](#fig:s07:dmrg) shows this erasure and the sweep that follows from it.
 
 ::: {.steps title="From the Rayleigh quotient (7.11) to the local eigenvalue problem"}
 We fix every tensor except the one of site $k$, and we write that tensor as a vector $A$, which has $2\chi^2$ numbers at a bulk site of a spin-1/2 chain. The state is linear in $A$,
@@ -42,11 +43,13 @@ $$\frac{H_\text{eff}A}{A^\dagger NA}-\frac{(A^\dagger H_\text{eff}A)\,NA}{(A^\da
 This is the generalized eigenvalue problem of the text, and its lowest eigenvalue is the lowest energy that this tensor can give. When the tensors on the left of $k$ and on the right of $k$ are chosen orthonormal, the states $|\phi_j\rangle$ are orthonormal, so $N=1$ and the problem is the ordinary eigenvalue problem $H_\text{eff}A=EA$. The old tensor is one of the vectors $A$, so the new lowest energy is at most the old one.
 :::
 
-![How DMRG turns an exponentially large minimization into a sequence of small ones. (a) The numerator of the Rayleigh quotient [(7.11)](#eq-7-11) is a single closed network, made of the ket MPS, the Hamiltonian as an MPO and the bra MPS, all contracted together. It has no free legs, so it is a number. (b) Every tensor enters that network once in the bra layer and once in the ket layer. So the energy is a quadratic form in each tensor and linear in its bra copy. The derivative with respect to the bra tensor at site $k$ removes it, which is the ghost. What is left has three open legs, drawn in red, the two virtual bonds and the physical index of site $k$, which are the indices of the tensor $M_k^{s_k}$ that we want to find. Everything to the left and right of $k$ has been reduced to an environment. The stationarity condition is then a generalized eigenvalue problem with the size of a single tensor, and it is an ordinary one in an orthonormal gauge. (c) We solve it, move one site along, solve again, and sweep back and forth until the energy stops decreasing. This is the density matrix renormalization group, and at no point do we build an object of size $2^L$.](figures/s07f05_dmrg.svg){#fig:s07:dmrg number="7.5"}
+![How DMRG turns an exponentially large minimization into a sequence of small ones. (a) The numerator of the Rayleigh quotient [(7.11)](#eq-7-11) is a closed network, made of the bra MPS, the Hamiltonian as an MPO and the ket MPS. It has no free legs, so it is a number. (b) The derivative with respect to the bra tensor at site $k$ removes it. Look at the three open legs in red, which are the two virtual bonds and the physical index of the tensor $M_k^{s_k}$ that we want to find. (c) We solve this small problem, move one site along, solve again, and sweep back and forth.](figures/s07f05_dmrg.svg){#fig:s07:dmrg number="7.5"}
 
-This suggests an iterative algorithm. We fix every tensor except the one of site $1$, solve the local eigenvalue problem there, and update $M_1^{s_1}$ with the resulting eigenvector. Then we move to site $2$, fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the **density matrix renormalization group (DMRG)** algorithm. Its efficiency comes from the property of [(7.11)](#eq-7-11) that we used to build it. At every step we optimize only one matrix, which is a small linear-algebra problem. We never search for the ground state in the full exponentially large space at once. In a small chain we can follow the energy after every update, which is what [](#sch:s07:dmrg_sweeps) does.
+This suggests an iterative algorithm. We fix every tensor except the one of site $1$, solve the local eigenvalue problem there, and update $M_1^{s_1}$ with the resulting eigenvector. Then we move to site $2$, fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the **density matrix renormalization group (DMRG)** algorithm. At every step we optimize only one tensor, which is a small linear-algebra problem, and we never build an object of size $2^L$. In a small chain we can follow the energy after every update, which is what [](#sch:s07:dmrg_sweeps) does.
 
-![The error $E-E_0$ of the energy after every one-site update of a variational sweep, for an open Heisenberg chain $J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}$ with 10 sites and one random start. Each update is the exact minimum over one tensor, and one sweep is 18 updates. After three sweeps the error is $0.2$, $6\times10^{-3}$ and $1.5\times10^{-5}$ in units of $J$ for $\chi=2$, $4$ and $8$. For $\chi=4$, 50 random starts end between $6.1\times10^{-3}$ and $1.1\times10^{-2}$ after three sweeps, and all of them reach the same $6.1\times10^{-3}$ within eight sweeps. Look at how no curve ever goes up, and how each one stops at a level set by $\chi$.](figures/web/session07/dmrg_sweeps.svg){#sch:s07:dmrg_sweeps alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels."}
+The default of `dmrgpy` is the two-site update, which changes two neighboring tensors at once. It truncates the bond after each step, so there $E$ can go up a little.
+
+![The error $E-E_0$ of the energy after every one-site update, for an open Heisenberg chain $J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}$ with 10 sites and one random start. One sweep is 18 updates. After three sweeps the error is $0.2$, $6\times10^{-3}$ and $1.5\times10^{-5}$ in units of $J$ for $\chi=2$, $4$ and $8$. Look at how no curve ever goes up, and how each one stops at a level set by $\chi$.](figures/web/session07/dmrg_sweeps.svg){#sch:s07:dmrg_sweeps alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels."}
 
 ::: quiz
 DMRG minimizes the energy one tensor at a time,
@@ -55,15 +58,15 @@ $$E[\Psi]=\frac{\langle\Psi|H|\Psi\rangle}{\langle\Psi|\Psi\rangle}\ge E_0.$$
 
 Each picture shows $E$ after every update of three sweeps. The dashed line is the exact ground state energy $E_0$. Which picture can come from DMRG?
 
-- [ ] ![A curve of the energy against the update that falls, jumps up at one update, and then falls again to just above a dashed line.](figures/web/session07/g4_quiz_sweep_up.svg)
-
-    This is false. This curve was changed by hand at one update, where the energy goes up by $1.5J$. In an update of one tensor the old tensor is one of the candidates of the local minimization, so $E_\text{new}\le E_\text{old}$ at every step. The two-site update changes two tensors at once and truncates after each step, so its energy can go up, but on the open Heisenberg chain of 10 sites with $\chi=4$ only by about $10^{-4}J$.
-
-    ![The energy error after each update of a sweep never goes up, for three bond dimensions.](figures/web/session07/dmrg_sweeps.svg){alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels."}
-
 - [x] ![A curve of the energy against the update that falls fast and then flattens just above a dashed line.](figures/web/session07/g4_quiz_sweep_ok.svg)
 
     This is true. This is the sweep computed for an open Heisenberg chain of 10 sites with $\chi=4$. The energy goes down or stays the same at every update, and after three sweeps it is $6\times10^{-3}J$ above $E_0$, which on this scale is on the line.
+
+- [ ] ![A curve of the energy against the update that falls, jumps up at one update, and then falls again to just above a dashed line.](figures/web/session07/g4_quiz_sweep_up.svg)
+
+    This is false. This curve was changed by hand at one update, where the energy goes up by $1.5J$. In an update of one tensor the old tensor is one of the candidates of the local minimization, so $E_\text{new}\le E_\text{old}$ at every step. A two-site update truncates after each step and can raise the energy, but in the open Heisenberg chain of 10 sites with $\chi=4$ only by about $10^{-4}J$.
+
+    ![The energy error after each update of a sweep never goes up, for three bond dimensions.](figures/web/session07/dmrg_sweeps.svg){alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels."}
 
 - [ ] ![A curve of the energy against the update that falls and ends below a dashed line.](figures/web/session07/g4_quiz_sweep_below.svg)
 
@@ -73,10 +76,6 @@ Each picture shows $E$ after every update of three sweeps. The dashed line is th
 ::: quiz
 A one-site update works on a bulk site of a spin-1/2 chain. On how many numbers does its local eigenvalue problem act?
 
-- [x] $2\chi^2$.
-
-    This is true. The open legs of the erased tensor are two virtual bonds of dimension $\chi$ and one physical index of dimension $2$. The matrix acts on these $2\chi^2$ numbers, and $L$ does not appear.
-
 - [ ] $2^L$.
 
     This is false. This is the exact diagonalization, which needs $2^{40}\approx10^{12}$ numbers for $L=40$. For $\chi=100$ the local problem has only $2\chi^2=2\times10^4$ numbers.
@@ -84,6 +83,10 @@ A one-site update works on a bulk site of a spin-1/2 chain. On how many numbers 
 - [ ] $2\chi$.
 
     This is false. This is the size at the end of the chain, where the tensor has one bond and one physical leg. At a bulk site there are two bonds, so for $\chi=100$ the size is $2\times10^4$ and not $200$.
+
+- [x] $2\chi^2$.
+
+    This is true. The open legs of the erased tensor are two virtual bonds of dimension $\chi$ and one physical index of dimension $2$. The matrix acts on these $2\chi^2$ numbers, and $L$ does not appear.
 :::
 
 :::: problem

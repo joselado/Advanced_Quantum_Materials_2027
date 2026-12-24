@@ -67,10 +67,9 @@ that is not on this sheet is checked before a page claims it.
 - The shared module `figures/physcheck.py` has these conventions built in, and `checks/session03/conventions.py`
   asserts the lines of this sheet. An author imports the module and does not write this code again.
 
-## Open points of the old text, left as they are
+## Points of the old text, corrected on 2026-12-24
 
-- Section 3.9c says that the gap closing "requires $t=1$ and $k=\pi$", which holds for $t>0$.
-- Section 3.10 says that a real lattice always has an even number of Dirac points, while its quiz uses a lattice
-  model with a single gapped cone.
-- Section 4.10 says that the graphene levels are two orders of magnitude above those of GaAs, and Section 4.1
-  says about seven times at 10 T.
+- Section 3.9c now says that the gap closing requires $t=1$ and $k=\pi$ for $t>0$. For $t<0$ it is at $k=0$.
+- Section 3.10 now says that a lattice with time-reversal symmetry has an even number of such Dirac points. A lattice
+  model without it can have a single gapless cone at a transition.
+- Sections 4.1, 4.10 and 4.20 now agree on the scale of the levels of graphene and of GaAs.

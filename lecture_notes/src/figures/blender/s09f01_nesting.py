@@ -3,7 +3,7 @@
 Two renders. Seen from the front: (a) the band -2t cos k, t = 1, at filling k_F = 0.35 pi, the
 occupied part thick and the empty part a thin ghost, and the nesting vector q* = 2 k_F as an arrow
 between the two Fermi points; (b) the static Lindhard function of the one-dimensional electron gas,
-chi_0(q) / D(E_F) = (k_F / q) ln|(q + 2k_F) / (q - 2k_F)| / 2, equal to 1 as q -> 0 and diverging at
+chi_0(q) / D(E_F) = (k_F / q) ln|(q + 2k_F) / (q - 2k_F)|, equal to 1 as q -> 0 and diverging at
 q = 2 k_F (cut at the top). Seen from above: (c) the square-lattice zone with the half-filled Fermi
 surface, the diamond |kx| + |ky| = pi, as a slab, and Q = (pi, pi) mapping one edge onto the opposite.
 """
@@ -42,7 +42,7 @@ def build_ab():
     xb, cz = 2.6, 0.9
     Q = lambda q, c: (xb - 1.8 + 3.4 * q / (4.3 * KF), 0, z0 - 1.45 + cz * c)
     qs = [0.002 + 4.0 * KF * j / 600 for j in range(601)]
-    chi = lambda q: (KF / q) * math.log(abs((q + 2 * KF) / (q - 2 * KF))) / 2 if abs(q - 2 * KF) > 1e-6 else 99
+    chi = lambda q: (KF / q) * math.log(abs((q + 2 * KF) / (q - 2 * KF))) if abs(q - 2 * KF) > 1e-6 else 99
     pts = [Q(q, min(chi(q), 3.3)) for q in qs]
     left = [p for p, q in zip(pts, qs) if q < 2 * KF]
     right = [p for p, q in zip(pts, qs) if q > 2 * KF]

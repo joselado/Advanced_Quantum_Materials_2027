@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 5 of 15 of this session</p>
 <h1 id="sec-9-4b"><span class="num">9.4b</span> Nesting and the divergence of the Lindhard function</h1>
-<p>At which wavevector does the static Lindhard function diverge, and what does this predict? We will now see that it diverges at the nesting vector, which is <span class="math inline">\(2k_F\)</span> in a chain, where <span class="math inline">\(\chi_0(2k_F)\sim\ln(W/T)\)</span>, and <span class="math inline">\(Q=(\pi,\pi)\)</span> in the half-filled square lattice. In both cases the divergence predicts a new order with that wavevector.</p>
+<p>At which wavevector does the response of a metal diverge, and what does this predict? We will now see that the static Lindhard function diverges at the nesting vector, which is <span class="math inline">\(2k_F\)</span> in a chain and <span class="math inline">\(Q=(\pi,\pi)\)</span> in the half-filled square lattice. In both cases the divergence predicts a new order with that wavevector.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -182,7 +184,8 @@ To remember
 </div>
 <p>In a chain the vector <span class="math inline">\(q^\star=2k_F\)</span> joins the two Fermi points, a filled and an empty state at the same energy, so the denominator of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> vanishes there and</p>
 <p><span class="math display">\[\chi_0(2k_F)\sim\ln(W/T)\]</span></p>
-<p>diverges as <span class="math inline">\(T\to0\)</span>. In two dimensions the divergence needs a <span class="math inline">\(q^\star\)</span> that maps whole segments of the Fermi surface onto each other, which is nesting. This holds as long as no saddle point of the band sits at the Fermi level. At half filling the square lattice has both, the nesting at <span class="math inline">\(Q=(\pi,\pi)\)</span> and the saddle points <span class="math inline">\((\pi,0)\)</span> and <span class="math inline">\((0,\pi)\)</span> at the Fermi level, so <span class="math inline">\(\chi_0(Q)\)</span> grows as <span class="math inline">\(\ln^2(1/T)\)</span> and <span class="math inline">\(\chi_0(0)\)</span> as <span class="math inline">\(\ln(1/T)\)</span>. A response that diverges at <span class="math inline">\(q^\star\)</span> means that the state is unstable to an order with that wavevector.</p>
+<p>diverges as <span class="math inline">\(T\to0\)</span>. In two dimensions, with no saddle point of the band at the Fermi level, the divergence needs a <span class="math inline">\(q^\star\)</span> that maps whole segments of the Fermi surface onto each other, which is nesting. A response that diverges at <span class="math inline">\(q^\star\)</span> means that the state is unstable to an order with that wavevector.</p>
+<p>A saddle point of the band at the Fermi level also gives a divergence. The half-filled square lattice has both, the nesting at <span class="math inline">\(Q=(\pi,\pi)\)</span> and the saddle points <span class="math inline">\((\pi,0)\)</span> and <span class="math inline">\((0,\pi)\)</span>, so <span class="math inline">\(\chi_0(Q)\)</span> grows as <span class="math inline">\(\ln^2(1/T)\)</span> and <span class="math inline">\(\chi_0(0)\)</span> as <span class="math inline">\(\ln(1/T)\)</span>.</p>
 </div>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">The logarithm of the chain at 2kF</span></summary>
@@ -198,6 +201,20 @@ To remember
 </div>
 </details>
 </div>
+<p>In two dimensions the criterion becomes geometric, and what matters is the shape of the Fermi surface. Let us take the square lattice, with dispersion <span class="math inline">\(\varepsilon(k) = -2t(\cos k_x + \cos k_y)\)</span>. At half filling its Fermi surface is a square made of straight lines, and the dispersion gives <span class="math inline">\(\varepsilon(k+Q) =
+-\varepsilon(k)\)</span> for <span class="math inline">\(Q=(\pi,\pi)\)</span>. This is a <em>perfect</em> nesting condition, since one vector joins every point of an edge to a point of the opposite edge (Figure <a href="#fig:s09:nesting">9.1</a>c). Equation <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> then diverges at <span class="math inline">\(q=(\pi,\pi)\)</span>, which signals a strong instability there.</p>
+<p>At low filling the Fermi surface is small and close to a circle, which no single <span class="math inline">\(q\)</span> can nest in this way. Then <span class="math inline">\(\chi_0(q,0)\)</span> is large for <span class="math inline">\(q\)</span> inside a circle whose size is set by the diameter of the Fermi surface, and small outside it. So the response function is a direct image of the Fermi surface, and <a href="#sch:s09:lindhard_map">Schematic 9.6</a> compares the two fillings. This is the physical basis of <strong>quasiparticle interference (QPI)</strong>. In STM experiments on a 2D metal, the impurities create a modulation of the local density of states, and its wavelength gives the Fermi surface.</p>
+<figure id="fig:s09:nesting">
+<img src="../figures/s09f01_nesting.svg" loading="lazy" alt="Nesting is what makes a response function diverge." />
+<figcaption><strong>Figure 9.1.</strong> Nesting is what makes a response function diverge. (a) A one-dimensional band <span class="math inline">\(\varepsilon(k)=-2t\cos k\)</span> at partial filling. The single wavevector <span class="math inline">\(q^\star=2k_F\)</span> connects the two Fermi points, where the occupied states (thick) end. (b) The static Lindhard function that results, with the closed form given in Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a>. It is finite and equal to <span class="math inline">\(D(E_F)\)</span> as <span class="math inline">\(q\to 0\)</span>, and it diverges logarithmically at <span class="math inline">\(q^\star=2k_F\)</span>. (c) At half filling the Fermi surface of the square lattice is the diamond with straight edges <span class="math inline">\(|k_x|+|k_y|=\pi\)</span>. The one vector <span class="math inline">\(Q=(\pi,\pi)\)</span>, the red arrows, maps <em>every</em> point of one edge onto the parallel opposite edge at the same time.</figcaption>
+</figure>
+<figure id="sch:s09:lindhard_map" class="schematic has-script">
+<img src="../figures/web/session09/lindhard_map.svg" loading="lazy" alt="Two square color maps over the plane of q with the axes q x and q y, ticks at minus pi and pi, the first zone as a dashed square and one colorbar from 0 to 2.6. The left one has an almost uniform disk, darker than its surroundings, inside a dashed red circle, and the right one is darkest at the four corners of the dashed square, with a red arrow from the center to one of them." />
+<div class="script-row">
+<a href="../scripts/session09/g2_lindhard_square.py" class="script-dl" download="g2_lindhard_square.py">Download the pyqula script</a> <span class="script-name"><code>g2_lindhard_square.py</code></span>
+</div>
+<figcaption><strong>Schematic 9.6.</strong> The static response <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> of the square lattice over the plane of <span class="math inline">\(q\)</span>, computed with pyqula at <span class="math inline">\(T=0.1t\)</span>. Both maps show <span class="math inline">\(\chi_0(q)/\chi_0(0)\)</span> on the same color scale, and the dashed square is the first Brillouin zone. At low filling, <span class="math inline">\(\mu=-3t\)</span> on the left, the response is almost flat inside the circle <span class="math inline">\(|q|=2k_F\)</span> and falls outside it. At half filling, <span class="math inline">\(\mu=0\)</span> on the right, the maximum is at the corner <span class="math inline">\(Q=(\pi,\pi)\)</span>, with <span class="math inline">\(2.6\)</span> times the value at <span class="math inline">\(q=0\)</span>. The temperature cuts the divergence to this finite peak. Look at the corners of the dashed zone.</figcaption>
+</figure>
 <p>Everything above can be generalized directly to finite frequency. If we repeat the derivation with a perturbation that depends on time as <span class="math inline">\(\propto e^{-i\omega t}\)</span>, we obtain the retarded <strong>dynamical Lindhard function</strong>.</p>
 <div class="keybox">
 <div class="keybox-label">
@@ -207,20 +224,7 @@ To remember
 <p><span id="eq-9-5" class="eq"><span class="math display">\[\chi_0(q,\omega) = \frac{1}{N} \sum_k \frac{n_F(\varepsilon(k)) - n_F(\varepsilon(k+q))}{\varepsilon(k+q) - \varepsilon(k) - \hbar\omega - i0^+}. \tag{9.5}\]</span></span></p>
 <p>At <span class="math inline">\(\omega\neq0\)</span> the same pairs, one filled and one empty state, absorb the energy <span class="math inline">\(\hbar\omega=\varepsilon(k+q)-\varepsilon(k)\)</span>, and together they build the particle-hole continuum, where <span class="math inline">\(\mathrm{Im}\,\chi_0(q,\omega)\)</span> is different from zero.</p>
 </div>
-<p>It becomes <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> at <span class="math inline">\(\omega = 0\)</span>. For a one-dimensional chain, if we plot <span class="math inline">\(\mathrm{Im}\,\chi_0(q,\omega)\)</span> over the whole <span class="math inline">\((q,\omega)\)</span> plane, we obtain a characteristic surface of divergences that follows the particle-hole continuum of the band structure. Figure <a href="05-interactions-as-a-perturbation-with-rpa-plasmons-and-the-stoner-instability.html#fig:s09:plasmon">9.2</a> of the next part draws this continuum for the three-dimensional electron gas, and the try-it box below plots it for a chain.</p>
-<p>The same logic extends directly to two dimensions. For a square lattice with dispersion <span class="math inline">\(\varepsilon(k) = -2t(\cos k_x + \cos k_y)\)</span>, a low filling gives a small Fermi surface with a shape close to a circle. Then <span class="math inline">\(\chi_0(q,0)\)</span> is large for <span class="math inline">\(q\)</span> inside a circle whose size is set by the diameter of the Fermi surface, and small outside it. So the response function is a direct image of the Fermi surface. This is the physical basis of <strong>quasiparticle interference (QPI)</strong>. In real STM experiments, impurities are put into a 2D metal, the modulation of the local density of states that they create is imaged, and the observed wavelength is inverted to obtain the Fermi surface. At half filling, however, the specific dispersion of the square lattice gives <span class="math inline">\(\varepsilon(k+Q) =
--\varepsilon(k)\)</span> for <span class="math inline">\(Q=(\pi,\pi)\)</span>. This is a <em>perfect</em> nesting condition, which connects very large parts of the Fermi surface with the same wavevector at the same time, and at half filling the Fermi surface itself is a square made of straight lines and not a circle. Equation <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> then has a very large divergence at <span class="math inline">\(q=(\pi,\pi)\)</span>, which signals a strong instability there. Figure <a href="#fig:s09:nesting">9.1</a> shows the whole argument in one place. It shows the single 1D nesting vector, the logarithmic divergence that it gives in <span class="math inline">\(\chi_0(q)\)</span>, and the 2D Fermi surface with straight edges that <span class="math inline">\(Q=(\pi,\pi)\)</span> nests all at once. Panel (c) shows the straight parallel edges that make the <span class="math inline">\((\pi,\pi)\)</span> nesting so effective.</p>
-<figure id="fig:s09:nesting">
-<img src="../figures/s09f01_nesting.svg" loading="lazy" alt="Nesting is what makes a response function diverge." />
-<figcaption><strong>Figure 9.1.</strong> Nesting is what makes a response function diverge. (a) A one-dimensional band <span class="math inline">\(\varepsilon(k)=-2t\cos k\)</span> at partial filling. The occupied states (thick) end at <span class="math inline">\(\pm k_F\)</span>, and the single wavevector <span class="math inline">\(q^\star=2k_F\)</span> connects one Fermi point to the other, so the energy denominator of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> vanishes for that term. (b) The static Lindhard function that results, with the closed form given in Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a>. It is finite and equal to <span class="math inline">\(D(E_F)\)</span> as <span class="math inline">\(q\to 0\)</span>, as the <span class="math inline">\(q\to 0\)</span> check of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> requires, and it diverges logarithmically at <span class="math inline">\(q^\star=2k_F\)</span>, which is the Peierls instability. (c) In two dimensions the criterion becomes geometric. At half filling the Fermi surface of the square lattice is the diamond with straight edges <span class="math inline">\(|k_x|+|k_y|=\pi\)</span>. Since <span class="math inline">\(\varepsilon(k+Q)=-\varepsilon(k)\)</span> for <span class="math inline">\(Q=(\pi,\pi)\)</span>, this one vector, the red arrows, maps <em>every</em> point of one edge onto the parallel opposite edge at the same time. For this reason the divergence at <span class="math inline">\((\pi,\pi)\)</span> is much stronger than the one-dimensional one, since whole segments of the Fermi surface nest, and not isolated points. At low filling the same Fermi surface is a small circle, which no single <span class="math inline">\(q\)</span> can nest in this way.</figcaption>
-</figure>
-<figure id="sch:s09:lindhard_map" class="schematic has-script">
-<img src="../figures/web/session09/lindhard_map.svg" loading="lazy" alt="Two square color maps over the plane of q with the axes q x and q y, ticks at minus pi and pi, the first zone as a dashed square and one colorbar from 0 to 2.6. The left one has an almost uniform disk, darker than its surroundings, inside a dashed red circle, and the right one is darkest at the four corners of the dashed square, with a red arrow from the center to one of them." />
-<div class="script-row">
-<a href="../scripts/session09/g2_lindhard_square.py" class="script-dl" download="g2_lindhard_square.py">Download the pyqula script</a> <span class="script-name"><code>g2_lindhard_square.py</code></span>
-</div>
-<figcaption><strong>Schematic 9.6.</strong> The static response <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> of the square lattice <span class="math inline">\(\varepsilon(k)=-2t(\cos k_x+\cos k_y)\)</span> over the plane of <span class="math inline">\(q\)</span>, computed with pyqula at <span class="math inline">\(T=0.1t\)</span> on a <span class="math inline">\(31\times31\)</span> k-mesh, for <span class="math inline">\(20\times20\)</span> values of <span class="math inline">\(q\)</span> in the zone. The script computes one eighth of the zone, and the symmetry of the square gives the rest. It uses the triangle integration of <code>h.get_chi</code>. Both maps show <span class="math inline">\(\chi_0(q)/\chi_0(0)\)</span> on the same color scale, in the extended zone, and the dashed square is the first Brillouin zone. At low filling, <span class="math inline">\(\mu=-3t\)</span> on the left, <span class="math inline">\(\chi_0(q,0)\)</span> is almost flat inside the circle <span class="math inline">\(|q|=2k_F\)</span> and falls outside it, so the map is an image of the Fermi surface. This is what quasiparticle interference reads in an STM experiment. At half filling, <span class="math inline">\(\mu=0\)</span> on the right, the maximum is at the corner <span class="math inline">\(Q=(\pi,\pi)\)</span>, where the response is <span class="math inline">\(2.6\)</span> times its value at <span class="math inline">\(q=0\)</span>, because <span class="math inline">\(Q\)</span> nests the whole diamond. The temperature cuts the divergence of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> to this finite peak. Look at the colors at the corners of the dashed zone, since only the nested Fermi surface has its maximum there.</figcaption>
-</figure>
+<p>It becomes <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> at <span class="math inline">\(\omega = 0\)</span>. The imaginary part measures how much energy the metal absorbs at each <span class="math inline">\(q\)</span> and <span class="math inline">\(\omega\)</span>. Figure <a href="05-interactions-as-a-perturbation-with-rpa-plasmons-and-the-stoner-instability.html#fig:s09:plasmon">9.2</a> of the next part draws the particle-hole continuum for the three-dimensional electron gas, and the try-it box below plots it for a chain.</p>
 <div class="lab">
 <div class="lab-label">
 In the lab
@@ -255,7 +259,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -265,8 +269,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The relation fails, so the vector <span class="math inline">\(Q\)</span> no longer connects any states.</li>
-<li>The vector <span class="math inline">\(Q\)</span> maps the Fermi surface at energy <span class="math inline">\(\mu\)</span> to the one at <span class="math inline">\(-\mu\)</span>, so it does not map the Fermi surface onto itself.</li>
 <li>The Fermi surface becomes a point, and a point cannot be nested.</li>
+<li>The vector <span class="math inline">\(Q\)</span> maps the Fermi surface onto another curve, at energy <span class="math inline">\(-\mu\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -274,10 +278,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The relation holds at every filling, since it follows from <span class="math inline">\(\varepsilon(k)=-2t(\cos k_x+\cos k_y)\)</span>. At <span class="math inline">\(\mu=0.5t\)</span> we still have <span class="math inline">\(\varepsilon(k+Q)=-\varepsilon(k)\)</span> exactly.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. At <span class="math inline">\(\mu\neq0\)</span> the vector <span class="math inline">\(Q\)</span> maps the contour <span class="math inline">\(\varepsilon=\mu\)</span> to <span class="math inline">\(\varepsilon=-\mu\)</span>, which is another curve. Only at <span class="math inline">\(\mu=0\)</span> do the two contours coincide as the same square.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. At <span class="math inline">\(\mu=0.5t\)</span> the Fermi surface is still a closed curve of finite length, and not a point. A curve is not nested by <span class="math inline">\(Q\)</span>, but this is because of its shape and not because it has no size.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. At <span class="math inline">\(\mu\neq0\)</span> the vector <span class="math inline">\(Q\)</span> maps the contour <span class="math inline">\(\varepsilon=\mu\)</span> to <span class="math inline">\(\varepsilon=-\mu\)</span>, which is another curve. Only at <span class="math inline">\(\mu=0\)</span> do the two contours coincide as the same square.</p></li>
 </ul>
 </div>
 </details>

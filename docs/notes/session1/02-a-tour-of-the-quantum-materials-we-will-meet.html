@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -173,19 +175,19 @@
 <li><p><strong>Superconductors.</strong> These go from conventional superconductors mediated by phonons, such as aluminum, to <em>correlated</em> superconductors such as the cuprates and the pnictides, whose mechanism is still one of the biggest open problems in the field.</p></li>
 <li><p><strong>Fractional quantum matter.</strong> Here the fundamental excitations are real fractions of an electron. The fractional quantum Hall state is the best established example, and it has been observed for decades in materials such as gallium arsenide. Fractional Chern insulators are a newer and more accessible way to obtain the same physics, and they are a promising building block for new quantum devices.</p></li>
 </ul>
-<p>The first two items of this list differ only in how the bands of a single electron are filled, and <a href="#sch:s01:filling_bands">Schematic 1.3</a> shows this for an insulator and a doped semiconductor, next to a metal.</p>
+<p>The first two items of this list differ only in how the bands of a single electron are filled, and <a href="#sch:s01:filling_bands">Schematic 1.3</a> shows this for an insulator and a doped semiconductor, next to a metal. The states are filled up to the Fermi level <span class="math inline">\(E_F\)</span>. In a metal <span class="math inline">\(E_F\)</span> cuts a band, so there are empty states next to the occupied ones, and the electrons can move. In an insulator <span class="math inline">\(E_F\)</span> lies in the gap, with a full valence band below it and an empty conduction band above it. Doping leaves the bands as they are and moves <span class="math inline">\(E_F\)</span> toward one of them. For the strong doping of the figure <span class="math inline">\(E_F\)</span> is inside the band.</p>
 <figure id="sch:s01:filling_bands" class="schematic has-script">
 <img src="../figures/web/session01/filling_bands.svg" loading="lazy" alt="Four band structures in a square of two by two, of the energy over t against the momentum k from minus pi to pi, with the Fermi level as a red dashed line. A metal with a half-filled band from minus 2 to 2, an insulator with a gap, an n-doped semiconductor with some electrons at the bottom of the conduction band, and a p-doped semiconductor with some holes at the top of the valence band." />
 <div class="script-row">
 <a href="../scripts/session01/g1_chain_bands.py" class="script-dl" download="g1_chain_bands.py">Download the pyqula script</a> <span class="script-name"><code>g1_chain_bands.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.3.</strong> Four fillings of a band, computed with pyqula. In a metal the Fermi level <span class="math inline">\(E_F\)</span> cuts a band, so there are empty states next to the occupied ones. In an insulator the valence band is full and the conduction band is empty. Doping leaves the bands as they are and moves <span class="math inline">\(E_F\)</span>. Then some electrons, in red, sit at the bottom of the conduction band, or some holes, in red, at the top of the valence band. The other filled states are blue and the empty ones grey. The metal is the band <span class="math inline">\(-2t\cos k\)</span> of a chain with one site per cell, with <span class="math inline">\(E_F=0\)</span>. The other three are the bands <span class="math inline">\(\pm\sqrt{m^2+4t^2\cos^2k}\)</span> of a chain with two sites per cell, with the onsite energies <span class="math inline">\(\pm m\)</span> and <span class="math inline">\(m=0.6\,t\)</span>, so the gap goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>. Their Fermi levels are <span class="math inline">\(E_F=0\)</span> for the insulator, <span class="math inline">\(0.95\,t\)</span> for the n-doped chain and <span class="math inline">\(-0.95\,t\)</span> for the p-doped one. This doping is much larger than in a real semiconductor, so that the carriers can be seen. At <span class="math inline">\(E_F=0.95\,t\)</span> the spinless chain has <span class="math inline">\(0.12\)</span> electrons per site in the conduction band, which is <span class="math inline">\(0.24\)</span> of that band. The momentum <span class="math inline">\(k\)</span> is per site, in units of the inverse distance between sites, and the energy is in units of <span class="math inline">\(t\)</span>. The dotted lines are the edges of the Brillouin zone of the chain with two sites per cell, and its bands repeat outside them. Look at where <span class="math inline">\(E_F\)</span> sits, inside a band for the metal, in the gap for the insulator, and inside the band above or below the gap for the two doped chains.</figcaption>
+<figcaption><strong>Schematic 1.3.</strong> Four fillings of a band, computed with pyqula. The filled states are blue and the empty ones grey. The red states are the electrons that n-doping adds at the bottom of the conduction band, and the holes that p-doping leaves at the top of the valence band. The metal is the band <span class="math inline">\(-2t\cos k\)</span> of a chain with one site per cell. The other three are the bands <span class="math inline">\(\pm\sqrt{m^2+4t^2\cos^2k}\)</span> of a chain with two sites per cell, with the onsite energies <span class="math inline">\(\pm m\)</span> and <span class="math inline">\(m=0.6\,t\)</span>. The dotted lines are the edges of its Brillouin zone. This doping is much larger than in a real semiconductor, so that the carriers can be seen. Look at where <span class="math inline">\(E_F\)</span> sits with respect to the gap.</figcaption>
 </figure>
 <figure class="again panel">
 <img src="../figures/panel/s02f04_dirac_c.svg" loading="lazy" alt="A hexagonal Brillouin zone with a Dirac cone at two of its corners." />
 <figcaption><strong><a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#fig:s02:dirac">Figure 2.5</a>, one panel shown again.</strong> The Dirac cone of graphene. The two bands touch at one point and rise linearly around it, which is why the electrons behave as massless particles. We derive this cone in Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>.</figcaption>
 </figure>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -194,24 +196,24 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>By the states at the edge, which conduct inside the gap in the topological case.</li>
 <li>By the size of the bulk gap, which is always larger in the topological case.</li>
 <li>By the atoms of the material, since only heavy atoms give a topological insulator.</li>
+<li>By the states at the edge, which conduct inside the gap in the topological case.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The bulk gap is present in both cases, so the bulk does not decide. Only the topological insulator has states inside the gap at its edge that carry current.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take a chain with alternating hoppings <span class="math inline">\(t_1=1,t_2=2\)</span> and another with <span class="math inline">\(t_1=2,t_2=1\)</span>. Both have the same bulk bands and the same gap <span class="math inline">\(2\)</span>, but only one has states at the end. The bulk density of states is also identical in the two chains.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session01/ssh_pair.svg" loading="lazy" alt="Two chains of six sites with bonds 1, 2, 1, 2, 1 and 2, 1, 2, 1, 2, and their spectra, where only the first has a level at zero energy inside the gap." />
 <figcaption>Two chains with the same bulk gap. In chain A the weak bond is at the ends, and the open chain has two states at <span class="math inline">\(E\approx0\)</span>, inside the gap. The chains are drawn with six sites, and the spectra are for 20 sites. In chain B the strong bond is at the ends, and the gap is empty.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. In the Kane-Mele model of graphene, any small spin-orbit coupling opens a topological gap, even though carbon is a light atom. At the same time, an ordinary insulator can be made of heavy atoms.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The bulk gap is present in both cases, so the bulk does not decide. Only the topological insulator has states inside the gap at its edge that carry current.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -219,29 +221,29 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>A doped semiconductor conducts, while the undoped one with the same bands does not. What does the doping do?</p>
+<p>A doped semiconductor conducts, while the undoped one does not. What does the doping do?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>It puts a few carriers in the conduction band or removes a few from the valence band.</li>
 <li>It closes the band gap, so the material becomes a metal.</li>
 <li>It makes the electrons interact strongly, so the material becomes a magnet.</li>
+<li>It adds a few electrons or holes, and these carry the current.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The bands stay the same and only the filling changes. A few electrons in the conduction band, or a few holes in the valence band, are enough to carry a current.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Silicon doped with phosphorus keeps its gap, and it conducts. The dopants are far too few to change the bands.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. In doped silicon the carriers are so dilute that they are almost free, and the material is not magnetic. The conduction comes from the number of carriers and not from their interaction.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The bands stay the same and only the filling changes. A few electrons in the conduction band, or a few holes in the valence band, are enough to carry a current.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -249,7 +251,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -258,18 +260,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session01/g1_quiz_fill_insulator.svg" loading="lazy" alt="Two bands separated by a gap, with the dashed line in the middle of the gap. The lower band is blue and the upper band is grey." /></li>
 <li><img src="../figures/web/session01/g1_quiz_fill_ndoped.svg" loading="lazy" alt="Two bands separated by a gap, with the dashed line above the bottom of the upper band. The lower band and the bottom of the upper band are blue." /></li>
+<li><img src="../figures/web/session01/g1_quiz_fill_insulator.svg" loading="lazy" alt="Two bands separated by a gap, with the dashed line in the middle of the gap. The lower band is blue and the upper band is grey." /></li>
 <li><img src="../figures/web/session01/g1_quiz_fill_metal.svg" loading="lazy" alt="One band with no gap, with the dashed line at zero energy. The lower half of the band is blue and the upper half is grey." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Here <span class="math inline">\(E_F=0\)</span> lies in the middle of the gap, which goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>. The lower band is full and the upper band is empty, so this is an insulator.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The gap goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>, and <span class="math inline">\(E_F=0.95\,t\)</span> lies above the bottom of the upper band. The lower band is full, and some electrons sit at the bottom of the conduction band, where they carry a current.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Here <span class="math inline">\(E_F=0\)</span> lies in the middle of the gap, which goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>. The lower band is full and the upper band is empty, so this is an insulator.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. There is one band, <span class="math inline">\(-2t\cos k\)</span>, and <span class="math inline">\(E_F=0\)</span> cuts it in the middle, so half of its states are filled. There is no gap at all, so this is a metal.</p></li>
 </ul>

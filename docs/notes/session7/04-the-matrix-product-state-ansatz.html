@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 4 of 12 of this session</p>
 <h1 id="sec-7-4"><span class="num">7.4</span> The matrix product state ansatz</h1>
-<p>The exact state of <span class="math inline">\(L\)</span> spins 1/2 needs <span class="math inline">\(2^L\)</span> coefficients. Can we store it with a number of parameters that grows only linearly with <span class="math inline">\(L\)</span>? We will now see that a product of small matrices does this, with about <span class="math inline">\(2L\chi^2\)</span> numbers, and in the second section the entanglement entropy tells us when this works.</p>
+<p>Can we store the state of <span class="math inline">\(L\)</span> spins with a number of parameters that grows only linearly with <span class="math inline">\(L\)</span>? The exact state needs <span class="math inline">\(2^L\)</span> coefficients. We will now see that a product of small matrices needs only about <span class="math inline">\(2L\chi^2\)</span> numbers, where <span class="math inline">\(\chi\)</span> is the size of the matrices. In the second section the entanglement entropy will tell us when this works.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -188,18 +190,18 @@ To remember
 <p><span id="eq-7-5" class="eq"><span class="math display">\[C(s_1,s_2,\dots,s_L) \;\approx\; M^{s_1}_{1}\, M^{s_2}_{2}\, \cdots\, M^{s_L}_{L}, \tag{7.5}\]</span></span></p>
 <p>where each <span class="math inline">\(M^{s_i}_i\)</span> is a <span class="math inline">\(\chi\times \chi\)</span> matrix, with vectors at the two ends of an open chain. For spins 1/2 there are two matrices per site, so the state needs about <span class="math inline">\(2L\chi^2\)</span> numbers instead of <span class="math inline">\(2^L\)</span>, and the bond dimension <span class="math inline">\(\chi\)</span> is a parameter that we choose.</p>
 </div>
-<p>Here each <span class="math inline">\(M^{s_i}_i\)</span> is a <span class="math inline">\(\chi\times \chi\)</span> matrix, and <span class="math inline">\(\chi\)</span> is the <strong>bond dimension</strong>, which is a free parameter that we choose. At the two ends of a finite open chain the matrices are vectors. For a spin-1/2 chain there are two matrices per site, one for <span class="math inline">\(s_i=\uparrow\)</span> and one for <span class="math inline">\(s_i=\downarrow\)</span>. Therefore the total number of parameters of the state is proportional to <span class="math inline">\(L\times
-\chi^2\)</span>, which is linear in the system size, in strong contrast with the <span class="math inline">\(2^L\)</span> of the exact representation <a href="03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-4">(7.4)</a>. This is called the <strong>matrix product state</strong> (MPS) ansatz. At first sight, it is only a choice, and one that looks rather arbitrary. In Sections <a href="#sec-7-5">7.5</a> to <a href="08-why-mps-work-in-1d-and-where-they-stop-working.html#sec-7-8">7.8</a> we will answer two questions about it. First, why it is a <em>good</em> choice. Second, what it captures, and what it does not capture, about the physical state.</p>
-<p>Let us read the product <a href="#eq-7-5">(7.5)</a> for one configuration of the spins. Each site holds two matrices, and the value of the spin on that site selects one of them. The chosen matrices are multiplied in order, and the result is the coefficient <span class="math inline">\(C\)</span> of that configuration, as <a href="#sch:s07:mps_product">Schematic 7.6</a> shows.</p>
+<p>This is called the <strong>matrix product state</strong> (MPS) ansatz, and <span class="math inline">\(\chi\)</span> is the <strong>bond dimension</strong>. Let us read the product <a href="#eq-7-5">(7.5)</a> for one configuration of the spins. Each site holds two matrices, one for <span class="math inline">\(s_i=\uparrow\)</span> and one for <span class="math inline">\(s_i=\downarrow\)</span>, and the value of the spin on that site selects one of them. The chosen matrices are multiplied in order, and the result is the coefficient <span class="math inline">\(C\)</span> of that configuration, as <a href="#sch:s07:mps_product">Schematic 7.6</a> shows.</p>
 <figure id="sch:s07:mps_product" class="schematic">
 <img src="../figures/web/session07/mps_product.svg" loading="lazy" alt="Five sites, each with an up and a down matrix, where the spin value selects one of them, and a red line joins the chosen matrices into a product." />
 <figcaption><strong>Schematic 7.6.</strong> The coefficient of one configuration of five spins as a product of matrices. Each site has one matrix for up and one for down, and the spin value selects the filled one. Look at the red line, which follows the choices from the first site to the last one. The matrices at the two ends are vectors, so the product is a single number.</figcaption>
 </figure>
+<p>The simplest case is <span class="math inline">\(\chi=1\)</span>, where each matrix is one number. Then <span class="math inline">\(C\)</span> is a product of one factor per site, which is a product state, where each spin is independent of the others. With larger matrices, the product of the first sites is a vector of <span class="math inline">\(\chi\)</span> numbers that depends on all the spins on the left. You can think of this vector as the memory that the left part of the chain passes to the right part.</p>
+<p>At first sight the ansatz is only a choice, and one that looks rather arbitrary. In Sections <a href="#sec-7-5">7.5</a> to <a href="08-why-mps-work-in-1d-and-where-they-stop-working.html#sec-7-8">7.8</a> we will see why it is a <em>good</em> choice, and what it captures, and does not capture, about the physical state.</p>
 <figure class="again">
 <img src="../figures/s07f04_tensordiagram.svg" loading="lazy" alt="A chain of small tensors with one physical leg each, compared with a single large tensor with one leg per site." />
 <figcaption><strong><a href="09-tensor-diagrams-as-notation-for-networks-and-operators.html#fig:s07:tensors">Figure 7.4</a>, shown again.</strong> The ansatz <a href="#eq-7-5">(7.5)</a> drawn as a chain of small tensors. Look at panel (b), where every block has one physical leg and virtual legs of dimension <span class="math inline">\(\chi\)</span> that link it to its neighbors. Section <a href="09-tensor-diagrams-as-notation-for-networks-and-operators.html#sec-7-9">7.9</a> explains this notation. The labels of the drawing write the bond dimension as <span class="math inline">\(M\)</span>.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -211,8 +213,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>About <span class="math inline">\(10^{30}\)</span>, which is <span class="math inline">\(2^{100}\)</span>.</li>
-<li>About <span class="math inline">\(2\times10^4\)</span>, which is two matrices of <span class="math inline">\(10\times10\)</span> entries on each of the 100 sites.</li>
 <li>About <span class="math inline">\(10^2\)</span>, which is one number per site.</li>
+<li>About <span class="math inline">\(2\times10^4\)</span>, which is <span class="math inline">\(2L\chi^2\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -220,10 +222,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The number <span class="math inline">\(2^{100}\approx1.3\times10^{30}\)</span> is the number of coefficients of the exact state. The MPS exists to avoid this number, and it stores <span class="math inline">\(2L\chi^2=2\times10^4\)</span> numbers.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. Each site has two matrices, one for each spin value, and each matrix has <span class="math inline">\(\chi^2=100\)</span> entries. The total grows as <span class="math inline">\(L\chi^2\)</span>, so doubling the chain only doubles the storage.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. Even the product state, which is the case <span class="math inline">\(\chi=1\)</span>, needs two numbers per site, so <span class="math inline">\(200\)</span> for 100 sites. An MPS with <span class="math inline">\(\chi=10\)</span> has <span class="math inline">\(10\times10\)</span> matrices on each site and needs more.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. Each site has two matrices, one for each spin value, and each matrix has <span class="math inline">\(\chi^2=100\)</span> entries. The total grows as <span class="math inline">\(L\chi^2\)</span>, so doubling the chain only doubles the storage.</p></li>
 </ul>
 </div>
 </details>
@@ -235,8 +237,7 @@ Question
 |\psi_B\rangle\)</span>. Two examples are the state <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> and a product of two single-site states that are both polarized along <span class="math inline">\(x\)</span>. The singlet <a href="03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-3">(7.3)</a> is the opposite case. It cannot be written as a product of this form, and it is our main example of an <strong>entangled</strong> state.</p>
 <p>To measure the entanglement with a number, we define the full density matrix <span class="math inline">\(\rho =
 |\Psi\rangle
-\langle\Psi|\)</span>, and we trace out subsystem <span class="math inline">\(B\)</span>. This gives the <strong>reduced density matrix</strong> of <span class="math inline">\(A\)</span>, <span class="math inline">\(\rho_A =
-\mathrm{Tr}_B\,\rho\)</span>. The <strong>entanglement entropy</strong> is then the von Neumann entropy of <span class="math inline">\(\rho_A\)</span>.</p>
+\langle\Psi|\)</span>, and we trace out subsystem <span class="math inline">\(B\)</span>. This gives the <strong>reduced density matrix</strong> of <span class="math inline">\(A\)</span>, <span class="math inline">\(\rho_A = \mathrm{Tr}_B\,\rho\)</span>, which holds everything that we can measure on <span class="math inline">\(A\)</span> alone. When <span class="math inline">\(A\)</span> is entangled with <span class="math inline">\(B\)</span>, the part <span class="math inline">\(A\)</span> alone is in a mixture of states and not in a pure state. The <strong>entanglement entropy</strong>, which is the von Neumann entropy of <span class="math inline">\(\rho_A\)</span>, says how mixed it is.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -245,13 +246,13 @@ To remember
 <p><span id="eq-7-6" class="eq"><span class="math display">\[S(\rho_A) = -\,\mathrm{Tr}\!\left(\rho_A \log \rho_A\right), \tag{7.6}\]</span></span></p>
 <p>with the reduced density matrix <span class="math inline">\(\rho_A=\mathrm{Tr}_B\,|\Psi\rangle\langle\Psi|\)</span> and the natural logarithm. It is zero for a product state, and <span class="math inline">\(\log2\)</span> for the singlet <a href="03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-3">(7.3)</a>, which is <a href="#eq-7-7">(7.7)</a>.</p>
 </div>
-<p>If <span class="math inline">\(|\Psi\rangle\)</span> is a product state, <span class="math inline">\(\rho_A = |\psi_A\rangle\langle\psi_A|\)</span> is a projector of rank one, so its only nonzero eigenvalue is <span class="math inline">\(1\)</span>, and we directly get <span class="math inline">\(S=0\)</span>. This means that there is no entanglement and the entropy is zero, which is what we expect.</p>
+<p>If <span class="math inline">\(|\Psi\rangle\)</span> is a product state, <span class="math inline">\(\rho_A = |\psi_A\rangle\langle\psi_A|\)</span> is a projector of rank one, so its only nonzero eigenvalue is <span class="math inline">\(1\)</span>, and we directly get <span class="math inline">\(S=0\)</span>, as we expect without entanglement.</p>
 <p>Let us now check <a href="#eq-7-6">(7.6)</a> on the singlet <a href="03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-3">(7.3)</a>. We write <span class="math inline">\(\rho = |\Psi\rangle\langle\Psi|\)</span> in the product basis and trace over site <span class="math inline">\(1\)</span>, which is our subsystem <span class="math inline">\(B\)</span>, and we obtain</p>
 <p><span class="math display">\[\rho_A = \tfrac{1}{2}\,|{\uparrow}\rangle\langle{\uparrow}| + \tfrac{1}{2}\,
 |{\downarrow}\rangle\langle{\downarrow}|,\]</span></p>
 <p>which is a maximally mixed single-site density matrix, with two eigenvalues both equal to <span class="math inline">\(1/2\)</span>. Then</p>
 <p><span id="eq-7-7" class="eq"><span class="math display">\[S = -\left(\tfrac12\log\tfrac12 + \tfrac12\log\tfrac12\right) = \log 2. \tag{7.7}\]</span></span></p>
-<p>This is the maximum entanglement entropy that a single spin-1/2 can have, since a local Hilbert space of dimension <span class="math inline">\(d\)</span> can have at most <span class="math inline">\(\log d\)</span>. This is why we say that the singlet is maximally entangled, since it uses all the capacity of the local Hilbert space for entanglement.</p>
+<p>This is the maximum entanglement entropy that a single spin-1/2 can have, since a local Hilbert space of dimension <span class="math inline">\(d\)</span> can have at most <span class="math inline">\(\log d\)</span>. This is why we say that the singlet is maximally entangled.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the singlet (7.3) to the entropy (7.7)</span></summary>
 <div class="fold-body">
@@ -260,14 +261,14 @@ To remember
 <p><span class="math display">\[\rho=\tfrac12\Big(|{\uparrow\downarrow}\rangle\langle{\uparrow\downarrow}|-|{\uparrow\downarrow}\rangle\langle{\downarrow\uparrow}|-|{\downarrow\uparrow}\rangle\langle{\uparrow\downarrow}|+|{\downarrow\uparrow}\rangle\langle{\downarrow\uparrow}|\Big).\]</span></p>
 <p>The trace over the second spin is <span class="math inline">\(\rho_A=\sum_s\langle s|_B\,\rho\,|s\rangle_B\)</span>, with <span class="math inline">\(s=\uparrow,\downarrow\)</span>. A term <span class="math inline">\(|a\,b\rangle\langle a&#39;\,b&#39;|\)</span> gives <span class="math inline">\(|a\rangle\langle a&#39;|\,\langle b&#39;|b\rangle\)</span>, so it survives only when the second spin is the same on the two sides, <span class="math inline">\(b=b&#39;\)</span>. The two cross terms have <span class="math inline">\(b\neq b&#39;\)</span> and drop out, and the two other terms give</p>
 <p><span class="math display">\[\rho_A=\tfrac12\,|{\uparrow}\rangle\langle{\uparrow}|+\tfrac12\,|{\downarrow}\rangle\langle{\downarrow}|.\]</span></p>
-<p>Its eigenvalues are <span class="math inline">\(\tfrac12\)</span> and <span class="math inline">\(\tfrac12\)</span>, and <a href="#eq-7-6">(7.6)</a> gives <span class="math inline">\(S=-2\cdot\tfrac12\log\tfrac12=\log2\)</span>. The sign of the cross terms never enters, which is why the state with a plus sign has the same entropy.</p>
+<p>Its eigenvalues are <span class="math inline">\(\tfrac12\)</span> and <span class="math inline">\(\tfrac12\)</span>, and <a href="#eq-7-6">(7.6)</a> gives <span class="math inline">\(S=-2\cdot\tfrac12\log\tfrac12=\log2\)</span>. The cross terms and their sign never enter.</p>
 </div>
 </details>
 </div>
 <p>Let us see how the entropy depends on the state. We take <span class="math inline">\(\cos\vartheta\,|{\uparrow\downarrow}\rangle+\sin\vartheta\,|{\downarrow\uparrow}\rangle\)</span>, which is a product state for <span class="math inline">\(\vartheta=0\)</span> and has the weights of the singlet for <span class="math inline">\(\vartheta=\pi/4\)</span>. The reduced density matrix has the eigenvalues <span class="math inline">\(\cos^2\vartheta\)</span> and <span class="math inline">\(\sin^2\vartheta\)</span>, and <a href="#sch:s07:singlet_entropy">Schematic 7.7</a> shows the entropy <a href="#eq-7-6">(7.6)</a> that follows from them.</p>
 <figure id="sch:s07:singlet_entropy" class="schematic">
 <img src="../figures/web/session07/singlet_entropy.svg" loading="lazy" alt="The entropy of one spin against the angle of a two-spin state, zero at the two product states and with the maximum log 2 in the middle." />
-<figcaption><strong>Schematic 7.7.</strong> The entropy of one site for the two-spin state <span class="math inline">\(\cos\vartheta\,|{\uparrow\downarrow}\rangle+\sin\vartheta\,|{\downarrow\uparrow}\rangle\)</span>, from the eigenvalues <span class="math inline">\(\cos^2\vartheta\)</span> and <span class="math inline">\(\sin^2\vartheta\)</span> of <span class="math inline">\(\rho_A\)</span>. The entropy is zero for the two product states and it has its maximum <span class="math inline">\(\log 2\)</span> at <span class="math inline">\(\vartheta=\pi/4\)</span>. Look at the maximum, which the singlet shares with the state that has a plus sign, since the entropy depends only on the weights. The singlet itself, with a minus sign, would sit at <span class="math inline">\(\vartheta=-\pi/4\)</span>.</figcaption>
+<figcaption><strong>Schematic 7.7.</strong> The entropy of one site for the two-spin state <span class="math inline">\(\cos\vartheta\,|{\uparrow\downarrow}\rangle+\sin\vartheta\,|{\downarrow\uparrow}\rangle\)</span>, from the eigenvalues <span class="math inline">\(\cos^2\vartheta\)</span> and <span class="math inline">\(\sin^2\vartheta\)</span> of <span class="math inline">\(\rho_A\)</span>. The entropy is zero for the two product states at the ends. Look at the maximum <span class="math inline">\(\log 2\)</span> at <span class="math inline">\(\vartheta=\pi/4\)</span>, where the two terms have the same weight, as in the singlet.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
@@ -304,7 +305,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -316,8 +317,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(\frac{1}{\sqrt2}\left(|{\uparrow\uparrow}\rangle+|{\downarrow\downarrow}\rangle\right)\)</span></li>
-<li><span class="math inline">\(\frac12\left(|{\uparrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle+|{\downarrow\downarrow}\rangle\right)\)</span></li>
 <li><span class="math inline">\(\frac{1}{\sqrt3}\left(|{\uparrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle\right)\)</span></li>
+<li><span class="math inline">\(\frac12\left(|{\uparrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle+|{\downarrow\downarrow}\rangle\right)\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -325,10 +326,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Tracing out the second spin gives <span class="math inline">\(\rho_A=\tfrac12|{\uparrow}\rangle\langle{\uparrow}|+\tfrac12|{\downarrow}\rangle\langle{\downarrow}|\)</span>, as for the singlet, so <span class="math inline">\(S=\log2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The state is <span class="math inline">\(\frac{1}{\sqrt2}(|{\uparrow}\rangle+|{\downarrow}\rangle)\otimes\frac{1}{\sqrt2}(|{\uparrow}\rangle+|{\downarrow}\rangle)\)</span>, a product of two spins that point along <span class="math inline">\(x\)</span>. So <span class="math inline">\(\rho_A\)</span> is a projector and <span class="math inline">\(S=0\)</span>, although all four coefficients are nonzero.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The state is not a product, since <span class="math inline">\(C(\uparrow\uparrow)\,C(\downarrow\downarrow)=0\)</span> while <span class="math inline">\(C(\uparrow\downarrow)\,C(\downarrow\uparrow)=\tfrac13\)</span>. The eigenvalues of <span class="math inline">\(\rho_A\)</span> are <span class="math inline">\(0.873\)</span> and <span class="math inline">\(0.127\)</span>, which give <span class="math inline">\(S=0.381\)</span>, about <span class="math inline">\(0.55\log2\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The state is <span class="math inline">\(\frac{1}{\sqrt2}(|{\uparrow}\rangle+|{\downarrow}\rangle)\otimes\frac{1}{\sqrt2}(|{\uparrow}\rangle+|{\downarrow}\rangle)\)</span>, a product of two spins that point along <span class="math inline">\(x\)</span>. So <span class="math inline">\(\rho_A\)</span> is a projector and <span class="math inline">\(S=0\)</span>, although all four coefficients are nonzero.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">

@@ -59,7 +59,7 @@ check('the Haldane model, H(k + b) = H(k) on the cell of two sites', np.allclose
 n = 20
 g = geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((n, 1))
 h = g.get_hamiltonian(has_spin=False)
-h.add_orbital_magnetic_field(1 / (3 * np.sqrt(3) * n))
+h.add_periodic_peierls(1)              # one flux quantum through the cell
 h.add_onsite(-0.25)
 C_field = h.get_chern(nk=8)
 h = g.get_hamiltonian(has_spin=False)

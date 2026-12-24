@@ -1,37 +1,15 @@
 ## The resonating valence bond wavefunction as the QSL ground state {#sec-8-6 number="8.6"}
 
-How do we write a ground state in which the singlets are not frozen into one covering? We will now see a variational answer that borrows the BCS state of a superconductor. We take a BCS state of auxiliary fermions and keep only its configurations with one fermion per site. What remains is the resonating valence bond state [(8.7)](#eq-8-7), a superposition over all the ways to pair the sites into singlets.
+How do we write a ground state in which the spins pair into singlets in every possible way at the same time? We will now see a variational answer that borrows the BCS state of a superconductor. We take a BCS state of auxiliary fermions and keep only its configurations with one fermion per site. What remains is the resonating valence bond state [(8.7)](#eq-8-7).
 
 ::: {.recall eq="5.4"}
 This is the mean-field Hamiltonian of the attractive chain of Section [5.5](#sec-5-5), with the hopping $t$, the chemical potential $\mu$ and the pair amplitude $\Delta_n$ on each site $n$. Its pairing term creates an $\uparrow$ and a $\downarrow$ electron on the same site, and for a uniform $\Delta_n=\Delta$ its ground state is a BCS state. In this section we use the same kind of state for auxiliary fermions $f_{i\sigma}$ instead of the electrons $c_{n\sigma}$.
 :::
 
 For a frustrated Heisenberg Hamiltonian $\mathcal H = \sum_{ij} J_{ij}\, \mathbf
-S_i\cdot\mathbf S_j$, we do not expect the ground state to be one fixed dimer covering as in [(8.5)](#eq-8-5). Instead, we expect a **linear combination of singlets over every possible pairing of sites**, where each pairing has its own amplitude, which is a complicated many-body wavefunction. We could try to treat this directly, for example by writing it as a tensor network, as in Section [7.4](#sec-7-4) for the general strongly correlated case. There is, however, a way that is easier to understand physically, which is a variational ansatz based on an analogy with superconductivity.
+S_i\cdot\mathbf S_j$, we do not expect the ground state to be one fixed dimer covering as in [(8.5)](#eq-8-5). Instead, we expect a **linear combination of singlets over every possible pairing of sites**, where each pairing has its own amplitude. The smallest example is a plaquette of four sites, and [](#sch:s08:rvb_plaquette) shows that the resonance between its two coverings lowers the energy.
 
-The idea is that the singlets in a QSL are similar to the Cooper pairs in an s-wave superconductor, since both are singlet correlations between pairs. A BCS-type wavefunction is easy to write at the mean-field level in the right basis, which is the Nambu space of Section [5.8](#sec-5-8). So we start from a BCS-paired state built from the same auxiliary fermions $f_{i\sigma}$ that we will justify in detail in Section [8.8](#sec-8-8),
-
-$$|\Psi_\text{BCS}\rangle = \prod_{\mathbf k}\Big(u_{\mathbf k} + v_{\mathbf k}\,
-f^\dagger_{\mathbf k\uparrow} f^\dagger_{-\mathbf k\downarrow}\Big)|0\rangle, \tag{8.6}$$
-
-where $u_{\mathbf k}, v_{\mathbf k}$ are variational parameters, the coherence factors of a BCS state. This is the ground state of the mean-field pairing Hamiltonian of Section [5.5](#sec-5-5), and the Bogoliubov-de Gennes Hamiltonian of Section [5.8](#sec-5-8) gives the same factors as its eigenvectors. By itself, [(8.6)](#eq-8-6) is a superposition of states with every possible number of fermions per site, which can be empty, singly occupied or doubly occupied. This is not a physical spin state at all. A QSL has strong local interactions, so we need single occupation on every site, and no charge fluctuations between sites are allowed. We impose this condition with a **Gutzwiller projector** onto the singly-occupied subspace.
-
-::: key
-The BCS state [(8.6)](#eq-8-6), projected onto one fermion per site, is
-
-$$|\Psi_\text{RVB}\rangle = P_G\,|\Psi_\text{BCS}\rangle, \qquad P_G = \prod_i n_i(2-n_i), \qquad
-n_i = \sum_\sigma f^\dagger_{i\sigma}f_{i\sigma}, \tag{8.7}$$
-
-where $P_G$ gives $1$ for states with exactly one fermion per site and $0$ for all other states. The result is a spin state, a superposition over all the ways to pair the sites into singlets.
-:::
-
-What remains is a real many-body spin wavefunction. It is a superposition over the different ways to pair sites into singlets, in the same spirit as the singlet of a single dimer [(8.3)](#eq-8-3), but now over a whole frustrated lattice. The name of this construction describes what it is, and it is called the **resonating valence bond (RVB)** variational wavefunction. It turns out to be a good description of the physics of quantum spin liquids. Figure [8.3](#fig:s08:vbsrvb) shows what makes this resonating state, and the excitations that it has, different from the frozen dimer covering of Section [8.5](#sec-8-5).
-
-![The difference between a valence bond solid and a quantum spin liquid is not whether the ground state is built from singlets, since both are, but whether the singlet pattern is frozen. (a1) The fully dimerized model [(8.4)](#eq-8-4) has one fixed covering, [(8.5)](#eq-8-5). (a2) When we separate the two unpaired spins of Figure [8.1](#fig:s08:magnonspinon)b, every strong bond between them loses its singlet, drawn in red, so the energy cost grows with the separation. The pair is confined, and only the bound object propagates, which is the spin-$1$ triplon. (b1) The RVB state [(8.7)](#eq-8-7) is a superposition over *all* pairings, near and far, drawn as coverings stacked on top of each other. (b2) Now the background pairs again behind the excitations with no cost, the confining string does not form, and the two halves separate as independent spin-$1/2$ spinons. Frustration is the reason why the superposition in (b1), and not a single covering, is the ground state.](figures/s08f03_vbs_rvb.svg){#fig:s08:vbsrvb number="8.3"}
-
-The smallest example of a resonance is a plaquette of four sites, and [](#sch:s08:rvb_plaquette) shows that the resonance between its two coverings lowers the energy.
-
-![Why resonance lowers the energy, on the smallest example. A plaquette of four spins with the Heisenberg coupling $J$ on its four bonds has two singlet coverings, $|a\rangle=(01)(23)$ and $|b\rangle=(12)(30)$, each made of two singlets [(8.3)](#eq-8-3). Each singlet is written in the order of its pair, as in the fold below. We compute the energy of $\cos\theta|a\rangle+\sin\theta|b\rangle$. A single covering gives $-\tfrac32 J$, since only its two covered bonds gain energy. The equal superposition at $\theta=\pi/4$ gives $-2J$, which is the exact ground state of the plaquette. The other combination, $|a\rangle-|b\rangle$, is an excited singlet at zero energy. The RVB state [(8.7)](#eq-8-7) is this resonance over all the coverings of a lattice.](figures/web/session08/rvb_plaquette.svg){#sch:s08:rvb_plaquette alt="The energy against the mixing angle of two singlet coverings of a square of four sites, equal to minus three halves for a single covering, with a minimum of minus two at pi over four, and small drawings of the coverings."}
+![Why resonance lowers the energy, on the smallest example. A plaquette of four spins with the Heisenberg coupling $J$ on its four bonds has two singlet coverings, $|a\rangle=(01)(23)$ and $|b\rangle=(12)(30)$, each made of two singlets [(8.3)](#eq-8-3). Each singlet is written in the order of its pair, as in the fold below. The curve is the energy of $\cos\theta|a\rangle+\sin\theta|b\rangle$. A single covering gives $-\tfrac32 J$, since only its two covered bonds gain energy. Look at the equal superposition at $\theta=\pi/4$, which gives $-2J$ and is the exact ground state of the plaquette.](figures/web/session08/rvb_plaquette.svg){#sch:s08:rvb_plaquette alt="The energy against the mixing angle of two singlet coverings of a square of four sites, equal to minus three halves for a single covering, with a minimum of minus two at pi over four, and small drawings of the coverings."}
 
 ::: {.steps title="Why resonance lowers the energy of a plaquette"}
 Let us take the four sites $0,1,2,3$ around the square, with $J$ on the four bonds $(01)$, $(12)$, $(23)$ and $(30)$. We write $(ij)$ for the singlet $(|{\uparrow_i\downarrow_j}\rangle-|{\downarrow_i\uparrow_j}\rangle)/\sqrt2$, in the order of its pair. The simplest state is one covering, $|a\rangle=(01)(23)$. Its two singlet bonds give $-3J/4$ each. A bond between two different singlets, such as $(12)$, gives $\langle\mathbf S_1\rangle\cdot\langle\mathbf S_2\rangle=0$, since the two singlets are independent. So
@@ -49,6 +27,30 @@ Each of $S_A$ and $S_B$ is $0$ or $1$. The lowest level has $S_A=S_B=1$ and the 
 Both coverings have $S=0$, and four spins one half have only two states with $S=0$. So the two coverings span this sector, and the ground state is a combination of them. The other level of the sector has $S_A=S_B=0$, which is the product of the singlets $(02)(13)$ on the diagonals, at the energy $0$. With the order of the pairs above, $\langle a|b\rangle=+\tfrac12$, the ground state at $-2J$ is $|a\rangle+|b\rangle$ and the level at $0$ is $|a\rangle-|b\rangle$. If we write $|b\rangle$ as $(12)(03)$ instead, the overlap is $-\tfrac12$ and the two combinations exchange their roles. So the sign of the resonance depends on how we write the pairs, and the energies do not.
 :::
 
+On a whole lattice this combination is a complicated many-body wavefunction. We could try to treat this directly, for example by writing it as a tensor network, as in Section [7.4](#sec-7-4) for the general strongly correlated case. There is, however, a way that is easier to understand physically, which is a variational ansatz based on an analogy with superconductivity.
+
+The idea is that the singlets in a QSL are similar to the Cooper pairs in an s-wave superconductor, since both are singlet correlations between pairs. A BCS-type wavefunction is easy to write at the mean-field level in the right basis, which is the Nambu space of Section [5.8](#sec-5-8). We write it with auxiliary fermions $f_{i\sigma}$, which we will justify in detail in Section [8.8](#sec-8-8). For now you can think of $f^\dagger_{i\sigma}$ as the operator that puts a spin $\sigma$ on the site $i$. So we start from a BCS-paired state built from these fermions,
+
+$$|\Psi_\text{BCS}\rangle = \prod_{\mathbf k}\Big(u_{\mathbf k} + v_{\mathbf k}\,
+f^\dagger_{\mathbf k\uparrow} f^\dagger_{-\mathbf k\downarrow}\Big)|0\rangle, \tag{8.6}$$
+
+where $u_{\mathbf k}, v_{\mathbf k}$ are variational parameters, the coherence factors of a BCS state. This is the ground state of the mean-field pairing Hamiltonian of Section [5.5](#sec-5-5). By itself, [(8.6)](#eq-8-6) is a superposition of states with every possible number of fermions per site, which can be empty, singly occupied or doubly occupied. This is not a physical spin state at all. A QSL has strong local interactions, so we need single occupation on every site, and no charge fluctuations between sites are allowed. We impose this condition with a **Gutzwiller projector** onto the singly-occupied subspace.
+
+::: key
+The BCS state [(8.6)](#eq-8-6), projected onto one fermion per site, is
+
+$$\begin{aligned}
+|\Psi_\text{RVB}\rangle &= P_G\,|\Psi_\text{BCS}\rangle,\\[4pt]
+P_G &= \prod_i n_i(2-n_i), \qquad n_i = \sum_\sigma f^\dagger_{i\sigma}f_{i\sigma},
+\end{aligned} \tag{8.7}$$
+
+where $P_G$ gives $1$ for states with exactly one fermion per site and $0$ for all other states. The result is a spin state, a superposition over all the ways to pair the sites into singlets.
+:::
+
+This is the resonance of the plaquette, now over all the coverings of a frustrated lattice, and it is called the **resonating valence bond (RVB)** variational wavefunction. It turns out to be a good description of the physics of quantum spin liquids. When a spinon moves in this state, the singlets behind it pair again at no cost, so the two halves of a broken singlet separate as free spinons. Figure [8.3](#fig:s08:vbsrvb) shows what makes this resonating state, and the excitations that it has, different from the frozen dimer covering of Section [8.5](#sec-8-5).
+
+![The difference between a valence bond solid and a quantum spin liquid is not whether the ground state is built from singlets, since both are, but whether the singlet pattern is frozen. (a1) The fully dimerized model [(8.4)](#eq-8-4) has one fixed covering, [(8.5)](#eq-8-5). (a2) When we separate two unpaired spins, every strong bond between them loses its singlet, drawn in red, so the energy cost grows with the separation and the pair is confined. (b1) The RVB state [(8.7)](#eq-8-7) is a superposition over *all* pairings, near and far, drawn as coverings stacked on top of each other. Look at (b2), where the background pairs again behind the two spinons and no bond is red.](figures/s08f03_vbs_rvb.svg){#fig:s08:vbsrvb number="8.3"}
+
 ::: quiz
 We start from a BCS state of auxiliary fermions,
 
@@ -60,25 +62,25 @@ Why do we apply the Gutzwiller projector $P_G$ to it?
 
     This is false. The singlet pairing $\Delta(f^\dagger_\uparrow f^\dagger_\downarrow-f^\dagger_\downarrow f^\dagger_\uparrow)$ has total spin zero, and it is invariant under spin rotations. The projector is not needed for this.
 
-- [x] The BCS state has empty and doubly occupied sites, and a spin state needs exactly one fermion on every site.
-
-    This is true. In this BCS state the number of fermions on a site fluctuates between zero and two. Projecting onto single occupancy leaves only the spin degrees of freedom.
-
-    ![Look at the two crossed states, the empty and the doubly occupied one.](figures/s08f04_parton.svg){alt="The four fermionic states of one site, with the two singly occupied states as the spin doublet and the other two crossed out."}
-
 - [ ] The projector makes the state a superconductor.
 
     This is false. With exactly one fermion on each site the charge cannot move or fluctuate, so the projected state is a Mott insulator. The projection removes the charge degrees of freedom.
+
+- [x] The BCS state has empty and doubly occupied sites.
+
+    This is true. A spin state needs exactly one fermion on every site, and in this BCS state the number of fermions on a site fluctuates between zero and two. Projecting onto single occupancy leaves only the spin degrees of freedom.
+
+    ![Look at the two crossed states, the empty and the doubly occupied one.](figures/s08f04_parton.svg){alt="The four fermionic states of one site, with the two singly occupied states as the spin doublet and the other two crossed out."}
 :::
 
 ::: quiz
 We separate the two spinons that come from breaking a singlet. In which state does the energy cost grow with the separation?
 
-- [x] In the valence bond solid, since every singlet between the two is broken.
+- [x] In the valence bond solid.
 
     This is true. In the frozen covering the broken singlets between the spinons form a string, and the spinons are confined into a triplon. In the RVB state the background pairs again, so the spinons separate freely.
 
-- [ ] In the RVB state, since the singlets are frozen.
+- [ ] In the resonating valence bond state.
 
     This is false. The RVB state is a superposition of many coverings, so no pattern is frozen. Moving a spinon by two sites only re-pairs the singlets along its path and leaves no string behind.
 
@@ -90,6 +92,10 @@ We separate the two spinons that come from breaking a singlet. In which state do
 ::: quiz
 On one site the number of fermions $n=n_\uparrow+n_\downarrow$ is $0$, $1$ or $2$. Which operator keeps only the states with one fermion?
 
+- [x] $n(2-n)$
+
+    This is true. It gives $0\cdot2=0$ for $n=0$, $1\cdot1=1$ for $n=1$ and $2\cdot0=0$ for $n=2$. It is the factor of each site in the Gutzwiller projector $P_G$.
+
 - [ ] $n(n-1)/2$
 
     This is false. It gives $0$ for $n=0$ and for $n=1$, and $1$ for $n=2$. So it keeps the doubly occupied site and removes the two spin states.
@@ -97,10 +103,6 @@ On one site the number of fermions $n=n_\uparrow+n_\downarrow$ is $0$, $1$ or $2
 - [ ] $1-n$
 
     This is false. It gives $1$ for the empty site, $0$ for $n=1$ and $-1$ for $n=2$. It removes the spin states, and with the value $-1$ it is not even a projector.
-
-- [x] $n(2-n)$
-
-    This is true. It gives $0\cdot2=0$ for $n=0$, $1\cdot1=1$ for $n=1$ and $2\cdot0=0$ for $n=2$. It is the factor of each site in the Gutzwiller projector $P_G$.
 :::
 
 :::: problem

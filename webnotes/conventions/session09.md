@@ -100,7 +100,7 @@ them, with no change. A statement that is not on this sheet is checked before a 
 - pyqula has the same denominators. On the paramagnetic chain with $U=t$ and `delta=0.01`, `get_densitychi_RPA` at
   $q=\pi/2$ is $-0.331=-2\chi_0/(1+U\chi_0)$ with $\chi_0=0.198$. Minus the trace of `get_spinchi_ladder` with
   `RPA=False` is the $\chi_0$ of (9.4) per spin, 0.198 at $q=\pi/2$ and 0.970 at $q=\pi$, and `RPA=True` multiplies
-  it by $1/(1-U\chi_0)$, which is 1.247 and 33.7.
+  it by $1/(1-U\chi_0)$, which is 1.247 and 33.7, with `nk=400` and `T=1e-2` in the mean-field loop.
 - (9.8) is the threshold of the self-consistent mean field. A real-space Hartree-Fock loop of (1.7) on a $16\times16$
   torus at $T=0.1t$ and $U=t$ multiplies a small staggered moment by 0.7038 and a uniform one by 0.3490 in one step,
   which are $\chi_0(\pi,\pi)$ and $\chi_0(0)$ on the same mesh. So the moment grows when $U\chi_0>1$. At $U=1.7t$ the
@@ -318,8 +318,13 @@ These were picked by the lecturer on 2026-11-22, and the pages now say so.
   keeps (9.6) and now says after it that $\chi_0$ counts one spin and that an interaction on the total density gives
   the denominator $1+2v(q)\chi_0$, as $U\to2v(q)$, the caption of Figure 9.2 and the fold of the plasma frequency write.
 
-These change a definition, a numbered equation or a rule that the .tex states, so they are the lecturer's to decide.
+These were decided on 2026-12-24.
 
-- The key box of Section 9.8 keeps the italic rule of the .tex, that an in-gap mode means a topological phase and no
-  mode a trivial one. A vacancy in the SSH ring leaves its zero level in both orders of the hoppings, and for
-  $t_2=0.1t$ and $M=0.5t$, with $C=1$, the bound state is not separated from the band edges.
+- The key box of Section 9.8 now says that an in-gap mode at a vacancy is a signature of a topological phase, but not a
+  proof of it. A vacancy in the SSH ring leaves its zero level in both orders of the hoppings, and for $t_2=0.1t$ and
+  $M=0.5t$, with $C=1$, the bound state is not separated from the band edges.
+- (9.11) stays as printed, for the correlation of the chain without the impurity. On exact rings of 14 and 18 spins,
+  $(-1)^n\langle S_0\cdot S_n\rangle$ times the chord distance $(N/\pi)\sin(\pi n/N)$ stays between 0.36 and 0.46, so
+  it falls as $1/n$. The moment that a field induces falls as $1/n$ in the spinon mean field, which
+  gives $1/n^2$ for the correlation. In the exact chain the moment falls roughly as $1/\sqrt n$, from the same rings and
+  from DMRG on an open chain of 80 sites with $h=J$ on the central site. So Section 9.9 now names the induced moment and the correlation separately.

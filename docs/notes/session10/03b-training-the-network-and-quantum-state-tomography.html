@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 3 of 9 of this session</p>
 <h1 id="sec-10-3b"><span class="num">10.3b</span> Training the network and quantum state tomography</h1>
-<p>How do we compute the variational energy <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> without a sum over all the <span class="math inline">\(2^L\)</span> configurations, and can the same network learn a state from measurements? We will now see that the energy is an average of the local energy <a href="#eq-10-4">(10.4)</a> over configurations drawn from the Born distribution, with the gradient <a href="#eq-10-5">(10.5)</a>. We will also see that tomography fits the same network to measured counts by maximum likelihood.</p>
+<p>How do we compute the energy of a neural network quantum state without a sum over all the <span class="math inline">\(2^L\)</span> configurations, and can the same network learn a state from measurements? We will now see that the energy is an average of the local energy <a href="#eq-10-4">(10.4)</a> over configurations drawn from the Born distribution, with the gradient <a href="#eq-10-5">(10.5)</a>. We will also see that tomography fits the same network to measured counts by maximum likelihood.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,7 +176,7 @@ From before
 </div>
 <p>This is the variational energy of Section <a href="03-neural-network-quantum-states.html#sec-10-3">10.3a</a>, the loss of a neural network quantum state. <span class="math inline">\(C_\theta(s)\)</span> is the coefficient that the network gives for the spin configuration <span class="math inline">\(s\)</span>, <span class="math inline">\(H_{ss&#39;}=\langle s|H|s&#39;\rangle\)</span> is the matrix element of the Hamiltonian between two configurations, and <span class="math inline">\(E_0\)</span> is the ground-state energy.</p>
 </div>
-<p>To compute <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> without a sum over all the <span class="math inline">\(2^L\)</span> configurations, one samples <span class="math inline">\(s\)</span> from the Born distribution <span class="math inline">\(p(s) = |C_\theta(s)|^2/\sum_{s&#39;}|C_\theta(s&#39;)|^2\)</span> and evaluates the energy as an average of the sampled local energy.</p>
+<p>The way we do this is to write <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> as an average over the configurations. An average does not need all of them, since a finite number of samples already estimates it, with an error that decreases as we take more samples. So we draw <span class="math inline">\(s\)</span> from the Born distribution <span class="math inline">\(p(s)\)</span>, which is the probability to find <span class="math inline">\(s\)</span> in a measurement, and we average a number that each configuration gives, its <em>local energy</em>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -183,9 +185,12 @@ To remember
 <p><span id="eq-10-4" class="eq"><span class="math display">\[E_{\rm loc}(s) = \sum_{s&#39;} H_{s s&#39;}\, \frac{C_\theta(s&#39;)}{C_\theta(s)}, \qquad E[\theta] = \big\langle E_{\rm loc}(s)\big\rangle_{s\sim p}, \tag{10.4}\]</span></span></p>
 <p>with <span class="math inline">\(p(s)=|C_\theta(s)|^2/\sum_{s&#39;}|C_\theta(s&#39;)|^2\)</span>. The energy is an average of the local energy over configurations drawn from <span class="math inline">\(|C_\theta(s)|^2\)</span>. Each local energy needs only the few <span class="math inline">\(s&#39;\)</span> that <span class="math inline">\(H\)</span> connects to <span class="math inline">\(s\)</span>.</p>
 </div>
-<p>The local energy only needs <span class="math inline">\(H\)</span> between the configurations that are connected by the Hamiltonian, which is usually sparse and is drawn in <a href="#sch:s10:local_energy">Schematic 10.3</a>, and not the full <span class="math inline">\(2^L\times 2^L\)</span> matrix. The training is then done in the same way as in <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#eq-10-1">(10.1)</a>. We compute the energy and its gradient with respect to a real parameter <span class="math inline">\(\theta_k\)</span> of the network,</p>
-<p><span id="eq-10-5" class="eq"><span class="math display">\[\frac{\partial E}{\partial \theta_k} = 2\,\mathrm{Re}\Big[\big\langle E_{\rm loc}(s)\, O_k^*(s)\big\rangle - \big\langle E_{\rm loc}(s)\big\rangle\big\langle O_k^*(s)\big\rangle\Big], \qquad O_k(s) \equiv \frac{\partial \ln C_\theta(s)}{\partial \theta_k}, \tag{10.5}\]</span></span></p>
-<p>and we update <span class="math inline">\(\theta_k \to \theta_k - \eta\, \partial E/\partial\theta_k\)</span> many times, with a learning rate <span class="math inline">\(\eta\)</span> as in any other training of a neural network, until the gradient vanishes and the energy has converged to its variational minimum.</p>
+<p>where the local energy only needs <span class="math inline">\(H\)</span> between the configurations that are connected by the Hamiltonian, which is usually sparse and is drawn in <a href="#sch:s10:local_energy">Schematic 10.3</a>, and not the full <span class="math inline">\(2^L\times 2^L\)</span> matrix. The training is then done in the same way as in <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#eq-10-1">(10.1)</a>. We compute the energy and its gradient with respect to a real parameter <span class="math inline">\(\theta_k\)</span> of the network,</p>
+<p><span id="eq-10-5" class="eq"><span class="math display">\[\begin{aligned}
+\frac{\partial E}{\partial \theta_k} &amp;= 2\,\mathrm{Re}\Big[\big\langle E_{\rm loc}(s)\, O_k^*(s)\big\rangle - \big\langle E_{\rm loc}(s)\big\rangle\big\langle O_k^*(s)\big\rangle\Big],\\[4pt]
+O_k(s) &amp;\equiv \frac{\partial \ln C_\theta(s)}{\partial \theta_k},
+\end{aligned} \tag{10.5}\]</span></span></p>
+<p>and we update <span class="math inline">\(\theta_k \to \theta_k - \eta\, \partial E/\partial\theta_k\)</span> many times, with a learning rate <span class="math inline">\(\eta\)</span> as in any other training of a neural network, until the gradient vanishes and the energy has converged to its variational minimum. You can read <a href="#eq-10-5">(10.5)</a> as a correlation. <span class="math inline">\(O_k(s)\)</span> is the relative change of the coefficient of <span class="math inline">\(s\)</span> with <span class="math inline">\(\theta_k\)</span>, and the gradient is given by its covariance with the local energy. So a step moves weight, on average, toward the configurations with a local energy below the mean.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the variational energy to the sampled local energy and its gradient</span></summary>
 <div class="fold-body">
@@ -196,7 +201,7 @@ To remember
 <p><span class="math display">\[\frac{\partial_\theta N}{Z}=\frac{2}{Z}\sum_sO(s)\,C_\theta(s)\sum_{s&#39;}H_{ss&#39;}C_\theta(s&#39;)=2\,\langle E_{\rm loc}\,O\rangle,\qquad \frac{\partial_\theta Z}{Z}=2\,\langle O\rangle.\]</span></p>
 <p>The rule of the derivative of a ratio, <span class="math inline">\(\partial_\theta(N/Z)=\partial_\theta N/Z-(N/Z)\,\partial_\theta Z/Z\)</span>, then gives</p>
 <p><span class="math display">\[\frac{\partial E}{\partial\theta}=2\Big(\langle E_{\rm loc}\,O\rangle-\langle E_{\rm loc}\rangle\langle O\rangle\Big).\]</span></p>
-<p>For a complex <span class="math inline">\(C_\theta(s)\)</span> and a real parameter <span class="math inline">\(\theta_k\)</span>, the derivative of <span class="math inline">\(C_\theta^*(s)\)</span> is <span class="math inline">\(O_k^*(s)\,C_\theta^*(s)\)</span>. The term of <span class="math inline">\(\partial_\theta N\)</span> that comes from <span class="math inline">\(C_\theta^*\)</span> is <span class="math inline">\(Z\,\langle E_{\rm loc}\,O_k^*\rangle\)</span>. Since <span class="math inline">\(H\)</span> is Hermitian, the term that comes from <span class="math inline">\(C_\theta(s&#39;)\)</span> is its complex conjugate, so their sum is <span class="math inline">\(2Z\,\mathrm{Re}\,\langle E_{\rm loc}\,O_k^*\rangle\)</span>. In the same way <span class="math inline">\(\partial_\theta Z/Z=2\,\mathrm{Re}\,\langle O_k^*\rangle\)</span>, and since <span class="math inline">\(\langle E_{\rm loc}\rangle=E[\theta]\)</span> is real, we get <a href="#eq-10-5">(10.5)</a>. So <a href="#eq-10-5">(10.5)</a> is the derivative with respect to a real parameter <span class="math inline">\(\theta_k\)</span>. For a complex parameter <span class="math inline">\(\theta_k=x_k+iy_k\)</span> the same steps give <span class="math inline">\(\partial E/\partial x_k=2\,\mathrm{Re}\,F_k\)</span> and <span class="math inline">\(\partial E/\partial y_k=2\,\mathrm{Im}\,F_k\)</span>, with <span class="math inline">\(F_k=\langle E_{\rm loc}\,O_k^*\rangle-\langle E_{\rm loc}\rangle\langle O_k^*\rangle\)</span>. This holds when <span class="math inline">\(C_\theta\)</span> is an analytic function of <span class="math inline">\(\theta_k\)</span>, as for the restricted Boltzmann machine, since then <span class="math inline">\(\partial C_\theta/\partial y_k=i\,O_k\,C_\theta\)</span>.</p>
+<p>For a complex <span class="math inline">\(C_\theta(s)\)</span> and a real parameter <span class="math inline">\(\theta_k\)</span>, the derivative of <span class="math inline">\(C_\theta^*(s)\)</span> is <span class="math inline">\(O_k^*(s)\,C_\theta^*(s)\)</span>. The term of <span class="math inline">\(\partial_\theta N\)</span> that comes from <span class="math inline">\(C_\theta^*\)</span> is <span class="math inline">\(Z\,\langle E_{\rm loc}\,O_k^*\rangle\)</span>. Since <span class="math inline">\(H\)</span> is Hermitian, the term that comes from <span class="math inline">\(C_\theta(s&#39;)\)</span> is its complex conjugate, so their sum is <span class="math inline">\(2Z\,\mathrm{Re}\,\langle E_{\rm loc}\,O_k^*\rangle\)</span>. In the same way <span class="math inline">\(\partial_\theta Z/Z=2\,\mathrm{Re}\,\langle O_k^*\rangle\)</span>, and since <span class="math inline">\(\langle E_{\rm loc}\rangle=E[\theta]\)</span> is real, we get <a href="#eq-10-5">(10.5)</a>. For a complex parameter <span class="math inline">\(\theta_k=x_k+iy_k\)</span> the same steps give <span class="math inline">\(\partial E/\partial x_k=2\,\mathrm{Re}\,F_k\)</span> and <span class="math inline">\(\partial E/\partial y_k=2\,\mathrm{Im}\,F_k\)</span>, with <span class="math inline">\(F_k=\langle E_{\rm loc}\,O_k^*\rangle-\langle E_{\rm loc}\rangle\langle O_k^*\rangle\)</span>. This holds when <span class="math inline">\(C_\theta\)</span> is an analytic function of <span class="math inline">\(\theta_k\)</span>, as for the restricted Boltzmann machine, since then <span class="math inline">\(\partial C_\theta/\partial y_k=i\,O_k\,C_\theta\)</span>.</p>
 </div>
 </details>
 </div>
@@ -204,16 +209,16 @@ To remember
 <img src="../figures/web/session10/local_energy.svg" loading="lazy" alt="A row of six spins and three rows below it, each with one pair of neighboring antiparallel spins swapped and marked by a dashed box." />
 <figcaption><strong>Schematic 10.3.</strong> A configuration <span class="math inline">\(s\)</span> of six spins and the configurations <span class="math inline">\(s&#39;\)</span> with <span class="math inline">\(H_{ss&#39;}\neq0\)</span> for the Heisenberg chain. Each antiparallel bond gives one new <span class="math inline">\(s&#39;\)</span>, with the swapped pair in the dashed box, and a parallel bond only returns <span class="math inline">\(s\)</span>. The sum over <span class="math inline">\(s&#39;\)</span> has at most <span class="math inline">\(L\)</span> terms and not <span class="math inline">\(2^L\)</span>.</figcaption>
 </figure>
-<p>We should now say clearly how NNQS is related to the other variational ansätze of this course, and we can think of them as a set of nested regions. The full many-body Hilbert space is one region, and inside it there is a smaller region with all the states that an NNQS with a given architecture can reach. Projected entangled pair states, which we met in Section <a href="../session7/11-mera-and-peps-beyond-mps.html#sec-7-11">7.11</a>, are inside this NNQS region, and the matrix product states of Section <a href="../session7/04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a> are inside the PEPS region. The parameterizations of gapped one-dimensional systems are in the innermost region, since a matrix product state is a particular and highly structured choice of network. NNQS is therefore the most expressive of the variational families of this course when the network is large enough, because it imposes the least structure on how the coefficients depend on the configuration.</p>
-<p>Equation <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> is the loss function, and <a href="#eq-10-4">(10.4)</a> and <a href="#eq-10-5">(10.5)</a> are the training procedure, and together they make this picture a working method and not only a structure. Figure <a href="#fig:s10:nnqs">10.2</a> shows all three parts, which are what the network computes, how the sampled estimate of the energy is built, and the nested picture.</p>
+<p>We should now say clearly how NNQS is related to the other variational ansätze of this course, and we can think of them as a set of nested regions. The full many-body Hilbert space is one region, and inside it there is a smaller region with all the states that an NNQS with a given architecture can reach. Projected entangled pair states, which we met in Section <a href="../session7/11-mera-and-peps-beyond-mps.html#sec-7-11">7.11</a>, are inside this NNQS region, and the matrix product states of Section <a href="../session7/04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a> are inside the PEPS region. The parameterizations of gapped one-dimensional systems are in the innermost region, since a matrix product state is a particular and highly structured choice of network.</p>
+<p>NNQS is therefore the most expressive of the variational families of this course when the network is large enough, because it imposes the least structure on how the coefficients depend on the configuration. This picture organizes the session and is not a theorem. Expressiveness also has a cost, because the order is the opposite one for how easy each family is to optimize.</p>
+<p>Equation <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> is the loss function, and <a href="#eq-10-4">(10.4)</a> and <a href="#eq-10-5">(10.5)</a> are the training procedure. Figure <a href="#fig:s10:nnqs">10.2</a> shows all three parts, which are what the network computes, how the sampled estimate of the energy is built, and the nested picture.</p>
 <figure id="fig:s10:nnqs">
 <img src="../figures/s10f02_nnqs.svg" loading="lazy" alt="Neural network quantum states." />
-<figcaption><strong>Figure 10.2.</strong> Neural network quantum states. <strong>(a)</strong> What the ansatz is. The exponentially long table of coefficients in <a href="03-neural-network-quantum-states.html#eq-10-2">(10.2)</a> is not compressed, it is never written down at all. The configuration <span class="math inline">\(s\)</span> is given as an image of <span class="math inline">\(L\)</span> pixels, here a row of up and down spins, and the network returns the one coefficient <span class="math inline">\(C_\theta(s)\)</span> that we ask for. This is the same structure as in Figure <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#fig:s10:template">10.1</a>, where only the input and the output have a new label. <strong>(b)</strong> Training. The variational energy <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> is the loss, and we estimate it by sampling configurations from the Born distribution and averaging the local energy <a href="#eq-10-4">(10.4)</a>, the bars and their mean. This is what makes the method possible, since <span class="math inline">\(E_{\rm loc}(s)\)</span> only needs the few matrix elements <span class="math inline">\(H_{ss&#39;}\)</span> that a sparse Hamiltonian connects to <span class="math inline">\(s\)</span>, and never the full <span class="math inline">\(2^L\times 2^L\)</span> matrix. <strong>(c)</strong> The nested regions of the variational families. A matrix product state is a highly structured special case of a PEPS, and a PEPS is in turn a state that a large enough NNQS can represent. NNQS is the outer region because it imposes the least structure of all on how <span class="math inline">\(C\)</span> depends on <span class="math inline">\(s\)</span>. This picture organizes the session and is not a theorem, since the outer inclusion is a statement about networks that are expressive enough and not about every architecture. Note also that expressiveness has a cost, because the order is the opposite one for how easy each family is to optimize.</figcaption>
+<figcaption><strong>Figure 10.2.</strong> Neural network quantum states. <strong>(a)</strong> What the ansatz is. The configuration <span class="math inline">\(s\)</span> is given as an image of <span class="math inline">\(L\)</span> pixels, here a row of up and down spins, and the network returns the one coefficient <span class="math inline">\(C_\theta(s)\)</span> that we ask for. The exponentially long table of <a href="03-neural-network-quantum-states.html#eq-10-2">(10.2)</a> is never written down. <strong>(b)</strong> Training. We sample configurations from the Born distribution and average the local energy <a href="#eq-10-4">(10.4)</a>, the bars and their mean. This mean is an estimate of the loss <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a>. <strong>(c)</strong> The nested regions of the variational families. A matrix product state is a special case of a PEPS, and a PEPS is in turn a state that a large enough NNQS can represent.</figcaption>
 </figure>
 <h2 id="sec-10-3-1"><span class="num">10.3.1</span> Quantum state tomography</h2>
 <p>A second and different use of the same NNQS ansatz is <strong>quantum state tomography</strong>. Let us take a real experimental system in some unknown state <span class="math inline">\(|\psi\rangle\)</span>, and let us say that the only access that we have to it is through projective measurements. We measure the state of every spin, and the system collapses to one configuration <span class="math inline">\(s\)</span> with probability <span class="math inline">\(|C(s)|^2\)</span>. If we repeat the measurement many times, we obtain a set of observed configurations that are distributed according to <span class="math inline">\(|C(s)|^2\)</span>. However, we never observe <span class="math inline">\(C(s)\)</span> itself but only its modulus squared, and to do this for all the <span class="math inline">\(2^L\)</span> configurations one by one is the same exponential problem that we started with.</p>
-<p>The solution has the same structure as the ground-state search above. We parameterize the unknown amplitude and phase with a network, for instance a restricted Boltzmann machine, or with two separate networks, one for <span class="math inline">\(|C_\theta(s)|\)</span> and one for its phase. Then we fit <span class="math inline">\(\theta\)</span> by <strong>maximum likelihood</strong> to the observed measurement outcomes, instead of minimizing an energy. In practice, one maximizes <span class="math inline">\(\sum_{s} n(s) \ln p_\theta(s)\)</span> over <span class="math inline">\(\theta\)</span>, where <span class="math inline">\(n(s)\)</span> counts how many times the configuration <span class="math inline">\(s\)</span> was observed and <span class="math inline">\(p_\theta(s) =
-|C_\theta(s)|^2/\sum_{s&#39;}|C_\theta(s&#39;)|^2\)</span> is the probability predicted by the network. With counts in more than one basis, this reconstructs an approximation to the unknown wavefunction with a network of far fewer parameters than <span class="math inline">\(2^L\)</span>, and this is what makes it useful as an experimental tool, since nobody can run a tomography experiment that needs an exponential number of measurements.</p>
+<p>The solution has the same structure as the ground-state search above. We parameterize the unknown amplitude and phase with a network, for instance a restricted Boltzmann machine, or with two separate networks, one for <span class="math inline">\(|C_\theta(s)|\)</span> and one for its phase. Then we fit <span class="math inline">\(\theta\)</span> by <strong>maximum likelihood</strong> to the observed measurement outcomes, instead of minimizing an energy. This means that we look for the <span class="math inline">\(\theta\)</span> for which the observed counts are the most probable. In practice, one maximizes <span class="math inline">\(\sum_{s} n(s) \ln p_\theta(s)\)</span>, where <span class="math inline">\(n(s)\)</span> counts how many times the configuration <span class="math inline">\(s\)</span> was observed and <span class="math inline">\(p_\theta(s)\)</span> is the probability predicted by the network. With counts in more than one basis, this reconstructs an approximation to the unknown wavefunction with a network of far fewer parameters than <span class="math inline">\(2^L\)</span>. This is what makes it useful as an experimental tool, since nobody can store the table of all the <span class="math inline">\(2^L\)</span> coefficients of a large system.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -251,36 +256,36 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>The local energy of a configuration <span class="math inline">\(s\)</span> is</p>
-<p><span class="math display">\[E_{\rm loc}(s)=\sum_{s&#39;}H_{ss&#39;}\,\frac{C_\theta(s&#39;)}{C_\theta(s)}.\]</span></p>
+<p>The energy of a network state needs the sum</p>
+<p><span class="math display">\[\sum_{s,s&#39;}C_\theta^*(s)\,H_{ss&#39;}\,C_\theta(s&#39;).\]</span></p>
 <p>For a given <span class="math inline">\(s\)</span>, the sum over <span class="math inline">\(s&#39;\)</span> has only a few terms. What makes this possible?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>The matrix <span class="math inline">\(H_{ss&#39;}\)</span> of the Hamiltonian is sparse.</li>
 <li>The network <span class="math inline">\(C_\theta\)</span> is zero for most configurations.</li>
-<li>The Hamiltonian is sparse, so only a few <span class="math inline">\(s&#39;\)</span> have a non-zero <span class="math inline">\(H_{ss&#39;}\)</span> for a given <span class="math inline">\(s\)</span>.</li>
 <li>The configurations <span class="math inline">\(s\)</span> are sampled, and sampling removes the sum over <span class="math inline">\(s&#39;\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. A network such as the restricted Boltzmann machine gives a non-zero amplitude for every configuration. There are <span class="math inline">\(2^L\)</span> of them, and the sum over <span class="math inline">\(s&#39;\)</span> is short for another reason.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. For the Heisenberg chain of <span class="math inline">\(L=40\)</span> spins, each of the <span class="math inline">\(39\)</span> bonds changes <span class="math inline">\(s\)</span> into at most one other configuration, and not into <span class="math inline">\(2^{40}\)</span>. A dense random <span class="math inline">\(H\)</span> would not have this property.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. A network such as the restricted Boltzmann machine gives a non-zero amplitude for every configuration. There are <span class="math inline">\(2^L\)</span> of them, and the sum over <span class="math inline">\(s&#39;\)</span> is short for another reason.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Sampling replaces the sum over <span class="math inline">\(s\)</span>, but not the one over <span class="math inline">\(s&#39;\)</span>. For a dense <span class="math inline">\(H\)</span> each sampled <span class="math inline">\(s\)</span> would still need <span class="math inline">\(2^L\)</span> terms of <span class="math inline">\(s&#39;\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -291,22 +296,22 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The modulus <span class="math inline">\(|C(s)|\)</span>.</li>
 <li>The phase of <span class="math inline">\(C(s)\)</span>.</li>
+<li>The modulus <span class="math inline">\(|C(s)|\)</span>.</li>
 <li>The relative weight of two configurations.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The counts follow <span class="math inline">\(|C(s)|^2\)</span>, so <span class="math inline">\(|C(s)|\)</span> is fixed. Two states <span class="math inline">\(C(s)\)</span> and <span class="math inline">\(C(s)e^{i\phi(s)}\)</span> give the same counts, but they have the same modulus.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The states <span class="math inline">\((|\uparrow\rangle\pm|\downarrow\rangle)/\sqrt2\)</span> both give <span class="math inline">\(50\%\)</span> and <span class="math inline">\(50\%\)</span> along <span class="math inline">\(z\)</span>, and they differ in the phase. We need other bases to fix it.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session10/tomo_phase.svg" loading="lazy" alt="Two panels of bars with the probability from 0 to 1 on the vertical axis. Along z the two states have equal bars of 0.5 at up and at down, and along x one state has a bar of 1 at plus and the other a bar of 1 at minus." />
 <figcaption>The two states give the same probabilities along <span class="math inline">\(z\)</span> (left) and different ones along <span class="math inline">\(x\)</span> (right), so only the second basis sees the phase.</figcaption>
 </figure></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The counts follow <span class="math inline">\(|C(s)|^2\)</span>, so <span class="math inline">\(|C(s)|\)</span> is fixed. Two states <span class="math inline">\(C(s)\)</span> and <span class="math inline">\(C(s)e^{i\phi(s)}\)</span> give the same counts, but they have the same modulus.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The ratio of the counts <span class="math inline">\(n(s)/n(s&#39;)\)</span> gives <span class="math inline">\(|C(s)|^2/|C(s&#39;)|^2\)</span> directly. So the relative weight is in the data, and only the phase is missing.</p></li>
 </ul>
@@ -330,7 +335,6 @@ Problem
 </details>
 </div>
 </div>
-<p>This session has no companion notebook, so <a href="03-neural-network-quantum-states.html#eq-10-3">(10.3)</a> to <a href="#eq-10-5">(10.5)</a> and the tomography likelihood above are the complete derivation.</p>
 <div class="comesback">
 <div class="comesback-label">
 Where this comes back

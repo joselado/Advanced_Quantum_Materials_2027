@@ -1,12 +1,12 @@
 ## Training the network and quantum state tomography {#sec-10-3b number="10.3b"}
 
-How do we compute the variational energy [(10.3)](#eq-10-3) without a sum over all the $2^L$ configurations, and can the same network learn a state from measurements? We will now see that the energy is an average of the local energy [(10.4)](#eq-10-4) over configurations drawn from the Born distribution, with the gradient [(10.5)](#eq-10-5). We will also see that tomography fits the same network to measured counts by maximum likelihood.
+How do we compute the energy of a neural network quantum state without a sum over all the $2^L$ configurations, and can the same network learn a state from measurements? We will now see that the energy is an average of the local energy [(10.4)](#eq-10-4) over configurations drawn from the Born distribution, with the gradient [(10.5)](#eq-10-5). We will also see that tomography fits the same network to measured counts by maximum likelihood.
 
 ::: {.recall eq="10.3"}
 This is the variational energy of Section [10.3a](#sec-10-3), the loss of a neural network quantum state. $C_\theta(s)$ is the coefficient that the network gives for the spin configuration $s$, $H_{ss'}=\langle s|H|s'\rangle$ is the matrix element of the Hamiltonian between two configurations, and $E_0$ is the ground-state energy.
 :::
 
-To compute [(10.3)](#eq-10-3) without a sum over all the $2^L$ configurations, one samples $s$ from the Born distribution $p(s) = |C_\theta(s)|^2/\sum_{s'}|C_\theta(s')|^2$ and evaluates the energy as an average of the sampled local energy.
+The way we do this is to write [(10.3)](#eq-10-3) as an average over the configurations. An average does not need all of them, since a finite number of samples already estimates it, with an error that decreases as we take more samples. So we draw $s$ from the Born distribution $p(s)$, which is the probability to find $s$ in a measurement, and we average a number that each configuration gives, its *local energy*.
 
 ::: key
 The local energy of a configuration $s$ and the energy of the network are
@@ -16,11 +16,14 @@ $$E_{\rm loc}(s) = \sum_{s'} H_{s s'}\, \frac{C_\theta(s')}{C_\theta(s)}, \qquad
 with $p(s)=|C_\theta(s)|^2/\sum_{s'}|C_\theta(s')|^2$. The energy is an average of the local energy over configurations drawn from $|C_\theta(s)|^2$. Each local energy needs only the few $s'$ that $H$ connects to $s$.
 :::
 
-The local energy only needs $H$ between the configurations that are connected by the Hamiltonian, which is usually sparse and is drawn in [](#sch:s10:local_energy), and not the full $2^L\times 2^L$ matrix. The training is then done in the same way as in [(10.1)](#eq-10-1). We compute the energy and its gradient with respect to a real parameter $\theta_k$ of the network,
+where the local energy only needs $H$ between the configurations that are connected by the Hamiltonian, which is usually sparse and is drawn in [](#sch:s10:local_energy), and not the full $2^L\times 2^L$ matrix. The training is then done in the same way as in [(10.1)](#eq-10-1). We compute the energy and its gradient with respect to a real parameter $\theta_k$ of the network,
 
-$$\frac{\partial E}{\partial \theta_k} = 2\,\mathrm{Re}\Big[\big\langle E_{\rm loc}(s)\, O_k^*(s)\big\rangle - \big\langle E_{\rm loc}(s)\big\rangle\big\langle O_k^*(s)\big\rangle\Big], \qquad O_k(s) \equiv \frac{\partial \ln C_\theta(s)}{\partial \theta_k}, \tag{10.5}$$
+$$\begin{aligned}
+\frac{\partial E}{\partial \theta_k} &= 2\,\mathrm{Re}\Big[\big\langle E_{\rm loc}(s)\, O_k^*(s)\big\rangle - \big\langle E_{\rm loc}(s)\big\rangle\big\langle O_k^*(s)\big\rangle\Big],\\[4pt]
+O_k(s) &\equiv \frac{\partial \ln C_\theta(s)}{\partial \theta_k},
+\end{aligned} \tag{10.5}$$
 
-and we update $\theta_k \to \theta_k - \eta\, \partial E/\partial\theta_k$ many times, with a learning rate $\eta$ as in any other training of a neural network, until the gradient vanishes and the energy has converged to its variational minimum.
+and we update $\theta_k \to \theta_k - \eta\, \partial E/\partial\theta_k$ many times, with a learning rate $\eta$ as in any other training of a neural network, until the gradient vanishes and the energy has converged to its variational minimum. You can read [(10.5)](#eq-10-5) as a correlation. $O_k(s)$ is the relative change of the coefficient of $s$ with $\theta_k$, and the gradient is given by its covariance with the local energy. So a step moves weight, on average, toward the configurations with a local energy below the mean.
 
 ::: {.steps title="From the variational energy to the sampled local energy and its gradient"}
 The first step is [(10.4)](#eq-10-4). We take the numerator of [(10.3)](#eq-10-3), and in the term of each $s$ with $C_\theta(s)\neq0$ we multiply and divide by $C_\theta(s)$,
@@ -37,23 +40,24 @@ The rule of the derivative of a ratio, $\partial_\theta(N/Z)=\partial_\theta N/Z
 
 $$\frac{\partial E}{\partial\theta}=2\Big(\langle E_{\rm loc}\,O\rangle-\langle E_{\rm loc}\rangle\langle O\rangle\Big).$$
 
-For a complex $C_\theta(s)$ and a real parameter $\theta_k$, the derivative of $C_\theta^*(s)$ is $O_k^*(s)\,C_\theta^*(s)$. The term of $\partial_\theta N$ that comes from $C_\theta^*$ is $Z\,\langle E_{\rm loc}\,O_k^*\rangle$. Since $H$ is Hermitian, the term that comes from $C_\theta(s')$ is its complex conjugate, so their sum is $2Z\,\mathrm{Re}\,\langle E_{\rm loc}\,O_k^*\rangle$. In the same way $\partial_\theta Z/Z=2\,\mathrm{Re}\,\langle O_k^*\rangle$, and since $\langle E_{\rm loc}\rangle=E[\theta]$ is real, we get [(10.5)](#eq-10-5). So [(10.5)](#eq-10-5) is the derivative with respect to a real parameter $\theta_k$. For a complex parameter $\theta_k=x_k+iy_k$ the same steps give $\partial E/\partial x_k=2\,\mathrm{Re}\,F_k$ and $\partial E/\partial y_k=2\,\mathrm{Im}\,F_k$, with $F_k=\langle E_{\rm loc}\,O_k^*\rangle-\langle E_{\rm loc}\rangle\langle O_k^*\rangle$. This holds when $C_\theta$ is an analytic function of $\theta_k$, as for the restricted Boltzmann machine, since then $\partial C_\theta/\partial y_k=i\,O_k\,C_\theta$.
+For a complex $C_\theta(s)$ and a real parameter $\theta_k$, the derivative of $C_\theta^*(s)$ is $O_k^*(s)\,C_\theta^*(s)$. The term of $\partial_\theta N$ that comes from $C_\theta^*$ is $Z\,\langle E_{\rm loc}\,O_k^*\rangle$. Since $H$ is Hermitian, the term that comes from $C_\theta(s')$ is its complex conjugate, so their sum is $2Z\,\mathrm{Re}\,\langle E_{\rm loc}\,O_k^*\rangle$. In the same way $\partial_\theta Z/Z=2\,\mathrm{Re}\,\langle O_k^*\rangle$, and since $\langle E_{\rm loc}\rangle=E[\theta]$ is real, we get [(10.5)](#eq-10-5). For a complex parameter $\theta_k=x_k+iy_k$ the same steps give $\partial E/\partial x_k=2\,\mathrm{Re}\,F_k$ and $\partial E/\partial y_k=2\,\mathrm{Im}\,F_k$, with $F_k=\langle E_{\rm loc}\,O_k^*\rangle-\langle E_{\rm loc}\rangle\langle O_k^*\rangle$. This holds when $C_\theta$ is an analytic function of $\theta_k$, as for the restricted Boltzmann machine, since then $\partial C_\theta/\partial y_k=i\,O_k\,C_\theta$.
 :::
 
 ![A configuration $s$ of six spins and the configurations $s'$ with $H_{ss'}\neq0$ for the Heisenberg chain. Each antiparallel bond gives one new $s'$, with the swapped pair in the dashed box, and a parallel bond only returns $s$. The sum over $s'$ has at most $L$ terms and not $2^L$.](figures/web/session10/local_energy.svg){#sch:s10:local_energy alt="A row of six spins and three rows below it, each with one pair of neighboring antiparallel spins swapped and marked by a dashed box."}
 
-We should now say clearly how NNQS is related to the other variational ansätze of this course, and we can think of them as a set of nested regions. The full many-body Hilbert space is one region, and inside it there is a smaller region with all the states that an NNQS with a given architecture can reach. Projected entangled pair states, which we met in Section [7.11](#sec-7-11), are inside this NNQS region, and the matrix product states of Section [7.4](#sec-7-4) are inside the PEPS region. The parameterizations of gapped one-dimensional systems are in the innermost region, since a matrix product state is a particular and highly structured choice of network. NNQS is therefore the most expressive of the variational families of this course when the network is large enough, because it imposes the least structure on how the coefficients depend on the configuration.
+We should now say clearly how NNQS is related to the other variational ansätze of this course, and we can think of them as a set of nested regions. The full many-body Hilbert space is one region, and inside it there is a smaller region with all the states that an NNQS with a given architecture can reach. Projected entangled pair states, which we met in Section [7.11](#sec-7-11), are inside this NNQS region, and the matrix product states of Section [7.4](#sec-7-4) are inside the PEPS region. The parameterizations of gapped one-dimensional systems are in the innermost region, since a matrix product state is a particular and highly structured choice of network.
 
-Equation [(10.3)](#eq-10-3) is the loss function, and [(10.4)](#eq-10-4) and [(10.5)](#eq-10-5) are the training procedure, and together they make this picture a working method and not only a structure. Figure [10.2](#fig:s10:nnqs) shows all three parts, which are what the network computes, how the sampled estimate of the energy is built, and the nested picture.
+NNQS is therefore the most expressive of the variational families of this course when the network is large enough, because it imposes the least structure on how the coefficients depend on the configuration. This picture organizes the session and is not a theorem. Expressiveness also has a cost, because the order is the opposite one for how easy each family is to optimize.
 
-![Neural network quantum states. **(a)** What the ansatz is. The exponentially long table of coefficients in [(10.2)](#eq-10-2) is not compressed, it is never written down at all. The configuration $s$ is given as an image of $L$ pixels, here a row of up and down spins, and the network returns the one coefficient $C_\theta(s)$ that we ask for. This is the same structure as in Figure [10.1](#fig:s10:template), where only the input and the output have a new label. **(b)** Training. The variational energy [(10.3)](#eq-10-3) is the loss, and we estimate it by sampling configurations from the Born distribution and averaging the local energy [(10.4)](#eq-10-4), the bars and their mean. This is what makes the method possible, since $E_{\rm loc}(s)$ only needs the few matrix elements $H_{ss'}$ that a sparse Hamiltonian connects to $s$, and never the full $2^L\times 2^L$ matrix. **(c)** The nested regions of the variational families. A matrix product state is a highly structured special case of a PEPS, and a PEPS is in turn a state that a large enough NNQS can represent. NNQS is the outer region because it imposes the least structure of all on how $C$ depends on $s$. This picture organizes the session and is not a theorem, since the outer inclusion is a statement about networks that are expressive enough and not about every architecture. Note also that expressiveness has a cost, because the order is the opposite one for how easy each family is to optimize.](figures/s10f02_nnqs.svg){#fig:s10:nnqs number="10.2"}
+Equation [(10.3)](#eq-10-3) is the loss function, and [(10.4)](#eq-10-4) and [(10.5)](#eq-10-5) are the training procedure. Figure [10.2](#fig:s10:nnqs) shows all three parts, which are what the network computes, how the sampled estimate of the energy is built, and the nested picture.
+
+![Neural network quantum states. **(a)** What the ansatz is. The configuration $s$ is given as an image of $L$ pixels, here a row of up and down spins, and the network returns the one coefficient $C_\theta(s)$ that we ask for. The exponentially long table of [(10.2)](#eq-10-2) is never written down. **(b)** Training. We sample configurations from the Born distribution and average the local energy [(10.4)](#eq-10-4), the bars and their mean. This mean is an estimate of the loss [(10.3)](#eq-10-3). **(c)** The nested regions of the variational families. A matrix product state is a special case of a PEPS, and a PEPS is in turn a state that a large enough NNQS can represent.](figures/s10f02_nnqs.svg){#fig:s10:nnqs number="10.2"}
 
 ### Quantum state tomography {#sec-10-3-1 number="10.3.1"}
 
 A second and different use of the same NNQS ansatz is **quantum state tomography**. Let us take a real experimental system in some unknown state $|\psi\rangle$, and let us say that the only access that we have to it is through projective measurements. We measure the state of every spin, and the system collapses to one configuration $s$ with probability $|C(s)|^2$. If we repeat the measurement many times, we obtain a set of observed configurations that are distributed according to $|C(s)|^2$. However, we never observe $C(s)$ itself but only its modulus squared, and to do this for all the $2^L$ configurations one by one is the same exponential problem that we started with.
 
-The solution has the same structure as the ground-state search above. We parameterize the unknown amplitude and phase with a network, for instance a restricted Boltzmann machine, or with two separate networks, one for $|C_\theta(s)|$ and one for its phase. Then we fit $\theta$ by **maximum likelihood** to the observed measurement outcomes, instead of minimizing an energy. In practice, one maximizes $\sum_{s} n(s) \ln p_\theta(s)$ over $\theta$, where $n(s)$ counts how many times the configuration $s$ was observed and $p_\theta(s) =
-|C_\theta(s)|^2/\sum_{s'}|C_\theta(s')|^2$ is the probability predicted by the network. With counts in more than one basis, this reconstructs an approximation to the unknown wavefunction with a network of far fewer parameters than $2^L$, and this is what makes it useful as an experimental tool, since nobody can run a tomography experiment that needs an exponential number of measurements.
+The solution has the same structure as the ground-state search above. We parameterize the unknown amplitude and phase with a network, for instance a restricted Boltzmann machine, or with two separate networks, one for $|C_\theta(s)|$ and one for its phase. Then we fit $\theta$ by **maximum likelihood** to the observed measurement outcomes, instead of minimizing an energy. This means that we look for the $\theta$ for which the observed counts are the most probable. In practice, one maximizes $\sum_{s} n(s) \ln p_\theta(s)$, where $n(s)$ counts how many times the configuration $s$ was observed and $p_\theta(s)$ is the probability predicted by the network. With counts in more than one basis, this reconstructs an approximation to the unknown wavefunction with a network of far fewer parameters than $2^L$. This is what makes it useful as an experimental tool, since nobody can store the table of all the $2^L$ coefficients of a large system.
 
 ::: key
 Tomography fits the network to the counts $n(s)$ of the measured configurations,
@@ -84,19 +88,19 @@ We write it as an average of a local energy $E_{\rm loc}(s)$ over $p(s)=|C_\thet
 :::
 
 ::: quiz
-The local energy of a configuration $s$ is
+The energy of a network state needs the sum
 
-$$E_{\rm loc}(s)=\sum_{s'}H_{ss'}\,\frac{C_\theta(s')}{C_\theta(s)}.$$
+$$\sum_{s,s'}C_\theta^*(s)\,H_{ss'}\,C_\theta(s').$$
 
 For a given $s$, the sum over $s'$ has only a few terms. What makes this possible?
+
+- [x] The matrix $H_{ss'}$ of the Hamiltonian is sparse.
+
+    This is true. For the Heisenberg chain of $L=40$ spins, each of the $39$ bonds changes $s$ into at most one other configuration, and not into $2^{40}$. A dense random $H$ would not have this property.
 
 - [ ] The network $C_\theta$ is zero for most configurations.
 
     This is false. A network such as the restricted Boltzmann machine gives a non-zero amplitude for every configuration. There are $2^L$ of them, and the sum over $s'$ is short for another reason.
-
-- [x] The Hamiltonian is sparse, so only a few $s'$ have a non-zero $H_{ss'}$ for a given $s$.
-
-    This is true. For the Heisenberg chain of $L=40$ spins, each of the $39$ bonds changes $s$ into at most one other configuration, and not into $2^{40}$. A dense random $H$ would not have this property.
 
 - [ ] The configurations $s$ are sampled, and sampling removes the sum over $s'$.
 
@@ -110,15 +114,15 @@ $$p_\theta(s)=\frac{|C_\theta(s)|^2}{\sum_{s'}|C_\theta(s')|^2}.$$
 
 Which information about $C(s)$ do these data never contain?
 
-- [ ] The modulus $|C(s)|$.
-
-    This is false. The counts follow $|C(s)|^2$, so $|C(s)|$ is fixed. Two states $C(s)$ and $C(s)e^{i\phi(s)}$ give the same counts, but they have the same modulus.
-
 - [x] The phase of $C(s)$.
 
     This is true. The states $(|\uparrow\rangle\pm|\downarrow\rangle)/\sqrt2$ both give $50\%$ and $50\%$ along $z$, and they differ in the phase. We need other bases to fix it.
 
     ![The two states give the same probabilities along $z$ (left) and different ones along $x$ (right), so only the second basis sees the phase.](figures/web/session10/tomo_phase.svg){alt="Two panels of bars with the probability from 0 to 1 on the vertical axis. Along z the two states have equal bars of 0.5 at up and at down, and along x one state has a bar of 1 at plus and the other a bar of 1 at minus."}
+
+- [ ] The modulus $|C(s)|$.
+
+    This is false. The counts follow $|C(s)|^2$, so $|C(s)|$ is fixed. Two states $C(s)$ and $C(s)e^{i\phi(s)}$ give the same counts, but they have the same modulus.
 
 - [ ] The relative weight of two configurations.
 
@@ -140,8 +144,6 @@ For the state $(2|\uparrow\downarrow\rangle-|\downarrow\uparrow\rangle)/\sqrt5$ 
 In a calculation, the spread of $E_{\rm loc}$ over the samples is zero at an eigenstate. A spread that stays finite therefore tells that the network has not reached an eigenstate yet, and it does so with the same samples that give the energy.
 :::
 ::::
-
-This session has no companion notebook, so [(10.3)](#eq-10-3) to [(10.5)](#eq-10-5) and the tomography likelihood above are the complete derivation.
 
 ::: comesback
 - In Section [10.4](#sec-10-4) the tensor networks of the inner regions, here a tree tensor network, are used in the reverse direction as a classifier of images.

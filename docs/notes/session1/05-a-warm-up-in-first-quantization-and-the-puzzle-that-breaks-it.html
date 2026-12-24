@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -174,7 +176,7 @@
 <p><span id="eq-1-1" class="eq"><span class="math display">\[c_i|0\rangle = 0 \quad \text{for every site } i. \tag{1.1}\]</span></span></p>
 <p>A hopping term between two sites, which describes an electron that can jump between sites 0 and 1, is then written as</p>
 <p><span id="eq-1-2" class="eq"><span class="math display">\[H_\text{hop} = t\left(c_0^\dagger c_1 + c_1^\dagger c_0\right), \tag{1.2}\]</span></span></p>
-<p>and we read it as “destroy an electron at 1 and create one at 0” plus the reverse process. If we start from the vacuum and apply creation operators, we obtain all the states of the two-site system. These are <span class="math inline">\(|0\rangle\)</span>, then <span class="math inline">\(c_0^\dagger|0\rangle\)</span> with one electron at site 0, then <span class="math inline">\(c_1^\dagger|0\rangle\)</span> with one electron at site 1, and finally <span class="math inline">\(c_0^\dagger c_1^\dagger|0\rangle\)</span> with both sites occupied. <a href="#sch:s01:dimer_fock">Schematic 1.6</a> lists these four states with their energies. We write <span class="math inline">\(+t\)</span> here, and from Section <a href="08-first-versus-second-quantization-for-the-same-problem.html#sec-1-10">1.10</a> on the hopping is <span class="math inline">\(-t\)</span>, so the two combinations exchange their levels.</p>
+<p>and we read it as “destroy an electron at 1 and create one at 0” plus the reverse process. If we start from the vacuum and apply creation operators, we obtain all the states of the two-site system. These are <span class="math inline">\(|0\rangle\)</span>, then <span class="math inline">\(c_0^\dagger|0\rangle\)</span> with one electron at site 0, then <span class="math inline">\(c_1^\dagger|0\rangle\)</span> with one electron at site 1, and finally <span class="math inline">\(c_0^\dagger c_1^\dagger|0\rangle\)</span> with both sites occupied. <a href="#sch:s01:dimer_fock">Schematic 1.6</a> lists the states with their energies. One electron has two levels, which are the symmetric and the antisymmetric combination of the two sites. We write <span class="math inline">\(+t\)</span> here, and from Section <a href="08-first-versus-second-quantization-for-the-same-problem.html#sec-1-10">1.10</a> on the hopping is <span class="math inline">\(-t\)</span>, so the two combinations exchange their levels.</p>
 <figure id="sch:s01:dimer_fock" class="schematic">
 <img src="../figures/web/session01/dimer_fock.svg" loading="lazy" alt="Energy levels of the two-site problem grouped by the number of electrons, with the occupied sites drawn as discs." />
 <figcaption><strong>Schematic 1.6.</strong> The four states of the two-site problem sorted by electron number, with the energies of <a href="#eq-1-2">(1.2)</a>. One electron gives the levels <span class="math inline">\(-t\)</span> and <span class="math inline">\(+t\)</span>, which are the antisymmetric and the symmetric combination of the two sites. With two electrons the hopping cannot move anything, and the energy is <span class="math inline">\((-t)+(+t)=0\)</span>.</figcaption>
@@ -203,11 +205,11 @@ Question
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The hopping needs an empty site, and none is empty, so <span class="math inline">\(H_\text{hop}\)</span> gives zero on this state. The same follows from adding the two levels, <span class="math inline">\((-t)+(+t)=0\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. It would need both electrons in the level <span class="math inline">\(+t\)</span>. The Pauli principle forbids this, since <span class="math inline">\((c_+^\dagger)^2=0\)</span> for the operator <span class="math inline">\(c_+^\dagger\)</span> that creates an electron in this level, so the largest energy of two electrons here is still <span class="math inline">\(0\)</span>.</p></li>
+<p>This is false. It would need both electrons in the level <span class="math inline">\(+t\)</span>, and the Pauli principle forbids this.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>Hopping an electron onto an occupied site gives zero, because <span class="math inline">\((c_0^\dagger)^2=0\)</span>.</p>
+<p>Without spin, an electron cannot hop onto a site that is already occupied, by the Pauli principle.</p>
 </div>
 </details>
 </div>
@@ -239,7 +241,7 @@ Notebook <code>session1.ipynb</code>, cell “The spectra of a dimer”. Open it
 </div>
 </div>
 <h1 class="sec-next" id="sec-1-7"><span class="num">1.7</span> Enforcing fermionic statistics</h1>
-<p>Up to now nothing distinguishes fermions from bosons, and everything above applies to both in the same way. The difference is introduced through the algebra of the operators. Fermi statistics requires that the many-body wave function changes sign when we exchange two particles, and a direct consequence is that a given single-particle level can have zero fermions or one fermion, but never two. We impose this with anticommutation relations.</p>
+<p>The vacuum <a href="#eq-1-1">(1.1)</a> and the hopping <a href="#eq-1-2">(1.2)</a> are the same for fermions and for bosons. The list of the four states above already used that the particles are fermions. The difference is introduced through the algebra of the operators. Fermi statistics requires that the many-body wave function changes sign when we exchange two particles, and a direct consequence is that a given single-particle level can have zero fermions or one fermion, but never two. We impose this with anticommutation relations, where the curly bracket of two operators is their product in one order plus their product in the other order.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -248,7 +250,7 @@ To remember
 <p><span id="eq-1-3" class="eq"><span class="math display">\[\{c_i, c_j^\dagger\} = \delta_{ij}, \qquad \{c_i, c_j\} = \{c_i^\dagger, c_j^\dagger\} = 0. \tag{1.3}\]</span></span></p>
 <p>For <span class="math inline">\(i=j\)</span> the last relation gives <span class="math inline">\((c_i^\dagger)^2=0\)</span>, so a level holds zero fermions or one fermion, and the antisymmetry of the wave function under the exchange of two fermions comes from the same algebra.</p>
 </div>
-<p>The second relation is the important one. If we take <span class="math inline">\(i=j\)</span> it gives <span class="math inline">\((c_i^\dagger)^2 = 0\)</span>, which means that we cannot create two electrons in the same level. At the same time it imposes the antisymmetry of the wave function, so the Pauli exclusion principle is part of the algebra itself and we do not need to add it by hand.</p>
+<p>The second relation is the important one. With it the Pauli exclusion principle is part of the algebra itself, and we do not need to add it by hand. <a href="#sch:s01:boson_fermion_pair">Schematic 1.7</a> shows what this changes for two particles on two sites.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the anticommutation relations (1.3) to the Pauli principle</span></summary>
 <div class="fold-body">
@@ -275,11 +277,43 @@ To remember
 Question
 </div>
 <div class="quiz-q">
+<p>Fermionic operators obey the anticommutation relations</p>
+<p><span class="math display">\[\{c_i,c_j^\dagger\}=\delta_{ij},\qquad \{c_i,c_j\}=\{c_i^\dagger,c_j^\dagger\}=0.\]</span></p>
+<p>Which identity follows from them?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li><span class="math inline">\((c_i^\dagger)^2=0\)</span></li>
+<li><span class="math inline">\(c_ic_i^\dagger=1\)</span></li>
+<li><span class="math inline">\(c_i^\dagger c_j=c_jc_i^\dagger\)</span> for <span class="math inline">\(i\neq j\)</span></li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The last relation with <span class="math inline">\(j=i\)</span> reads <span class="math inline">\(2(c_i^\dagger)^2=0\)</span>. So a second fermion cannot be created in the same level, which is the Pauli principle.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The first relation with <span class="math inline">\(j=i\)</span> gives <span class="math inline">\(c_ic_i^\dagger=1-c_i^\dagger c_i\)</span>. On an occupied site, in the state <span class="math inline">\(c_i^\dagger|0\rangle\)</span>, this operator gives <span class="math inline">\(0\)</span> and not <span class="math inline">\(1\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The first relation with <span class="math inline">\(i\neq j\)</span> gives <span class="math inline">\(c_jc_i^\dagger=-c_i^\dagger c_j\)</span>, with a minus sign. On the state <span class="math inline">\(c_j^\dagger|0\rangle\)</span> the left side gives <span class="math inline">\(c_i^\dagger|0\rangle\)</span> and the right side gives <span class="math inline">\(-c_i^\dagger|0\rangle\)</span>.</p></li>
+</ul>
+</div>
+<div class="quiz-expl">
+<p>The anticommutation relations fix how every product of two operators changes when we swap its order.</p>
+</div>
+</details>
+</div>
+<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
 <p>Suppose <span class="math inline">\(c_i^\dagger\)</span> and <span class="math inline">\(c_j^\dagger\)</span> commuted instead of anticommuting. What would change?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The operator <span class="math inline">\((c_i^\dagger)^2\)</span> would not vanish, so two particles could sit in the same level.</li>
+<li>Two particles could sit in the same level.</li>
 <li>The vacuum would not be annihilated by <span class="math inline">\(c_i\)</span>.</li>
 <li>The hopping term would not be Hermitian.</li>
 </ol>
@@ -297,38 +331,6 @@ Question
 </div>
 <div class="quiz-expl">
 <p>Bosons and fermions differ in the algebra of the operators, and not in the vacuum or in the Hermiticity.</p>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="B" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>Fermionic operators obey the anticommutation relations</p>
-<p><span class="math display">\[\{c_i,c_j^\dagger\}=\delta_{ij},\qquad \{c_i,c_j\}=\{c_i^\dagger,c_j^\dagger\}=0.\]</span></p>
-<p>Which identity follows from them?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li><span class="math inline">\(c_ic_i^\dagger=1\)</span></li>
-<li><span class="math inline">\((c_i^\dagger)^2=0\)</span></li>
-<li><span class="math inline">\(c_i^\dagger c_j=c_jc_i^\dagger\)</span> for <span class="math inline">\(i\neq j\)</span></li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The first relation with <span class="math inline">\(j=i\)</span> gives <span class="math inline">\(c_ic_i^\dagger=1-c_i^\dagger c_i\)</span>. On an occupied site, in the state <span class="math inline">\(c_i^\dagger|0\rangle\)</span>, this operator gives <span class="math inline">\(0\)</span> and not <span class="math inline">\(1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The last relation with <span class="math inline">\(j=i\)</span> reads <span class="math inline">\(2(c_i^\dagger)^2=0\)</span>. So a second fermion cannot be created in the same level, which is the Pauli principle.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The first relation with <span class="math inline">\(i\neq j\)</span> gives <span class="math inline">\(c_jc_i^\dagger=-c_i^\dagger c_j\)</span>, with a minus sign. On the state <span class="math inline">\(c_j^\dagger|0\rangle\)</span> the left side gives <span class="math inline">\(c_i^\dagger|0\rangle\)</span> and the right side gives <span class="math inline">\(-c_i^\dagger|0\rangle\)</span>.</p></li>
-</ul>
-</div>
-<div class="quiz-expl">
-<p>The anticommutation relations fix how every product of two operators changes when we swap its order.</p>
 </div>
 </details>
 </div>

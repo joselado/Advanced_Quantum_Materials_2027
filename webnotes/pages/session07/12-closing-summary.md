@@ -31,7 +31,7 @@ After this session we can do the following tasks, and each of them has the secti
 - Compute the entropy of a cut from its Schmidt weights, and compare it with $S\le\log \chi$, which gives only a lower bound on $\chi$. Find the weight that a smaller $\chi$ drops. This is in Section [7.8a](#sec-7-8).
 - Say why a quench, a 2D lattice or a highly excited state needs an exponentially large $\chi$. This is in Section [7.8b](#sec-7-8b).
 - Read a tensor diagram and give the bond dimension after an MPO. This is in Section [7.9](#sec-7-9).
-- Explain why a DMRG sweep never raises the energy. This is in Section [7.10](#sec-7-10).
+- Explain why an update of one tensor in DMRG never raises the energy. This is in Section [7.10](#sec-7-10).
 - Say which network fits a critical chain and which one fits a 2D lattice. This is in Section [7.11](#sec-7-11).
 
 ::: quiz
@@ -41,13 +41,13 @@ $$C(s_1,\dots,s_L) \approx M^{s_1}_1\, M^{s_2}_2 \cdots M^{s_L}_L.$$
 
 Each $M^{s_i}_i$ is a matrix of size $\chi\times \chi$, and $s_i$ takes two values. At the two ends they are vectors. About how many numbers does the MPS store?
 
-- [x] $2L\chi^2$
-
-    This is true. Each site has two matrices, one for each value of $s_i$, and each matrix has $\chi^2$ numbers. For $L=100$ and $\chi=10$ this is $2\times10^4$ numbers. The matrices at the two ends are smaller, so the exact count is a bit lower.
-
 - [ ] $2^L$
 
     This is false. $2^L$ is the number of coefficients of the exact state, which the MPS replaces. For $L=100$ it is $1.3\times10^{30}$, while the MPS with $\chi=10$ stores about $2\times10^4$ numbers.
+
+- [x] $2L\chi^2$
+
+    This is true. Each site has two matrices, one for each value of $s_i$, and each matrix has $\chi^2$ numbers. For $L=100$ and $\chi=10$ this is $2\times10^4$ numbers. The matrices at the two ends are smaller, so the exact count is a bit lower.
 
 - [ ] $\chi^L$
 
@@ -57,13 +57,13 @@ Each $M^{s_i}_i$ is a matrix of size $\chi\times \chi$, and $s_i$ takes two valu
 ::: quiz
 An MPS with $\chi=20$ describes a gapped chain of 200 sites very well. We now move to a gapped model on a $20\times20$ lattice. What do we expect?
 
+- [x] The same $\chi$ is not enough, since the boundary grows.
+
+    This is true. A gapped state obeys the area law in both cases, but in two dimensions the boundary has 20 bonds and not one. The entropy grows in proportion, and the bond dimension that it needs grows exponentially.
+
 - [ ] The same $\chi$ is enough, since the model is gapped.
 
     This is false. Being gapped fixes the entropy per bond. The cut of the $20\times20$ lattice crosses 20 bonds, so the entropy is about 20 times larger and the needed $\chi$ is of the order of $20^{20}\approx10^{26}$.
-
-- [x] The same $\chi$ is not enough, since the boundary grows with the width.
-
-    This is true. A gapped state obeys the area law in both cases, but in two dimensions the boundary has 20 bonds and not one. The entropy grows in proportion, and the bond dimension that it needs grows exponentially.
 
 - [ ] The MPS fails only because there are more sites.
 

@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -174,8 +176,8 @@ From before
 </div>
 <p>This is the Friedel oscillation of Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6a</a>, the change of the density at a distance <span class="math inline">\(|x|\)</span> from one impurity in a metal of dimension <span class="math inline">\(d\)</span>. It comes from the singularity of <span class="math inline">\(\chi_0(q)\)</span> at <span class="math inline">\(q=2k_F\)</span>, and the amplitude <span class="math inline">\(A(v_0)\)</span> and the phase <span class="math inline">\(\varphi_0\)</span> depend on the impurity.</p>
 </div>
-<p>For a concrete example, let us take a one-dimensional tight-binding chain with an impurity at site <span class="math inline">\(0\)</span>. The local density of states oscillates around the impurity with wavelength <span class="math inline">\(\pi/k_F\)</span>, which is half of the Fermi wavelength <span class="math inline">\(\lambda_F=2\pi/k_F\)</span>, since the modulation is set by <span class="math inline">\(2k_F\)</span> and not by <span class="math inline">\(k_F\)</span>. If we raise the chemical potential, <span class="math inline">\(k_F^{-1}\)</span> becomes shorter and the oscillation becomes faster in the same way. The same phenomenon, with the same physical content, appears in a two-dimensional square lattice. This real-space LDOS modulation around impurities is what an STM measures in practice, and it is quasiparticle interference again, seen this time in real space and not in reciprocal space. In <a href="#sch:s09:friedel">Schematic 9.11</a> we see the density along the chain at two fillings, and the oscillation is faster for the larger <span class="math inline">\(k_F\)</span>. The same is seen in two dimensions in <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sch:s09:friedel2d">Schematic 9.10</a> of the first part.</p>
-<p>As a complementary check, the notebook also shows the <em>insulating</em> case. An impurity placed in a gapped 1D chain changes the LDOS at the energies inside the gap, such as <span class="math inline">\(E=0\)</span> of the notebook, and there the change decays exponentially. In a metallic chain the LDOS at the Fermi energy instead keeps oscillating with the period <span class="math inline">\(\pi/k_F\)</span> far from the impurity. This is a first view of the diagnostic that separates gapped and gapless systems, which we will make fully general in Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> and draw in Figure <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#fig:s09:decay">9.5</a>.</p>
+<p>For a concrete example, let us take a one-dimensional tight-binding chain with an impurity at site <span class="math inline">\(0\)</span>. The density and the local density of states (LDOS) at the Fermi energy oscillate around the impurity with the wavelength <span class="math inline">\(\pi/k_F\)</span>, which is half of the Fermi wavelength <span class="math inline">\(\lambda_F=2\pi/k_F\)</span>. If we raise the chemical potential from the bottom of the band up to half filling, <span class="math inline">\(k_F\)</span> grows and the oscillation becomes faster. In <a href="#sch:s09:friedel">Schematic 9.11</a> we see this in the density along the chain at two fillings. It is the same quasiparticle interference that an STM measures in two dimensions, as in <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sch:s09:friedel2d">Schematic 9.10</a> of the first part.</p>
+<p>Let us now open a gap in the chain, and put the Fermi level inside it. No state propagates at the energies inside the gap. You can think that the effect of the impurity can only leak into the chain over a finite length, so far from the impurity the change decays exponentially. This is a first view of the diagnostic that separates gapped and gapless systems, which we will make fully general in Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> and draw in Figure <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#fig:s09:decay">9.5</a>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -199,8 +201,35 @@ To remember
 </div>
 <figure id="sch:s09:friedel" class="schematic">
 <img src="../figures/web/session09/friedel.svg" loading="lazy" alt="Two plots of the density change along a chain, on the sites x from 1 to 60, an oscillation with a decaying envelope, slower in the left plot and faster in the right plot." />
-<figcaption><strong>Schematic 9.11.</strong> The density induced by one impurity of strength <span class="math inline">\(v_0=t\)</span> in a spinless chain of 4001 sites with the hopping <span class="math inline">\(-t\)</span>, from exact diagonalization. The chemical potential is <span class="math inline">\(\mu=-1.6t\)</span> on the left and <span class="math inline">\(\mu=-t\)</span> on the right, and <span class="math inline">\(x\)</span> is in sites. The period is <span class="math inline">\(\pi/k_F\)</span>, so the lower filling on the left gives the longer period. The grey lines are an envelope <span class="math inline">\(1/x\)</span>, as <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#eq-9-9">(9.9)</a> gives for <span class="math inline">\(d=1\)</span>, and the points follow it after the first few sites. The first site on the left, with <span class="math inline">\(\delta n=-0.07\)</span>, lies below the drawn range. The impurity site, <span class="math inline">\(x=0\)</span>, is not drawn, and it has <span class="math inline">\(\delta n=-0.15\)</span> on the left and <span class="math inline">\(-0.19\)</span> on the right.</figcaption>
+<figcaption><strong>Schematic 9.11.</strong> The density induced by one impurity of strength <span class="math inline">\(v_0=t\)</span> in a long spinless chain with the hopping <span class="math inline">\(-t\)</span>, from exact diagonalization. The chemical potential is <span class="math inline">\(\mu=-1.6t\)</span> on the left and <span class="math inline">\(\mu=-t\)</span> on the right, and <span class="math inline">\(x\)</span> is in sites. The period is <span class="math inline">\(\pi/k_F\)</span>, so the lower filling on the left gives the longer period. The grey lines are an envelope <span class="math inline">\(1/x\)</span>, as <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#eq-9-9">(9.9)</a> gives for <span class="math inline">\(d=1\)</span>, and the points follow it after the first few sites. The impurity site, and the first site on the left with <span class="math inline">\(\delta n=-0.07\)</span>, are outside the drawn range.</figcaption>
 </figure>
+<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>One impurity sits in a chain with a gap. How does the envelope of the density change <span class="math inline">\(\delta n(x)\)</span> fall far from it?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li><span class="math inline">\(1/x\)</span></li>
+<li><span class="math inline">\(e^{-x/\xi}\)</span></li>
+<li><span class="math inline">\(1/x^2\)</span></li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. This is the envelope of a metallic chain, where the two Fermi points give the singularity at <span class="math inline">\(2k_F\)</span>. In the chain with the gap <span class="math inline">\(0.6t\)</span>, <span class="math inline">\(\delta n\)</span> falls by more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>, while <span class="math inline">\(1/x\)</span> gives <span class="math inline">\(2\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. In a chain with the onsite energies <span class="math inline">\(\pm0.3t\)</span>, which has the gap <span class="math inline">\(0.6t\)</span>, an impurity of <span class="math inline">\(0.1t\)</span> gives a <span class="math inline">\(\delta n\)</span> that falls by more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>. The length <span class="math inline">\(\xi\)</span> is set by the gap.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is the envelope of a metal in two dimensions. The chain with the gap <span class="math inline">\(0.6t\)</span> gives more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>, while <span class="math inline">\(1/x^2\)</span> gives <span class="math inline">\(4\)</span>.</p></li>
+</ul>
+</div>
+</details>
+</div>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
@@ -211,7 +240,7 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The impurity is screened completely by the electrons at the Fermi level.</li>
-<li>There is no Fermi surface, so <span class="math inline">\(\chi_0(q)\)</span> has no singularity and its Fourier transform decays exponentially.</li>
+<li>There is no Fermi surface, so <span class="math inline">\(\chi_0(q)\)</span> has no singularity.</li>
 <li>A gapped chain has no translational symmetry.</li>
 </ol>
 </div>
@@ -224,33 +253,6 @@ Question
 <p>This is true. A gap makes <span class="math inline">\(\chi_0(q)\)</span> analytic for all <span class="math inline">\(q\)</span>, so its Fourier transform decays as <span class="math inline">\(e^{-x/\xi}\)</span>. For <span class="math inline">\(\xi\approx2.5\)</span> sites the response at ten sites is <span class="math inline">\(e^{-4}\approx0.02\)</span> of its starting value.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. A dimerized chain with hoppings <span class="math inline">\(t_1\neq t_2\)</span> is gapped and has translational symmetry with a two-site cell. Its density change around an impurity still decays exponentially. For <span class="math inline">\(t_1=t\)</span>, <span class="math inline">\(t_2=0.6t\)</span> and an impurity of <span class="math inline">\(0.1t\)</span>, beyond ten sites it falls by more than a factor <span class="math inline">\(100\)</span> every ten sites.</p></li>
-</ul>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="A" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>One impurity sits in a chain with a gap. How does the envelope of the density change <span class="math inline">\(\delta n(x)\)</span> fall far from it?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li><span class="math inline">\(e^{-x/\xi}\)</span></li>
-<li><span class="math inline">\(1/x\)</span></li>
-<li><span class="math inline">\(1/x^2\)</span></li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. With the Fermi level in the gap, <span class="math inline">\(\chi_0(q)\)</span> has no singularity, and its Fourier transform decays exponentially. In a chain with the onsite energies <span class="math inline">\(\pm0.3t\)</span>, which has the gap <span class="math inline">\(0.6t\)</span>, an impurity of <span class="math inline">\(0.1t\)</span> gives a <span class="math inline">\(\delta n\)</span> that falls by more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the envelope of a metallic chain, where the two Fermi points give the singularity at <span class="math inline">\(2k_F\)</span>. In the chain with the gap <span class="math inline">\(0.6t\)</span>, <span class="math inline">\(\delta n\)</span> falls by more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>, while <span class="math inline">\(1/x\)</span> gives <span class="math inline">\(2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. A power law needs a singularity of <span class="math inline">\(\chi_0(q)\)</span>, so a Fermi surface, and <span class="math inline">\(1/x^2\)</span> is the envelope of a metal in two dimensions. The chain with the gap <span class="math inline">\(0.6t\)</span> gives more than a factor <span class="math inline">\(20\)</span> from <span class="math inline">\(x=10\)</span> to <span class="math inline">\(x=20\)</span>, while <span class="math inline">\(1/x^2\)</span> gives <span class="math inline">\(4\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -279,7 +281,7 @@ Notebook <code>session9.ipynb</code>, cell “Impurity in a 1d metal”. Open it
 </div>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session9.ipynb"><code>session9.ipynb</code></a>, “Impurity in a 1d metal” (Core), “Impurities in a 2d metal” (Core), and “Impurity in an electronic insulator” (Core)</p>
-<p>Place a single impurity in a 1D chain, and then in a 2D square lattice, and look at how the LDOS oscillates as in <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#eq-9-9">(9.9)</a>. Change the chemical potential and check that the wavelength of the oscillation follows <span class="math inline">\(\pi/k_F\)</span>, as predicted. This is the clearest place in the whole session to see a response formula and a numerical experiment agree digit by digit. The third section repeats the exercise with the chemical potential inside a gap, instead of in a partially filled band. Check that the change of the LDOS now decays exponentially, over about <span class="math inline">\(10\)</span> sites for the gap <span class="math inline">\(0.2\)</span> and about <span class="math inline">\(3.3\)</span> sites for the gap <span class="math inline">\(0.6\)</span>, without an oscillating tail that decays slowly. This is the contrast between gapped and gapless systems that Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> makes fully general.</p>
+<p>Place a single impurity in a 1D chain, and then in a 2D square lattice, and look at how the LDOS oscillates with the period of <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#eq-9-9">(9.9)</a>. Change the chemical potential and check that the wavelength of the oscillation follows <span class="math inline">\(\pi/k_F\)</span>, as predicted. The third section repeats the exercise with the chemical potential inside a gap, instead of in a partially filled band. Check that the change of the LDOS now decays exponentially, over about <span class="math inline">\(10\)</span> sites for the gap <span class="math inline">\(0.2\)</span> and about <span class="math inline">\(3.3\)</span> sites for the gap <span class="math inline">\(0.6\)</span>, without an oscillating tail that decays slowly. This is the contrast between gapped and gapless systems that Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> makes fully general.</p>
 </div>
 <div class="comesback">
 <div class="comesback-label">

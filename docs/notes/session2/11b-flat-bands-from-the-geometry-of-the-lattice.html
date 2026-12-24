@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 10 of 11 of this session</p>
 <h1 id="sec-2-11b"><span class="num">2.11b</span> Flat bands from the geometry of the lattice, the Lieb and the kagome lattices</h1>
-<p>Can a band be flat when every hopping of the lattice is nonzero? We will now see that it can, in the Lieb and the kagome lattices, where a state on one plaquette cancels on every site outside it. This gives a flat band at <span class="math inline">\(\epsilon=0\)</span> for the Lieb lattice and at <span class="math inline">\(\epsilon=2t\)</span> for the kagome lattice, with the sign of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-5">(2.5)</a>.</p>
+<p>Can a band be flat when every hopping of the lattice is nonzero? We will now see that it can, in the Lieb and the kagome lattices, where a state can sit on one plaquette, a small closed loop of sites, and cannot leave it. This gives a flat band at <span class="math inline">\(\epsilon=0\)</span> for the Lieb lattice and at <span class="math inline">\(\epsilon=2t\)</span> for the kagome lattice, with the sign of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-5">(2.5)</a>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,10 +179,10 @@ From before
 <p>Two standard lattices realize truly flat bands only from their geometry in real space, and not from a fine-tuning of hopping parameters to zero. The <strong>Lieb lattice</strong> is built from a square lattice where one site out of every four is removed in a regular pattern. Its dispersion has two dispersive bands, which come from the bands of the square lattice <a href="08-higher-dimensional-band-structures.html#eq-2-14">(2.14)</a>, and in addition one exactly flat band at zero energy. Near the corner <span class="math inline">\(M\)</span> of the Brillouin zone the two dispersive bands form a linear, Dirac-like cone, and the flat band goes through the tip of this cone.</p>
 <p>The <strong>kagome lattice</strong> is built instead from a triangular lattice where one site out of every four is removed. Its dispersion is closer to the one of the honeycomb lattice, with linear crossings similar to Dirac cones, and in addition it has a flat band at the edge of the spectrum. With the sign convention of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-5">(2.5)</a> this flat band is at the top, at <span class="math inline">\(\epsilon=2t\)</span>, and it would be at the bottom for the opposite sign of <span class="math inline">\(t\)</span>. In both cases the flat band comes from destructive interference between hopping paths in real space. This is a purely geometric effect and not an effect of interactions, and the physics of strong correlations only enters once electrons are placed into these bands, which are already flat. Figure <a href="#fig:s02:flatbands">2.6</a> shows both lattices, both dispersions, and the localized state where the hopping paths cancel.</p>
 <figure id="fig:s02:flatbands">
-<img src="../figures/s02f05_flatbands.svg" loading="lazy" alt="Flat bands that come only from geometry, with the bands computed from the Bloch Hamiltonian of each lattice and the flat band drawn as the red tube." />
-<figcaption><strong>Figure 2.6.</strong> Flat bands that come only from geometry, with the bands computed from the Bloch Hamiltonian of each lattice and the flat band drawn as the red tube. <strong>(a)</strong> The Lieb lattice, which is a square lattice with one site in four removed, and <strong>(b)</strong> its bands. There are two dispersive bands and a band that is exactly flat at <span class="math inline">\(\epsilon=0\)</span>, and all three touch at <span class="math inline">\(M\)</span>. <strong>(c)</strong> The kagome lattice, made of triangles that share corners, and <strong>(d)</strong> its bands, with a Dirac-like crossing at <span class="math inline">\(K\)</span> and a flat band at <span class="math inline">\(\epsilon=2t\)</span>. <strong>(e)</strong> The reason why the flat band exists. An eigenstate can be confined to a single kagome hexagon, with amplitudes of alternating sign around it, the filled and the ghost balls. Every path by which it could hop onto a site outside arrives twice with opposite sign, the two arrows, so the two contributions cancel at the cross. Nothing is fine-tuned to zero, since the flatness is a property of the geometry of the lattice, and by <a href="09-properties-of-an-electronic-dispersion.html#eq-2-16">(2.16)</a> it makes the density of states diverge.</figcaption>
+<img src="../figures/s02f05_flatbands.svg" loading="lazy" alt="Two lattices with a flat band, which is drawn in red." />
+<figcaption><strong>Figure 2.6.</strong> Two lattices with a flat band, which is drawn in red. <strong>(a)</strong> The Lieb lattice and <strong>(b)</strong> its bands. All three bands touch at <span class="math inline">\(M\)</span>, and one of them is flat at <span class="math inline">\(\epsilon=0\)</span>. <strong>(c)</strong> The kagome lattice, made of triangles that share corners, and <strong>(d)</strong> its bands, with a Dirac-like crossing at <span class="math inline">\(K\)</span> and a flat band at <span class="math inline">\(\epsilon=2t\)</span>. <strong>(e)</strong> An eigenstate of the kagome lattice that sits on a single hexagon, with amplitudes of alternating sign around it, the filled and the ghost balls. Look at the two arrows. They are the two paths to a site outside, which arrive with opposite signs and cancel at the cross.</figcaption>
 </figure>
-<p>The localized state of panel (e) is the whole reason for the flat band of the kagome lattice, and one line of algebra shows that it is an exact eigenstate.</p>
+<p>The localized state of panel (e) is the whole reason for the flat band of the kagome lattice. An electron in this state cannot leave the hexagon, so its velocity is zero, and a band with zero velocity at every momentum is flat. One line of algebra shows that the state is an exact eigenstate.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -207,47 +209,15 @@ To remember
 <div class="script-row">
 <a href="../scripts/session02/g4_kagome_bands.py" class="script-dl" download="g4_kagome_bands.py">Download the pyqula script</a> <span class="script-name"><code>g4_kagome_bands.py</code></span>
 </div>
-<figcaption><strong>Schematic 2.14.</strong> The bands and the density of states of the kagome lattice with <span class="math inline">\(H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j\)</span> over first neighbors, computed with pyqula, with the energy in units of <span class="math inline">\(t\)</span>. The flat band at <span class="math inline">\(\epsilon=2t\)</span>, in red, holds one third of all the states at a single energy. So in <a href="09-properties-of-an-electronic-dispersion.html#eq-2-16">(2.16)</a> it gives a delta peak, which the broadening turns into a narrow peak that the plot cuts. The two dispersive bands give a continuous density of states between <span class="math inline">\(-4t\)</span> and <span class="math inline">\(2t\)</span>, with two peaks at the energies of the bands at <span class="math inline">\(M\)</span>, <span class="math inline">\(-2t\)</span> and <span class="math inline">\(0\)</span>. It has a V at <span class="math inline">\(-t\)</span>, where the two bands cross at <span class="math inline">\(K\)</span>. The density is per unit cell, summed over the three bands and for one spin, with every level broadened into a Lorentzian of half width <span class="math inline">\(0.04\,t\)</span> on a mesh of <span class="math inline">\(200\times200\)</span> momenta.</figcaption>
+<figcaption><strong>Schematic 2.14.</strong> The bands and the density of states of the kagome lattice with <span class="math inline">\(H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j\)</span> over first neighbors, with the energy in units of <span class="math inline">\(t\)</span>. The density is per unit cell, summed over the three bands and for one spin. Look at the peak at <span class="math inline">\(\epsilon=2t\)</span>, which comes from the flat band, in red. A small broadening gives it a width, and the plot cuts it. The two dispersive bands give the density between <span class="math inline">\(-4t\)</span> and <span class="math inline">\(2t\)</span>, with two peaks at their energies at <span class="math inline">\(M\)</span>, <span class="math inline">\(-2t\)</span> and <span class="math inline">\(0\)</span>, and a V at <span class="math inline">\(-t\)</span>, where they cross at <span class="math inline">\(K\)</span>.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>In the kagome system CoSn, ARPES sees the flat band. The preprint of this article, arXiv 2002.01452, describes it as a state with no dispersion along the path from <span class="math inline">\(\Gamma\)</span> to <span class="math inline">\(M\)</span>. There its width is below <span class="math inline">\(150\)</span> meV, which is an order of magnitude smaller than the width of the Dirac bands that come from the same orbitals. The published abstract gives no width in meV, and it says that the width of the flat band is an order of magnitude smaller over the whole Brillouin zone. In the first-neighbor model of this section the width is zero. Our reading is that the <span class="math inline">\(d\)</span> orbitals of CoSn and its longer-range hoppings give the small width that is measured. The measurement is in <a href="https://www.nature.com/articles/s41467-020-17465-1">this article</a>.</p>
+<p>In the kagome system CoSn, ARPES sees the flat band. The preprint of this article, arXiv 2002.01452, describes it as a state with no dispersion along the path from <span class="math inline">\(\Gamma\)</span> to <span class="math inline">\(M\)</span>. There its width is below <span class="math inline">\(150\)</span> meV, which is an order of magnitude smaller than the width of the Dirac bands that come from the same orbitals. In the first-neighbor model of this section the width is zero. Our reading is that the <span class="math inline">\(d\)</span> orbitals of CoSn and its longer-range hoppings give the small width that is measured. The measurement is in <a href="https://www.nature.com/articles/s41467-020-17465-1">this article</a>.</p>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>The kagome lattice has the Hamiltonian</p>
-<p><span class="math display">\[H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j,\]</span></p>
-<p>with the sum over first neighbors. We change the value of <span class="math inline">\(t\)</span>. Where is the flat band?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li>At <span class="math inline">\(\epsilon=2t\)</span>, so its energy changes with <span class="math inline">\(t\)</span> but it stays flat.</li>
-<li>At zero energy, for any <span class="math inline">\(t\)</span>.</li>
-<li>It becomes dispersive.</li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The flat band comes from interference between hopping paths, which works for any value of the hopping. So the band scales with <span class="math inline">\(t\)</span>, and it stays flat.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Zero energy is the flat band of the Lieb lattice. For the kagome lattice with <span class="math inline">\(t=1\)</span> it is at <span class="math inline">\(2\)</span>, and with <span class="math inline">\(t=2\)</span> it is at <span class="math inline">\(4\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The state on one hexagon obeys <span class="math inline">\(H\psi=2t\psi\)</span> exactly, for any <span class="math inline">\(t\)</span>, since the cancellation does not involve its value. A change of <span class="math inline">\(t\)</span> only moves the energy.</p></li>
-</ul>
-</div>
-<div class="quiz-expl">
-<p>The flatness is a property of the geometry, and <span class="math inline">\(t\)</span> sets only the energy scale.</p>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -256,60 +226,28 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Every outside site is reached by two paths with opposite signs, so the amplitudes cancel.</li>
 <li>The hopping to the outside sites is zero.</li>
 <li>The state is localized by the interaction.</li>
+<li>The two paths to each outside site cancel.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. Every bond of the kagome lattice has the same hopping <span class="math inline">\(t\)</span>, and an outside site is bonded to two sites of the hexagon. The two terms are <span class="math inline">\(-ta\)</span> and <span class="math inline">\(+ta\)</span>, each of them nonzero, and they add up to zero.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The tight-binding Hamiltonian has no interaction, and the state is still an exact eigenstate. The localization comes from the interference alone.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
 <p>This is true. The alternating amplitudes around the hexagon make the two contributions to each outside site equal and opposite. Nothing is tuned to zero, since this is a property of the geometry.</p>
 <figure class="quiz-fig again panel">
 <img src="../figures/panel/s02f05_flatbands_e.svg" loading="lazy" alt="A hexagon of the kagome lattice with balls of alternating sign on its corners and two arrows that meet at a site outside." />
 <figcaption><strong><a href="#fig:s02:flatbands">Figure 2.6</a>, one panel shown again.</strong> The state on one hexagon, with amplitudes of alternating sign, the filled and the ghost balls. The two arrows that reach a site outside arrive with opposite signs and cancel at the cross.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Every bond of the kagome lattice has the same hopping <span class="math inline">\(t\)</span>, and an outside site is bonded to two sites of the hexagon. The two terms are <span class="math inline">\(-ta\)</span> and <span class="math inline">\(+ta\)</span>, each of them nonzero, and they add up to zero.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The tight-binding Hamiltonian has no interaction, and the state is still an exact eigenstate with energy <span class="math inline">\(2t\)</span>. The localization comes from the interference alone.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
 <p>The localization is a single-particle effect of the geometry.</p>
-</div>
-</details>
-</div>
-<div class="quiz quiz-pics" data-correct="A" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>The kagome lattice with first-neighbor hopping has the Hamiltonian</p>
-<p><span class="math display">\[H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j,\qquad t&gt;0.\]</span></p>
-<p>Each picture shows the bands of a lattice with three sites per cell. The energy is in units of <span class="math inline">\(t\)</span>. Which one is this kagome lattice?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li><img src="../figures/web/session02/g4_quiz_flat_kagome_minus.svg" loading="lazy" alt="Three bands along Gamma, K, M and Gamma, with a flat band at the top at two." /></li>
-<li><img src="../figures/web/session02/g4_quiz_flat_kagome_plus.svg" loading="lazy" alt="Three bands along Gamma, K, M and Gamma, with a flat band at the bottom at minus two." /></li>
-<li><img src="../figures/web/session02/g4_quiz_flat_lieb.svg" loading="lazy" alt="Three bands along Gamma, X, M and Gamma, with a flat band at zero in the middle." /></li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The flat band is the top band, at <span class="math inline">\(2t\)</span>, as the state on one hexagon gives. The two other bands run from <span class="math inline">\(-4t\)</span> at <span class="math inline">\(\Gamma\)</span> to <span class="math inline">\(2t\)</span>, and they cross at <span class="math inline">\(-t\)</span> at <span class="math inline">\(K\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The flat band is at <span class="math inline">\(-2t\)</span>, at the bottom, and the bands run from <span class="math inline">\(-2t\)</span> to <span class="math inline">\(4t\)</span>. These are the bands of <span class="math inline">\(H=+t\sum c_i^\dagger c_j\)</span>, the sign of the notebook, which turns the kagome bands upside down.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The flat band is at zero, between the two other bands, and all three meet at <span class="math inline">\(M\)</span>. This is the Lieb lattice, whose flat band stays at zero for either sign of <span class="math inline">\(t\)</span>.</p></li>
-</ul>
-</div>
-<div class="quiz-expl">
-<p>The sign of the hopping decides whether the kagome flat band is at the top or at the bottom of the spectrum.</p>
 </div>
 </details>
 </div>
@@ -345,6 +283,70 @@ Question
 </div>
 </details>
 </div>
+<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>The kagome lattice has the Hamiltonian</p>
+<p><span class="math display">\[H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j,\]</span></p>
+<p>with the sum over first neighbors. We change the value of <span class="math inline">\(t\)</span>. Where is the flat band?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li>At zero energy, for any <span class="math inline">\(t\)</span>.</li>
+<li>Nowhere, since it becomes dispersive.</li>
+<li>At <span class="math inline">\(\epsilon=2t\)</span>, for any <span class="math inline">\(t\)</span>.</li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. Zero energy is the flat band of the Lieb lattice. For the kagome lattice with <span class="math inline">\(t=1\)</span> it is at <span class="math inline">\(2\)</span>, and with <span class="math inline">\(t=2\)</span> it is at <span class="math inline">\(4\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The state on one hexagon obeys <span class="math inline">\(H\psi=2t\psi\)</span> exactly, for any <span class="math inline">\(t\)</span>, since the cancellation does not involve its value. A change of <span class="math inline">\(t\)</span> only moves the energy.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The flat band comes from interference between hopping paths, which works for any value of the hopping. So the band scales with <span class="math inline">\(t\)</span>, and it stays flat.</p></li>
+</ul>
+</div>
+<div class="quiz-expl">
+<p>The flatness is a property of the geometry, and <span class="math inline">\(t\)</span> sets only the energy scale.</p>
+</div>
+</details>
+</div>
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>The kagome lattice with first-neighbor hopping has the Hamiltonian</p>
+<p><span class="math display">\[H=-t\sum_{\langle ij\rangle}c_i^\dagger c_j,\qquad t&gt;0.\]</span></p>
+<p>Each picture shows the bands of a lattice with three sites per cell. The energy is in units of <span class="math inline">\(t\)</span>. Which one is this kagome lattice?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li><img src="../figures/web/session02/g4_quiz_flat_kagome_minus.svg" loading="lazy" alt="Three bands along Gamma, K, M and Gamma, with a flat band at the top at two." /></li>
+<li><img src="../figures/web/session02/g4_quiz_flat_kagome_plus.svg" loading="lazy" alt="Three bands along Gamma, K, M and Gamma, with a flat band at the bottom at minus two." /></li>
+<li><img src="../figures/web/session02/g4_quiz_flat_lieb.svg" loading="lazy" alt="Three bands along Gamma, X, M and Gamma, with a flat band at zero in the middle." /></li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The flat band is the top band, at <span class="math inline">\(2t\)</span>, as the state on one hexagon gives. The two other bands run from <span class="math inline">\(-4t\)</span> at <span class="math inline">\(\Gamma\)</span> to <span class="math inline">\(2t\)</span>, and they cross at <span class="math inline">\(-t\)</span> at <span class="math inline">\(K\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The flat band is at <span class="math inline">\(-2t\)</span>, at the bottom, and the bands run from <span class="math inline">\(-2t\)</span> to <span class="math inline">\(4t\)</span>. These are the bands of <span class="math inline">\(H=+t\sum c_i^\dagger c_j\)</span>, the sign of the notebook, which turns the kagome bands upside down.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The flat band is at zero, between the two other bands, and all three meet at <span class="math inline">\(M\)</span>. This is the Lieb lattice, whose flat band stays at zero for either sign of <span class="math inline">\(t\)</span>.</p></li>
+</ul>
+</div>
+<div class="quiz-expl">
+<p>The sign of the hopping decides whether the kagome flat band is at the top or at the bottom of the spectrum.</p>
+</div>
+</details>
+</div>
 <div class="problem">
 <div class="problem-label">
 Problem
@@ -362,7 +364,7 @@ Problem
 </details>
 </div>
 </div>
-<p>The notebook <code>session2.ipynb</code> treats the honeycomb lattice in depth, but it has no section on the Lieb lattice or on the kagome lattice. The box below builds both from the cell of the honeycomb lattice.</p>
+<p>The box below builds both lattices with the honeycomb cell of the notebook.</p>
 <div class="tryit">
 <p><strong>Try it.</strong> In the cell with the bands, replace the honeycomb lattice by <code>lieb_lattice()</code> or by <code>kagome_lattice()</code>. Find the band that does not disperse. With the sign of the hopping of the notebook, the Lieb flat band is at zero energy and the kagome one is at the bottom.</p>
 <div class="tryit-links">

@@ -2,18 +2,18 @@
 
 A Landau level is flat, so how can it carry a Hall current? We will see that the Hall conductivity is built from the wavefunctions only, and not from the energies. Each Landau level has a Chern number of magnitude one, so $N$ filled levels give $|\sigma_{xy}|=Ne^2/h$.
 
-We derived this result in full in Section [3.5](#sec-3-5), so here we only recall the logic and check that it applies without changes. The Kubo formula is linear response, so it is first order in the applied field, and its sum over states has the form of a second-order perturbation expression. It writes the transverse conductivity as a sum over all pairs of occupied and empty bands, where each term has matrix elements of $\partial H/\partial k_x$ and $\partial H/\partial k_y$ divided by energy differences.
+We derived this result in full in Section [3.5](#sec-3-5), so here we only recall the logic and check that it applies without changes. The Kubo formula writes the transverse conductivity as a sum over all pairs of occupied and empty bands, where each term has matrix elements of $\partial H/\partial k_x$ and $\partial H/\partial k_y$ divided by energy differences.
 
 There is an identity that relates $\partial H/\partial k$ to the derivative of the eigenstates, which we obtain when we differentiate the eigenvalue equation $H(\mathbf{k})|u_\mathbf{k}\rangle = \varepsilon(\mathbf{k})|u_\mathbf{k}\rangle$ with respect to $\mathbf{k}$. With this identity every explicit energy denominator cancels, and the result depends only on the wavefunctions, through the Berry connection $\mathbf{A}(\mathbf{k}) = i\langle
-u_\mathbf{k}|\nabla_\mathbf{k}|u_\mathbf{k}\rangle$ and its curl, the Berry curvature $\Omega(\mathbf{k}) = \nabla_\mathbf{k}\times\mathbf{A}(\mathbf{k})$. The Brillouin zone is a closed, compact manifold, which is a torus, and when we sum over occupied bands and integrate over it we obtain an integer,
+u_\mathbf{k}|\nabla_\mathbf{k}|u_\mathbf{k}\rangle$ and its curl, the Berry curvature $\Omega(\mathbf{k}) = \nabla_\mathbf{k}\times\mathbf{A}(\mathbf{k})$. The Brillouin zone is closed, since its opposite edges are the same, so it has the shape of a torus. When we sum over the occupied bands and integrate over it we obtain an integer,
 
 $$\sigma_{xy} = \frac{e^2}{h}\, C, \qquad C = \frac{1}{2\pi}\sum_{n\,\text{occ.}}\int_{\text{BZ}} \Omega_n(\mathbf{k})\, d^2k \in \mathbb{Z}, \tag{4.1}$$
 
-which is the Chern number of the occupied bands. This is the same statement as [(3.4)](#eq-3-4). The Hall conductance is not only quantized, it is also a topological invariant, so it does not change under any smooth deformation of the Hamiltonian that does not close the bulk gap. What is new in this session is not this derivation. It is the band structure that we use, the Landau levels of a magnetic field. It is also everything that follows when we ask how the many-body ground state of a *partially filled* Landau level looks.
+which is the Chern number of the occupied bands. This is the same statement as [(3.4)](#eq-3-4). The Hall conductance is a topological invariant, so it does not change under any smooth deformation of the Hamiltonian that does not close the bulk gap. What is new in this session is the band structure that we put into it, the Landau levels of a magnetic field. Later we will also ask how the many-body ground state of a *partially filled* Landau level looks.
 
 ## Landau levels as Chern-number-one flat bands {#sec-4-4 number="4.4"}
 
-A two-dimensional electron gas in a perpendicular magnetic field develops a set of completely flat bands, which is the third type of dispersion of Section [2.10](#sec-2-10). These are the Landau levels, with index $n=0,1,2,\dots$. In this context "flat" means without dispersion, so the energy does not depend on momentum at all, and we will derive the reason for this in Section [4.9](#sec-4-9). Even if they have no dispersion, each Landau level has a finite Chern number, with the smallest nonzero magnitude, $|C_n|=1$. For the charge $+e$ of these pages in the field $B\hat z$, each level has $C_n=-1$ with the $\Omega$ of Session 3, and for an electron in the same field $C_n=+1$.
+A two-dimensional electron gas in a perpendicular magnetic field develops a set of completely flat bands, which is the third type of dispersion of Section [2.10](#sec-2-10). These are the Landau levels, with index $n=0,1,2,\dots$. Their energy does not depend on the momentum at all, and we will derive the reason for this in Section [4.9](#sec-4-9). Each of them still has a finite Chern number, with the smallest nonzero magnitude, $|C_n|=1$. The Brillouin zone of [(4.1)](#eq-4-1) is here the one of a cell with one flux quantum $h/e$ through it, which is called the magnetic unit cell. For the charge $+e$ of these pages in the field $B\hat z$, each level has $C_n=-1$ with the $\Omega$ of Session 3, and for an electron in the same field $C_n=+1$.
 
 ::: key
 If the chemical potential is between the $N$-th and the $(N+1)$-th Landau level, the total Chern number of the occupied bands is the sum of $N$ contributions of the same sign and of magnitude $1$,
@@ -23,13 +23,13 @@ $$|C_{\text{tot}}| = \Big|\sum_{n=0}^{N-1} C_n\Big| = N \quad\Longrightarrow\qua
 which is an integer that counts the number of filled Landau levels.
 :::
 
-This is the integer quantum Hall effect. It is a state built only from flat bands without dispersion, and still its Hall conductance is an exact integer multiple of $e^2/h$, with a sharp quantization.
+This is the integer quantum Hall effect. The occupied bands are all flat, and still the Hall conductance is an exact integer multiple of $e^2/h$.
 
 ![The reason why a Landau level is flat, used here to read its Chern number. Every guiding center $x_0=\hbar k_y/B$ has the same oscillator well, and so the same energy. Look at panel (b), where the bands do not depend on $k_y$ at all. A flat band has no group velocity and still has $|C|=1$, since the Chern number depends only on the wavefunctions.](figures/s04f03_guidingcenter.svg){alt="Harmonic wells with the same ladder of levels at different positions, and flat bands as a function of the momentum."}
 
-[](#sch:s04:landau_chern) checks [(4.2)](#eq-4-2) with pyqula on a square lattice, whose band bottom plays the role of the free electron gas.
+[](#sch:s04:landau_chern) checks [(4.2)](#eq-4-2) with pyqula on a square lattice, whose band bottom plays the role of the free electron gas. The Hall conductivity grows by one unit each time that the Fermi energy goes above one flat band. The bands sit below the levels of the continuum, by $0.01\,t$ for the lowest and by about half a spacing for the fourth. This is the effect of the lattice, which we see in Section [4.11](#sec-4-11).
 
-![The statement of [(4.2)](#eq-4-2), computed with pyqula on a square lattice with the first-neighbor hopping $t$, whose band starts at $-4t$. The field is the flux $1/20$ of a flux quantum per plaquette, `h.add_orbital_magnetic_field(1/20)`. The vector potential of pyqula is along $x$, so the bands are drawn against $k_x$, which plays the role of the $k_y$ of the Landau gauge of Section [4.8](#sec-4-8). In (a) the four lowest bands are flat, and the dashed lines are the Landau levels of the continuum, $-4t+\hbar\omega_c(n+\tfrac12)$ with $\hbar\omega_c=4\pi t/20=0.63\,t$. The bands sit below the dashed lines, by $0.01\,t$ for the lowest and by $0.30\,t$, about half a spacing, for the fourth, which is the effect of the lattice that we see in Section [4.11](#sec-4-11). In (b) the Hall conductivity, in units of $e^2/h$, is the Chern number of the filled bands that pyqula gives with the Fermi energy $E_F$ in each gap. It grows by one at each band, so pyqula gives $C=1$ for each band. A positive flux of pyqula is the field along $+z$ for an electron. For the charge $+e$ of Section [4.9](#sec-4-9) it is the field along $-z$, and the flux $-1/20$, which is the field $B\hat z$ of Section [4.8](#sec-4-8), gives $C=-1$ for each band. Look at the steps of (b), which sit at the energies of the flat bands of (a). The script also computes the fluxes $1/10$ and $1/40$.](figures/web/session04/landau_chern.svg){#sch:s04:landau_chern alt="Left, four flat bands against the momentum, each a bit below a dashed line, by up to half a spacing for the fourth, each marked C equal to one. Right, a staircase of the Hall conductivity that rises by one at the energy of each band." script="g1_landau_levels_square.py"}
+![The statement of [(4.2)](#eq-4-2) on a square lattice with the first-neighbor hopping $t$ and the flux $1/20$ of a flux quantum per plaquette. In (a) we see the four lowest bands against $k_x$, which plays the role of the $k_y$ of Section [4.8](#sec-4-8). The dashed lines are the Landau levels of the continuum, $-4t+\hbar\omega_c(n+\tfrac12)$ with $\hbar\omega_c=4\pi t/20=0.63\,t$. In (b) the Hall conductivity, in units of $e^2/h$, is the Chern number of the filled bands with the Fermi energy $E_F$ in each gap. Look at the steps of (b), which sit at the energies of the flat bands of (a). The sign $C=1$ is the one of an electron in the field $B\hat z$.](figures/web/session04/landau_chern.svg){#sch:s04:landau_chern alt="Left, four flat bands against the momentum, each a bit below a dashed line, by up to half a spacing for the fourth, each marked C equal to one. Right, a staircase of the Hall conductivity that rises by one at the energy of each band." script="g1_landau_levels_square.py"}
 
 ::: quiz
 A Landau level has no dispersion, so every state has zero group velocity. The Chern number of a band is
@@ -38,18 +38,17 @@ $$C=\frac{1}{2\pi}\int_{\text{BZ}}\Omega(\mathbf{k})\,d^2k,\qquad \Omega=-2\,\ma
 
 How can such a flat band have $C\neq0$?
 
+- [x] The Chern number depends on the wavefunctions and not on the energies.
+
+    This is true. The formula has only the states $|u(\mathbf{k})\rangle$ and no energy, since the energies cancel when the Kubo formula is written in this form. A flat band can still have wavefunctions that twist across the Brillouin zone, and this twist is counted by $C$.
+
 - [ ] The Chern number comes from the edge states and not from the bulk band.
 
     This is false. The integral uses the bulk states $|u(\mathbf{k})\rangle$ of a periodic system, with no edge at all. The edge states are a consequence, since the number of chiral modes at one edge equals the $|C|$ of all the filled bands together.
 
-- [x] The Chern number is built from the wavefunctions across the Brillouin zone, and it does not depend on the energies.
-
-    This is true. The formula has only the states $|u(\mathbf{k})\rangle$ and no energy, since the energies cancel when the Kubo formula is written in this form. A flat band can still have wavefunctions that twist across the Brillouin zone, and this twist is counted by $C$.
-
 - [ ] It cannot, and the Chern number of a Landau level is zero.
 
     This is false. If $C$ were zero, a filled Landau level would give $\sigma_{xy}=0$. The measured plateau of a filled lowest Landau level is $e^2/h$, which needs $|C|=1$.
-
 :::
 
 ::: quiz
@@ -59,14 +58,13 @@ The chemical potential is in the gap between the third and the fourth Landau lev
 
     This is false. The value $e^2/h$ is the plateau with only the lowest Landau level filled. Three filled levels give three times this value.
 
-- [x] $3e^2/h$.
-
-    This is true. Three Landau levels are filled, each with $|C|=1$ and with the same sign. By [(4.2)](#eq-4-2) the total is $|C|=3$, and $|\sigma_{xy}|=3e^2/h$.
-
 - [ ] $4e^2/h$.
 
     This is false. The fourth level is above the chemical potential and it is empty, so it adds nothing. The plateau at $4e^2/h$ needs the chemical potential in the gap above the fourth level.
 
+- [x] $3e^2/h$.
+
+    This is true. Three Landau levels are filled, each with $|C|=1$ and with the same sign. By [(4.2)](#eq-4-2) the total is $|C|=3$, and $|\sigma_{xy}|=3e^2/h$.
 :::
 
 ::: quiz
@@ -88,7 +86,7 @@ Here $m$ is the band mass, $t$ the hopping and $a$ the lattice constant. Which l
 
     This is false. Its plateaus are the narrowest, and the plateau at $\sigma_{xy}=e^2/h$ is $0.30\,t$ wide, so the field is the weakest, the flux $1/40$ per plaquette. More levels fit below $E_F=-2t$, since they are closer to each other.
 
-Each jump is $e^2/h$ for the three fields, so only the width of the plateaus tells the field. The pictures are computed with pyqula on the square lattice with the hopping $t$, and with the sign of pyqula, whose positive flux is the field along $+z$ for an electron.
+Each jump is $e^2/h$ for the three fields, so only the width of the plateaus tells the field.
 :::
 
 :::: problem

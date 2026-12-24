@@ -1,53 +1,38 @@
 \chapter{Superconductivity, Nambu Representation and Majorana Physics}
 
-At the end of Session 4 we kept in mind the kind of fractionalization that we had built there, and
-we pointed forward to a second example of it, which looks quite different. In a partially filled
-topological flat band, correlations split the charge of the electron and make its exchange
-statistics anyonic. In a superconductor, as we said there, pairing correlations instead split the
-electron into two Majorana halves. In this session we will work out this second case in full. As
-we will state carefully below, superconductors and fractional quantum Hall states are two
-correlated states that both host fractional excitations, but through opposite mechanisms. The first
-one has a mean-field description and needs an attractive interaction, and the second one has no
-mean-field description and needs a strong repulsive interaction. The idea behind both is the same,
-which is a correlated state with excitations that are not the electron itself, but the two routes
-to it are really different. In this session we will build all the tools for the superconducting
-route.
+In this session we need three things from before. The first is mean-field theory, which we built in
+section 1.12 and applied in section 1.15 to a superconductor. There we started from an attractive
+Hubbard interaction and took the expectation value of two annihilation operators, which is the
+pairing order $\Delta = \langle c_i c_j\rangle$ (session 1, eq. 1.9). This term gets a phase
+$e^{2i\varphi}$ under a gauge transformation, while every ordinary bilinear term stays invariant, so
+a superconductor spontaneously breaks gauge symmetry, and with it the fixed electron number. The
+second is the topology of bands from session 3, with the Chern number, the bulk-boundary
+correspondence and the SSH model. The third is the fractionalization of session 4, where the
+correlations in a partially filled topological flat band split the charge of the electron and make
+its exchange statistics anyonic.
 
-These tools also complete a topic that we left open before. In session 1 we built mean-field theory
-as a general tool and then applied it quickly to three symmetry-broken states, a charge density
-wave, a magnet and, as our third and shortest example, a superconductor. There we started from an
-attractive Hubbard interaction and took an expectation value of two annihilation operators instead
-of one creation and one annihilation operator. With this we defined the pairing order $\Delta =
-\langle c_i c_j\rangle$ (session 1, eq. 1.9), and we showed that this term gets a phase
-$e^{2i\varphi}$ under a gauge transformation, while every ordinary bilinear term stays invariant.
-This means that a superconductor spontaneously breaks gauge symmetry, and with it the fixed electron
-number. That first treatment was short on purpose. At that time we said that magnetism and
-superconductivity would each get "a full, much deeper treatment in their own dedicated sessions
-later in the course," and in this session it is the turn of superconductivity. Magnetism is moved
-once more to the next recording, which is session 6 in the plan of this course.
+In this session we will see a second way to split an electron, which is pairing. Superconductors and
+fractional quantum Hall states both host fractional excitations, but through opposite mechanisms.
+The first one has a mean-field description and needs an attractive interaction, and the second one
+has no mean-field description and needs a strong repulsive interaction. First, we will build the
+Nambu spinor, since without it we cannot diagonalize a Hamiltonian that mixes creation and
+annihilation operators as a pairing term does. This gives the Bogoliubov-de Gennes (BdG)
+Hamiltonian, which is the central object of the session. We will use it to classify superconducting
+order by symmetry, into singlet and triplet and into s-, p- and d-wave.
 
-So in this session we take up this topic again and build the full set of tools around it. First, we
-need a new representation, the Nambu spinor, since without it we cannot even diagonalize a
-Hamiltonian that mixes creation and annihilation operators in the way a pairing term does. This
-representation gives us the Bogoliubov-de Gennes Hamiltonian, which is the central object of the
-whole session. We will use it to classify superconducting order by symmetry, into singlet and
-triplet and into s-, p- and d-wave. Then we will show that two superconductors can have the same
-spectrum and still have a completely different topology, and to distinguish them we will use the
-same Chern-number tools as in the topological-band-structure and quantum-Hall sessions. We will
-follow this topological difference down to its strongest consequence, which is the Kitaev chain. We
-will see that this model is the SSH model from the topological-band-structure session written in
-terms of Majorana operators, and that its topological zero modes are their own antiparticles. At the
-end we will ask what these Majorana modes can be used for, which is topological quantum computing.
-We will also point to session 6, which does for magnetism what we are about to do for
-superconductivity, and this is the one point of the course where the lecture explicitly leaves a
-question open for the next recording. The same interacting Hamiltonian can give, at the mean-field
-level, either a superconductor or a magnet, and magnetism is the topic that we moved to the next
-recording.
+Then we will see that two superconductors can both have a full gap on the same Fermi surface and
+still have a different topology. To distinguish them we will use the same Chern number as in sessions 3 and 4. We will
+follow this difference down to the Kitaev chain, which is the SSH model written in terms of Majorana
+operators, and whose topological zero modes are their own antiparticles. At the end we will ask what
+these Majorana modes can be used for, which is topological quantum computing.
+
+The same Hubbard Hamiltonian gives, at the mean-field level, a superconductor for an attractive
+interaction and a magnet for a repulsive one. Magnetism is where we go next, in session 6.
 
 \section{Weakly versus strongly correlated matter, revisited}
 
-Before we specialize, let us state again the general setting, since it is useful to have it clearly
-in mind. Every interacting Hamiltonian that we consider in this course has the same general form,
+Let us first state again the general setting. Every interacting Hamiltonian that we consider in this
+course has the same general form,
 
 \begin{equation*}
 H = \sum_{ij} t_{ij}\, c_i^\dagger c_j \;+\; \sum_{ijkl} V_{ijkl}\, c_i^\dagger c_j^\dagger c_k c_l,
@@ -58,35 +43,38 @@ When mean-field theory can turn the quartic term into a good effective bilinear 
 the resulting state \emph{weakly correlated matter}. This includes magnets, charge density waves and
 superconductors, which are all the states that we built in session 1. When no single-particle
 mean-field Hamiltonian of this kind describes the physics, we have \emph{strongly correlated
-matter}, and we need exact or numerical solutions instead. The fractional quantum Hall state from
-the quantum-Hall session is our main example of this harder case.
+matter}, and we need exact or numerical solutions instead. The fractional quantum Hall state of
+session 4 is our main example of this harder case.
 
 Note that superconductors and the fractional quantum Hall state are at opposite ends of this
 classification, even though both of them in the end host fractional excitations. A superconductor
 has a mean-field description, comes from an \emph{attractive} interaction, is destroyed by a
 magnetic field and, as we will see soon, hosts Majorana states. The fractional quantum Hall state
 has no mean-field description, comes from strong \emph{repulsive} interactions, usually needs a
-strong magnetic field and hosts excitations with fractional charge. Roughly speaking, both Majorana
-excitations and fractional quantum Hall excitations are a fraction of an electron, but these
-fractions come from completely different mechanisms. This is one of the good examples in this course
-of how very different microscopic physics can lead to the same qualitative phenomenon, which is
-emergent fractionalization, while the mechanism behind it is not the same at all.
+strong magnetic field and hosts excitations with fractional charge.
+
+What separates the two is how much one average of two operators says about the interaction. In a
+superconductor the average of the pair of operators $\langle c_\downarrow c_\uparrow\rangle$ is
+enough. In the fractional quantum Hall state the electrons fill only a part of a flat Landau level,
+where all the orbitals have the same energy, so the interaction alone decides the state. Roughly
+speaking, both states have excitations that are a fraction of an electron, so very different
+microscopic physics can lead to the same phenomenon, which is emergent fractionalization.
 
 \section{Superconductivity as a macroscopic quantum phenomenon}
 
 Before we write the Hamiltonian, let us see why superconductivity is one of the clearest ways that
 we have to observe quantum mechanics at the macroscopic scale. A superconductor is made of trillions
-of atoms, and still a measurement on the bulk sample can give, essentially exactly, the microscopic
-constants $\hbar$ and $e$. This works because gauge symmetry breaking gives the many-body wave
-function a single well-defined phase $\theta(\mathbf{r})$, and the condition that this phase is
-single-valued around a closed loop is a very strong constraint.
+of atoms, and still a measurement on the bulk sample can give, with a very high precision, the
+microscopic constants $\hbar$ and $e$. This works because gauge symmetry breaking gives the
+many-body wave function a single well-defined phase $\theta(\mathbf{r})$, and the condition that
+this phase is single-valued around a closed loop is a very strong constraint.
 
 Let us take a superconducting ring threaded by magnetic flux, or in the same way a hole in a bulk
-superconductor, and let us take the loop deep enough inside the superconductor that the
-supercurrent density vanishes there because of Meissner screening. The supercurrent of Cooper pairs,
-which have charge $2e$ since a pair is made of two electrons, is proportional to the gauge-invariant
-combination $\hbar\nabla\theta -
-2e\mathbf{A}$. If we set the current to zero on our loop, we obtain
+superconductor. We take the loop deep enough inside the superconductor that the supercurrent density
+vanishes there because of Meissner screening. The supercurrent of Cooper pairs, which have charge
+$2e$ since a pair is made of two electrons, is proportional to the gauge-invariant combination
+$\hbar\nabla\theta - 2e\mathbf{A}$, as for any particle of charge $2e$ in a magnetic field. If we
+set the current to zero on our loop, we obtain
 
 \begin{equation*}
 \oint \nabla\theta \cdot d\boldsymbol\ell = \frac{2e}{\hbar}\oint \mathbf{A}\cdot d\boldsymbol\ell = \frac{2e}{\hbar}\Phi.
@@ -101,17 +89,21 @@ quantization,
 \Phi = n\,\Phi_0, \qquad \Phi_0 = \frac{h}{2e}.
 \end{equation}
 
-Figure~\ref{fig:s05:flux} shows the geometry and the argument based on the winding of the phase.
-The same physics is behind the precision of Josephson junctions. In the AC Josephson effect, a
-voltage $V$ across the junction gives a current that oscillates with frequency $2eV/h$, which is a
-direct macroscopic readout of $h/2e$, and this is possible only because gauge symmetry is broken. Note the parallel with the quantum Hall state from earlier in the course.
-There, a macroscopic measurement also gives a ratio of the same two constants, which is the Hall
-conductance, quantized in units of $e^2/h$ by the Chern number. However, the mechanism is completely
-different, since it is the quantization of a single-particle topological invariant and not the
-breaking of a continuous symmetry. In fact, if we combine the two measurements, the flux quantum and
-the conductance quantum of the Hall effect, we have one of the most precise ways to obtain $h$ and
-$e$ separately. This is a concrete example of the emergence that we keep coming back to in this
-course, where macroscopic measurements on billions of atoms give us exact microscopic constants.
+The $2$ is the charge $2e$ of a Cooper pair, and no parameter of the material enters, so every
+superconductor gives the same flux quantum $\Phi_0$. Figure~\ref{fig:s05:flux} shows the geometry
+and the argument based on the winding of the phase. The same physics is behind the precision of
+Josephson junctions. In the AC Josephson effect, a voltage $V$ across the junction gives a current
+that oscillates with frequency $2eV/h$, which is a direct macroscopic readout of $h/2e$. This is
+possible only because gauge symmetry is broken.
+
+Note the parallel with the quantum Hall state of session 4. There, a macroscopic measurement also
+gives a ratio of the same two constants, which is the Hall conductance, quantized in units of
+$e^2/h$ by the Chern number. However, the mechanism is completely different, since it is the
+quantization of a single-particle topological invariant and not the breaking of a continuous
+symmetry. In fact, if we combine the two measurements, the flux quantum and the conductance quantum
+of the Hall effect, we have one of the most precise ways to obtain $h$ and $e$ separately. This is a
+concrete example of the emergence that we keep coming back to in this course, where macroscopic
+measurements on billions of atoms give us exact microscopic constants.
 
 \input{figures/s05f01_flux}
 
@@ -121,31 +113,32 @@ In the history of the field, superconductivity was discovered through its transp
 we cool an ordinary metal, the resistivity goes down smoothly, because there are fewer phonons from
 which the electrons can scatter. A superconductor instead shows a \emph{sudden} drop of the
 resistance to exactly zero at a critical temperature $T_c$. Below $T_c$ the resistance stays zero,
-and not only small. $T_c$ is the temperature at which gauge symmetry breaking starts. This material
-appears only on the slides and has no counterpart in the notebook. The schematic of the resistance
-as a function of temperature and the figure of the field expulsion are shown and described on the
-slides, but there is no notebook cell for them, since our companion notebook starts from the
-Hamiltonian and not from transport measurements.
+and not only small. $T_c$ is the temperature at which gauge symmetry breaking starts.
 
 The second signature is the \textbf{Meissner effect}. Above $T_c$ a metal allows an external
 magnetic field inside without any problem, but below $T_c$ the superconductor actively expels the
 field from its bulk. In type-II superconductors, the only field that remains inside the material is
 confined to quantized vortices, which are dynamical topological defects of the order parameter of
-the broken gauge symmetry. Both signatures, zero resistance and the expulsion of the flux, are
-direct consequences of the same event, which is the condensation of Cooper pairs into a single
-macroscopic quantum state with a rigid phase that is chosen spontaneously.
+the broken gauge symmetry. Both signatures, zero resistance and the expulsion of the flux, come from
+the same event. This is the condensation of Cooper pairs into a single macroscopic quantum state,
+with a rigid phase that is chosen spontaneously.
 
 \section{The interacting Hamiltonian and the origin of attractive interactions}
 
-As in session 1, we start from the general interacting Hamiltonian $H = \sum_{ij}t_{ij}c_i^\dagger
-c_j + \sum_{ijkl}V_{ijkl}c_i^\dagger c_j^\dagger c_k c_l$. The interaction $V_{ijkl}$ can come from
-the plain electrostatic Coulomb repulsion, which is repulsive, but it can also be an
-\emph{effective} interaction mediated by another quasiparticle in the material. Examples are
-phonons, which are lattice vibrations, magnons, which are fluctuations of a magnetic moment,
-plasmons, which are collective charge fluctuations, and even more exotic mediators such as skyrmion
-fluctuations or valence fluctuations. For superconductivity, what matters is not the microscopic
-origin of $V_{ijkl}$ but its net sign in the channel that turns out to be relevant, and
-superconductivity requires this channel to be effectively \emph{attractive}.
+As in session 1, we start from the general interacting Hamiltonian, which we wrote again in section
+5.1. The interaction $V_{ijkl}$ can come from the plain electrostatic Coulomb repulsion, which is
+repulsive, but it can also be an \emph{effective} interaction mediated by another quasiparticle in
+the material. Examples are phonons, which are lattice vibrations, magnons, which are fluctuations of
+a magnetic moment, and plasmons, which are collective charge fluctuations. For superconductivity,
+what matters is not the microscopic origin of $V_{ijkl}$ but its net sign, which has to be
+effectively \emph{attractive}.
+
+Electrons repel each other, so where does an attraction between them come from? The simplest case is
+two electrons that interact through a phonon. You can think of a first electron that passes and
+pulls the ions towards it. The ions are heavy and slow, so the lattice is still deformed when the
+second electron arrives, and the deformation attracts it. This works at frequencies below the phonon
+frequency $\omega_0$, where the interaction mediated by the phonon is attractive, while above
+$\omega_0$ it is repulsive.
 
 This is the natural point to distinguish the two families of superconductors.
 
@@ -155,19 +148,21 @@ This is the natural point to distinguish the two families of superconductors.
   well at the quantitative level, and the critical temperatures of simple conventional
   superconductors such as aluminum or lead can be predicted from theory.
 \item \textbf{Unconventional superconductors}, where the attraction is mediated by anything that is
-  not a phonon, such as antiferromagnetic or ferromagnetic magnons, plasmons, valence fluctuations,
-  charge fluctuations and others. Here we do not have a predictive theory that is equally reliable.
-  Even to identify \emph{which} quasiparticle mediates the attraction in a given unconventional
-  superconductor is often still an open research question, and it is one of the major unsolved
-  problems that the field is working on today.
+  not a phonon, such as antiferromagnetic or ferromagnetic magnons, plasmons, or fluctuations of the
+  valence, of the charge or of skyrmions. Here we do not have a predictive theory that is equally
+  reliable. Even to identify \emph{which} quasiparticle mediates the attraction in a given
+  unconventional superconductor is often still an open research question. It is one of the major
+  unsolved problems of the field.
 \end{itemize}
 
 \section{The mean-field pairing Hamiltonian in detail}
 
 Let us now build the mean-field pairing Hamiltonian with the same care that we used in session 1 for
-the charge-density-wave and magnetic examples, instead of only pointing at $\Delta = \langle
-cc\rangle$. We take the simplest interacting Hamiltonian that can give superconductivity, which is a
-one-dimensional tight-binding chain with an attractive onsite interaction between opposite spins,
+the charge density wave of section 1.13 and the magnet of section 1.14. In session 1 we only pointed
+at $\Delta = \langle cc\rangle$. We take the simplest interacting Hamiltonian that can give
+superconductivity, which is a one-dimensional tight-binding chain with an attractive onsite
+interaction between opposite spins. From the phonon we keep only the net sign at low frequency, so
+one constant $U<0$ takes the place of the effective interaction,
 
 \begin{equation}
 H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + U\sum_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger c_{n\downarrow} c_{n\uparrow}, \qquad U<0.
@@ -182,10 +177,13 @@ called the particle-particle channel, instead of the density channel. We define 
 \Delta_n \equiv U\langle c_{n\downarrow}c_{n\uparrow}\rangle,
 \end{equation}
 
-and we factorize $c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger c_{n\downarrow}c_{n\uparrow} \approx
+and we factorize
+\[
+c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger c_{n\downarrow}c_{n\uparrow} \approx
 \langle c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\rangle c_{n\downarrow}c_{n\uparrow} +
-c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger \langle c_{n\downarrow}c_{n\uparrow}\rangle - \langle
-c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\rangle\langle c_{n\downarrow}c_{n\uparrow}\rangle$.
+c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger \langle c_{n\downarrow}c_{n\uparrow}\rangle -
+\langle c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\rangle\langle c_{n\downarrow}c_{n\uparrow}\rangle.
+\]
 This is the same Wick-type factorization that we used in all of session 1, now applied to a
 different pair of operators. The resulting mean-field Hamiltonian is
 
@@ -206,37 +204,36 @@ magnetization grew with $U>0$.
 
 \section{Why pairing does not conserve the particle number}
 
-Let us now show in an exact way the statement from session 1 that the electron number fluctuates,
-instead of only stating it. We take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$
-for the Hamiltonian in (5.4), and we expand the ground state in the occupation-number basis, which
-is the Fock basis, ordered by the total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$.
-The hopping and chemical-potential terms in (5.4) conserve $N$ exactly, since each of them has one
-$c^\dagger$ and one $c$. The pairing terms $\Delta_n
-c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^* c_{n\downarrow}c_{n\uparrow}$ change
-$N$ by $+2$ and $-2$ respectively. The key point is that \emph{no term in $H_{\text{MF}}$ ever
-changes $N$ by $\pm 1$}. So $H_{\text{MF}}$ only connects Fock states whose particle numbers differ
-by an even integer. For $|G\rangle$ to be an eigenstate, $a_N$ can then be nonzero only inside one
-fixed parity class of $N$, either all even or all odd. However, this says nothing about which even
-or odd values of $N$ appear, and in general $a_N \ne 0$ for several values of $N$ in that class,
-for example $N=0,2,4,\dots$ at the same time. The mean-field ground state is therefore \emph{not}
-an eigenstate of the total number operator $\hat N$, even though it has a well-defined fermion
-parity. This is the exact meaning of the statement that a superconductor has a fluctuating electron
-number but a fixed parity, which session 1 pointed out in its discussion of the superposition
-puzzle of the quantum dot (session 1, section 1.5).
+Session 1 stated that the electron number of a superconductor fluctuates, and now we show it. We
+take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$ for the Hamiltonian in (5.4). We
+expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the
+total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$. The hopping and chemical-potential
+terms in (5.4) conserve $N$, since each of them has one $c^\dagger$ and one $c$. The pairing terms
+$\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^*
+c_{n\downarrow}c_{n\uparrow}$ change $N$ by $+2$ and $-2$ respectively. The key point is that
+\emph{no term in $H_{\text{MF}}$ ever changes $N$ by $\pm 1$}. So $H_{\text{MF}}$ only connects Fock
+states whose particle numbers differ by an even integer. For $|G\rangle$ to be an eigenstate, $a_N$
+can then be nonzero only inside one fixed parity class of $N$, either all even or all odd.
+
+However, this says nothing about which even or odd values of $N$ appear, and in general $a_N \ne 0$
+for several values of $N$ in that class, for example $N=0,2,4,\dots$ at the same time. The
+mean-field ground state is therefore \emph{not} an eigenstate of the total number operator $\hat N$,
+even though it has a well-defined fermion parity. This is the exact meaning of the statement that a
+superconductor has a fluctuating electron number but a fixed parity. We met it already in section
+1.5, in the superposition puzzle of the quantum dot.
 
 \section{The gauge transformation in explicit form}
 
-We already wrote the gauge transformation in second quantization in session 1 (eq. 1.10), $c \to
-c\, e^{i\varphi}$, $c^\dagger \to c^\dagger e^{-i\varphi}$. It is the second-quantized version of
-the statement that the phase of a first-quantized wave function has no physical meaning. Let us now
+We already wrote the gauge transformation in second quantization in session 1 (eq. 1.10), $c \to c\,
+e^{i\varphi}$, $c^\dagger \to c^\dagger e^{-i\varphi}$. It is the second-quantized version of the
+statement that the phase of a first-quantized wave function has no physical meaning. Let us now
 check explicitly which terms of a realistic Hamiltonian stay invariant under this transformation and
 which do not. Ordinary hopping $c_i^\dagger c_j$ is invariant, since the two phases cancel, as
-$c_i^\dagger c_j \to
-e^{-i\varphi}c_i^\dagger \cdot e^{i\varphi} c_j = c_i^\dagger c_j$. The same cancellation protects
-essentially every other bilinear term that we have seen so far, such as magnetic terms that depend
-on spin, spin-orbit coupling and any density-density interaction term $c_i^\dagger c_i c_j^\dagger
-c_j$, because all of them are built from the same number of creation and annihilation operators,
-which pair up index by index.
+$c_i^\dagger c_j \to e^{-i\varphi}c_i^\dagger \cdot e^{i\varphi} c_j = c_i^\dagger c_j$. The same
+cancellation protects essentially every other bilinear term that we have seen so far, such as
+spin-orbit coupling and the magnetic terms that depend on spin. It also protects any density-density
+interaction term $c_i^\dagger c_i c_j^\dagger c_j$, which is quartic. All of them are built from the
+same number of creation and annihilation operators, which pair up index by index.
 
 The pairing term is the only exception. Under the same transformation,
 
@@ -246,37 +243,38 @@ The pairing term is the only exception. Under the same transformation,
 
 it gets the phase \emph{twice}, because both operators are creation operators and not one creation
 and one annihilation operator. No choice of $\varphi \ne 0 \pmod \pi$ leaves this term invariant, so
-a Hamiltonian with a nonzero $\Delta$ is not gauge invariant term by term. In an equivalent way, if
-we write the transformation as acting on the order parameter itself, $\Delta \to \Delta\,
-e^{2i\varphi}$, then any fixed phase of $\Delta$ is a choice that the ground state makes
-spontaneously, which is the signature of continuous symmetry breaking. This is the same logic that
-session 1 used to show the gauge symmetry breaking of eq. 1.9, now applied in full detail, and we
-have now seen why the factor is $2\varphi$ and not $\varphi$.
+a Hamiltonian with a nonzero $\Delta$ is not gauge invariant term by term. In an equivalent way, we
+can write the transformation as acting on the order parameter itself, $\Delta \to \Delta\,
+e^{2i\varphi}$. The sign of the phase is now the opposite one, since $\Delta_n=U\langle
+c_{n\downarrow}c_{n\uparrow}\rangle$ is an average of two annihilation operators, and each of them
+gives $e^{i\varphi}$. The interacting Hamiltonian (5.2) does not change under this transformation,
+so any fixed phase of $\Delta$ is a choice that the ground state makes spontaneously, which is the
+signature of continuous symmetry breaking. This is the same logic that session 1 used to show the
+gauge symmetry breaking of eq. 1.9, and we have now seen why the factor is $2\varphi$ and not
+$\varphi$.
 
 \section{The Nambu spinor and the Bogoliubov-de Gennes Hamiltonian}
 
 The pairing term creates a technical problem. We cannot diagonalize (5.4) with an ordinary vector of
-orbital operators, because the anomalous term mixes creation and annihilation operators, instead of
-pairing them up in the way of every Hamiltonian that we diagonalized in sessions 1-4. The solution
-is to \emph{enlarge} the operator basis, so that both the creation and the annihilation operators of
-the original problem become entries of a bigger spinor that behave like annihilation operators. We
-work in momentum space, with a single orbital and both spins, and we define the \textbf{Nambu
-spinor}
+orbital operators, because its pairing terms have two creation or two annihilation operators. Every
+Hamiltonian that we diagonalized from session 1 to session 4 had one of each in every term. The
+solution is to \emph{enlarge} the operator basis, so that both the creation and the annihilation
+operators of the original problem become entries of a bigger spinor that behave like annihilation
+operators. We work in momentum space, with a single orbital and both spins, and we define the
+\textbf{Nambu spinor}
 
 \begin{equation}
 \Psi_{\mathbf{k}} = \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{\mathbf{k}\downarrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \\ -c_{-\mathbf{k}\uparrow}^\dagger \end{pmatrix},
 \end{equation}
 
-which has an electron sector, formed by the first two components and containing
-ordinary annihilation operators, and a hole sector, formed by the last two components and
-containing creation operators at $-\mathbf{k}$, with the spins exchanged and with an extra minus sign
-on the last entry. This sign has a real role. It is what is needed so that, when we write
-$H_{\text{MF}}$ in terms of $\Psi_{\mathbf k}$, the pairing term gives two identical and decoupled
-copies of the same $2\times 2$ problem, instead of mixing the two spin blocks through a Pauli
-matrix. For a spin-singlet pairing $\Delta(\mathbf k)$, which does not depend on momentum and is
-equal to $\Delta$ for the Fourier transform of the onsite case of (5.4), one can check directly,
-using the fermionic anticommutation relations to reorder operators where needed, that the
-mean-field Hamiltonian can be written exactly as
+which has an electron sector and a hole sector. The electron sector is formed by the first two
+components, which are ordinary annihilation operators. The hole sector is formed by the last two
+components, which are creation operators at $-\mathbf{k}$ with the spins exchanged. The last entry
+has an extra minus sign, whose role we will see below.
+
+Let us take the onsite pairing of (5.4), whose Fourier transform is a spin-singlet pairing
+$\Delta(\mathbf k)=\Delta$ that does not depend on momentum. When we reorder the operators with the
+fermionic anticommutation relations, the mean-field Hamiltonian can be written exactly as
 
 \begin{equation}
 H_{\text{MF}} = \frac{1}{2}\sum_{\mathbf{k}} \Psi_{\mathbf{k}}^\dagger\, H_{\text{BdG}}(\mathbf{k})\, \Psi_{\mathbf{k}} + \text{const.}, \qquad H_{\text{BdG}}(\mathbf{k}) = \begin{pmatrix} \varepsilon(\mathbf{k}) & 0 & \Delta(\mathbf k) & 0 \\ 0 & \varepsilon(\mathbf k) & 0 & \Delta(\mathbf k) \\ \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf{k}) & 0 \\ 0 & \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf k) \end{pmatrix},
@@ -284,31 +282,34 @@ H_{\text{MF}} = \frac{1}{2}\sum_{\mathbf{k}} \Psi_{\mathbf{k}}^\dagger\, H_{\tex
 
 where $\varepsilon(\mathbf k) = -2t(\cos k_x + \cos k_y) - \mu$ is the ordinary band dispersion,
 which we assume to be inversion symmetric, $\varepsilon(-\mathbf k) = \varepsilon(\mathbf k)$. This
-$4\times 4$ matrix is called the \textbf{Bogoliubov-de Gennes (BdG) Hamiltonian}, and in a concrete
-sense it is the most important object to describe the excitations of a superconductor. Note that
-the two diagonal entries in the lower-right part have $-\varepsilon(\mathbf k)$ and not
-$+\varepsilon(\mathbf k)$. This comes directly from writing $c_{-\mathbf k\sigma}^\dagger
-c_{-\mathbf k\sigma}$ in terms of $c_{-\mathbf k\sigma}c_{-\mathbf k\sigma}^\dagger = 1 -
-c_{-\mathbf k\sigma}^\dagger c_{-\mathbf
-k\sigma}$ with the anticommutation relations. This is also where the name hole comes from, since a
-missing electron at $-\mathbf k$ behaves like a particle with opposite energy.
+$4\times 4$ matrix is called the \textbf{Bogoliubov-de Gennes (BdG) Hamiltonian}, and it is the most
+important object to describe the excitations of a superconductor. Note that the two diagonal entries
+in the lower-right part have $-\varepsilon(\mathbf k)$ and not $+\varepsilon(\mathbf k)$. This comes
+directly from writing $c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ in terms of $c_{-\mathbf
+k\sigma}c_{-\mathbf k\sigma}^\dagger = 1 - c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ with
+the anticommutation relations. This is also where the name hole comes from, since a missing electron
+at $-\mathbf k$ behaves like a particle with opposite energy.
 
-Since the spinor (5.6) was built with this extra minus sign, the $4\times 4$ problem in (5.7) is
-already block-diagonal. There is one $2\times 2$ block built from $(c_{\mathbf k\uparrow},
-c_{-\mathbf k\downarrow}^\dagger)$ and an identical one built from $(c_{\mathbf k\downarrow},
--c_{-\mathbf
-k\uparrow}^\dagger)$, and each of them has the reduced BdG matrix
+A larger matrix does not mean more states. The spinor counts every electron twice, once as an
+electron at $\mathbf k$ and once as a hole at $-\mathbf k$, which is the reason for the factor
+$\frac{1}{2}$ in (5.7). So each excitation is one positive level, and the negative levels are copies
+of the positive ones.
+
+The $4\times 4$ problem in (5.7) splits into two $2\times 2$ blocks. There is one block built from
+$(c_{\mathbf k\uparrow}, c_{-\mathbf k\downarrow}^\dagger)$ and one built from $(c_{\mathbf
+k\downarrow}, -c_{-\mathbf k\uparrow}^\dagger)$, and the minus sign is what makes the second one
+identical to the first. Without it, the two blocks would still be decoupled, but with $+\Delta$ in
+one and $-\Delta$ in the other, so they would not be identical copies. Each of the two blocks is the
+reduced BdG matrix
 
 \begin{equation}
 h_{\text{BdG}}(\mathbf k) = \begin{pmatrix} \varepsilon(\mathbf k) & \Delta(\mathbf k) \\ \Delta(\mathbf k)^* & -\varepsilon(\mathbf k)\end{pmatrix}.
 \end{equation}
 
-This is the structure that is shown on the slides and quoted in the lecture, a $4\times 4$ matrix
-for a single orbital with two spins, with diagonal entries $\varepsilon(\mathbf k)$,
-$\varepsilon(\mathbf k)$, $-\varepsilon(\mathbf k)$,
-$-\varepsilon(\mathbf k)$
-and off-diagonal entries $\Delta$, but now we have derived it instead of only stating it. If we
-diagonalize (5.8), we obtain the standard BCS quasiparticle dispersion
+The first entry is the energy $\varepsilon(\mathbf k)$ of an electron at $\mathbf k$. The second one
+is the energy $-\varepsilon(\mathbf k)$ of a hole, which is a missing electron of the opposite spin
+at $-\mathbf k$, and the pair amplitude $\Delta(\mathbf k)$ couples the two. If we diagonalize
+(5.8), we obtain the standard BCS quasiparticle dispersion
 
 \begin{equation}
 E(\mathbf k) = \pm\sqrt{\varepsilon(\mathbf k)^2 + |\Delta(\mathbf k)|^2}.
@@ -316,30 +317,31 @@ E(\mathbf k) = \pm\sqrt{\varepsilon(\mathbf k)^2 + |\Delta(\mathbf k)|^2}.
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``Nambu electronic structure without superconductivity'' and ``Nambu electronic structure with superconductivity'' (both Reminder)}
 First build the Nambu-doubled Hamiltonian of (5.6)-(5.7) with $\Delta = 0$, and check that you get
-exactly two copies of the same band structure. One is the physical copy, which is the electron
-sector, and the other is a spurious mirror copy, which is the hole sector, with dispersion
-$-\varepsilon(\mathbf k)$. Then turn on $\Delta$ and look at how the gap in (5.9) opens at every
-crossing between the two copies.
+two copies of the band structure. One is the physical copy, which is the electron sector, and the
+other is a spurious mirror copy, which is the hole sector, with dispersion $-\varepsilon(\mathbf
+k)$. Then turn on $\Delta$ and look at how the gap in (5.9) opens at every crossing between the two
+copies.
 \end{notebookbox}
 
 \section{An example of a gap that opens independently of the dispersion}
 
-Equation (5.9) already tells us something that the slides of the lecture show with explicit band
-plots. The gap opens at the minimum of $E(\mathbf k)$, which is where $\varepsilon(\mathbf
-k) = 0$, that is, exactly on the original Fermi surface, and the minimum gap there is
-$|\Delta(\mathbf
-k)|$ evaluated on that Fermi surface. Nothing in this argument depends on the details of
-$\varepsilon(\mathbf k)$, such as the range of the hopping, the lattice geometry or the position of
-the chemical potential. For concreteness, let us take the single-orbital square lattice with
-$\varepsilon(\mathbf k) = -2t\left(\cos k_x + \cos k_y\right) - \mu$, as in (2.14), and a chemical potential such that the physical red band
-and the spurious blue mirror band cross. When we turn on a constant $\Delta$, a gap of size
-$2|\Delta|$ opens at every such crossing, for \emph{any} choice of the chemical potential along this
-dispersion. The same statement holds if we do the calculation on the triangular lattice instead of
-the square lattice. As we move the chemical potential across the band of the triangular lattice, a
-uniform $\Delta$ still opens a gap everywhere the physical and the spurious bands cross. This is the
-general signature of \emph{conventional} superconductivity, which is fully gapped, since a uniform
-$\Delta(\mathbf k)$ that does not depend on momentum always gaps the whole Fermi surface,
-regardless of the microscopic details.
+Equation (5.9) already tells us where the gap opens. For a uniform $\Delta$ the gap opens at the
+minimum of $E(\mathbf k)$, which is where $\varepsilon(\mathbf k) = 0$, so on the original Fermi
+surface, and the smallest quasiparticle energy there is $|\Delta|$. Nothing in this argument depends
+on the details of $\varepsilon(\mathbf k)$, such as the range of the hopping, the lattice geometry
+or the position of the chemical potential.
+
+For concreteness, let us take the single-orbital square lattice as in (2.14), where the dispersion
+is $\varepsilon(\mathbf k) = -2t\left(\cos k_x + \cos k_y\right) - \mu$. We choose a chemical
+potential such that the electron band, which is the physical one, and its spurious mirror, the hole
+band, cross. When we turn on a constant $\Delta$, a gap of size $2|\Delta|$ opens at every such
+crossing, for \emph{any} choice of the chemical potential along this dispersion. When the chemical
+potential changes, the Fermi momentum moves, and the minimum of $E(\mathbf k)$ stays at $|\Delta|$.
+The same statement holds if we do the calculation on the triangular lattice instead of the square
+lattice. As we move the chemical potential across the band of the triangular lattice, a uniform
+$\Delta$ still opens a gap everywhere the physical and the spurious bands cross. This is the general
+signature of \emph{conventional} superconductivity, which is fully gapped regardless of the
+microscopic details.
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``Superconductivity, full spectral function and electron spectral function'' (Core), and ``The impact of superconductivity in an electronic structure'' (Challenge)}
 Reproduce the square-lattice example above. Plot the spectral function of the electron sector with
@@ -362,26 +364,27 @@ the Fermi surface, so $E(\mathbf k)$ in (5.9) stays away from zero everywhere, a
 gap.
 \item \textbf{Unconventional, nodal superconductivity.} Here $\Delta(\mathbf k)$ vanishes along some
 lines or points of the Brillouin zone. Wherever the Fermi surface crosses one of these nodal lines,
-$E(\mathbf
-k) = 0$ even though $\Delta \ne 0$ nearby. The system is gapped in most of reciprocal space, but it
-stays gapless, which means metallic, at isolated momenta or along nodal lines.
+$E(\mathbf k) = 0$ even though $\Delta \ne 0$ nearby. The system is gapped in most of reciprocal
+space, but it stays gapless, which means metallic, at isolated momenta or along nodal lines. One
+example is the d-wave pairing $\Delta_0(\cos k_x-\cos k_y)$, which vanishes on the diagonals
+$k_x=\pm k_y$ and which we build in section 5.13.
 \end{enumerate}
 
 \input{figures/s05f02_fsgap}
 
-Figure~\ref{fig:s05:fsgap} shows the three cases next to each other, in the Brillouin zone and also
-as the gap along the Fermi surface itself, which is the only place where the gap can be read at all.
-The high-temperature cuprate superconductors are the standard example of scenario 3 in real
-materials. They are real superconductors, but their gap function has nodes, so parts of their Fermi
-surface stay gapless even in the superconducting state. This division into three cases holds for
-any lattice geometry, and the lecture shows it explicitly for the Fermi surfaces of both the square
-and the triangular lattice.
+Figure~\ref{fig:s05:fsgap} shows the three cases next to each other, in the Brillouin zone and as
+the gap along the Fermi surface. A gapless quasiparticle needs $\varepsilon=0$ and $\Delta=0$ at the
+same $\mathbf k$, so a node in another part of the zone gives none. The high-temperature cuprate
+superconductors are the standard example of scenario 3 in real materials. They are real
+superconductors, but their gap function has nodes, so parts of their Fermi surface stay gapless even
+in the superconducting state. This division into three cases holds for any lattice geometry, and the
+notebook checks it for the Fermi surfaces of the square and of the triangular lattice.
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``Unconventional singlet superconducting orders'' (Challenge), and ``Gapped and nodal superconducting orders'' (Core)}
 Build a $\Delta(\mathbf k)$ that depends on momentum and vanishes along a line in the Brillouin
 zone, for example the d-wave form of section 5.13 below. Then check numerically with (5.9) that the
-gap closes exactly where the Fermi surface crosses this nodal line, which is different from the
-uniformly gapped case of section 5.9.
+gap closes where the Fermi surface crosses this nodal line, which is different from the uniformly
+gapped case of section 5.9.
 \end{notebookbox}
 
 \section{The general pairing Hamiltonian and its symmetry classification}
@@ -389,21 +392,21 @@ uniformly gapped case of section 5.9.
 Up to now $\Delta$ has been a single number. In general the pairing order can depend on momentum and
 have a spin structure, $\Delta_{\mathbf k,\sigma_1\sigma_2}$ with $\sigma_1,\sigma_2 \in
 \{\uparrow,\downarrow\}$. We can write it in a compact way as the $2\times 2$ pairing matrix
-$\Delta_{\mathbf
-k} = \begin{pmatrix}\Delta_{\mathbf k,\uparrow\uparrow} & \Delta_{\mathbf k,\uparrow\downarrow}\\
-\Delta_{\mathbf k,\downarrow\uparrow} & \Delta_{\mathbf k,\downarrow\downarrow}\end{pmatrix}$, and
-it is built from a general mean-field Hamiltonian
+$\Delta_{\mathbf k} = \begin{pmatrix}\Delta_{\mathbf k,\uparrow\uparrow} & \Delta_{\mathbf
+k,\uparrow\downarrow}\\ \Delta_{\mathbf k,\downarrow\uparrow} & \Delta_{\mathbf
+k,\downarrow\downarrow}\end{pmatrix}$, which enters a general mean-field Hamiltonian
 
 \begin{equation}
-H_{\text{pair}} = -\frac{1}{2}\sum_{\mathbf k}{}^{\prime}\, \sum_{\sigma_1\sigma_2} \left[\Delta_{\mathbf k,\sigma_1\sigma_2}\, c_{\mathbf k\sigma_1}^\dagger c_{-\mathbf k\sigma_2}^\dagger + \Delta_{\mathbf k,\sigma_1\sigma_2}^*\, c_{-\mathbf k\sigma_2} c_{\mathbf k\sigma_1}\right].
+H_{\text{pair}} = -\frac{1}{2}\sum_{\mathbf k} \sum_{\sigma_1\sigma_2} \left[\Delta_{\mathbf k,\sigma_1\sigma_2}\, c_{\mathbf k\sigma_1}^\dagger c_{-\mathbf k\sigma_2}^\dagger + \Delta_{\mathbf k,\sigma_1\sigma_2}^*\, c_{-\mathbf k\sigma_2} c_{\mathbf k\sigma_1}\right].
 \end{equation}
 
-The real-space and reciprocal-space pictures of $\Delta$ are related by a Fourier transform, so we
-can also think of this order in terms of how the pair wave function looks as a function of the
-distance between the two paired electrons in real space. The key step is to classify
-superconducting order only by the \emph{symmetry} of $\Delta_{\sigma\sigma'}(\mathbf k)$, because
-this symmetry alone controls how the superconductor responds to perturbations, such as disorder or
-magnetic fields, independently of the microscopic details.
+We use (5.10) only for its symmetry, since its overall sign is the opposite of the one of (5.4). The
+real-space and reciprocal-space pictures of $\Delta$ are related by a Fourier transform. So we can
+also think of this order in terms of the pair wave function, as a function of the distance between
+the two paired electrons. The key step is to classify superconducting order only by the
+\emph{symmetry} of $\Delta_{\sigma\sigma'}(\mathbf k)$. This symmetry alone controls how the
+superconductor responds to perturbations, such as disorder or magnetic fields, independently of the
+microscopic details.
 
 Fermionic antisymmetry, which comes from the fact that the operators $c_{\mathbf k\sigma}^\dagger
 c_{-\mathbf k\sigma'}^\dagger$ anticommute, imposes
@@ -412,10 +415,10 @@ c_{-\mathbf k\sigma'}^\dagger$ anticommute, imposes
 \Delta_{\sigma\sigma'}(\mathbf k) = -\Delta_{\sigma'\sigma}(-\mathbf k),
 \end{equation}
 
-which is a minus sign under the \emph{combined} operation of exchanging the spin indices and sending
-$\mathbf k \to
--\mathbf k$. This combined statement holds for any type of pairing. The classification that has a
-physical meaning comes from splitting $\Delta_{\sigma\sigma'}(\mathbf k)$ into a part that is
+which holds for any type of pairing. You can think of $\Delta$ as the wave function of the pair,
+which changes sign when we exchange the two electrons. The exchange swaps the two spins and sends
+$\mathbf k \to -\mathbf k$ at the same time, so only the \emph{combined} operation has a fixed sign.
+The classification comes from splitting $\Delta_{\sigma\sigma'}(\mathbf k)$ into a part that is
 symmetric and a part that is antisymmetric under spin exchange alone. Because of (5.11), this is the
 same as splitting it by its parity under $\mathbf k \to -\mathbf k$ alone,
 
@@ -428,15 +431,19 @@ same as splitting it by its parity under $\mathbf k \to -\mathbf k$ alone,
 
 For concreteness, onsite s-wave pairing, with $\Delta(\mathbf k) = \Delta$ constant, which comes
 from a local attractive interaction as in section 5.5, is even in $\mathbf k$, and so it is
-spin-singlet. This symmetry classification has a direct physical consequence. A spin-singlet
-superconductor is essentially insensitive to non-magnetic disorder, which is called Anderson's
-theorem, since the pair wave function only depends on time-reversed partners, and non-magnetic
-disorder preserves them. A spin-triplet superconductor, on the other hand, is strongly suppressed
-even by weak non-magnetic disorder, because scattering mixes the different momentum directions
-between which the order parameter needs to keep coherent phase relations. This is the reason why
-spin-singlet s-wave superconductors are much more common in nature than spin-triplet ones.
-Essentially every real material has some level of non-magnetic disorder, and this disorder destroys
-the triplet channel and leaves the singlet channel intact.
+spin-singlet. The two electrons of an odd, spin-triplet pair, on the other hand, never sit on the
+same site, as Pauli exclusion requires for a pair that is symmetric in spin.
+
+This symmetry classification has a direct physical consequence. A spin-singlet superconductor whose
+gap has one sign on the whole Fermi surface is essentially insensitive to non-magnetic disorder,
+which is called Anderson's theorem. The reason is that the pair wave function only depends on
+time-reversed partners, and non-magnetic disorder preserves them. A spin-triplet superconductor, on
+the other hand, is strongly suppressed even by weak non-magnetic disorder, because scattering mixes
+the different momentum directions between which the order parameter needs to keep coherent phase
+relations. This is the reason why spin-singlet s-wave superconductors are much more common in nature
+than spin-triplet ones. Essentially every real material has some level of non-magnetic disorder, and
+this disorder suppresses the triplet channel and the singlets that change sign, such as d-wave, and
+leaves the s-wave singlet intact.
 
 \section{Building a spin-triplet superconductor out of a magnet}
 
@@ -448,24 +455,30 @@ Hamiltonian,
 H = -t\sum_{\langle ij\rangle,\sigma}c_{i\sigma}^\dagger c_{j\sigma} \;\underbrace{-\, h\sum_i \left(c_{i\uparrow}^\dagger c_{i\uparrow} - c_{i\downarrow}^\dagger c_{i\downarrow}\right)}_{\text{exchange field}} \;+\; \underbrace{U\sum_{\langle ij\rangle} c_{i\sigma}^\dagger c_{j\sigma'}^\dagger c_{j\sigma'}c_{i\sigma}}_{\text{attractive interaction}}, \qquad U<0.
 \end{equation*}
 
-If we solve it self-consistently at the mean-field level, both order parameters, the ferromagnetic
-exchange field and the pairing amplitude, can be nonzero at the same time. The ground state then
-breaks both time-reversal symmetry, since it is magnetic, \emph{and} gauge symmetry, since it is
-superconducting. The pairing that survives is necessarily spin-triplet, because the exchange field
-explicitly splits the $\uparrow$ and $\downarrow$ Fermi surfaces, and in this way it suppresses the
-singlet channel, which needs them to be degenerate. Physically, s-wave singlet pairing is usually
-the leading instability because it can gap the \emph{entire} Fermi surface, which gives the largest
-condensation energy. When the exchange field suppresses this channel, a different pairing channel
-becomes the leading instability instead, which here is the odd-parity, spin-triplet channel, which
-is effectively p-wave.
+If we solve it self-consistently at the mean-field level, the pairing amplitude can be nonzero
+together with the exchange field. The field breaks time-reversal symmetry already in the
+Hamiltonian, and the pairing breaks gauge symmetry in the ground state.
+
+The pairing that survives is spin-triplet once the exchange field is of the order of the smallest
+quasiparticle energy of the singlet, or, at weak coupling, when only one spin band crosses the Fermi level. The reason
+is that the exchange field explicitly splits the $\uparrow$ and $\downarrow$ Fermi surfaces, and in
+this way it suppresses the singlet channel, which needs them to be degenerate. The field shifts the
+bands of the two spins in opposite directions, by $\mp h$. So the $\downarrow$ partner of an
+$\uparrow$ electron on its Fermi surface sits $2h$ above the Fermi level, while two $\uparrow$
+electrons sit on the same Fermi surface and do not pay this energy.
+
+Physically, s-wave singlet pairing is usually the leading instability because it can gap the
+\emph{entire} Fermi surface, which gives the largest condensation energy. When the exchange field
+suppresses this channel, a different pairing channel becomes the leading instability instead, which
+here is the odd-parity, spin-triplet and effectively p-wave channel.
 
 The most interesting feature of this state appears when we put it on a finite ribbon instead of an
 infinite plane. The bulk spectrum is gapped, as we expect for a superconductor, but the edges of the
 ribbon have gapless excitations. A superconductor that is fully gapped in the bulk and gapless at
-the edge is a signature that we already know from the topological-band-structure and quantum-Hall
-sessions. Indeed, these edge modes have a topological origin, and they are tied to a finite Chern
-number of the underlying BdG band structure, in the same way as the edge states of a Chern
-insulator were tied to its Chern number.
+the edge is a signature that we already know from sessions 3 and 4, through the bulk-boundary
+correspondence of section 3.7. These edge modes have a topological origin. They are tied to a finite
+Chern number of the BdG band structure, in the same way as the edge states of a Chern insulator are
+tied to its Chern number.
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``The impact of a spin splitting in an electronic structure'' (Reminder), ``A spin triplet superconductor'' (Core), ``Majorana modes in a spin triplet superconductor'' (Challenge), ``Interaction-induced spin-triplet superconductivity'' (Challenge), and ``Topological modes in interaction-driven spin triplet superconductors''}
 Start from the plain spin-split band structure, with only an exchange field, to build intuition.
@@ -489,12 +502,14 @@ which vanishes exactly along the diagonals of the Brillouin zone, $k_x = \pm k_y
 (5.9), this means that the quasiparticle spectrum $E(\mathbf k) = \sqrt{\varepsilon(\mathbf k)^2 +
 \Delta_d(\mathbf k)^2}$ is gapless where the Fermi surface crosses these diagonals, which gives a
 nodal singlet superconductor. This is the pairing symmetry of the cuprate high-temperature
-superconductors, which have critical temperatures up to about 130 K at ambient pressure, above the boiling
-point of liquid nitrogen, and are spin-singlet, but clearly \emph{not} s-wave.
+superconductors. They have critical temperatures up to about 130 K at ambient pressure, above the
+boiling point of liquid nitrogen, and they are spin-singlet, but clearly \emph{not} s-wave. You can
+think of a d-wave pair as two electrons on neighboring sites, which are never on the same site, so
+they avoid the strong onsite repulsion.
 
-Behind this there is a clear and general way to organize the possible cases, which is analogous to
-the expansion of an atomic orbital wave function in spherical harmonics. We expand the
-superconducting gap in an angular-momentum basis on the Fermi surface,
+There is a general way to organize the possible cases, which is analogous to the expansion of an
+atomic orbital wave function in spherical harmonics. We expand the superconducting gap on the Fermi
+surface in functions $Y_L$ of angular momentum $L$, with the weights $\Delta_L$,
 
 \begin{equation}
 \Delta(\mathbf k) \;\sim\; \sum_L \Delta_L\, Y_L(\mathbf k),
@@ -502,78 +517,75 @@ superconducting gap in an angular-momentum basis on the Fermi surface,
 \begin{equation*}
 \begin{aligned}
 L=0:\quad &\text{s-wave (conventional, typically phonon-driven)},\\
-L=1:\quad &\text{p-wave (spin-triplet, often ferromagnetic-magnon-driven)},\\
-L=2:\quad &\text{d-wave (spin-singlet, often antiferromagnetic-magnon-driven; cuprates)}.
+L=1:\quad &\text{p-wave (spin-triplet, proposed to be ferromagnetic-magnon-driven)},\\
+L=2:\quad &\text{d-wave (spin-singlet, proposed to be antiferromagnetic-magnon-driven; cuprates)}.
 \end{aligned}
 \end{equation*}
 
-In real and reciprocal space, s-wave order is flat and constant, with no momentum dependence at
-all. The $d_{x^2-y^2}$ order of (5.13) changes sign around the Fermi surface in a pattern of four
-lobes, $+,-,+,-$, with the same name and the same lobe structure as an atomic $d$ orbital. There is
-also a third possibility, which is called \emph{extended s-wave}. It is still $L=0$, meaning that it
-has the same overall symmetry as plain s-wave under the lattice point group, but it is nodal along
-the \emph{radial} direction, since it is positive near the zone center $\Gamma$, goes through a
-node and is negative further out. Figure~\ref{fig:s05:gapsymmetry} shows these sign structures over
-the Brillouin zone, together with the p- and f-wave cases below.
+The fastest way to identify an order is to count its lobes around the Fermi surface. Two lobes mean
+$L=1$, four mean $L=2$ and six mean $L=3$. The s-wave order is constant, with no momentum dependence
+at all. The $d_{x^2-y^2}$ order of (5.13) has four lobes with the signs $+,-,+,-$, the same
+structure as an atomic $d$ orbital.
 
-The lecture repeats the same classification into three cases, uniform s-wave, a nodal order and
-extended s-wave, on the triangular lattice. There the nodal case has six lobes of alternating sign
-around the Fermi surface, and it is an \textbf{f-wave order, $L=3$}. The instructor confirmed this,
-and the "L equal to two" in the raw recording was a mistake, since a pattern of six lobes with
-alternating sign is the standard signature of $L=3$ and not of $L=2$, which is already used above
-for the four-lobed $d_{x^2-y^2}$ state of the square lattice. Note that this order is outside the
+There is also a third possibility, which is called \emph{extended s-wave}. It is still $L=0$,
+meaning that it has the same overall symmetry as plain s-wave under the lattice point group.
+However, it is nodal along the \emph{radial} direction, since it is positive near the zone center
+$\Gamma$, goes through a node and is negative further out. Only the position of this node ring
+relative to the Fermi surface decides whether the spectrum has nodes.
+Figure~\ref{fig:s05:gapsymmetry} shows these sign structures over the Brillouin zone, together with
+the p- and f-wave cases below.
+
+The same classification into three cases, uniform s-wave, a nodal order and extended s-wave, can be
+repeated on the triangular lattice. There the nodal case has six lobes of alternating sign around
+the Fermi surface, and it is an \textbf{f-wave order, $L=3$}. Note that this order is outside the
 singlet family of this section. Six lobes with alternating sign mean that the gap changes sign under
-a half turn, so $\Delta(-\mathbf k) =
--\Delta(\mathbf k)$, and by (5.12) an $L=3$ order has odd parity and is therefore necessarily
-\emph{spin-triplet}, and not singlet like the s-, extended-s- and d-wave cases above.
+a half turn, so $\Delta(-\mathbf k) = -\Delta(\mathbf k)$. By (5.12) an $L=3$ order has odd parity,
+so it is necessarily \emph{spin-triplet}, and not singlet like the s-, extended-s- and d-wave cases
+above.
 
 \input{figures/s05f03_gapsymmetry}
 
-\begin{notebookbox}{\texttt{session5.ipynb}, ``Gapped and nodal superconducting orders'' (Core)}
-Implement the $d_{x^2-y^2}$ gap of (5.13) on the square lattice, plot $\Delta(\mathbf k)$ over the
-Brillouin zone, and check the pattern of four lobes with alternating sign and the position of its
+\begin{notebookbox}{\texttt{session5.ipynb}, ``Unconventional singlet superconducting orders'' (Challenge), and ``Gapped and nodal superconducting orders'' (Core)}
+Implement the $d_{x^2-y^2}$ gap of (5.13) on the square lattice and plot $\Delta(\mathbf k)$ over
+the Brillouin zone. Check the pattern of four lobes with alternating sign, and the position of its
 nodes relative to a given Fermi surface. The nodal $L=3$ (f-wave) case of the triangular lattice
-discussed above is also in this section of the notebook, if you want to see the pattern of six
-lobes directly.
+discussed above is in the second of these sections, where its bands touch zero energy at a node
+between $M$ and $\Gamma$.
 \end{notebookbox}
 
 \section{Same gap and different topology in trivial s-wave and chiral p-wave pairing}
 
-This is the central point of the whole session. Two superconducting gaps can have completely
-identical \emph{spectral} properties, where both fully gap the Fermi surface with, for example, the
-same minimum gap, and still be topologically different. Let us compare plain s-wave pairing,
-$\Delta(\mathbf k) =
-\Delta_0$, with \textbf{chiral p-wave} pairing,
+This is the central point of the whole session. Two superconductors can have the same gap on the
+same Fermi surface and still be two different phases of matter. Let us compare plain s-wave pairing,
+$\Delta(\mathbf k) = \Delta_0$, with \textbf{chiral p-wave} pairing,
 
 \begin{equation}
 \Delta_{p+ip}(\mathbf k) = \Delta_0\left(\sin k_x + i \sin k_y\right),
 \end{equation}
 
 which is an odd-parity, spin-triplet order, in agreement with (5.12) since $\Delta_{p+ip}(-\mathbf
-k) =
--\Delta_{p+ip}(\mathbf k)$, and which winds once around the origin of the complex plane as $\mathbf
-k$ goes around the Fermi surface. Both (5.9) with $\Delta_0$ and (5.9) with $\Delta_{p+ip}$ can
-fully gap the same Fermi surface, so a measurement of the bulk gap alone cannot distinguish them.
-However, in the same way as for the Chern-number classification of gapped bands in the
-topological-band-structure session, we can compute the Chern number of the occupied BdG bands for
-each case, and the two results are completely different. The trivial s-wave state has Chern number
-$0$, while the chiral p-wave state has Chern number $\pm 2$, where the sign is set by the
-chirality, $p_x + ip_y$ or $p_x - ip_y$.
+k) = -\Delta_{p+ip}(\mathbf k)$. It can fully gap the same Fermi surface as the s-wave pairing
+$\Delta_0$, so a measurement of the bulk gap alone cannot distinguish them. What distinguishes them
+is the winding of the \emph{phase} of $\Delta(\mathbf k)$ when $\mathbf k$ goes once around the
+Fermi surface. This phase is constant for s-wave, and it makes one full turn for $p+ip$, as shown in
+Figure~\ref{fig:s05:topology}.
 
-What distinguishes them, as shown in figure~\ref{fig:s05:topology}, is the winding of the
-\emph{phase} of $\Delta(\mathbf k)$ when $\mathbf k$ goes once around the Fermi surface. This phase
-is constant for s-wave, and it makes one full turn for $p+ip$.
+You can think of the Chern number of the BdG bands below zero energy as a count of this winding. We
+compute it in the same way as for the filled bands of session 3. The trivial s-wave state has Chern
+number $0$, while the chiral p-wave state has Chern number $\pm 2$, one unit from each spin block,
+when there is a single Fermi pocket around one zero of $\Delta_{p+ip}(\mathbf k)$. For a pocket
+around $\Gamma$ or $(\pi,\pi)$ the sign is set by the chirality, $p_x + ip_y$ or $p_x - ip_y$,
+together with the side of the Fermi surface, filled or empty states inside the pocket.
 
 This has the consequence that we expect from the bulk-boundary correspondence. In a finite system,
 the s-wave superconductor stays gapped everywhere, both in the bulk and at the edge, in the same way
 as a trivial insulator with Chern number zero. The chiral p-wave superconductor, on the other hand,
 is gapped in the bulk but has gapless \emph{chiral} edge modes. On one edge there are $|C|$ branches
-that all propagate in the same direction, here two, one from each of the two identical spin blocks,
-and the opposite edge has the same number of branches that propagate in the opposite direction, as
-a state with Chern number $\pm 2$ must have. So on a ribbon we see two sets of branches that
-propagate in opposite directions, but they are localized on opposite edges and do not share one
-edge. These edge modes turn out to be fractions of an electron in a very specific and exact sense,
-since they are Majorana modes, and the rest of this session is about what this means.
+that all propagate in the same direction. Here there are two, one from each of the two spin blocks.
+The opposite edge has the same number of branches, which propagate in the opposite direction, as a
+state with Chern number $\pm 2$ must have. The edge modes of the chiral p-wave turn out to be
+fractions of an electron in a very specific and exact sense, since they are Majorana modes. The rest
+of this session is about what this means.
 
 \input{figures/s05f04_topology}
 
@@ -581,8 +593,8 @@ since they are Majorana modes, and the rest of this session is about what this m
 Build the s-wave and chiral p-wave BdG Hamiltonians next to each other, and check that their bulk
 spectra look similar, since both are gapped with a comparable gap size. Then move to a ribbon
 geometry and check that only the p-wave case has gapless chiral edge states, with branches of
-opposite velocity on the two edges of the ribbon, which is the distinction driven by the Chern
-number of section 5.14.
+opposite velocity on the two edges of the ribbon. This is the distinction that the Chern number
+makes.
 \end{notebookbox}
 
 \section{Majorana bound states and how to split an electron into two Majoranas}
@@ -608,7 +620,9 @@ each other,
 \end{equation}
 
 so that $\gamma_A^\dagger = \gamma_A$, $\gamma_B^\dagger = \gamma_B$, $\{\gamma_A,\gamma_B\}=0$ and
-$\gamma_A^2=\gamma_B^2=1$, where we used $\{c,c^\dagger\}=1$. If we invert (5.17), we obtain
+$\gamma_A^2=\gamma_B^2=1$, where we used $\{c,c^\dagger\}=1$. You can think of $\gamma_A$ and
+$\gamma_B$ as the real and the imaginary part of $c$, up to a factor of two. If we invert (5.17), we
+obtain
 
 \begin{equation}
 c = \frac{1}{2}\left(\gamma_A + i\gamma_B\right), \qquad c^\dagger = \frac{1}{2}\left(\gamma_A - i\gamma_B\right).
@@ -619,10 +633,10 @@ electron is \emph{always} made of two Majorana operators that are tightly bound 
 ordinary fermion, and normally there is no way to observe $\gamma_A$ or $\gamma_B$ separately, only
 their fixed combination $c$. Superconductors are special because BdG eigenstates are already
 mixtures of electrons and holes by construction, since the Nambu spinor of section 5.8 explicitly
-combines $c_{\mathbf k\sigma}$ with $c_{-\mathbf k\sigma'}^\dagger$. So a superconductor is the
-kind of system where, with the right pairing symmetry and the right geometry, the two Majorana
-components of an electron can become spatially \emph{separated}, or deconfined, instead of staying
-together at one site. This deconfinement is the topic of the rest of this section.
+combines $c_{\mathbf k\sigma}$ with $c_{-\mathbf k\sigma'}^\dagger$. So in a superconductor, with
+the right pairing symmetry and the right geometry, the two Majorana components of an electron can
+become spatially \emph{separated}, or deconfined. Then they no longer stay together at one site, and
+in the next section we build a chain where this happens.
 
 \section{The Kitaev chain as the minimal model with isolated Majoranas}
 
@@ -642,144 +656,168 @@ the nearest-neighbor term above. After a Fourier transform, the dispersion and t
 \varepsilon(k) = -2t\cos k - \mu, \qquad \Delta(k) = 2i\Delta\sin k,
 \end{equation}
 
-so the anomalous term is explicitly odd in $k$. As (5.12) already tells us, this means that this is
-necessarily a superconductor of spin-triplet type, here a spinless p-wave one, which agrees with the
-fact that the onsite channel is forbidden by the Pauli principle.
+so the anomalous term is explicitly odd in $k$. The sign of $i$ is a gauge choice,
+$\Delta\to-\Delta$, and the spectrum depends on the pairing only through $2|\Delta\sin k|$. As (5.12) already tells us,
+an odd pairing is of spin-triplet type, here a spinless p-wave one.
 
-Now let us set $\mu=0$ and go to the special point $\Delta=t$, and let us substitute the Majorana
-decomposition (5.17)-(5.18) at every site, $c_n = \frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})$. We do
-this substitution in both the hopping and the pairing term. The algebra is direct but a bit long,
-and it uses the anticommutation relations of the $\gamma$'s, so we suggest that you check it
-yourself. The two terms combine so that every $\gamma_{2n-1}\gamma_{2n+2}$ contribution cancels
-exactly between hopping and pairing, and the result is very simple,
+Now let us use the Majorana decomposition (5.17)-(5.18) at every site, $c_n =
+\frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})$, and substitute it in both the hopping and the pairing
+term. Each term binds two pairs of halves on a bond. One pair is $\gamma_{2n}$ and $\gamma_{2n+1}$,
+the two halves that face each other, and the other pair is $\gamma_{2n-1}$ and $\gamma_{2n+2}$, the
+two outer halves. The hopping and the pairing add for the first pair and have opposite signs for the
+second one, so the bond between the sites $n$ and $n+1$ gives
+\[
+\frac{i}{2}\left(t+\Delta\right)\gamma_{2n}\gamma_{2n+1} + \frac{i}{2}\left(\Delta-t\right)\gamma_{2n-1}\gamma_{2n+2}.
+\]
+The algebra is direct but a bit long, and it uses the anticommutation relations of the $\gamma$'s,
+so we suggest that you check it yourself. At the special point $\Delta=t$ and $\mu=0$ the outer pair
+cancels exactly, and the result is very simple,
 
 \begin{equation}
 H_{\text{Kitaev}}\Big|_{\Delta=t,\ \mu=0} = it\sum_{n=1}^{N-1} \gamma_{2n}\,\gamma_{2n+1}.
 \end{equation}
 
 Every Majorana operator $\gamma_2, \gamma_3, \gamma_4, \dots, \gamma_{2N-1}$ appears in this sum,
-paired between neighboring \emph{sites}, but the first Majorana, $\gamma_1$, and the last one,
-$\gamma_{2N}$, do not appear at all. They are completely absent from the Hamiltonian, so they cost
-zero energy and are completely decoupled from the rest of the system. This is the same structure
-that we saw in the SSH model of the topological-band-structure session, in its dimerized
+paired between neighboring \emph{sites}. The first Majorana, $\gamma_1$, and the last one,
+$\gamma_{2N}$, do not appear at all, so they cost zero energy and are decoupled from the rest of the
+system. The ordinary fermion that they form together is now split into two halves, separated by the
+length of the chain, and this is what \emph{deconfined} means here.
+
+This is the same structure that we saw in the SSH model of section 3.9, in its dimerized
 strong-coupling limit. There, at full dimerization, the bulk forms bonding and antibonding dimers,
 while one remaining site at each end decouples and gives a zero-energy edge mode. The Kitaev chain
 in (5.21) \emph{is} this same structure, written in terms of Majorana operators instead of ordinary
-fermion operators, and the two decoupled end Majoranas play the role of the two decoupled end sites
-of the SSH model. We do not derive the SSH model again here, and we only recognize it in terms of a
-new set of operators. Figure~\ref{fig:s05:kitaev} shows which Majorana is bound to which, in this
-phase and in the trivial one.
+fermion operators. The two decoupled end Majoranas play the role of the two decoupled end sites of
+the SSH model. Figure~\ref{fig:s05:kitaev} shows which Majorana is bound to which, in this phase and
+in the trivial one.
 
 \input{figures/s05f05_kitaev}
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``Emergence of Majorana modes as a function of the size of the superconductor'' (Core)}
-Build the Kitaev chain of (5.19), diagonalize it at the fine-tuned point $\Delta=t$, $\mu=0$, and
-check directly, as the system size grows, that two states are pinned exactly to zero energy and are
-localized at the two ends. These are the two decoupled Majoranas $\gamma_1$ and $\gamma_{2N}$
-predicted by (5.21).
+Build the Kitaev chain of (5.19) at the fine-tuned point $\Delta=t$, $\mu=0$, and check that two
+states sit at zero energy for every size, localized at the two ends. These are the two decoupled
+Majoranas $\gamma_1$ and $\gamma_{2N}$ predicted by (5.21). The cell itself uses \texttt{Delta =
+0.1} with \texttt{d=[1.,1.,0.]}, which is $\Delta=0.14$, and \texttt{mu = 0.3}, which is $\mu=-0.3$.
+There the two states approach zero only as the chain grows, with oscillations, since the overlap of
+the two end modes oscillates with the length of the chain.
 \end{notebookbox}
 
 \section{Topological zero modes with periodic and open boundaries}
 
-If we diagonalize (5.19) on a \emph{periodic} chain, we obtain a fully gapped spectrum, with a
-superconducting gap set by $\Delta$ and a nontrivial topological invariant of the bulk. This is the
-same kind of $\mathbb{Z}_2$ or winding invariant that classified the two phases of the SSH model
-through the Zak phase in the topological-band-structure session, now computed from the BdG bands
-instead of an ordinary Bloch Hamiltonian. On an \emph{open} chain, for example with $N=100$ sites
-and the two ends disconnected, the bulk spectrum keeps essentially the same gap, but two extra
-states appear, pinned exactly at zero energy and localized at the left end and at the right end of
-the chain. These are the unpaired Majoranas $\gamma_1$
-and $\gamma_{2N}$ from (5.21), which we now see as real mid-gap states of the open chain.
+If we diagonalize (5.19) on a \emph{periodic} chain with $\Delta\neq0$ and $|\mu|<2t$, we obtain a
+fully gapped spectrum, with a superconducting gap set by $\Delta$ and $\mu$ and a nontrivial
+topological invariant of the bulk. This is the same kind of $\mathbb{Z}_2$ or winding invariant that
+classified the two phases of the SSH model through the Zak phase in session 3. Here it is computed
+from the BdG bands instead of an ordinary Bloch Hamiltonian.
+
+On an \emph{open} chain, for example with $N=100$ sites and the two ends disconnected, the bulk
+spectrum keeps essentially the same gap. However, two extra states appear, at zero energy and
+localized at the left end and at the right end of the chain. These are the unpaired Majoranas
+$\gamma_1$ and $\gamma_{2N}$ from (5.21), which we now see as real mid-gap states of the open chain.
 
 These zero modes are very robust. When we move away from the fine-tuned point, with $\Delta \ne t$
 and finite $\mu$, the zero modes survive as long as we stay in the same topological phase. The
-standard criterion for the general Kitaev chain (5.19) with $\Delta \ne 0$ is
+reason for this is that the BdG levels come in pairs $\pm E$. The Majorana at one end is a single
+level with no partner nearby, so it cannot move away from zero by itself. It can only do so by an
+overlap with the Majorana of the other end, and this overlap falls exponentially with the length of
+the chain. The standard criterion for the general Kitaev chain (5.19) with $\Delta \ne 0$ is
 
 \begin{equation}
-|\mu| < 2t \quad \Longrightarrow \quad \text{topological phase (unpaired end Majoranas)}, \qquad |\mu| > 2t \quad \Longrightarrow \quad \text{trivial phase.}
+\begin{aligned}
+|\mu| < 2t \quad &\Longrightarrow \quad \text{topological phase (unpaired end Majoranas)},\\
+|\mu| > 2t \quad &\Longrightarrow \quad \text{trivial phase.}
+\end{aligned}
 \end{equation}
 
-In the trivial phase, a large chemical potential effectively fixes each site to be either empty or
-occupied in the fermionic language, since the chain is spinless, and the two Majoranas that form the electron of each site
-combine again locally into an ordinary confined fermion, so nothing is left to deconfine. In the
-topological phase, on the other hand, p-wave pairing dominates over the trivial onsite physics, and
-the two Majoranas at each site pair with the Majoranas of the neighboring sites instead of with each
-other, which leaves the two end Majoranas without any partner. This is the same contrast between
-the dimerized strong-coupling limit and the atomic weak-coupling limit that distinguished the
-topological and trivial phases of the SSH model. The Kitaev chain reproduces it because, as we saw
-in section 5.16, it is the SSH model with new labels.
+The two phases are separated by a closing of the bulk gap. By (5.20) the pairing vanishes at $k=0$
+and $k=\pi$, and there the band $\varepsilon(k)$ reaches zero only for $\mu=-2t$ and $\mu=2t$.
+
+In the trivial phase, a large chemical potential fixes each site to be either empty or occupied,
+since the chain is spinless. The two Majoranas that form the electron of each site then combine
+again locally into an ordinary confined fermion, so nothing is left to deconfine. In the topological
+phase, on the other hand, the hopping dominates over the onsite term, $|\mu|<2t$, and any
+$\Delta\neq0$ is enough. The two Majoranas at each site pair with the Majoranas of the neighboring
+sites instead of with each other, which leaves the two end Majoranas without any partner. This is
+the same contrast between the dimerized strong-coupling limit and the atomic weak-coupling limit
+that distinguished the topological and trivial phases of the SSH model. The Kitaev chain reproduces
+it because, as we saw in section 5.16, it is the SSH model with new labels.
 
 \section{Engineering a topological superconductor from a quantum spin Hall insulator}
 
 Chiral and p-wave superconductors of the kind we need are rare in nature, so in practice they are
 usually \emph{engineered} and not found. One instructive recipe uses directly the quantum spin Hall
-(QSH) insulator from the topological-band-structure session. We take a QSH insulator, and the
-concrete material used in the lecture is tungsten ditelluride (WTe$_2$), whose edge has helical
-modes, meaning that spin-up electrons propagate in one direction and spin-down electrons propagate
-in the other direction on the same edge. Now we place ordinary ferromagnets on two segments of this
-edge. A magnet breaks time-reversal symmetry locally, and this opens a gap in the helical edge modes
-below it. We recall from the topological-band-structure session that the protection of the QSH edge
-relies on time-reversal symmetry through Kramers degeneracy, so if we break this symmetry locally,
-the protection is lost there. What remains without a gap is a short isolated segment of helical edge
-between the two magnetic regions.
+(QSH) insulator of section 3.11. We take a QSH insulator, for concreteness tungsten ditelluride
+(WTe$_2$). Its edge has helical modes, meaning that spin-up electrons propagate in one direction and
+spin-down electrons propagate in the other direction on the same edge.
+
+Now we place ordinary ferromagnets on two segments of this edge. A magnet whose magnetization has a
+component perpendicular to the spin axis of the edge breaks time-reversal symmetry locally, and this
+opens a gap in the helical edge modes below it. We recall from session 3 that the protection of the
+QSH edge relies on time-reversal symmetry through Kramers degeneracy, so if we break this symmetry
+locally, the protection is lost there. What remains without a gap is a short isolated segment of
+helical edge between the two magnetic regions.
 
 This isolated segment only has spin-up electrons moving right and spin-down electrons moving left,
 with no spin-down electrons moving right and no spin-up electrons moving left. If we count states
 only by their direction of propagation, this segment is \emph{effectively spinless}, which is the
-ingredient that the Kitaev-chain construction of section 5.16 needs. If we then couple this segment
-by proximity to an ordinary s-wave superconductor, we reproduce on this effectively spinless
-one-dimensional system the physics of (5.19), which is a one-dimensional p-wave superconductor with
-Majorana zero modes pinned at the two ends of the isolated segment. Figure~\ref{fig:s05:qsh} shows
-the whole setup.
+ingredient that the Kitaev-chain construction of section 5.16 needs.
+
+We then couple this segment by proximity to an ordinary s-wave superconductor, which pairs a spin-up
+electron at $k$ with a spin-down electron at $-k$. On this edge these two electrons are a right
+mover and a left mover of the same spinless wire, and a pairing of spinless electrons can only be
+odd in $k$, as in (5.20). So we reproduce on the segment the physics of (5.19), a one-dimensional
+p-wave superconductor with Majorana zero modes pinned at the two ends. Figure~\ref{fig:s05:qsh}
+shows the whole setup. Note that the recipe needs no unconventional superconductor, only an s-wave
+one, a magnet and a topological insulator.
 
 \input{figures/s05f06_qsh}
 
 \begin{notebookbox}{\texttt{session5.ipynb}, ``Artificial topological superconductivity'' (Challenge), ``Edge states of an artificial topological superconductor'' (Challenge), and ``Topological phase transition as a function of the exchange field''}
-Build the construction described above, with the QSH edge, the magnets and superconductivity, and
-check that zero modes localized at the ends emerge as you change the strength of the exchange field.
-Look at how the system crosses the boundary between the topological and the trivial phase, of the
-type of (5.22), as the magnetic gap changes.
+Build the two-dimensional analog of this construction, a triangular lattice with Rashba coupling, an
+exchange field and s-wave pairing. The first cell computes the Chern number of the BdG bands, and
+the second one the chiral edge states of a ribbon. These two cells use opposite signs of the
+exchange field, and a change of this sign reverses both the Chern number and the direction of the
+edge states. The last cell follows how the gap closes and opens again as the field grows.
 \end{notebookbox}
 
 \section{Topological quantum computing with Majoranas}
 
-Majorana modes get so much attention, beyond their own unusual properties, because of their
-proposed use in fault-tolerant quantum computing. Majoranas are \textbf{non-Abelian anyons}.
-Exchanging, or braiding, one Majorana around another does not only multiply the many-body ground
-state by a phase. It acts as a unitary matrix on a degenerate ground-state manifold, so the
-\emph{order} in which different braiding operations are done matters, which means that the algebra
-does not commute, and this is what is called non-Abelian. This
-follows directly from the structure of the BdG Hamiltonian when more than two Majoranas are present.
+Majorana modes get so much attention, beyond their own unusual properties, because of their proposed
+use in fault-tolerant quantum computing. Majoranas are \textbf{non-Abelian anyons}. Exchanging, or
+braiding, one Majorana around another does not only multiply the many-body ground state by a phase.
+It acts as a unitary matrix on a degenerate ground-state manifold, so the \emph{order} in which
+different braiding operations are done matters, and this is what is called non-Abelian.
 
 For concreteness, four Majorana operators $\gamma_1,\gamma_2,\gamma_3,\gamma_4$ can be combined
 again, with pairings of the type of (5.18), into two ordinary fermionic operators, which we can call
-artificial fermions, so a system with four Majoranas encodes two ordinary fermionic modes. The
+artificial fermions. So a system with four Majoranas encodes two ordinary fermionic modes. The
 resulting many-body ground-state manifold, with the states empty, one mode filled, the other mode
 filled and both filled, is four-fold degenerate. All four states cost zero energy, by the same
-argument that made $\gamma_1$ and $\gamma_{2N}$ zero-energy modes in the Kitaev chain, and this
-degenerate manifold is the proposed computational basis for a topological qubit.
+argument that made $\gamma_1$ and $\gamma_{2N}$ zero-energy modes in the Kitaev chain, and a
+topological qubit is proposed to live in this degenerate manifold. No term of a superconductor
+changes the fermion parity, so four Majoranas give one qubit, which lives in the two states of one
+parity.
 
-Braiding two Majoranas, for example $\gamma_1$ around $\gamma_2$, acts on the ground-state manifold
-as a unitary
+Braiding two Majoranas, for example the exchange of $\gamma_1$ and $\gamma_2$, acts on the
+ground-state manifold as a unitary
 
 \begin{equation}
 U_{12} = \exp\left(\frac{\pi}{4}\,\gamma_1\gamma_2\right),
 \end{equation}
 
-which multiplies states by a relative phase built from $e^{i\pi/4}$ times the Majorana product. The
-exact form is less important than what it implies. Two exchanges that share a Majorana do not commute.
-Braiding the pair $(1,2)$ and then the pair $(2,3)$ gives a different final state than braiding
-$(2,3)$ first and $(1,2)$ second, since $\gamma_1\gamma_2$ and $\gamma_2\gamma_3$ anticommute.
-Exchanges of disjoint pairs, such as $(1,2)$ and $(3,4)$, commute instead. This braid algebra that does not commute is what allows sequences of
-purely topological and geometric moves, which physically means moving Majoranas around one another,
-to implement non-trivial quantum logic gates. Since the resulting qubit is stored non-locally,
-divided between spatially separated Majoranas instead of being in one local degree of freedom, it is
+which multiplies the states with $i\gamma_1\gamma_2=-1$ and $+1$ by $e^{i\pi/4}$ and $e^{-i\pi/4}$.
+The exact form is less important than what it implies. Braiding the pair $(1,2)$ and then the pair
+$(2,3)$ gives a different final state than the opposite order. The reason for this is that
+$\gamma_1\gamma_2$ and $\gamma_2\gamma_3$ share the Majorana $\gamma_2$ and anticommute. Exchanges
+of disjoint pairs, such as $(1,2)$ and $(3,4)$, commute instead.
+
+Because the order matters, sequences of purely topological and geometric moves, which physically
+means moving Majoranas around one another, can implement non-trivial quantum logic gates. The
+resulting qubit is stored non-locally, divided between Majoranas that are far apart. A local
+perturbation touches only one of them, and the parity needs both. For this reason the qubit is
 intrinsically resistant to local decoherence and to weak local disorder, and this robustness is the
-main reason for the interest in topological quantum computing. This material on braiding and quantum
-computing appears only in the slides and the transcript and has no counterpart in
-\texttt{session5.ipynb}. None of the sections of the notebook implement braiding dynamics or a qubit
-manifold, which is reasonable, since this is far from a static tight-binding diagonalization and it
-is a separate dynamical calculation.
+main reason for the interest in topological quantum computing. The notebook has no cell on braiding,
+since braiding is a dynamical calculation.
 
 \section{Closing summary}
 
@@ -793,36 +831,32 @@ the same as the statement that gauge symmetry is spontaneously broken. The pairi
 $e^{-2i\varphi}$ under the gauge transformation (5.5), unlike ordinary bilinear terms.
 \item \textbf{Flux quantization}, $\Phi = n\, h/2e$ (5.1), is a direct and measurable macroscopic
 consequence of this broken gauge symmetry, at the same level as the conductance quantum of the
-quantum Hall effect from earlier sessions.
+quantum Hall effect of session 4.
 \item \textbf{The Nambu spinor (5.6) and the Bogoliubov-de Gennes Hamiltonian (5.7)-(5.8)} are the
 tools that allow us to diagonalize any mean-field superconducting Hamiltonian. They give the
 quasiparticle dispersion
-$E(\mathbf k) = \pm\sqrt{\varepsilon(\mathbf k)^2 + |\Delta(\mathbf k)|^2}$ (5.9), and a gap opens at
-the original Fermi surface regardless of the details of the microscopic dispersion.
+$E(\mathbf k) = \pm\sqrt{\varepsilon(\mathbf k)^2 + |\Delta(\mathbf k)|^2}$ (5.9), and for a
+uniform $\Delta$ a gap opens at the original Fermi surface regardless of the details of the
+microscopic dispersion.
 \item \textbf{The symmetry of $\Delta(\mathbf k)$ classifies the superconductor.} It can be singlet,
 even in $\mathbf
 k$, or triplet, odd in $\mathbf k$, as in (5.11)-(5.12), with a further classification by angular
 momentum ($L=0,1,2,\dots$) (5.14) that gives s-, p- and d-wave order. The last one is realized in
 the cuprate high-$T_c$ superconductors through the nodal $d_{x^2-y^2}$ gap (5.13).
-\item \textbf{Gaps with the same spectrum can have different topology.} Trivial s-wave ($C=0$) and
-chiral p-wave ($C=\pm2$, eq. 5.15) pairing both fully gap the same Fermi surface, but only the
-topological one has gapless edge modes, which is the bulk-boundary logic of the Chern number from
-the topological-band-structure and quantum-Hall sessions.
+\item \textbf{Two full gaps on the same Fermi surface can have different topology.} Trivial s-wave ($C=0$) and
+chiral p-wave ($C=\pm2$, eq. 5.15) pairing both fully gap the same Fermi surface. Only the
+topological one has gapless edge modes, which is the bulk-boundary correspondence of section 3.7.
 \item \textbf{The Kitaev chain (5.19) is the SSH model in Majorana language.} At the fine-tuned
 point it reduces to $H = it\sum_n \gamma_{2n}\gamma_{2n+1}$ (5.21), which leaves two unpaired end
 Majoranas with zero energy. These survive away from the fine-tuned point in the whole topological
 phase $|\mu|<2t$ (5.22).
 \item \textbf{Majoranas are non-Abelian anyons.} Braiding them acts as a unitary (5.23) on a
-topologically degenerate ground-state manifold, and exchanges that share a Majorana do not commute, which is the basis of
-the proposed schemes for topological quantum computing. This last part is material from the slides
-and the transcript, with no counterpart in the notebook.
+topologically degenerate ground-state manifold. Exchanges that share a Majorana do not commute,
+which is the basis of the proposed schemes for topological quantum computing.
 \end{itemize}
 
-In this session we followed the topic of superconductivity from session 1, from the bare pairing
-order parameter to Nambu spinors, Bogoliubov-de Gennes Hamiltonians, the singlet and triplet
-classification and finally Majorana zero modes in the Kitaev chain. The division that we made in
-session 1 had a second branch that we have not considered since its first short treatment, which is
-magnetism, where time-reversal symmetry is broken instead of gauge symmetry. This is where we go
-next. Session 6 comes back to the same Hubbard Hamiltonian that opened section 5.5 of this session,
-now on its repulsive ($U>0$) side, and gives magnetism the same depth of treatment that we have now
-given to superconductivity.
+In this session we followed superconductivity from the bare pairing order parameter of session 1 to
+Nambu spinors, Bogoliubov-de Gennes Hamiltonians, the singlet and triplet classification and the
+Majorana zero modes of the Kitaev chain. The other branch of the Hubbard model, with $U>0$, gives
+magnetism, where time-reversal symmetry is broken instead of gauge symmetry. Session 6 starts from
+the same Hubbard Hamiltonian (5.2), now on its repulsive side.

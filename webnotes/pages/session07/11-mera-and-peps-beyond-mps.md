@@ -8,17 +8,17 @@ The first is the area law of Section [7.7](#sec-7-7). The entropy $S_A$ of a reg
 
 Matrix product states are the simplest member of a much larger family, which is called **tensor networks**. Nothing requires the tensors to sit in a 1D chain, and the same coefficient tensor $C$ of [(7.4)](#eq-7-4) can also be drawn as a 2D grid or as a general graph of connections. A richer connectivity makes the optimization harder, and MPS are the tensor network that is easiest to optimize, but in exchange it can represent a larger class of states. Let us mention two of these architectures.
 
-The **multi-scale entanglement renormalization ansatz (MERA)** organizes its tensors in a hierarchy of length scales instead of along a single chain. This extra structure allows it to describe more entanglement than an MPS with a comparable number of parameters. This is important because the area law [(7.9)](#eq-7-9) is strictly a statement about *gapped* systems. At a critical point, which is a continuous quantum phase transition usually described by a conformal field theory in 1+1 dimensions, the entanglement entropy of the ground state does not saturate anymore. Instead, it grows logarithmically with the size of the subsystem.
+The **multi-scale entanglement renormalization ansatz (MERA)** organizes its tensors in a hierarchy of length scales instead of along a single chain. This extra structure allows it to describe more entanglement than an MPS with a comparable number of parameters. This is important because the area law [(7.9)](#eq-7-9) is strictly a statement about *gapped* systems. At a critical point, which is a continuous quantum phase transition usually described by a conformal field theory (CFT) in 1+1 dimensions, the entanglement entropy of the ground state does not saturate anymore. There the correlation length is infinite. You can think that every length scale up to the size $\ell$ of the block adds a similar amount of entropy, and the number of these scales grows only as $\log\ell$.
 
 ::: key
 At a critical point the entropy of a block of $\ell$ sites with two ends, such as a block inside a long chain, grows as
 
 $$S(\ell) \;=\; \frac{c}{3}\log \ell \;+\; \text{const.}, \tag{7.12}$$
 
-where $c$ is the central charge of the CFT, and $c=1$ for the XX chain. A block at the end of an open chain has one end, and there the factor is $c/6$. The growth is slow, but it has no limit, so no fixed bond dimension of an MPS can follow it.
+where $c$ is the central charge of the CFT, a number that is the same for all the chains with the same kind of critical point, and $c=1$ for the XX chain. A block at the end of an open chain has one end, and there the factor is $c/6$. The growth is slow, but it has no limit, so no fixed bond dimension of an MPS can follow it.
 :::
 
-This is a weak but real violation of the strict area law [(7.9)](#eq-7-9), and the extra hierarchical structure of MERA is built to describe this kind of weak violation. For this reason MERA is the tensor network that is used at criticality.
+This is a weak but real violation of the strict area law [(7.9)](#eq-7-9). MERA has one layer of tensors for each length scale, so it is built to describe this kind of violation, and it is the tensor network that is used at criticality.
 
 ::: {.steps title="From the layers of a MERA to the logarithm of (7.12)"}
 Let us take the simplest MERA, where each layer combines two sites into one. A block of $\ell$ sites is described by about $\ell/2$ sites after one layer, by $\ell/4$ after two layers, and by $\ell/2^n$ after $n$ layers. So the block is reduced to a single site after
@@ -34,30 +34,30 @@ meaning that the bound grows as $\log\ell$, which is the form of [(7.12)](#eq-7-
 
 We can see the growth in an exactly solvable chain, and [](#sch:s07:critical_entropy) compares a critical chain with a gapped one.
 
-![The entropy of a block of $\ell$ sites in the middle of an open chain of $3002$ sites, for free fermions at half filling, computed with pyqula. The entropy is in nats. Blue is the uniform chain with hopping $1$, which is the XX spin chain after the Jordan-Wigner transformation. Red is the dimerized chain with hoppings $1$ and $0.6$, where the blocks are whole cells, so both ends of a block cut a bond $0.6$. The dashed line is $\tfrac13\log\ell+0.73$, the entropy of a block of the infinite uniform chain, which is [(7.12)](#eq-7-12) with $c=1$. The blue points sit on it up to $\ell=316$, starting from $1.49$ at $\ell=10$. At $\ell=1000$ the point is $2.96$, a little below the line, since the chain is only three times longer than the block. Look at the red points, which stay at about $0.5$ for every $\ell$.](figures/web/session07/critical_entropy.svg){#sch:s07:critical_entropy alt="The entropy of a block against its length on a logarithmic axis. The blue points of the critical chain rise on a straight line next to a dashed line, and the red points of the dimerized chain stay flat near 0.5." script="entropy_critical_chain.py"}
+![The entropy, in nats, of a block of $\ell$ sites in the middle of a chain of $3002$ sites, for free fermions at half filling. Blue is the uniform chain with hopping $1$, which is the XX spin chain after the Jordan-Wigner transformation. Red is the dimerized chain with hoppings $1$ and $0.6$, which has a gap, and both ends of each block cut a bond $0.6$. The dashed line is $\tfrac13\log\ell+0.73$, which is [(7.12)](#eq-7-12) with $c=1$ for an infinite chain. Look at how the blue points follow this line, while the red points stay at about $0.5$ for every $\ell$. The last blue point is a little below it, since the chain is finite.](figures/web/session07/critical_entropy.svg){#sch:s07:critical_entropy alt="The entropy of a block against its length on a logarithmic axis. The blue points of the critical chain rise on a straight line next to a dashed line, and the red points of the dimerized chain stay flat near 0.5." script="entropy_critical_chain.py"}
 
 **Projected entangled pair states (PEPS)** are the direct 2D generalization of the MPS idea. Instead of tensors coupled in a line, the tensors sit on the nodes of a real 2D lattice, and they are coupled to all their lattice neighbors. This is a natural and promising architecture for 2D quantum many-body problems, but it has a real cost. For PEPS there is no analogue of the simple local eigenvalue problem of DMRG. The reason is that the contraction of a general 2D tensor network is itself a hard computational problem. This is different from the 1D contraction, which is what made the local eigenvalue problem of Section [7.10](#sec-7-10) possible to solve. The optimization of PEPS is still an open and harder problem. Figure [7.6](#fig:s07:merapeps) shows both architectures, where the extra structure of each one comes from and what it costs.
 
-![The two tensor networks beyond the chain, and what their geometry gives. Left, the multi-scale entanglement renormalization ansatz. Its tensors are stacked in layers. Each layer first removes the short-range entanglement between neighboring blocks with the disentanglers, the boxes. Then it combines two sites into one with the triangular isometries. So the network describes the state at longer and longer length scales and not at successive positions along a chain. A division of the system, the red plane, now cuts one bond in every layer instead of one bond in total. This is how MERA can describe the logarithmically growing entropy [(7.12)](#eq-7-12) of a critical chain, which an MPS with fixed bond dimension cannot reach. Right, projected entangled pair states, the direct 2D generalization of [(7.5)](#eq-7-5), with one tensor per lattice site that has a physical leg and four virtual bonds. The figure also shows the difficulty. There is no way to sweep along such a network one tensor at a time with the rest reduced to a simple environment. The exact contraction of the network is itself a hard problem, and this is why PEPS have no simple analogue of DMRG.](figures/s07f06_merapeps.svg){#fig:s07:merapeps number="7.6"}
+![The two tensor networks beyond the chain. Left, the multi-scale entanglement renormalization ansatz. Each layer first removes the short-range entanglement between neighboring blocks with the disentanglers, the boxes. Then it combines two sites into one with the isometries, the triangles. Look at the red cut, which crosses one bond in every layer, while an MPS has one bond in total at a cut. Right, projected entangled pair states, with one tensor on each lattice site, which has a physical leg and virtual bonds to its neighbors, four of them in the bulk.](figures/s07f06_merapeps.svg){#fig:s07:merapeps number="7.6"}
 
 ::: {.lab ours="0.3 K"}
 Copper pyrazine dinitrate, Cu(C$_4$H$_4$N$_2$)(NO$_3$)$_2$, is a quasi-one-dimensional magnet of spins 1/2. The article below measures its magnetization in high fields, its specific heat and its inelastic neutron scattering. It reports that the material is an ideal one-dimensional spin-1/2 Heisenberg antiferromagnet, with the exchange $J=0.90(1)$ meV between neighbors. It also reports that the material stays gapless and paramagnetic for $k_BT/J$ at least down to $0.03$. With this $J$ the temperature is about $0.3$ K, which is our own conversion. The measurement is in [this article](https://arxiv.org/abs/cond-mat/9809068).
 
-What follows is our reading, and not a result of the article. The ideal spin-1/2 Heisenberg chain is critical, so in its ground state the entropy of a block follows [(7.12)](#eq-7-12) with $c=1$. This is a statement about the model and not about the material. The article reports the material as gapless and paramagnetic at least down to $k_BT/J=0.03$, and it does not measure an entanglement entropy.
+What follows is our reading, and not a result of the article. The ideal spin-1/2 Heisenberg chain is critical, so in its ground state the entropy of a block follows [(7.12)](#eq-7-12) with $c=1$. This is a statement about the model and not about the material, since the article does not measure an entanglement entropy.
 :::
 
 ::: quiz
 A critical chain has $S(\ell)=\tfrac c3\log\ell$ with $c=1$. By how much does $S$ grow when the block goes from $\ell=10$ to $\ell=1000$?
+
+- [x] By about $1.5$, which is $\tfrac13\log100$.
+
+    This is true. The difference is $\tfrac13\log(1000/10)=\tfrac13\log100\approx1.5$. The growth is real but slow, and this is why MPS with a moderate $\chi$ still work for a critical chain of moderate length.
 
 - [ ] By zero, since the entropy saturates.
 
     This is false. Saturation is the behavior of a gapped chain. For $c=1$ the term $\tfrac13\log\ell$ is $0.77$ at $\ell=10$ and $2.3$ at $\ell=1000$, so the entropy grows.
 
     ![The entropy of a block in the middle of a long chain of free fermions. The critical chain grows by about $1.5$ between $\ell=10$ and $\ell=1000$, the dimerized chain stays at about $0.5$, and the constant $0.73$ only shifts the curve.](figures/web/session07/critical_entropy.svg){alt="The entropy of a block against its length on a logarithmic axis, a straight rising line for the critical chain and a flat curve for the dimerized chain."}
-
-- [x] By about $1.5$, which is $\tfrac13\log100$.
-
-    This is true. The difference is $\tfrac13\log(1000/10)=\tfrac13\log100\approx1.5$. The growth is real but slow, and this is why MPS with a moderate $\chi$ still work for a critical chain of moderate length.
 
 - [ ] By about $150$, since $\ell$ grows by a factor of $100$.
 
@@ -75,7 +75,7 @@ A cut of a MERA crosses one bond in every layer. A block of $\ell$ sites needs a
 
     This is false. For $\ell=1024$ there are about 10 layers, so the entropy is at most $10\log \chi$. A volume law would give about $1000\log2$.
 
-- [x] It can grow as $\log\ell$, which is the critical behavior [(7.12)](#eq-7-12).
+- [x] It can grow as $\log\ell$, as at a critical point.
 
     This is true. Each cut bond can hold at most $\log \chi$, so the sum over the layers is of order $\log\ell$ times $\log \chi$. An MPS has a single bond at the cut, and it cannot do this.
 :::

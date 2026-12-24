@@ -835,7 +835,8 @@ either has them already or does not have the sentence. The change of point 13 is
 ### For the lecturer
 
 The lecturer picked the two other points of this list on 2026-11-22, and they are points 13 and 14 of the list
-above. One point is left.
+above. One point was left. Decided on 2026-12-24 by the coordinator, after the lecturer said "fix things as you think it is best", the first
+candidate below, the corner of Section 2.11.
 
 1. Which corner of the zone the solution of the problem of page `16` calls $\mathbf K$, not in the `.tex`. The solution
    reads "The three products $\mathbf K\cdot\mathbf b_n$ are all $2\pi/3$ modulo $2\pi$, so

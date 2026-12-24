@@ -2,11 +2,11 @@
 
 ![The decay laws of [(9.11)](#eq-9-11) on a logarithmic vertical scale, where an exponential is a straight line and a power law bends. This is the diagnostic that the whole session leads to.](figures/s09f05_decay.svg){panel="log" alt="The envelope of an impurity response on a logarithmic scale, a straight line for the gapped chain and a bending curve for the gapless chain."}
 
-In this session we used the ground states of the earlier sessions as the objects of a measurement. These were the Fermi sea and its density of states of Section [2.9](#sec-2-9), the magnetism of Section [1.14](#sec-1-14) and Section [6.6](#sec-6-6), and the superconductors of Section [5.14](#sec-5-14). We also used the topological phases with the bulk-boundary correspondence of Section [3.7](#sec-3-7) and the spinons of Section [8.8](#sec-8-8). On all of them we used one tool, linear response, which we first met in Section [3.2](#sec-3-2). What we found is the following.
+In this session we used the ground states of the earlier sessions as the objects of a measurement. These were the Fermi sea and its density of states of Section [2.9](#sec-2-9), the magnetism of Section [1.14](#sec-1-14) and Section [6.6](#sec-6-6), and the superconductors of Section [5.14](#sec-5-14). We also used the topological phases with the bulk-boundary correspondence of Section [3.7](#sec-3-7) and the spinons of Section [8.8](#sec-8-8). On most of them we used one tool, linear response, which we first met in Section [3.2](#sec-3-2). What we found is the following.
 
-- A perturbation that is applied to a quantum material and measured at another place defines a **response function**. With translational symmetry and time-translation symmetry, it is most natural to write it in $(q,\omega)$-space, as we saw in Section [9.1](#sec-9-1).
+- A perturbation that is applied to a quantum material and measured at another place defines a **response function**. With translational symmetry in space and in time, each $(q,\omega)$ responds alone, as we saw in Section [9.1](#sec-9-1).
 
-- A classical first example already contains the logic of the whole session. The sign of the divergence in the magnetic susceptibility at high temperature [(9.1)](#eq-9-1) predicts, from the disordered phase alone, whether the order at low temperature will be ferromagnetic or antiferromagnetic.
+- A classical first example already contains the logic of the whole session. The line $1/\chi(T)$ of the magnetic susceptibility [(9.1)](#eq-9-1), measured at high temperature, extrapolates to zero at a positive temperature for a ferromagnet and at a negative one for an antiferromagnet. So the disordered phase alone predicts the order at low temperature.
 
 - Linear response theory, equations [(9.2)](#eq-9-2) and [(9.3)](#eq-9-3), computes the leading effect of any perturbation only from the unperturbed ground state. It fails for the orthogonality catastrophe, the Kondo effect and the BCS gap, since none of them are connected to the unperturbed state in a perturbative way, as we saw first in Section [3.3](#sec-3-3).
 
@@ -14,7 +14,7 @@ In this session we used the ground states of the earlier sessions as the objects
 
 - If we sum the interaction to all orders with the random phase approximation [(9.6)](#eq-9-6), we find two different sources of divergence. These are electron-hole excitations from $\chi_0$ itself, and collective plasmon excitations [(9.7)](#eq-9-7) from the RPA denominator.
 
-- The Stoner criterion [(9.8)](#eq-9-8), $U\chi_0(q,0)=1$, gives again the magnetism of Session 1 and Session 6 as an *instability of the paramagnetic response function*, and not as an ordered mean-field ansatz imposed by hand. At $q=0$ it is the criterion $U\,D(E_F)\geq1$ of [(6.3)](#eq-6-3), and at a nested, half-filled Fermi surface it prefers the antiferromagnet.
+- The Stoner criterion [(9.8)](#eq-9-8), $U\chi_0(q,0)=1$, gives again the magnetism of Session 1 and Session 6 as an *instability of the paramagnetic response function*. At $q=0$ it is the criterion $U\,D(E_F)\geq1$ of [(6.3)](#eq-6-3), and at a nested, half-filled Fermi surface it prefers the antiferromagnet.
 
 - A local impurity in a metal gives Friedel oscillations [(9.9)](#eq-9-9). These are a density modulation with period set by $2k_F$ and a power-law decay. They give a direct image of the Fermi surface, which is the same physics that an STM measures with quasiparticle interference.
 
@@ -22,7 +22,7 @@ In this session we used the ground states of the earlier sessions as the objects
 
 - A vacancy in a topological superconductor or in a Chern insulator gives an in-gap mode because of the bulk-boundary correspondence. This is a diagnostic for topology that a clean and fully gapped bulk spectrum alone cannot give, as we saw in Section [9.8](#sec-9-8).
 
-- The screening of a magnetic impurity in a quantum spin liquid uses directly the Abrikosov-fermion mean-field construction of Section [8.8](#sec-8-8), and it has the same mathematics as the impurity in a metal of Section [9.6](#sec-9-6). The induced spin correlation [(9.11)](#eq-9-11) decays as a power law for the gapless spin-1/2 chain and exponentially for the gapped spin-1 chain. This gives a general diagnostic of gapped and gapless states from the impurity response alone.
+- The screening of a magnetic impurity in a quantum spin liquid uses directly the Abrikosov-fermion mean-field construction of Section [8.8](#sec-8-8), and it has the same mathematics as the impurity in a metal of Section [9.6](#sec-9-6). The impurity response decays with a power law for the gapless spin-1/2 chain and exponentially for the gapped spin-1 chain, as the correlation [(9.11)](#eq-9-11) of the chain without the impurity does. This gives a general diagnostic of gapped and gapless states from the impurity response alone.
 
 - Many impurities at the same time can break translational symmetry in the whole system, which gives rise to Anderson localization. In $d\geq3$ there is a real mobility edge, which we diagnose with the inverse participation ratio [(9.12)](#eq-9-12), and an Anderson insulator, which has no spectral gap but has a transport gap. In one dimension an arbitrarily weak disorder localizes every state, as we saw in Section [9.10b](#sec-9-10b). The localization length then diverges as the disorder strength goes to zero.
 
@@ -54,9 +54,9 @@ and not with $e^{-|x|/\xi}$. What do we conclude about the ground state?
 
     ![An impurity response in a gapless chain, with a power-law envelope (upper), and in a gapped chain, with an exponential envelope (lower).](figures/s09f05_decay.svg){panel="chains" alt="Two chains of arrows with alternating signs around an impurity, the upper one decaying slowly and the lower one decaying faster."}
 
-- [x] It is gapless, with a Fermi surface that sets the wavevector of the oscillation.
+- [x] It is gapless, as a metal with a Fermi surface.
 
-    This is true. A $1/|x|$ envelope shows a non-analytic point of $\chi_0$, which in a metal is $2k_F$. The oscillation wavevector then gives the Fermi surface, as a Friedel oscillation does.
+    This is true. A $1/|x|$ envelope shows a non-analytic point of $\chi_0$, which in a metal is $2k_F$. The wavevector of the oscillation then gives the Fermi surface, as a Friedel oscillation does.
 
 - [ ] It is an Anderson insulator, since the impurity breaks translational symmetry.
 

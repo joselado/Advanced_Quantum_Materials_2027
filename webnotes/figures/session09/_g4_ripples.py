@@ -3,13 +3,13 @@ three picture options of its quiz, g4_quiz_ripples_e38.py, g4_quiz_ripples_e34.p
 
 The calculation is the pyqula script webnotes/scripts/session09/g4_friedel_square.py. One impurity of onsite energy
 3 sits in the infinite square lattice with the hopping -1, and pyqula's embedding gives the LDOS of 25 x 25 sites
-around it at the energies -3.8, -3.4 and -3.0, with the broadening 0.05 on a 150 x 150 k-mesh. The map is that LDOS
-minus the LDOS of the clean lattice from the same k-mesh, in units of 1/t. check() asserts what the captions and the
+around it at the energies -3.8, -3.4 and -3.0, with the broadening 0.05. The map is that LDOS minus the LDOS of the clean
+lattice, in units of 1/t. In two dimensions the embedding integrates over the momentum with an adaptive rule
+and not on a k-mesh, so check() compares the maps with the exact T-matrix. check() asserts what the captions and the
 quiz quote: the band -2 (cos kx + cos ky) of the pyqula Hamiltonian, k_F = 0.45, 0.80 and 1.05 along the axes, the
 periods pi/k_F = 6.97, 3.95 and 3.00 sites, the wavevector of the ripples along the axes fitted on the map within 5
-percent of 2 k_F, the four axes equal by symmetry, the largest change on the impurity site, and the color scale. The
-mesh was checked against nk = 250, which changes the maps by less than 1.5 percent of their largest ripple. This file
-writes no figure."""
+percent of 2 k_F, the four axes equal by symmetry, the largest change on the impurity site, and the color scale. This
+file writes no figure."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import numpy as np
@@ -42,6 +42,15 @@ def fit_q(n, v, gamma):
     return qs[int(np.argmin(res))]
 
 
+def t_matrix(d, e, v=3., N=1600):
+    """The change of the LDOS at the energy e on the sites of d, -Im[G(r)^2 v/(1 - v G(0))]/pi with G summed by numpy on a
+    mesh of N x N momenta, converged at the broadening of d."""
+    c = -2 * np.cos(2 * np.pi * np.arange(N) / N)
+    G = np.fft.ifft2(1 / (e + 1j * d['delta'] - c[:, None] - c[None, :]))
+    x, y = np.round(d['x']).astype(int), np.round(d['y']).astype(int)
+    return -(G[x % N, y % N] ** 2 * v / (1 - v * G[0, 0])).imag / np.pi
+
+
 def check(d):
     """Asserts the numbers of the captions and of the quiz on the variables d of the pyqula script, which the figure
     script gets with style.run_script('session09/g4_friedel_square.py'). Returns d."""
@@ -49,7 +58,7 @@ def check(d):
     for k in ((0.3, -1.1), (2.0, 0.4), (np.pi, np.pi)):
         assert abs(hk(k)[0, 0].real + 2 * (np.cos(k[0]) + np.cos(k[1]))) < 1e-12, k
     assert np.allclose(B, 2 * np.pi * np.eye(2))
-    assert list(d['energies']) == [-3.8, -3.4, -3.0] and d['delta'] == 0.05 and d['nk'] == 150 and d['nsuper'] == 25
+    assert list(d['energies']) == [-3.8, -3.4, -3.0] and d['delta'] == 0.05 and d['nsuper'] == 25
     kF = d['kF']
     assert np.allclose(np.round(kF, 2), [0.45, 0.80, 1.05]), kF
     assert np.allclose(np.round(np.pi / kF, 2), [6.97, 3.95, 3.00]), np.pi / kF
@@ -58,7 +67,8 @@ def check(d):
         m = d['maps'][i] * 1e3
         assert r[np.argmax(np.abs(m))] < 1e-9                       # the largest change is on the impurity site
         n, rows = axis_values(d, i)
-        assert np.abs(rows - rows[0]).max() < 1e-12                  # the four half axes are the same
+        assert np.abs(rows - rows[0]).max() < 5e-6                   # the four half axes are the same, to the adaptive integral
+        assert np.abs(d['maps'][i] - t_matrix(d, e)).max() < 2e-5    # the map is the one of the exact T-matrix
         q = fit_q(n, rows[0] * 1e3, 2 * d['delta'] / (2 * np.sin(kF[i])))
         print(f'E = {e}: k_F = {kF[i]:.3f}, pi/k_F = {np.pi / kF[i]:.2f}, fitted q/2 = {q / 2:.3f}, '
               f'largest ripple beyond 3 sites {np.abs(m[r >= 3]).max():.2f}e-3', flush=True)

@@ -3,7 +3,7 @@
 One check script per page is the rule: every number of a caption, a feedback, a fold or a solution is an assert, here or
 in the figure script that draws it. The figure g3_triangular_meanfield asserts its own numbers when it is drawn, and this
 script runs its downloadable pyqula script again, in a temporary folder, and asserts them again, with the reading of
-get_vev("mx") as n_up - n_dn along x, a finer k-mesh, and the four guesses again with the tighter maxerror=1e-8 of the
+get_vev("mx") as n_up - n_dn along x, a finer k-mesh, and the four guesses again with the tighter tol=1e-8 of the
 loop, which the caption quotes. The old schematic hubbard_to_heisenberg is checked here with the
 same exact diagonalization, so that its script is not touched. The lattice pictures of the quiz are checked through their
 helper. The lab box is checked against the stored source. It finds the repository from its own path and writes no file.
@@ -103,15 +103,15 @@ with tempfile.TemporaryDirectory() as tmp:
         mxc = np.real(hc.get_vev("mx", nk=20))
         # a finer k-mesh, nk=12 instead of the default, for the guess of seed 1
         np.random.seed(1)
-        hf, ef = d['g'].get_hamiltonian().get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxite=4000, nk=12,
+        hf, ef = d['g'].get_hamiltonian().get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxiter=4000, nk=12,
                                                                      return_total_energy=True)
         mf = np.array([np.real(hf.get_vev(o, nk=12)) for o in ("mx", "my", "mz")]).T
-        # the same four guesses with the tighter maxerror=1e-8 of the loop: the spread of the angles is where the loop stops
+        # the same four guesses with the tighter tol=1e-8 of the loop: the spread of the angles is where the loop stops
         tight = []
         for seed in range(4):
             np.random.seed(seed)
-            ht, et = d['g'].get_hamiltonian().get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxite=4000, nk=8,
-                                                                         maxerror=1e-8, return_total_energy=True)
+            ht, et = d['g'].get_hamiltonian().get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxiter=4000, nk=8,
+                                                                         tol=1e-8, return_total_energy=True)
             mt = np.array([np.real(ht.get_vev(o, nk=8)) for o in ("mx", "my", "mz")]).T
             st = np.linalg.norm(mt, axis=1)
             ct = np.array([mt[i] @ mt[j] / (st[i] * st[j]) for (i, j) in d['pairs']])
@@ -122,12 +122,12 @@ check('schematic, get_vev("mx") is n_up - n_dn along x, so a full moment is 1', 
 check('schematic, the cell of 3 x 3 sites has 27 first-neighbor bonds', len(d['pairs']) == 27, len(d['pairs']))
 check('schematic, four random guesses', len(d['angles']) == 4, len(d['angles']))
 dev = max(np.max(np.abs(x - 120.)) for x in d['angles'])
-check('schematic, the angle between neighbors is 120 degrees within 0.2 degrees for every guess, at the default maxerror',
+check('schematic, the angle between neighbors is 120 degrees within 0.2 degrees for every guess, at the default tol',
       dev < 0.2, round(dev, 3))
 devt = max(x[0] for x in tight)
-check('schematic, with maxerror=1e-8 the angle differs from 120 degrees by less than 0.001 degrees for the four guesses',
+check('schematic, with tol=1e-8 the angle differs from 120 degrees by less than 0.001 degrees for the four guesses',
       len(tight) == 4 and devt < 0.001, f'{devt:.1e}')
-check('schematic, with maxerror=1e-8 the length 0.922 and the energy -3.8085 per cell stay',
+check('schematic, with tol=1e-8 the length 0.922 and the energy -3.8085 per cell stay',
       all(np.all(np.round(x[1], 3) == 0.922) and abs(x[2] + 3.8085) < 1e-4 for x in tight), [round(x[2], 5) for x in tight])
 sizes = np.concatenate([np.linalg.norm(m, axis=1) for m in d['moments']])
 check('schematic, every moment has the length 0.922', np.all(np.round(sizes, 3) == 0.922), (round(sizes.min(), 5), round(sizes.max(), 5)))

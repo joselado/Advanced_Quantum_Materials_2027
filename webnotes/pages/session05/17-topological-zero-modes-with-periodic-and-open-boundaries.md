@@ -1,6 +1,6 @@
 ## Topological zero modes with periodic and open boundaries {#sec-5-17 number="5.17"}
 
-Do the end Majoranas of the Kitaev chain survive away from $\Delta=t$ and $\mu=0$, and what ends the phase where they exist? We will now see that they survive in the whole window $|\mu|<2t$, which ends where the bulk gap closes. On a finite chain the two end modes are split by an energy that falls exponentially with the length of the chain.
+Do the end Majoranas of the Kitaev chain survive away from its special point, and what ends the phase where they exist? We will now see that they survive in the whole window $|\mu|<2t$, which ends where the bulk gap closes. On a finite chain the two end modes are split by an energy that falls exponentially with the length of the chain.
 
 ::: {.recall eq="5.19"}
 This is the Kitaev chain of Section [5.16](#sec-5-16), a chain of spinless fermions $c_n$ with the hopping $t$, the chemical potential $\mu$ and the pairing $\Delta$ between neighboring sites. At $\Delta=t$ and $\mu=0$ it has a free Majorana at each end.
@@ -12,14 +12,17 @@ On an *open* chain, for example with $N=100$ sites and the two ends disconnected
 
 ![The weight of the lowest state of an open Kitaev chain with $N=40$, $\Delta=0.5t$ and two values of $\mu$, computed from [(5.19)](#eq-5-19) in numpy. The weight on site $n$ is $|u_n|^2+|v_n|^2$, with $u_n$ and $v_n$ the electron and the hole part of the state, and the two panels share the scale. (a) For $\mu=t$ the weight is at the two ends and decays into the bulk. (b) For $\mu=2.5t$ the state is spread over the chain, and its energy is $0.51t$.](figures/web/session05/zero_mode_profile.svg){#sch:s05:zero_mode_profile alt="Two bar plots of the weight of the lowest state on each site. In the first the weight is at both ends of the chain, and in the second it is spread over the middle."}
 
-These zero modes are very robust. When we move away from the fine-tuned point, with $\Delta \ne t$ and finite $\mu$, the zero modes survive as long as we stay in the same topological phase.
+These zero modes are very robust. When we move away from the fine-tuned point, with $\Delta \ne t$ and finite $\mu$, the zero modes survive as long as we stay in the same topological phase. The reason for this is that the BdG levels come in pairs $\pm E$. The Majorana at one end is a single level with no partner nearby, so it cannot move away from zero by itself. It can only do so by an overlap with the Majorana of the other end, which is small on a long chain.
 
 ::: key
 The standard criterion for the general Kitaev chain [(5.19)](#eq-5-19) with $\Delta \ne 0$ is
 
-$$|\mu| < 2t \quad \Longrightarrow \quad \text{topological phase (unpaired end Majoranas)}, \qquad |\mu| > 2t \quad \Longrightarrow \quad \text{trivial phase.} \tag{5.22}$$
+$$\begin{aligned}
+|\mu| < 2t \; &\Longrightarrow \; \text{topological phase (unpaired end Majoranas)},\\[4pt]
+|\mu| > 2t \; &\Longrightarrow \; \text{trivial phase.}
+\end{aligned} \tag{5.22}$$
 
-The bulk gap closes only at $|\mu|=2t$, at $k=0$ for $\mu=-2t$ and at $k=\pi$ for $\mu=2t$. So for $\Delta>0$ the end Majoranas of the point $\Delta=t$, $\mu=0$ stay in the whole window $|\mu|<2t$. For $\Delta<0$ the same holds with the point $\Delta=-t$, where the free halves are $\gamma_2$ and $\gamma_{2N-1}$.
+The bulk gap closes only at $|\mu|=2t$, at $k=0$ for $\mu=-2t$ and at $k=\pi$ for $\mu=2t$. So for $\Delta>0$ the end Majoranas of the point $\Delta=t$, $\mu=0$ stay in the whole window $|\mu|<2t$. For $\Delta<0$ the window is the same.
 :::
 
 ::: {.steps title="Where the bulk gap of the Kitaev chain closes"}
@@ -36,18 +39,14 @@ Inside the window $|\mu|<2t$ we can then go from any point with $\Delta>0$ to $\
 
 In the trivial phase, a large chemical potential fixes each site to be either empty or occupied, since the chain is spinless. The two Majoranas that form the electron of each site then combine again locally into an ordinary confined fermion, so nothing is left to deconfine. In the topological phase, on the other hand, the hopping dominates over the onsite term, $|\mu|<2t$, and any $\Delta\neq0$ is enough. The two Majoranas at each site pair with the Majoranas of the neighboring sites instead of with each other, which leaves the two end Majoranas without any partner. This is the same contrast between the dimerized strong-coupling limit and the atomic weak-coupling limit that distinguished the topological and trivial phases of the SSH model in Section [3.9b](#sec-3-9b). The Kitaev chain reproduces it because, as we saw in Section [5.16](#sec-5-16), it is the SSH model with new labels.
 
-![The three lowest levels $E\geq0$ of an open Kitaev chain with $N=60$ sites and $\Delta=0.7t$, as a function of $\mu$, computed from [(5.19)](#eq-5-19) in numpy, with $E$ and $\mu$ in units of $t$. For $|\mu|<2t$ a pair of levels sits at zero energy, which belongs to the two end Majoranas, and the bulk levels stay above a gap, with the lowest one at $1.4t$ for $\mu=0$. On 60 sites the pair stays below $0.003t$ up to $|\mu|=1.9t$. At $|\mu|=2t$ the bulk gap of the infinite chain closes, as in [(5.22)](#eq-5-22), and on 60 sites the lowest level is $0.04t$ at $|\mu|=2t$.](figures/web/session05/kitaev_spectrum.svg){#sch:s05:kitaev_spectrum alt="Lowest energy levels of an open Kitaev chain against the chemical potential. A level stays at zero between about minus 1.9t and 1.9t and rises from there, and outside the window from minus 2t to 2t all levels rise away from zero."}
+![The three lowest levels $E\geq0$ of an open Kitaev chain with $N=60$ sites and $\Delta=0.7t$, as a function of $\mu$, computed from [(5.19)](#eq-5-19) in numpy, with $E$ and $\mu$ in units of $t$. For $|\mu|<2t$ a pair of levels sits at zero energy, which belongs to the two end Majoranas, and the bulk levels stay above a gap. Look at $|\mu|=2t$, where the bulk gap of the infinite chain closes, as in [(5.22)](#eq-5-22). On 60 sites the lowest level is still at $0.04t$ there.](figures/web/session05/kitaev_spectrum.svg){#sch:s05:kitaev_spectrum alt="Lowest energy levels of an open Kitaev chain against the chemical potential. A level stays at zero between about minus 1.9t and 1.9t and rises from there, and outside the window from minus 2t to 2t all levels rise away from zero."}
 
 ::: lab
-The measurement uses InSb nanowires with one normal contact of gold and one superconducting contact of NbTiN. The probe is an electrical measurement on the wire, and gate voltages vary the electron density and define a tunnel barrier between the two contacts. In magnetic fields of order $100$ mT the measurement shows bound, mid-gap states at zero bias voltage. These states stay at zero bias when the field and the gate voltages are changed over considerable ranges. The authors write that their observations support the hypothesis of Majorana fermions in such nanowires. The measurement is in [this article](https://www.science.org/doi/10.1126/science.1222360). In our reading, the nanowire is not the chain [(5.19)](#eq-5-19) itself, but a gate that changes the electron density changes $\mu$. The abstract does not say which of the gates were changed. We then read a level that stays at zero while the gate voltages change as the analog of [(5.22)](#eq-5-22), where the end Majoranas stay in a whole window of $\mu$. In our reading this window is not $|\mu|<2t$, which is the window of the chain [(5.19)](#eq-5-19) with its hopping $t$, and the wire has no such $t$. For a wire the window is set by the magnetic field together with $\mu$, as Section [5.18](#sec-5-18) shows for an edge.
+The measurement uses InSb nanowires with one normal contact of gold and one superconducting contact of NbTiN. The probe is an electrical measurement on the wire, and gate voltages vary the electron density and define a tunnel barrier between the two contacts. In magnetic fields of order $100$ mT the measurement shows bound, mid-gap states at zero bias voltage. These states stay at zero bias when the field and the gate voltages are changed over considerable ranges. The authors write that their observations support the hypothesis of Majorana fermions in such nanowires. The measurement is in [this article](https://www.science.org/doi/10.1126/science.1222360). In our reading, the nanowire is not the chain [(5.19)](#eq-5-19) itself, but a gate that changes the electron density changes $\mu$. We then read a level that stays at zero while the gate voltages change as the analog of [(5.22)](#eq-5-22), where the end Majoranas stay in a whole window of $\mu$. For a wire this window is set by the magnetic field together with $\mu$, as Section [5.18](#sec-5-18) shows for an edge.
 :::
 
 ::: quiz
 An open Kitaev chain with $\Delta=0.5t$ and $\mu=t$ has two Majoranas at its ends. We change the chemical potential to $\mu=-t$. What happens to them?
-
-- [x] They stay, since [(5.22)](#eq-5-22) depends only on $|\mu|$.
-
-    This is true. In both cases $|\mu|=t<2t$, so the chain stays in the topological phase of [(5.22)](#eq-5-22). The end Majoranas remain, and only the position of the bulk band changes.
 
 - [ ] They disappear, since the sign of $\mu$ matters.
 
@@ -56,20 +55,24 @@ An open Kitaev chain with $\Delta=0.5t$ and $\mu=t$ has two Majoranas at its end
 - [ ] They double, since the band bottom changes.
 
     This is false. Two Majoranas on the same end can couple, since $i\gamma_1\gamma_1'$ is an allowed term, so they would gap out. A single Kitaev chain has one Majorana per end in any case.
+
+- [x] They stay, since [(5.22)](#eq-5-22) depends only on $|\mu|$.
+
+    This is true. In both cases $|\mu|=t<2t$, so the chain stays in the topological phase of [(5.22)](#eq-5-22). The end Majoranas remain, and only the position of the bulk band changes.
 :::
 
 ::: quiz
 A Kitaev chain with $N=8$ sites, $\Delta=0.5t$ and $\mu=t$ is in the topological phase. Are its two end modes at exactly zero energy?
-
-- [ ] Yes, since the topological phase protects them for any $N$.
-
-    This is false. Take $\Delta=0.5t$ and $\mu=t$ with $N=8$. The BdG spectrum has the lowest level at $E\approx0.011t$ and not at zero. For $N=20$ it falls to $2\times10^{-5}t$.
 
 - [x] No, they sit at a small energy that decreases exponentially with $N$.
 
     This is true. The end modes have a finite localization length, so for a short chain they overlap and hybridize. For $\Delta=0.5t$ and $\mu=t$ the splitting is $0.011t$ at $N=8$ and $2\times10^{-5}t$ at $N=20$.
 
     ![The lowest level of the open chain against its length, for $\Delta=0.5t$ and $\mu=t$. It falls roughly exponentially with oscillations, and the first bulk level comes down from $1.02t$ at $N=4$ to $0.83t$ at $N=30$, close to the bulk value $0.82t$.](figures/web/session05/majorana_splitting.svg){alt="The lowest energy of a Kitaev chain on a logarithmic scale against the number of sites, falling by many orders of magnitude, and a nearly flat line close to 1 for the first bulk level."}
+
+- [ ] Yes, since the topological phase protects them for any $N$.
+
+    This is false. Take $\Delta=0.5t$ and $\mu=t$ with $N=8$. The BdG spectrum has the lowest level at $E\approx0.011t$ and not at zero. For $N=20$ it falls to $2\times10^{-5}t$.
 
 - [ ] No, they sit at the energy of the bulk gap.
 
@@ -79,6 +82,10 @@ A Kitaev chain with $N=8$ sites, $\Delta=0.5t$ and $\mu=t$ is in the topological
 ::: quiz
 Each picture is an open Kitaev chain of 40 sites, with $\Delta=0.5t$. The bars are the weight of its lowest state on each site. Which chain is in the trivial phase?
 
+- [x] ![Low bars of the weight spread over the whole chain, highest in the middle.](figures/web/session05/g5_quiz_profile_mu30.svg)
+
+    This is true. The weight is spread over the middle of the chain, and the eight sites at the two ends hold only $2\%$ of it together. This chain has $\mu=3t$, outside the window $|\mu|<2t$, and its lowest level is a bulk state at $1.01t$.
+
 - [ ] ![Bars of the weight on the sites, high on the first and on the last site and close to zero in between.](figures/web/session05/g5_quiz_profile_mu0.svg)
 
     This is false. The weight sits on the first and the last few sites, as for a pair of end Majoranas. This chain has $\mu=0$, inside the window $|\mu|<2t$, and its lowest level is below $10^{-9}t$.
@@ -86,10 +93,6 @@ Each picture is an open Kitaev chain of 40 sites, with $\Delta=0.5t$. The bars a
 - [ ] ![Bars of the weight on the sites, on the first few and on the last few sites and close to zero in between.](figures/web/session05/g5_quiz_profile_mu15.svg)
 
     This is false. The weight is again on the first and the last few sites. This chain has $\mu=-1.5t$, and the window $|\mu|<2t$ depends only on $|\mu|$, so it is topological too, with its lowest level below $10^{-9}t$.
-
-- [x] ![Low bars of the weight spread over the whole chain, highest in the middle.](figures/web/session05/g5_quiz_profile_mu30.svg)
-
-    This is true. The weight is spread over the middle of the chain, and the eight sites at the two ends hold only $2\%$ of it together. This chain has $\mu=3t$, outside the window $|\mu|<2t$, and its lowest level is a bulk state at $1.01t$.
 :::
 
 :::: problem

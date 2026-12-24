@@ -2,11 +2,11 @@
 
 What do the materials that we call topological have in common? We will now see that it is a gap in the bulk together with states at the boundary, which the bulk forces to be there. This page gives the list of these materials, and the rest of the session builds the tools that describe them.
 
-Before we go into the formalism, it is useful to have a rough classification in mind, so that the abstract tools that we are going to build have concrete targets. Topological materials are systems with an excitation gap in the bulk that at the same time have protected excitations at their surface or edge. This combination of a gapped bulk and a gapless boundary will appear again and again in this session, and it is the defining feature of these materials. The point is not that the edge happens to have low-energy states. The point is that the topology of the bulk *forces* them to be there.
+Topological materials are systems with an excitation gap in the bulk that at the same time have protected excitations at their surface or edge. You can think of a material that is an insulator inside and a metal at its boundary. An ordinary insulator can also have a state at its edge, but there a change of the edge can remove it. In a topological material the bulk *forces* the edge states to be there. This is what we mean by protected, and in Section [3.7](#sec-3-7) we will see where it comes from.
 
 ![The picture to keep in mind for all the materials of this session. In the bulk the electrons move on closed orbits and the bulk is gapped. At the boundary the orbits skip along the edge, and this edge carries current even though the bulk is an insulator. Look at the arrows, which have opposite directions on the two edges. We study this picture in Section [3.6](#sec-3-6).](figures/s03f01_chiraledge.svg){alt="A sample seen from above with closed orbits in the bulk and orbits that skip along the edge in opposite directions on the two edges."}
 
-Within this class, we will see the following systems in this session and in the next one.
+Within this class we find the following systems, and most of them come back in this session or in later ones.
 
 - The **quantum Hall effect**, which appears in two-dimensional electron gases and in graphene under a strong perpendicular magnetic field. It is the simplest topological state, and it is our starting point.
 
@@ -16,13 +16,13 @@ Within this class, we will see the following systems in this session and in the 
 
 - **Topological superconductors**, whose surface excitations are Majorana modes. They are the basis of one route to topological quantum computing, and we will come back to them in detail in Session 5.
 
-- **Topological semimetals**, including Weyl semimetals, whose low-energy quasiparticles are Weyl fermions.
+- **Topological semimetals**, including Weyl semimetals, whose low-energy quasiparticles are Weyl fermions. They are the exception in this list, since their bulk has no gap.
 
 - **Topological Kondo insulators**, which are an example of topology that survives in a strongly correlated many-body system.
 
-Each entry has a material realization. These are graphene for the quantum Hall effect, Cr-doped (Bi,Sb)$_2$Te$_3$ for the quantum anomalous Hall effect and HgTe/CdTe quantum wells for the quantum spin Hall effect. For a topological superconductor one example is a chain of Fe atoms on Pb, for a Weyl semimetal it is TaAs, and for the topological Kondo insulator it is SmB$_6$. The notebook of the course does not simulate any of these compounds. What we will simulate, with the models that we build in this session, are minimal tight-binding versions of the first three items of the list above.
+Each entry has a material realization. These are graphene for the quantum Hall effect, Cr-doped (Bi,Sb)$_2$Te$_3$ for the quantum anomalous Hall effect and HgTe/CdTe quantum wells for the quantum spin Hall effect. For a topological superconductor one example is a chain of Fe atoms on Pb, for a Weyl semimetal it is TaAs, and for the topological Kondo insulator it is SmB$_6$. The notebook of the course does not simulate any of these compounds. What we will simulate, with the models that we build in this session, are minimal tight-binding versions of the first three items of the list above. The next figure shows one of them, on a flake that is an insulator in the bulk and a metal at the edge.
 
-![A gapped bulk with states at its boundary, computed on a finite disk of the honeycomb lattice with about 860 sites. In (a) we compare two flakes with the same bulk gap, which is the grey band. The blue flake has the Haldane hopping $t_2=0.1$ of Section [3.10b](#sec-3-10b), and the grey one has a staggered potential instead. Only the blue spectrum has states inside the gap. In (b) we draw the weight of these states on the sites of the blue flake. About 97 percent of it sits within two lattice constants of the boundary. This is the combination that defines the materials of this session, an insulator in the bulk and a metal at the edge.](figures/web/session03/haldane_flake.svg){#sch:s03:haldane_flake alt="Left, the energies of two finite flakes in increasing order, with a shaded gap that only the blue spectrum crosses. Right, a disk of the honeycomb lattice with blue dots on the sites of its boundary."}
+![A gapped bulk with states at its boundary, computed on a finite disk of the honeycomb lattice with about 860 sites. In (a) we compare two flakes with the same bulk gap, which is the grey band. The blue flake has the Haldane hopping $t_2=0.1$ of Section [3.10b](#sec-3-10b), and the grey one has a staggered potential instead. Only the blue spectrum has states inside the gap. In (b) we draw the weight of these states on the sites of the blue flake. About 97 percent of it sits within two lattice constants of the boundary.](figures/web/session03/haldane_flake.svg){#sch:s03:haldane_flake alt="Left, the energies of two finite flakes in increasing order, with a shaded gap that only the blue spectrum crosses. Right, a disk of the honeycomb lattice with blue dots on the sites of its boundary."}
 
 ::: quiz
 Each map shows a finite flake of the honeycomb lattice. Every site has one dot. A larger and darker dot means a larger local density of states. It is computed at the chemical potential, with the same scale in the three maps. The positions are in units of the first-neighbor distance $a$. Which flake is an insulator in the bulk and a metal at the edge?
@@ -38,7 +38,6 @@ Each map shows a finite flake of the honeycomb lattice. Every site has one dot. 
 - [ ] ![A flake of the honeycomb lattice with large dark dots on all the sites.](figures/web/session03/g1_quiz_flake_metal.svg)
 
     This is false. The weight is on all the sites, so this flake is a metal in the bulk too. It has no term that opens a gap, and its chemical potential is moved by $0.6$ into the band. The sites near the boundary have $37\%$ of the weight, which is close to their share of the sites.
-
 :::
 
 ::: quiz
@@ -48,13 +47,13 @@ A material has a gapped bulk and edge states inside the gap. We change the poten
 
     This is false. The SSH chain with $t=1/2$ has a gapped bulk and a state at zero energy at each end, and the ribbon of the Haldane model has edge branches inside the bulk gap. The reason given here fails, even if the answer "No" is right for this material.
 
-- [x] No, because the bulk of a topological material forces the edge states for every edge that keeps the protecting symmetry.
-
-    This is true. The bulk invariant forces the edge states, so a change of the edge that keeps the protecting symmetry cannot remove them. A Chern insulator needs no symmetry, and there a change of the edge only moves the states in energy. Here the states disappear with no symmetry broken, so they belong to this particular edge.
-
 - [ ] Yes, because any edge state inside a bulk gap signals topology.
 
     This is false. Take a chain with hopping $1$ and a staggered potential $\pm1$, which is a trivial insulator with a gap from $-1$ to $1$. The last site has the potential $-1$, and an extra potential of $1$ on it gives a state at the energy $-0.41$, inside the gap and on this site. It disappears when the extra potential goes back to zero, as in this question.
+
+- [x] No, because a change of the edge cannot remove topological edge states.
+
+    This is true. The bulk invariant forces the edge states, so a change of the edge that keeps the protecting symmetry cannot remove them. A Chern insulator needs no symmetry, and there a change of the edge only moves the states in energy. Here the states disappear with no symmetry broken, so they belong to this particular edge.
 
 Edge states that a change of the edge can remove, with no symmetry broken, belong to one particular edge and are not protected.
 :::

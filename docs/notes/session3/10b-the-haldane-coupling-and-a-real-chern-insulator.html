@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 12 of 16 of this session</p>
 <h1 id="sec-3-10b"><span class="num">3.10b</span> The Haldane coupling and a real Chern insulator</h1>
-<p>Which mass term makes the two halves of <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> add, so that they do not cancel? We will now see that an imaginary second-neighbor hopping does it. Its mass has opposite signs at the two Dirac points, and the result is <span class="math inline">\(C=\pm1\)</span>, which is a Chern insulator with no magnetic field.</p>
+<p>How can a honeycomb lattice become a Chern insulator with no magnetic field? We will now see that an imaginary second-neighbor hopping does it. Its mass has opposite signs at the two Dirac points, so their two halves add, and the result is <span class="math inline">\(C=\pm1\)</span>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,12 +179,12 @@ From before
 </div>
 <p>These are the Hamiltonian of a gapped Dirac cone and its Chern number, from Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a>. The mass is <span class="math inline">\(m\)</span>, and the chirality <span class="math inline">\(\lambda=\pm1\)</span> has opposite signs at the two Dirac points <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> of the honeycomb lattice. A staggered potential has the same <span class="math inline">\(m\)</span> at both points, so its two halves cancel.</p>
 </div>
-<p>The staggered potential gave <span class="math inline">\(C=0\)</span>, so it remains to see the second choice of the mass term. Now let us instead open the gap with a purely imaginary second-neighbor hopping, which is called the <strong>Haldane coupling</strong>. Physically, this term is a pattern of local orbital currents that circulate inside each hexagon, and it is odd under time reversal. This mass term changes sign between <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> <em>relative to</em> <span class="math inline">\(\lambda\)</span>, so the two Dirac points now give Chern numbers of the <em>same</em> sign, which add and do not cancel. The result is <span class="math inline">\(C = \pm 1\)</span>, a real Chern insulator, built only from lattice hoppings and without any external magnetic field.</p>
-<p>This was the first model with a finite and quantized Hall conductivity and zero net flux. It is the mechanism to open a gap in the Dirac cone of Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a> that we were looking for. Figure <a href="#fig:s03:masses">3.5</a> shows the two cases side by side, each on the lattice and in the spectrum of a ribbon, where only the Haldane case has edge states that cross the gap.</p>
+<p>The staggered potential gave <span class="math inline">\(C=0\)</span>, so it remains to see the second choice of the mass term. Now let us instead open the gap with a purely imaginary second-neighbor hopping, which is called the <strong>Haldane coupling</strong>. Physically, this term is a pattern of local orbital currents that circulate inside each hexagon, and it is odd under time reversal. This mass term has opposite signs at <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span>, and the chirality <span class="math inline">\(\lambda\)</span> does too. The product of the two signs is then the same at both points, which are also called valleys. So the two Dirac points now give Chern numbers of the <em>same</em> sign, which add and do not cancel. The result is <span class="math inline">\(C = \pm 1\)</span>, a real Chern insulator, built only from lattice hoppings and without any external magnetic field. This was the first model with a finite and quantized Hall conductivity and zero net flux.</p>
+<p>The result depends only on how the mass term itself behaves under time reversal. The staggered potential is even and its two halves cancel, while the Haldane coupling is odd and its two halves add. Figure <a href="#fig:s03:masses">3.5</a> shows the two cases side by side, each on the lattice and in the spectrum of a ribbon, where only the Haldane case has edge states that cross the gap.</p>
 <p>A gap can also be opened by combining an ordinary magnetization with spin-orbit coupling, which gives the same sign pattern as the Haldane term and an equivalent quantum anomalous Hall state. Both routes have material realizations. Physics similar to the Haldane model has been realized in twisted graphene bilayers on boron nitride, and the route with magnetism and spin-orbit coupling has been realized and measured in Cr-doped (Bi,Sb)<span class="math inline">\(_2\)</span>Te<span class="math inline">\(_3\)</span>.</p>
 <figure id="fig:s03:masses">
 <img src="../figures/s03f05_masses.svg" loading="lazy" alt="Two ways to gap the Dirac cones of the honeycomb lattice, on the lattice and in the spectrum of a zigzag ribbon." />
-<figcaption><strong>Figure 3.5.</strong> Two ways to gap the Dirac cones of the honeycomb lattice, on the lattice and in the spectrum of a zigzag ribbon. Equation <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a> gives each gapped Dirac point a Chern number <span class="math inline">\(\tfrac 12\,\mathrm{sgn}(m)\,\mathrm{sgn}(\lambda)\)</span>, and the two Dirac points of the honeycomb lattice are time-reversal partners with opposite chirality, <span class="math inline">\(\lambda=+1\)</span> at <span class="math inline">\(K\)</span> and <span class="math inline">\(\lambda=-1\)</span> at <span class="math inline">\(K&#39;\)</span>. So the result depends only on how the mass term itself behaves under time reversal. (a) A staggered sublattice potential, <span class="math inline">\(+m\)</span> on the large dark sites and <span class="math inline">\(-m\)</span> on the small light ones, is an ordinary scalar potential. It is even under time reversal, so <span class="math inline">\(m\)</span> has the same sign at both valleys. The two half-integers are then opposite and they cancel, which gives an ordinary insulator with the same kind of gap as boron nitride. The ribbon spectrum below it has a gap with nothing in it. (b) The Haldane coupling, the second-neighbor hoppings drawn as arrows around one hexagon, is a pattern of circulating orbital currents, which is odd under time reversal, so <span class="math inline">\(m\)</span> changes sign between the valleys. The two half-integers are then equal and they add, which gives <span class="math inline">\(C=\pm 1\)</span>. This is a real Chern insulator with quantized <span class="math inline">\(\sigma_{xy}\)</span> and chiral edge states, built only from lattice hoppings, with no external magnetic field and zero net flux. In the ribbon spectrum one branch from each edge, the dark and the light tube, crosses the gap. The two gaps look the same in the bulk spectrum, and the difference appears only in the wavefunctions. The spectra are computed for ribbons 16 cells wide, with <span class="math inline">\(m=0.5\)</span> and <span class="math inline">\(t_2=0.1\)</span> in units of the first-neighbor hopping.</figcaption>
+<figcaption><strong>Figure 3.5.</strong> Two ways to gap the Dirac cones of the honeycomb lattice, on the lattice and in the spectrum of a zigzag ribbon. In (a) a staggered sublattice potential, <span class="math inline">\(+m\)</span> on the large dark sites and <span class="math inline">\(-m\)</span> on the small light ones, gives the same mass at both valleys. In (b) the Haldane coupling, the second-neighbor hoppings drawn as arrows around one hexagon, gives masses of opposite sign. The spectra below are for ribbons 16 cells wide, with <span class="math inline">\(m=0.5\)</span> and <span class="math inline">\(t_2=0.1\)</span> in units of the first-neighbor hopping. Look at the two gaps. In (a) the gap is empty, and in (b) one branch from each edge, the dark and the light tube, crosses it.</figcaption>
 </figure>
 <p>What happens when both mass terms are there? A staggered potential <span class="math inline">\(M\)</span> gives the same mass at the two Dirac points. The Haldane coupling <span class="math inline">\(t_2\)</span> gives the mass <span class="math inline">\(+m_H\)</span> at one of them and <span class="math inline">\(-m_H\)</span> at the other, so the two net masses are <span class="math inline">\(M+m_H\)</span> and <span class="math inline">\(M-m_H\)</span>. When <span class="math inline">\(|M|\)</span> is larger than <span class="math inline">\(|m_H|\)</span> both masses have the same sign, and the two halves cancel as they did for the staggered potential alone.</p>
 <div class="keybox">
@@ -205,21 +207,21 @@ C &amp;= 0 &amp;&amp;\text{for}\ |M|&gt;|m_H|.
 <p><span class="math display">\[H_H(\mathbf k) = -2\,t_2\sum_{i=1}^{3}\sin(\mathbf k\cdot\mathbf b_i)\;\sigma_z .\]</span></p>
 <p>The second step is the value at the Dirac points. At <span class="math inline">\(K\)</span> the three phases are the same, <span class="math inline">\(\mathbf K\cdot\mathbf b_i=-2\pi/3\)</span> up to a multiple of <span class="math inline">\(2\pi\)</span>, so each sine is <span class="math inline">\(-\sqrt3/2\)</span> and</p>
 <p><span class="math display">\[H_H(K) = -2\,t_2\cdot 3\cdot\Big(-\frac{\sqrt3}{2}\Big)\,\sigma_z = 3\sqrt3\,t_2\,\sigma_z = m_H\,\sigma_z .\]</span></p>
-<p>The other Dirac point is <span class="math inline">\(K&#39;=-K\)</span>, and the sine is odd, so <span class="math inline">\(H_H(K&#39;)=-m_H\,\sigma_z\)</span>. For <span class="math inline">\(t_2=0.1\)</span> this is <span class="math inline">\(m_H=0.52\)</span> and a gap <span class="math inline">\(2m_H=1.04\)</span>, in units of the first-neighbor hopping. The name of the two points does not matter, since <span class="math inline">\(\lambda\)</span> and the mass change sign together when we exchange them. What changes the sign of <span class="math inline">\(C\)</span> is the sign of <span class="math inline">\(t_2\)</span>.</p>
+<p>The other Dirac point is <span class="math inline">\(K&#39;=-K\)</span>, and the sine is odd, so <span class="math inline">\(H_H(K&#39;)=-m_H\,\sigma_z\)</span>. For <span class="math inline">\(t_2=0.1\)</span> this is <span class="math inline">\(m_H=0.52\)</span> and a gap <span class="math inline">\(2m_H=1.04\)</span>, in units of the first-neighbor hopping.</p>
 <p>The third step adds the staggered potential, which is <span class="math inline">\(M\sigma_z\)</span> at every <span class="math inline">\(\mathbf k\)</span>. The first-neighbor hopping vanishes at the two Dirac points, so the masses are <span class="math inline">\(M+m_H\)</span> at <span class="math inline">\(K\)</span> and <span class="math inline">\(M-m_H\)</span> at <span class="math inline">\(K&#39;\)</span>. The chirality <span class="math inline">\(\lambda\)</span> has opposite signs at <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span>, so equation <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a> gives</p>
 <p><span class="math display">\[C = \pm\,\frac{\mathrm{sgn}(M+m_H)-\mathrm{sgn}(M-m_H)}{2},\]</span></p>
-<p>where the sign in front depends on which of the two points has <span class="math inline">\(\lambda=+1\)</span>. This is fixed by the first-neighbor term and by the sense of the vectors <span class="math inline">\(\mathbf b_i\)</span>, which we did not need here. The size is <span class="math inline">\(|C|=1\)</span> for <span class="math inline">\(|M|&lt;|m_H|\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(|M|&gt;|m_H|\)</span>, and <span class="math inline">\(C\)</span> changes sign with <span class="math inline">\(m_H\)</span>, which is with <span class="math inline">\(t_2\)</span>. The gap at the Dirac points is the smaller of the two, <span class="math inline">\(2\min(|M+m_H|,|M-m_H|)\)</span>, and it closes at <span class="math inline">\(M=\pm m_H\)</span>. It is the gap of the lattice as long as it is smaller than <span class="math inline">\(2\)</span>. This is the gap of the first-neighbor bands at the middle of an edge of the Brillouin zone, where the Haldane term vanishes. As a check, a sum of the Berry curvature on the lattice with <span class="math inline">\(t_2=0.1\)</span> gives <span class="math inline">\(|C|=1.000\)</span> for <span class="math inline">\(M=0.3\)</span> and <span class="math inline">\(C=0.000\)</span> for <span class="math inline">\(M=0.8\)</span>, with the gaps <span class="math inline">\(0.44\)</span> and <span class="math inline">\(0.56\)</span> that this formula gives.</p>
+<p>where the sign in front depends on which of the two points has <span class="math inline">\(\lambda=+1\)</span>. The size is <span class="math inline">\(|C|=1\)</span> for <span class="math inline">\(|M|&lt;|m_H|\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(|M|&gt;|m_H|\)</span>, and <span class="math inline">\(C\)</span> changes sign with <span class="math inline">\(m_H\)</span>, which is with <span class="math inline">\(t_2\)</span>. The gap at the Dirac points is the smaller of the two, <span class="math inline">\(2\min(|M+m_H|,|M-m_H|)\)</span>, and it closes at <span class="math inline">\(M=\pm m_H\)</span>. It is the gap of the lattice as long as it is smaller than <span class="math inline">\(2\)</span>. As a check, a sum of the Berry curvature on the lattice with <span class="math inline">\(t_2=0.1\)</span> gives <span class="math inline">\(|C|=1.000\)</span> for <span class="math inline">\(M=0.3\)</span> and <span class="math inline">\(C=0.000\)</span> for <span class="math inline">\(M=0.8\)</span>, with the gaps <span class="math inline">\(0.44\)</span> and <span class="math inline">\(0.56\)</span> that this formula gives.</p>
 </div>
 </details>
 </div>
-<p>We can follow this cancellation on the lattice. In <a href="#sch:s03:haldane_phase">Schematic 3.13</a> we keep the Haldane coupling fixed and we increase the staggered potential <span class="math inline">\(M\)</span>. The staggered potential <span class="math inline">\(M\)</span>, which Figure <a href="#fig:s03:masses">3.5</a> writes as <span class="math inline">\(m\)</span>, gives the mass <span class="math inline">\(m\)</span> of <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-7">(3.7)</a> with the same sign at both valleys. The Haldane coupling instead gives masses of opposite sign at <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span>, and only this one gives <span class="math inline">\(C=\pm1\)</span>.</p>
+<p>We can follow this cancellation on the lattice. In <a href="#sch:s03:haldane_phase">Schematic 3.13</a> we keep the Haldane coupling fixed and we increase the staggered potential <span class="math inline">\(M\)</span>, which Figure <a href="#fig:s03:masses">3.5</a> writes as <span class="math inline">\(m\)</span>.</p>
 <figure id="sch:s03:haldane_phase" class="schematic">
 <img src="../figures/web/session03/haldane_phase.svg" loading="lazy" alt="The bulk gap against the staggered potential, with two zeros, and below it the Chern number, equal to one between the zeros and to zero outside." />
-<figcaption><strong>Schematic 3.13.</strong> The honeycomb lattice with the Haldane coupling <span class="math inline">\(t_2=0.1\)</span> and a staggered potential <span class="math inline">\(M\)</span>, computed on the lattice. At the top is the gap of the bulk. At the bottom is the Chern number of the lower band, from a grid of 60 by 60 points. The gap closes at <span class="math inline">\(M=\pm m_H\)</span>, with <span class="math inline">\(m_H=3\sqrt{3}\,t_2\approx0.52\)</span>, which is where the mass of one valley changes sign, and <span class="math inline">\(|C|\)</span> jumps from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> there. Look at the zeros of the gap, since a Chern number can change only where the gap closes.</figcaption>
+<figcaption><strong>Schematic 3.13.</strong> The honeycomb lattice with the Haldane coupling <span class="math inline">\(t_2=0.1\)</span> and a staggered potential <span class="math inline">\(M\)</span>, computed on the lattice. At the top is the gap of the bulk. At the bottom is the Chern number of the lower band. The gap closes at <span class="math inline">\(M=\pm m_H\)</span>, with <span class="math inline">\(m_H=3\sqrt{3}\,t_2\approx0.52\)</span>, which is where the mass of one valley changes sign, and <span class="math inline">\(|C|\)</span> jumps from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> there. Look at the zeros of the gap, since a Chern number can change only where the gap closes.</figcaption>
 </figure>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session3.ipynb"><code>session3.ipynb</code></a>, “The quantum anomalous Hall effect” (Core), “Edge states of the quantum anomalous Hall state” (Core) and “Topological phase transitions in the edge” (Core). Two more sections are challenges, “Topological states and topological invariants” (Challenge) and “Topological phase transitions in the bulk” (Challenge).</p>
-<p>Build the honeycomb ribbon with the Haldane coupling and without magnetic field, and check that the same chiral edge states of Section <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#sec-3-6">3.6</a> appear, as the argument above predicts. Then, in the exercise on the Berry curvature, integrate the curvature separately for the Haldane coupling and for a sublattice imbalance. You should find a non-zero net Chern number for the Haldane case and a vanishing one for the sublattice imbalance, which is the difference between cancellation and addition that we worked out around <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a>. Then combine both terms and change their relative strength, and follow where the bulk gap closes and then where the edge states do. This is the numerical version of the phase transition at <span class="math inline">\(t=1\)</span> of Section <a href="08-three-topological-material-classes.html#sec-3-9">3.9</a>, now in two dimensions. The Berry curvature of <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#sch:s03:berry_haldane">Schematic 3.5</a> and the ribbon spectra of Figure <a href="#fig:s03:masses">3.5</a> come from this same computation.</p>
+<p>Build the honeycomb ribbon with the Haldane coupling and without magnetic field, and check that the same chiral edge states of Section <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#sec-3-6">3.6</a> appear, as the argument above predicts. Then, in the exercise on the Berry curvature, integrate the curvature separately for the Haldane coupling and for a sublattice imbalance. You should find a non-zero net Chern number for the Haldane case and a vanishing one for the sublattice imbalance, which is the difference between cancellation and addition that we worked out around <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a>. Then combine both terms and change their relative strength, and follow where the bulk gap closes and then where the edge states do. This is the numerical version of the phase transition at <span class="math inline">\(t=1\)</span> of Section <a href="08-three-topological-material-classes.html#sec-3-9">3.9</a>, now in two dimensions. The Berry curvature of <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#sch:s03:berry_haldane">Schematic 3.5</a> and the ribbon spectra of Figure <a href="#fig:s03:masses">3.5</a> are the same kind of calculation, with other parameters.</p>
 </div>
 <div class="lab">
 <div class="lab-label">
@@ -227,7 +229,7 @@ In the lab
 </div>
 <p>The route with magnetism and spin-orbit coupling is measured through the Hall resistance, as the quantum Hall effect is, but at zero magnetic field. In thin films of Cr-doped (Bi,Sb)<span class="math inline">\(_2\)</span>Te<span class="math inline">\(_3\)</span> the Hall resistance at zero field reaches the quantized value <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span>, which is <span class="math inline">\(|C|=1\)</span> in <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#eq-3-4">(3.4)</a>, and the longitudinal resistance drops at the same time. The measurement is in <a href="https://arxiv.org/abs/1605.08829">this article</a>. In films of V-doped (Bi,Sb)<span class="math inline">\(_2\)</span>Te<span class="math inline">\(_3\)</span> the Hall conductance of this state reaches <span class="math inline">\(0.9998\pm0.0006\)</span> in units of <span class="math inline">\(e^2/h\)</span> at <span class="math inline">\(25\)</span> mK, as reported in <a href="https://arxiv.org/abs/1412.3758">this second article</a>.</p>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -236,25 +238,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>It goes to <span class="math inline">\(0\)</span>, since the two valleys then cancel.</li>
 <li>It stays at <span class="math inline">\(\pm 1\)</span>, since the Haldane coupling is still there.</li>
 <li>It goes to <span class="math inline">\(\pm 2\)</span>, since both masses add.</li>
-<li>It goes to <span class="math inline">\(0\)</span>, since the gap closes at one valley and the two valleys then cancel.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take a Haldane mass <span class="math inline">\(0.5\)</span> and a staggered potential <span class="math inline">\(1\)</span>. The masses at the two valleys are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>, both positive, so <span class="math inline">\(C=\tfrac12-\tfrac12=0\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The two masses add at one valley and subtract at the other. For a Haldane mass <span class="math inline">\(0.5\)</span> and a staggered potential <span class="math inline">\(1\)</span> they are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>. Each Dirac point gives at most <span class="math inline">\(\pm\tfrac12\)</span>, so the size of <span class="math inline">\(C\)</span> is never larger than <span class="math inline">\(1\)</span>, and here it is <span class="math inline">\(\tfrac12-\tfrac12=0\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The gap closes at the valley with the mass <span class="math inline">\(M-m_H\)</span> when <span class="math inline">\(M=m_H\)</span>. When the staggered potential wins, both masses have the same sign, and the two half-integers are opposite and cancel.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Take a Haldane mass <span class="math inline">\(0.5\)</span> and a staggered potential <span class="math inline">\(1\)</span>. The masses at the two valleys are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>, both positive, so <span class="math inline">\(C=\tfrac12-\tfrac12=0\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The two masses add at one valley and subtract at the other. For a Haldane mass <span class="math inline">\(0.5\)</span> and a staggered potential <span class="math inline">\(1\)</span> they are <span class="math inline">\(1.5\)</span> and <span class="math inline">\(0.5\)</span>. Each Dirac point gives at most <span class="math inline">\(\pm\tfrac12\)</span>, so the size of <span class="math inline">\(C\)</span> is never larger than <span class="math inline">\(1\)</span>, and here it is <span class="math inline">\(\tfrac12-\tfrac12=0\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -264,8 +266,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>A small net flux remains in every hexagon.</li>
-<li>A quantized Hall conductivity needs broken time-reversal symmetry, and the complex hopping does this with local currents and zero net flux.</li>
 <li>The honeycomb lattice is bipartite.</li>
+<li>The complex hopping breaks time-reversal symmetry.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -273,15 +275,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take the loop of the six first-neighbor bonds around one hexagon. These hoppings are real, so the phase around the loop is zero. The complex phases are on the second-neighbor bonds, and the fluxes that they give add to zero over the unit cell.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. What matters is that time reversal is broken, and not that the field is nonzero. The imaginary second-neighbor hopping gives currents that circulate inside each hexagon and cancel on average.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The staggered potential lives on the same bipartite honeycomb lattice and gives <span class="math inline">\(C=0\)</span>. For a potential of <span class="math inline">\(0.5\)</span> the sum of the Berry curvature over a mesh of 60 by 60 points gives <span class="math inline">\(0.000\)</span>. The lattice alone cannot decide the Chern number.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. What matters for a quantized Hall conductivity is that time reversal is broken, and not that the field is nonzero. The imaginary second-neighbor hopping gives currents that circulate inside each hexagon and cancel on average.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -293,8 +295,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(2\,t_2=0.2\)</span></li>
-<li><span class="math inline">\(3\sqrt3\,t_2\approx0.52\)</span></li>
 <li><span class="math inline">\(6\sqrt3\,t_2\approx1.04\)</span></li>
+<li><span class="math inline">\(3\sqrt3\,t_2\approx0.52\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -302,10 +304,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The three second-neighbor hops of each sublattice add at the Dirac point, each with a factor <span class="math inline">\(\sqrt3/2\)</span> from the sine. The bands of the lattice with <span class="math inline">\(t_2=0.1\)</span> have a gap of <span class="math inline">\(1.04\)</span> and not <span class="math inline">\(0.2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the mass, and the gap of a Dirac cone is twice its mass, since the bands are <span class="math inline">\(\pm\sqrt{k^2+m^2}\)</span>. The two levels at <span class="math inline">\(K\)</span> are at <span class="math inline">\(+0.52\)</span> and <span class="math inline">\(-0.52\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The gap is <span class="math inline">\(2|m|\)</span> at each Dirac point, and the two points have the same <span class="math inline">\(|m|\)</span>. A diagonalization on a k-mesh of the Brillouin zone gives <span class="math inline">\(1.04\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is the mass, and the gap of a Dirac cone is twice its mass, since the bands are <span class="math inline">\(\pm\sqrt{k^2+m^2}\)</span>. The two levels at <span class="math inline">\(K\)</span> are at <span class="math inline">\(+0.52\)</span> and <span class="math inline">\(-0.52\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -348,8 +350,10 @@ Problem
 <p>On the sublattice <span class="math inline">\(A\)</span> the hop along <span class="math inline">\(\mathbf b_i\)</span> and the hop back give</p>
 <p><span class="math display">\[t_2\,e^{i\phi}\,e^{i\mathbf k\cdot\mathbf b_i}+t_2\,e^{-i\phi}\,e^{-i\mathbf k\cdot\mathbf b_i} = 2\,t_2\cos(\mathbf k\cdot\mathbf b_i+\phi),\]</span></p>
 <p>and on the sublattice <span class="math inline">\(B\)</span> the same with <span class="math inline">\(-\phi\)</span>. At <span class="math inline">\(K\)</span> the three vectors give the same term, so</p>
-<p><span class="math display">\[H_{AA}(K) = 6\,t_2\cos\Big(\phi-\frac{2\pi}{3}\Big) = -3\,t_2\cos\phi+3\sqrt3\,t_2\sin\phi, \qquad
-H_{BB}(K) = -3\,t_2\cos\phi-3\sqrt3\,t_2\sin\phi .\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H_{AA}(K) &amp;= 6\,t_2\cos\Big(\phi-\frac{2\pi}{3}\Big) = -3\,t_2\cos\phi+3\sqrt3\,t_2\sin\phi,\\[4pt]
+H_{BB}(K) &amp;= -3\,t_2\cos\phi-3\sqrt3\,t_2\sin\phi .
+\end{aligned}\]</span></p>
 <p>The part that is the same on both sublattices, <span class="math inline">\(-3\,t_2\cos\phi\)</span>, moves the two levels together and opens no gap. The part with opposite signs is the mass, <span class="math inline">\(m_H=3\sqrt3\,t_2\sin\phi\)</span>. At <span class="math inline">\(K&#39;=-K\)</span> the phases are <span class="math inline">\(+2\pi/3\)</span>, which changes the sign of the sine term only, so the mass there is <span class="math inline">\(-m_H\)</span>. With the staggered potential the masses are <span class="math inline">\(M\pm m_H\)</span>, and the Chern number changes where one of them vanishes,</p>
 <p><span class="math display">\[M=\pm\,3\sqrt3\,t_2\sin\phi .\]</span></p>
 <p>Only the imaginary part of the hopping, <span class="math inline">\(t_2\sin\phi\)</span>, opens the topological gap, since it is the part that breaks time-reversal symmetry. A real second-neighbor hopping, with <span class="math inline">\(\phi=0\)</span>, moves the Dirac points in energy by <span class="math inline">\(-3\,t_2\)</span> and leaves them gapless. So the real second-neighbor hopping of a honeycomb material such as graphene does not make it a Chern insulator. In a calculation the same result tells us how fine the k-mesh has to be. The mass <span class="math inline">\(3\sqrt3\,t_2|\sin\phi|\)</span> is the width of the peaks of the Berry curvature, up to the velocity <span class="math inline">\(\sqrt3/2\)</span> of the Dirac cone.</p>

@@ -223,10 +223,10 @@ os.chdir(TMP.name)
 n = 20                                                 # graphene, the rotated cell of 80 sites with one flux quantum
 gg = geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((n, 1))
 hg = gg.get_hamiltonian()                              # the two spins
-hg.add_orbital_magnetic_field(1 / (3 * np.sqrt(3) * n))
+hg.add_periodic_peierls(1)                               # one flux quantum through the cell
 eg = np.linalg.eigvalsh(hg.get_hk_gen()([0., 0., 0.]))
-zero = np.sum(np.abs(eg) < 1e-6)
-first = np.min(eg[eg > 1e-6])
+zero = np.sum(np.abs(eg) < 1e-3)                         # the lattice splits the zero level by about 1e-5
+first = np.min(eg[eg > 1e-3])
 hg.add_onsite(-first / 2)                              # the Fermi energy in the gap above the zero level
 c_graphene = hg.get_chern(nk=8)
 gs = geometry.square_lattice().get_supercell((1, 20))  # the parabolic gas, the band bottom of the square lattice

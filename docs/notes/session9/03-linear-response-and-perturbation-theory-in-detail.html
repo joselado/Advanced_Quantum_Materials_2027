@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,13 +166,13 @@
   <article>
   <p class="crumb">Page 3 of 15 of this session</p>
 <h1 id="sec-9-3"><span class="num">9.3</span> Linear response and perturbation theory in detail</h1>
-<p>What is the first change of an eigenstate of <span class="math inline">\(H_0\)</span> when we add a small perturbation <span class="math inline">\(V\)</span>? We will now see that each state mixes with all the others, with the matrix element of <span class="math inline">\(V\)</span> divided by the energy difference, so that close levels mix the most. We will also see three cases where this expansion fails.</p>
-<p>In Section <a href="02-the-response-of-a-classical-magnet-as-a-first-example.html#sec-9-2">9.2</a> the response was the derivative <span class="math inline">\(\chi=\partial M/\partial H\)</span> of a classical magnet. Let us now build the quantum version of this idea, since everything that follows is based on it. We split the full Hamiltonian into an unperturbed part <span class="math inline">\(H_0\)</span>, which can be a metal, a superconductor, a quantum magnet or any system that we study, and a perturbation <span class="math inline">\(V\)</span>. We also add a coupling constant <span class="math inline">\(\lambda\)</span> that helps us keep track of the orders, and at the end we will set it to one.</p>
+<p>How does a quantum state change, to first order, when we add a small perturbation? We will now see that it mixes with all the other states, and that the states close in energy mix the most. We will also see three cases where this expansion fails.</p>
+<p>In Section <a href="02-the-response-of-a-classical-magnet-as-a-first-example.html#sec-9-2">9.2</a> the response was the derivative <span class="math inline">\(\chi=\partial M/\partial H\)</span> of a classical magnet. Let us now build the quantum version of this idea. We split the full Hamiltonian into an unperturbed part <span class="math inline">\(H_0\)</span>, which can be a metal, a superconductor, a quantum magnet or any system that we study, and a perturbation <span class="math inline">\(V\)</span>. We also add a coupling constant <span class="math inline">\(\lambda\)</span> that helps us keep track of the orders, and at the end we will set it to one.</p>
 <p><span id="eq-9-2" class="eq"><span class="math display">\[H(\lambda) = H_0 + \lambda V, \qquad \lambda = 0 \;\text{(pristine)}, \quad \lambda = 1\;\text{(full perturbation)}. \tag{9.2}\]</span></span></p>
-<p>Every observable of the system, such as energies, densities, magnetizations and the wavefunctions themselves, becomes a function of <span class="math inline">\(\lambda\)</span> once we fix <span class="math inline">\(H(\lambda)\)</span>. If this function is smooth enough to make a Taylor expansion around <span class="math inline">\(\lambda=0\)</span>, and later we will see when this assumption fails, then for any observable <span class="math inline">\(A\)</span> we have</p>
+<p>Every observable of the system, such as an energy, a density or a magnetization, becomes a function of <span class="math inline">\(\lambda\)</span>. If this function has a Taylor expansion around <span class="math inline">\(\lambda=0\)</span>, and later we will see when this fails, then for any observable <span class="math inline">\(A\)</span> we have</p>
 <p><span class="math display">\[A(\lambda) = A^{(0)} + \lambda\, \chi_A + O(\lambda^2), \qquad
 \chi_A \equiv \left.\frac{\partial A}{\partial \lambda}\right|_{\lambda=0},\]</span></p>
-<p>and by definition <span class="math inline">\(\chi_A\)</span>, the first-order coefficient, <em>is</em> the response function that we have been talking about in this session. To compute <span class="math inline">\(\chi_A\)</span> for a generic observable, we first need the perturbed wavefunctions. We expand an unperturbed eigenstate <span class="math inline">\(|n\rangle\)</span> of <span class="math inline">\(H_0\)</span>, with energy <span class="math inline">\(E_n^{(0)}\)</span>, in the full basis <span class="math inline">\(\{|m\rangle\}\)</span> of <span class="math inline">\(H_0\)</span>. Standard Rayleigh-Schrödinger perturbation theory then gives the perturbed state to first order in <span class="math inline">\(\lambda\)</span>, away from any degeneracy.</p>
+<p>and by definition <span class="math inline">\(\chi_A\)</span>, the first-order coefficient, <em>is</em> the response function of this session. To compute <span class="math inline">\(\chi_A\)</span> we first need the perturbed wavefunctions. We take an unperturbed eigenstate <span class="math inline">\(|n\rangle\)</span> of <span class="math inline">\(H_0\)</span>, with energy <span class="math inline">\(E_n^{(0)}\)</span>, and we expand the perturbed state in the full basis <span class="math inline">\(\{|m\rangle\}\)</span> of <span class="math inline">\(H_0\)</span>. Rayleigh-Schrödinger perturbation theory then gives the coefficients to first order in <span class="math inline">\(\lambda\)</span>, away from any degeneracy.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -196,19 +198,19 @@ To remember
 </div>
 </details>
 </div>
-<p>The structure of <a href="#eq-9-3">(9.3)</a> is the basis of every derivation in the rest of this session. A perturbation mixes a state <span class="math inline">\(|n\rangle\)</span> with every other state <span class="math inline">\(|m\rangle\)</span>. The weight of the mixing is the matrix element of <span class="math inline">\(V\)</span> between the two states, and it is suppressed by the inverse of the energy gap between them. States that are close in energy mix strongly, and states that are far apart in energy almost do not mix. Once we have <a href="#eq-9-3">(9.3)</a>, we can write any observable, in particular any density or magnetization, to first order in <span class="math inline">\(\lambda\)</span> by using the perturbed states.</p>
+<p>We will use <a href="#eq-9-3">(9.3)</a> for the response of the Fermi sea and of a weak impurity in the rest of this session. Once we have the perturbed states, we can write any observable, in particular a density or a magnetization, to first order in <span class="math inline">\(\lambda\)</span>.</p>
 <figure id="sch:s09:mixing" class="schematic">
 <img src="../figures/web/session09/mixing.svg" loading="lazy" alt="Five energy levels on an axis in units of t, and horizontal bars with the mixing coefficient of each level, negative for the levels above and largest for the closest one." />
-<figcaption><strong>Schematic 9.4.</strong> The mixing of <a href="#eq-9-3">(9.3)</a> for one fixed matrix element <span class="math inline">\(\langle m|V|n\rangle=0.1t\)</span>, with <span class="math inline">\(\lambda=1\)</span>. On the left are the levels of <span class="math inline">\(H_0\)</span> around <span class="math inline">\(|n\rangle\)</span>, with their energies in units of <span class="math inline">\(t\)</span>, and on the right the coefficient of each level in the perturbed state. The closest level, <span class="math inline">\(|m_1\rangle\)</span> at <span class="math inline">\(0.35t\)</span>, mixes the most, with <span class="math inline">\(-0.286\)</span>. The sign of the coefficient follows the sign of <span class="math inline">\(E_n^{(0)}-E_m^{(0)}\)</span>, so that a level above <span class="math inline">\(|n\rangle\)</span> enters with a negative sign. Look at the length of the bars, which falls as one over the distance in energy.</figcaption>
+<figcaption><strong>Schematic 9.4.</strong> The mixing of <a href="#eq-9-3">(9.3)</a> for one fixed matrix element <span class="math inline">\(\langle m|V|n\rangle=0.1t\)</span>, with <span class="math inline">\(\lambda=1\)</span>. On the left are the levels of <span class="math inline">\(H_0\)</span> around <span class="math inline">\(|n\rangle\)</span>, and on the right the coefficient of each level in the perturbed state. The closest level, <span class="math inline">\(|m_1\rangle\)</span> at <span class="math inline">\(0.35t\)</span>, mixes the most, with <span class="math inline">\(-0.286\)</span>. A level above <span class="math inline">\(|n\rangle\)</span> enters with a negative sign, since <span class="math inline">\(E_n^{(0)}-E_m^{(0)}\)</span> is negative. Look at the length of the bars, which falls as one over the distance in energy.</figcaption>
 </figure>
-<p><strong>When does this break down?</strong> The construction in <a href="#eq-9-3">(9.3)</a> assumes that <span class="math inline">\(A(\lambda)\)</span> is an analytic function of <span class="math inline">\(\lambda\)</span> close to <span class="math inline">\(\lambda=0\)</span>, and this assumption is not always true. There are three paradigmatic quantum states that are known to be intrinsically non-perturbative in this sense, and we mention them explicitly since they mark the limit of everything that we derive below. We met the same three cases in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-3">3.3</a>.</p>
+<p><strong>When does this break down?</strong> The construction in <a href="#eq-9-3">(9.3)</a> assumes that <span class="math inline">\(A(\lambda)\)</span> is an analytic function of <span class="math inline">\(\lambda\)</span> close to <span class="math inline">\(\lambda=0\)</span>, and this assumption is not always true. Three quantum states are known to be non-perturbative in this sense, and they mark the limit of everything that we derive below. We met the same three cases in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-3">3.3</a>.</p>
 <ul>
 <li><p><strong>An impurity in a metal, the orthogonality catastrophe.</strong> In the thermodynamic limit, the many-body wavefunction of a metal with the impurity becomes exactly orthogonal to the one without it. This happens for any strength of the impurity potential, even a very weak one.</p></li>
 <li><p><strong>A quantum spin in a metal, the Kondo effect.</strong> The Kondo temperature that emerges is non-perturbative in the Kondo coupling. It has an essential singularity in the coupling constant and not a power series, and Section <a href="../session8/11-from-a-single-kondo-impurity-to-the-kondo-lattice.html#sec-8-11">8.11</a> treats the Kondo impurity in full.</p></li>
 <li><p><strong>Superconductivity in the BCS limit.</strong> In the same way, the superconducting gap of <a href="../session5/index.html">Session 5</a> is non-perturbative in the attractive coupling constant.</p></li>
 </ul>
-<p>In the rest of this session we stay in the regime where perturbation theory <em>does</em> work, which is the regime where <a href="#eq-9-2">(9.2)</a> and <a href="#eq-9-3">(9.3)</a> give a controlled and systematic way to compute responses.</p>
-<div class="quiz" data-correct="A" data-fb="1">
+<p>For the response of the Fermi sea in the next section we stay in the regime where perturbation theory <em>does</em> work.</p>
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -219,20 +221,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The closer state has a coefficient ten times larger in size.</li>
 <li>They are equal, since the matrix element is the same.</li>
 <li>The farther state has the larger coefficient, since it carries more energy.</li>
+<li>The closer state has a coefficient ten times larger in size.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The size of the coefficient is <span class="math inline">\(|\langle m|V|n\rangle|/|E_n^{(0)}-E_m^{(0)}|\)</span>. For a matrix element <span class="math inline">\(0.01t\)</span> it is <span class="math inline">\(0.1\)</span> for the state at <span class="math inline">\(0.1t\)</span> and <span class="math inline">\(0.01\)</span> for the state at <span class="math inline">\(1.0t\)</span>, which is a factor ten.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The matrix element is the same, but the denominator is not. For a matrix element <span class="math inline">\(0.01t\)</span> the two coefficients have the sizes <span class="math inline">\(0.1\)</span> and <span class="math inline">\(0.01\)</span>, so they differ by a factor ten.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The energy of the far state enters only through the denominator. With a matrix element <span class="math inline">\(0.01t\)</span> the state at <span class="math inline">\(1.0t\)</span> gives <span class="math inline">\(0.01\)</span> in size, which is smaller than the <span class="math inline">\(0.1\)</span> of the state at <span class="math inline">\(0.1t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The size of the coefficient is <span class="math inline">\(|\langle m|V|n\rangle|/|E_n^{(0)}-E_m^{(0)}|\)</span>. For a matrix element <span class="math inline">\(0.01t\)</span> it is <span class="math inline">\(0.1\)</span> for the state at <span class="math inline">\(0.1t\)</span> and <span class="math inline">\(0.01\)</span> for the state at <span class="math inline">\(1.0t\)</span>, which is a factor ten.</p></li>
 </ul>
 </div>
 </details>
@@ -249,7 +251,7 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>It becomes zero, so the two levels do not mix.</li>
-<li>It diverges, so we must diagonalize <span class="math inline">\(V\)</span> inside the degenerate subspace first.</li>
+<li>It diverges, so the expansion fails for these two levels.</li>
 <li>It stays finite, because the matrix element is finite.</li>
 </ol>
 </div>
@@ -263,14 +265,14 @@ Question
 <figcaption>Two degenerate levels coupled by <span class="math inline">\(v\)</span> split into <span class="math inline">\(\pm v\)</span>, and the new states are the equal mixtures of the two.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. If the levels are split by <span class="math inline">\(\delta\)</span>, the coefficient is <span class="math inline">\(v/\delta\)</span>. For <span class="math inline">\(v=0.01t\)</span> and <span class="math inline">\(\delta=10^{-4}t\)</span> it is <span class="math inline">\(100\)</span>, which is meaningless for a small correction, and it grows without bound as <span class="math inline">\(\delta\to0\)</span>.</p></li>
+<p>This is true. If the levels are split by <span class="math inline">\(\delta\)</span>, the coefficient is <span class="math inline">\(v/\delta\)</span>. For <span class="math inline">\(v=0.01t\)</span> and <span class="math inline">\(\delta=10^{-4}t\)</span> it is <span class="math inline">\(100\)</span>, which is meaningless for a small correction, and it grows without bound as <span class="math inline">\(\delta\to0\)</span>. We must first diagonalize <span class="math inline">\(V\)</span> inside the degenerate subspace.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The matrix element is finite, but the coefficient is its ratio to the energy difference. For two levels split by <span class="math inline">\(10^{-4}t\)</span> and <span class="math inline">\(v=0.01t\)</span> the ratio is <span class="math inline">\(100\)</span>, so it is not finite as the splitting goes to zero.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -281,18 +283,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(-v/\Delta\)</span></li>
 <li><span class="math inline">\(+v/\Delta\)</span></li>
+<li><span class="math inline">\(-v/\Delta\)</span></li>
 <li><span class="math inline">\(-v^2/\Delta\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The matrix element is <span class="math inline">\(\langle 2|V|1\rangle=v\)</span>, and the ground state <span class="math inline">\(|1\rangle\)</span> lies below <span class="math inline">\(|2\rangle\)</span>, so the denominator is <span class="math inline">\(0-\Delta\)</span>. For <span class="math inline">\(v=0.1\Delta\)</span> the exact ground state gives <span class="math inline">\(-0.0990\)</span>, close to <span class="math inline">\(-0.1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the coefficient of <span class="math inline">\(|1\rangle\)</span> in the excited state, where the denominator is <span class="math inline">\(\Delta-0\)</span>. For <span class="math inline">\(v=0.1\Delta\)</span> the exact ground state gives <span class="math inline">\(-0.0990\)</span>, with a minus sign.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The matrix element is <span class="math inline">\(\langle 2|V|1\rangle=v\)</span>, and the ground state <span class="math inline">\(|1\rangle\)</span> lies below <span class="math inline">\(|2\rangle\)</span>, so the denominator is <span class="math inline">\(0-\Delta\)</span>. For <span class="math inline">\(v=0.1\Delta\)</span> the exact ground state gives <span class="math inline">\(-0.0990\)</span>, close to <span class="math inline">\(-0.1\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This is the energy shift of the ground state at second order, which has the units of an energy. For <span class="math inline">\(v=0.1\Delta\)</span> it is <span class="math inline">\(-0.01\Delta\)</span>, while the coefficient is <span class="math inline">\(-0.1\)</span>.</p></li>
 </ul>

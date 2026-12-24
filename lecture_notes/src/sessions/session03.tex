@@ -1,34 +1,34 @@
 \chapter{Topological Band Structure Theory}
 
 In the last session we ended with the most important feature of the honeycomb lattice. Close to the
-corners of its Brillouin zone, the tight-binding band structure is not parabolic anymore and becomes
-linear, which is the Dirac cone. This is one of the three types of dispersion that we chose to
-organize the rest of the course, which are parabolic, Dirac and flat. We also saw that this is not
-only a convenient theoretical picture, since ARPES measures this linear dispersion directly in real
-graphene. The question for this whole session is what happens if we open a gap at this Dirac point.
-A Dirac cone with a gap turns a metal into an insulator, but this insulator is not always an ordinary
-one. Depending on \emph{how} the gap opens, the insulator can have a hidden invariant, which is called
-a topological invariant. This invariant does not appear anywhere in the bulk spectrum, but it forces
-the material to have conducting states at its edge, and no local disorder can remove these states.
-To reach this statement in an exact way we need several steps. First, we need linear response theory
-as a tool. Then we need the Hall conductivity, which is the observable where the invariant first
-appears, and the Chern number, which is the invariant itself. Finally, we need the general
-bulk-boundary correspondence, which connects the invariant to the physics of the edge. We will build
-all of this with the quantum Hall state, which is the simplest example. Then we will use the same
-tools for a purely one-dimensional model, the SSH chain. At the end, in Section 3.10, we will come
-back to the Dirac cone of the honeycomb lattice, open a gap in it, and see a real Chern insulator
-appear without any magnetic field.
+corners of its Brillouin zone the bands are linear, which is the Dirac cone, and ARPES measures this
+cone directly in graphene. The question for this whole session is what happens if we
+open a gap at this Dirac point.
+
+A gap turns the Dirac metal into an insulator, but this insulator is not always an ordinary one.
+Depending on \emph{how} the gap opens, the bulk can have a hidden integer, which is called a
+topological invariant. This integer does not appear in the bulk spectrum, but it forces conducting
+states at the edge, and no local disorder that keeps the symmetry of the phase can remove them.
+
+To reach this statement we need several steps. First, we build linear response theory and use it for
+the Hall conductivity. Then we see that the Hall conductivity is an integer, the Chern number, and
+that a change of this integer at an interface forces a gapless state, which is the bulk-boundary
+correspondence. We use the quantum Hall state as the simplest example, and the SSH chain, which is a
+chain with two alternating hoppings, as the one-dimensional one. At the end, in Section 3.10, we
+come back to the honeycomb lattice and see a Chern insulator appear without any magnetic field. In
+Section 3.11 we take two copies of it and build the quantum spin Hall insulator.
 
 \section{What topological materials are}
 
-Before we go into the formalism, it is useful to have a rough classification in mind, so that the
-abstract tools that we are going to build have concrete targets. Topological materials are systems
-with an excitation gap in the bulk that at the same time have protected excitations at their surface
-or edge. This combination of a gapped bulk and a gapless boundary will appear again and again in this
-session, and it is the defining feature of these materials. The point is not that the edge happens to
-have low-energy states. The point is that the topology of the bulk \emph{forces} them to be there.
+Topological materials are systems with an excitation gap in the bulk that at the same time have
+protected excitations at their surface or edge. You can think of a material that is an insulator
+inside and a metal at its boundary. An ordinary insulator can also have a state at its edge, but
+there a change of the edge can remove it. In a topological material the bulk \emph{forces} the edge
+states to be there. This is what we mean by protected, and in Section 3.7 we will see where it comes
+from.
 
-Within this class, we will see the following systems in this session and in the next one.
+Within this class we find the following systems, and most of them come back in this session or in
+later ones.
 
 \begin{itemize}
 \item The \textbf{quantum Hall effect}, which appears in two-dimensional electron gases and in graphene
@@ -41,43 +41,39 @@ Within this class, we will see the following systems in this session and in the 
 \item \textbf{Topological superconductors}, whose surface excitations are Majorana modes. They are the
   basis of one route to topological quantum computing, and we will come back to them in detail in
   session 5.
-\item \textbf{Topological semimetals}, including Weyl semimetals, whose low-energy quasiparticles are
-  Weyl fermions.
-\item \textbf{Topological Kondo insulators}, which are the example given in the lecture this year of
-  topology that survives in a strongly correlated many-body system, ``and many others that do not fit
-  on this slide.''
+\item \textbf{Topological semimetals}, including Weyl semimetals, whose low-energy quasiparticles
+  are Weyl fermions. They are the exception in this list, since their bulk has no gap.
+\item \textbf{Topological Kondo insulators}, which are an example of topology that survives in a
+  strongly correlated many-body system.
 \end{itemize}
 
-This material appears only on the slides and has no counterpart in the notebook. For each entry, the
-slides name a specific material realization, which is graphene for the quantum Hall effect, Cr-doped
-(Bi,Sb)$_2$Te$_3$ for the quantum anomalous Hall effect, HgTe/CdTe quantum wells for the quantum
-spin Hall effect, Fe chains on Pb for a topological superconductor, TaAs for a Weyl semimetal, and SmB$_6$ for
-the many-body example. These were shown but not explained in detail in the lecture, and the notebook
-of the course does not simulate any of these specific compounds. The many-body example on the
-classification slide is the topological Kondo insulator, with SmB$_6$ as the material realization.
-What we will simulate, with the models that we build in this session, are minimal tight-binding
-versions of the first three items of the list above.
+Each entry has a material realization. These are graphene for the quantum Hall effect, Cr-doped
+(Bi,Sb)$_2$Te$_3$ for the quantum anomalous Hall effect and HgTe/CdTe quantum wells for the quantum
+spin Hall effect. For a topological superconductor one example is a chain of Fe atoms on Pb, for a
+Weyl semimetal it is TaAs, and for the topological Kondo insulator it is SmB$_6$. The notebook of
+the course does not simulate any of these compounds. What we will simulate, with the models that we
+build in this session, are minimal tight-binding versions of the first three items of the list
+above.
 
 \section{Linear response theory and how a measurement reads the wavefunctions}
 
 To see why a bulk band structure can have an invariant at all, we need a tool that connects the
 wavefunctions of a Hamiltonian to something that we can measure. This tool is linear response
-theory, and the idea behind it is very general. We perturb the system at a position $x$ and time
-$t$, and then we measure an observable, such as the charge, the current, the magnetization or the
-heat, at another position $x'$ and time $t'$. Linear response theory tells us that this measured
-response depends only on the electronic structure of the unperturbed material.
+theory. We perturb the system at a position $x$ and time $t$, and then we measure an observable,
+such as the charge, the current, the magnetization or the heat, at another position $x'$ and time
+$t'$. When the perturbation is small, this response depends only on the electronic structure of the
+unperturbed material.
 
-Before we specialize to the Hall conductivity, let us look at two examples. Let us put an impurity in
-a two-dimensional metal and look at how the electron density, or the local density of states, is
+Before we specialize to the Hall conductivity, let us look at two examples. Let us put an impurity
+in a two-dimensional metal and look at how the electron density, or the local density of states, is
 modulated around it. Linear response theory shows that this modulation pattern, which is called the
-Friedel oscillation, directly contains the Fermi wavelength of the electron gas, and this is what
-scanning tunneling microscopy uses in practice. In a similar way, when we scatter neutrons on a
-magnetic material, the magnetic moment of the neutron couples to the local moments in the sample. The
-resulting scattering pattern gives both the magnetic structure and its excitations, in particular
-magnons. Both examples are illustrations that appear only on the slides, in the sense that the
-figures of the Friedel oscillation and of neutron scattering were shown on screen without a full
-explanation. However, the physics of both examples was explained in the lecture, and it is useful to
-keep it in mind as the general result of the formalism that we build next.
+Friedel oscillation, directly contains the Fermi wavelength of the electron gas. This is what
+scanning tunneling microscopy uses in practice.
+
+In a similar way, when we scatter neutrons on a magnetic material, the magnetic moment of the
+neutron couples to the local moments in the sample. The resulting scattering pattern gives both the
+magnetic structure and its excitations, in particular magnons, which we build in Section 6.13. In
+both examples a small perturbation reads a property that the material already has without it.
 
 Formally, we start from an unperturbed Hamiltonian $H_0$ and add a perturbation controlled by a
 dimensionless parameter $\lambda$,
@@ -88,9 +84,9 @@ H(\lambda) = H_0 + \lambda V,
 
 so that $\lambda = 0$ gives the original system and $\lambda = 1$ is the fully perturbed one. Any
 observable, such as the energy, the density, the magnetic moment, the current, or the wavefunctions
-themselves, can then be expanded in a Taylor series in $\lambda$. The derivative of an observable with
-respect to $\lambda$ at $\lambda = 0$ is what we call the response of the system, and in the case of
-a magnetic perturbation it is called the susceptibility. Since every observable can be built from
+themselves, can then be expanded in a Taylor series in $\lambda$. The derivative of an observable
+with respect to $\lambda$ at $\lambda = 0$ is what we call the response of the system. In the case
+of a magnetic perturbation it is called the susceptibility. Since every observable can be built from
 the wavefunctions, the most useful object to expand is the ground-state wavefunction itself. For a
 state $|n\rangle$ of the unperturbed Hamiltonian $H_0$ with energy $\varepsilon_n$, standard
 first-order perturbation theory gives
@@ -100,35 +96,43 @@ first-order perturbation theory gives
 \qquad \alpha_m = \frac{\langle m|V|n\rangle}{\varepsilon_n - \varepsilon_m}.
 \end{equation}
 
-Everything that we do in the rest of this session, which is the Hall conductivity, the Berry
-curvature and the Chern number, comes directly from putting (3.1) into the definition of some
-observable.
+The perturbation mixes every other state $|m\rangle$ of $H_0$ into $|n\rangle$. The amplitude is the
+matrix element of $V$ between the two states divided by their energy difference, so a state that is
+close in energy is mixed in strongly.
+
+To obtain the response of an observable, we take its expectation value in the state (3.1) and we
+keep the terms that are linear in $\lambda$. In Section 3.4 we do this for the current, and the Hall
+conductivity, the Berry curvature and the Chern number come out of it.
 
 \section{Where perturbation theory breaks down}
 
-Before we use (3.1), we should say when it fails, because several of the most important phenomena in
-this course appear in this failure. The expansion (3.1) assumes that we are in the \emph{perturbative
-regime}, where a small change in the input, which is the strength of the perturbation, gives a small
-change in the output. This is not always the case. We name three cases now, because we will see each
-of them in detail later in the course.
+Before we use (3.1), we should say when it fails. The expansion (3.1) assumes that we are in the
+\emph{perturbative regime}, where a small change in the input, which is the strength of the
+perturbation, gives a small change in the output. For this, every amplitude in (3.1) has to be
+small, $\lambda\,|\langle m|V|n\rangle| \ll |\varepsilon_n-\varepsilon_m|$, meaning that the
+perturbation has to be small compared with the distance to every other level. A gap then protects
+the expansion. In a metal this condition is not enough, since the number of states with a small
+amplitude grows with the size of the system.
+
+Several of the most important phenomena of this course appear where the expansion fails. We name
+three of them now, and each of them comes back later in detail.
 
 \begin{itemize}
-\item An impurity in a metal gives rise to the \textbf{orthogonality catastrophe}. The many-body
-  ground state after the perturbation becomes exactly orthogonal to the original ground state, even
-  for a very small perturbation, so no Taylor expansion of finite order in $\lambda$ can connect the
-  two.
+\item An impurity in a metal gives rise to the \textbf{orthogonality catastrophe}. In a large metal
+  the many-body ground state after the perturbation becomes orthogonal to the original ground state,
+  even for a very small perturbation. So no Taylor expansion of finite order in $\lambda$ can
+  connect the two.
 \item A quantum spin, which is a local magnetic moment, coupled to a metal gives rise to the
   \textbf{Kondo effect}. The relevant energy scale, which is the Kondo temperature, is a
   non-perturbative function of the coupling constant, and no order of perturbation theory in this
-  coupling gives it. We will study the Kondo lattice model in detail in session 8, and here we only
-  mention it as a first sign that ordinary perturbation theory has a strict limit.
+  coupling gives it. We will study the Kondo impurity and the Kondo lattice in Section 8.11.
 \item \textbf{Superconductivity} is also non-perturbative, since the BCS gap does not appear at any
-  finite order in the interaction strength if we start from the normal state. We will work this out
-  in detail in session 5.
+  finite order in the interaction strength if we start from the normal state. In session 5 we will
+  see that the gap comes instead from a mean-field Hamiltonian, the Bogoliubov-de Gennes Hamiltonian
+  of Section 5.8.
 \end{itemize}
 
-In this lecture, and for every model that we build in this session, we stay inside the regime where
-(3.1) holds. For now, it is enough to know that this is not always the case.
+For every model that we build in this session we stay inside the regime where (3.1) holds.
 
 \section{The Hall conductivity from linear response}
 
@@ -141,8 +145,10 @@ the group-velocity operator $\partial H/\partial k_x$. Both are the kind of matr
 appears in (3.1).
 
 When we put (3.1) into the definition of the Hall conductivity, we obtain an expression with two
-velocity operators and an energy denominator, which is the standard Kubo formula for a filled band
-$n$ and empty bands $m$,
+velocity operators, one from the voltage and one from the current. The energy difference appears
+squared. One power is the denominator of (3.1), and the other one appears when we write the voltage
+with the velocity operator. For the filled bands $n$ and the empty bands $m$, this gives what is
+called the Kubo formula,
 
 \begin{equation}
 \sigma_{xy} \;\propto\; \sum_{n\ \text{filled}} \sum_{m\ \text{empty}} \int_{\text{BZ}}
@@ -151,15 +157,18 @@ $n$ and empty bands $m$,
 {(\varepsilon_n - \varepsilon_m)^2}.
 \end{equation}
 
-At this point the expression still depends explicitly on the band energies through the denominator,
-so it seems that it should depend on all the details of the band structure. This is not the case,
-and the next section shows why.
+Here $|n\rangle$ and $|m\rangle$ are the Bloch states at the momentum $k$, with the energies
+$\varepsilon_n$ and $\varepsilon_m$. The numerator changes sign when we exchange $x$ and $y$, and
+the constant in front has the size $e^2/\hbar$. At this point the expression still depends
+explicitly on the band energies through the denominator, so it seems that it should depend on all
+the details of the band structure. This is not the case, and the next section shows why.
 
 \section{The Berry curvature, and why the Hall conductivity is an integer}
 
-We take the derivative of the Schrödinger equation $H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle$
-with respect to $k_\mu$ and project it onto a different band $\langle u_m(k)|$, with $m \neq n$, which
-gives
+We will now see that the energies in (3.2) cancel. The way we do this is by writing the matrix
+elements of the velocity in terms of the wavefunctions and their derivatives. We take the derivative
+of the Schrödinger equation $H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle$ with respect to
+$k_\mu$ and project it onto a different band $\langle u_m(k)|$, with $m \neq n$, which gives
 
 \begin{equation}
 \langle u_m|\partial_{k_\mu} H|u_n\rangle
@@ -167,10 +176,10 @@ gives
 \end{equation}
 
 This identity is the piece that we need, since it replaces a matrix element of $\partial_k H$ by a
-matrix element of the $k$-derivative of the wavefunction, divided by the energy difference. When we
-use (3.3) to rewrite the numerator and the denominator of (3.2) together, the explicit dependence on
-the energies cancels completely. What remains is an object built only from overlaps of wavefunctions,
-which is called the \textbf{Berry curvature} of band $n$,
+matrix element of the $k$-derivative of the wavefunction, multiplied by the energy difference. When
+we use (3.3) to rewrite the numerator and the denominator of (3.2) together, the explicit dependence
+on the energies cancels completely. What remains is an object built only from overlaps of
+wavefunctions, which is called the \textbf{Berry curvature} of band $n$,
 
 \begin{equation*}
 \Omega_n(k) = -2\,\mathrm{Im}\, \langle \partial_{k_x} u_n(k)|\partial_{k_y} u_n(k)\rangle,
@@ -183,17 +192,25 @@ so that the Hall conductivity of a set of filled bands is
 C = \sum_{n\ \text{filled}} \frac{1}{2\pi}\int_{\text{BZ}} \Omega_n(k)\, d^2k.
 \end{equation}
 
-This is the central result of the session, and there are two important points about (3.4). First,
-$\sigma_{xy}$ depends only on how the wavefunctions change across the Brillouin zone, and not on the
-energies. We can deform the band structure in any way, and as long as the wavefunctions do not
-change, the Hall conductivity stays the same. Second, and more surprising, for a gapped system, which
-is an insulator, $C$ is always an integer, regardless of the number of bands and of the shape of the
-dispersion. This is a topological statement. The Brillouin zone of a two-dimensional system is a
-compact manifold, which is a torus since opposite edges of the zone are identified, and the integral
-of a curvature over a closed surface always gives an integer. The same happens for the Gaussian
-curvature of an ordinary closed surface in differential geometry. This integer $C$ is the
-\textbf{Chern number}, and (3.4) is the first place in the course where a measurable quantity, the
-Hall conductivity, is fixed by a topological invariant.
+This is the central result of the session. Note that (3.4) is written for a voltage along $x$ and
+the current along $y$. For the voltage along $y$ and the current along $x$ of Section 3.4 the result
+is $-(e^2/h)\,C$, with the same integer.
+
+There are two important points about (3.4). First, we can deform the band energies in any way, and
+as long as the wavefunctions do not change, the Hall conductivity stays the same. Second, and more
+surprising, for a gapped system, which is an insulator, $C$ is always an integer, regardless of the
+number of bands and of the shape of the dispersion.
+
+This is a topological statement. The Brillouin zone of a two-dimensional system is a torus, since
+opposite edges of the zone are identified, so it is a closed surface. You can think of the curvature
+in a small piece of this surface as the phase that the Bloch state accumulates when $k$ goes around
+the piece. When we add all the pieces, every border is shared by two of them and is used once in
+each direction, so the borders cancel. A phase is only defined up to $2\pi$, so the total has to be
+a multiple of $2\pi$, and this multiple is $C$. The same happens for the Gaussian curvature of an
+ordinary closed surface in differential geometry.
+
+This integer $C$ is the \textbf{Chern number}, and (3.4) is the first place in the course where a
+measurable quantity, the Hall conductivity, is fixed by a topological invariant.
 
 \section{Landau levels and chiral edge states in the quantum Hall state}
 
@@ -208,39 +225,44 @@ phenomenology, including the fractional case. In this session we only need to co
 numbers.
 
 This raises a puzzle. We have an insulator, with a gap between Landau levels, but $\sigma_{xy}$ is a
-\emph{conductivity}, which means that some electron has to move somewhere. The answer is that any real
-sample has an edge, and at this edge the bulk gap closes. Gapless edge states appear, and they carry
-the current that (3.4) predicts. These edge states have another key property, which is that on a
-given edge the states propagate in only \emph{one} direction. The top edge of a sample carries current
-in one direction only, and the bottom edge carries it in the opposite direction only. A mode that
-propagates in a single direction is called \textbf{chiral}, and chirality is what protects the quantum
-Hall state against disorder. An electron in a chiral edge mode cannot backscatter, since there is no
-state that propagates in the opposite direction at the same edge and the same energy. Without a
-backscattering channel there is no resistance in this channel. Figure~\ref{fig:s03:chiraledge} shows
-both parts of this picture, which are the closed bulk orbits that carry no current and the skipping
-orbits that carry all of it, and it also shows what happens when an impurity is put in their way.
+\emph{conductivity}, which means that some electron has to move somewhere. The answer is that any
+real sample has an edge. The wall at the edge pushes the energy of the Landau levels up, so every
+filled level has to cross the chemical potential there. These crossings are gapless edge states, and
+they carry the current that (3.4) predicts.
+
+These edge states have another key property. The states of the top edge propagate in \emph{one}
+direction only, and the ones of the bottom edge propagate in the opposite direction only. A mode
+that propagates in a single direction is called \textbf{chiral}, and chirality is what protects the
+quantum Hall state against disorder. An electron in a chiral edge mode cannot backscatter, since
+there is no state that propagates in the opposite direction at the same edge and the same energy.
+Without a backscattering channel there is no resistance along the edge, which is why the Hall
+plateaus are quantized so sharply. Figure~\ref{fig:s03:chiraledge} shows both parts of this picture,
+the closed bulk orbits that carry no current and the skipping orbits that carry all of it. It also
+shows what happens when an impurity is put in their way.
 
 \input{figures/s03f01_chiraledge}
 
-Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular magnetic
-field and cut it into a ribbon of finite width, which has translational invariance along the ribbon
-but is finite across it. When we diagonalize this ribbon, we find the structure described above.
-There are flat bulk bands similar to Landau levels, and there are dispersive edge branches that cross
-the gap, with one branch confined to each edge and propagating in only one direction. If we look at
-the low-energy region close to zero energy, the spacing between the flat bands approaches the equal
-spacing of a continuum two-dimensional electron gas in a magnetic field, so the tight-binding model
-reproduces the standard Landau problem in the appropriate limit. This computed band structure, with
-the bulk flat bands in green and the two edge branches that propagate in opposite directions, is
-shown on the slides but was only described qualitatively in the lecture. To reproduce it numerically
-is what the notebook box below asks you to do.
+Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular
+magnetic field and cut it into a ribbon of finite width. The ribbon has translational invariance
+along its length, so its bands depend on one momentum $k$, and it is finite across. When we
+diagonalize it, we find flat bulk bands similar to Landau levels, and dispersive edge branches that
+cross the gap. To read these bands, you can think of the momentum $k$ as the position of the state
+across the ribbon. In the middle of the ribbon the energy does not depend on this position, so the
+band is flat. When the state comes to a wall its energy goes up, and this is the edge branch.
+
+At low field and close to the bottom of the band, the spacing between the flat bands approaches the
+equal spacing of a continuum two-dimensional electron gas in a magnetic field. So the tight-binding
+model reproduces the Landau problem in this limit, which we solve in Section 4.9. The notebook box
+below asks you to compute this band structure, with the flat bulk bands and the two edge branches
+that propagate in opposite directions.
 
 \begin{notebookbox}{\texttt{session3.ipynb}, ``From electrons in a ribbon to the quantum Hall state'' (Core), ``The quantum Hall effect in graphene'' (Core), and ``Localization of the edge states in the quantum Hall effect'' (Challenge)}
 Build a square-lattice ribbon, and then a honeycomb-lattice ribbon, with a magnetic field and
-reproduce the figure described above, with flat Landau-level bulk bands and chiral edge branches.
-Check the propagation direction of the edge states at positive and at negative energy on each edge,
-which is the chirality argument of Section 3.6. Then look at how the edge states localize in real
-space as a function of energy, and how this localization changes for a weaker field or a narrower
-ribbon.
+reproduce the band structure described above, with flat Landau-level bulk bands and chiral edge
+branches. Check the propagation direction of the edge states at positive and at negative energy on
+each edge, which is the chirality argument of Section 3.6. Then look at how the edge states localize
+in real space as a function of energy, and how this localization changes for a weaker field or a
+narrower ribbon.
 \end{notebookbox}
 
 \section{What topology means for a Hamiltonian, and the bulk-boundary correspondence}
@@ -263,16 +285,22 @@ equivalent, meaning that they can be deformed into each other without closing th
 Hamiltonians with different Chern numbers are not.
 
 This has a direct and strong consequence. Let us build a Hamiltonian that changes in space and is
-equal to $H_1$, with Chern number $C_1$, far to the left, and to $H_2$, with Chern number
-$C_2 \neq C_1$, far to the right. Since $H_1$ and $H_2$ cannot be deformed into each other without
-closing the gap, and the Hamiltonian in between goes continuously from one to the other, the gap
-\emph{must} close somewhere in between, for any microscopic construction of the interface. An
-interface between two bulk phases with different Chern numbers always has a gapless state, and the
-existence of this gapless state depends only on $C_1$ and $C_2$, and not on any detail of the
-interface. This is called the \textbf{bulk-boundary correspondence}. The vacuum has $C=0$, since it is
-topologically trivial, so a quantum Hall state with $C=1$ always has a gapless edge state at every
-boundary with the vacuum. This is the edge physics of Section 3.6, now obtained from a completely
-general argument. Figure~\ref{fig:s03:bulkboundary} shows the three steps of this argument in order.
+equal to $H_1$, with Chern number $C_1$, far to the left, and to $H_2$, with Chern number $C_2 \neq
+C_1$, far to the right. The Hamiltonians $H_1$ and $H_2$ cannot be deformed into each other without
+closing the gap, and the Hamiltonian in between goes continuously from one to the other. So the gap
+\emph{must} close somewhere in between, for any microscopic construction of the interface.
+
+An interface between two bulk phases with different Chern numbers always has a gapless state. Its
+existence depends only on $C_1$ and $C_2$, and not on any detail of the interface. This is called
+the \textbf{bulk-boundary correspondence}. The bulk also fixes how many of these states there are.
+We count the modes that move one way along the interface and we subtract the ones that move the
+other way. The result is $C_1-C_2$, with an overall sign that depends on which direction we call
+positive.
+
+You can think of the vacuum as an insulator whose states do not depend on $k$, so it has no Berry
+curvature and $C=0$. The edge of a quantum Hall sample is then an interface of this kind, and we
+obtain the edge physics of Section 3.6 from a completely general argument.
+Figure~\ref{fig:s03:bulkboundary} shows the three steps of this argument in order.
 
 \input{figures/s03f02_bulkboundary}
 
@@ -285,14 +313,15 @@ for every topological invariant that we see from now on.
 
 \section{Three topological material classes}
 
-With the general tools in place, let us name three classes of topological matter, before we build
-explicit models for two of them.
+With the general tools in place, let us name three classes of topological matter. In the rest of the
+session we build explicit models for the first two of them.
 
 \begin{itemize}
-\item \textbf{Chern insulators.} They have a bulk Chern number $C \neq 0$ and chiral edge states, and
-  time-reversal symmetry is necessarily broken, since we will see in Section 3.10 that time-reversal
-  symmetry forces $\sigma_{xy}=0$. Without a backscattering channel there are no electrical losses at
-  the edge, which makes them an attractive platform for dissipationless electronics.
+\item \textbf{Chern insulators.} They have a bulk Chern number $C \neq 0$ and chiral edge states,
+  and time-reversal symmetry is necessarily broken, since we will see in Section 3.10 that
+  time-reversal symmetry forces $\sigma_{xy}=0$. Without a backscattering channel there are no
+  electrical losses at the edge, which makes them an attractive platform for dissipationless
+  electronics.
 \item \textbf{Quantum spin Hall insulators.} They are two copies of a Chern insulator, one for each
   spin, with opposite Chern numbers, so the net Chern number vanishes and time-reversal symmetry is
   preserved. However, the edge states are \textbf{helical}, meaning that spin-up and spin-down
@@ -302,53 +331,66 @@ explicit models for two of them.
   surface excitations that are their own antiparticle, which are called Majorana excitations. Since
   the corresponding quantum information is stored non-locally, the usual local decoherence channels
   do not act on it directly, and this is the basis of topological quantum computing. We will build
-  the minimal model for this case, the Kitaev chain, in session 5, and we will see there that it is
-  exactly the same model as the one that we construct next.
+  the minimal model for this case, the Kitaev chain, in session 5. There we will see that, written
+  with Majorana operators, it has the same form as the chain that we construct next.
 \end{itemize}
 
 \section{The SSH model as a minimal one-dimensional topological insulator}
 
 We now build the simplest model that shows this physics explicitly, which is the
-Su-Schrieffer-Heeger (SSH) chain. It looks too simple to be useful, but we should take it seriously,
-also because the simplest model for a topological superconductor, the Kitaev chain, is exactly this
-model written in terms of Majorana operators.
+Su-Schrieffer-Heeger (SSH) chain. We already met it as the two-orbital chain of (2.13) in session 2.
+It looks too simple to be useful, but we should take it seriously, since it has a gapped bulk, and
+in one of its two phases the bulk forces states at its ends.
 
 We take a one-dimensional lattice with two sites per unit cell, $A$ and $B$, and two hopping
 amplitudes. The first one is an intracell hopping $t$, within a unit cell, and the second one is an
-intercell hopping fixed to $1$, between neighboring unit cells. Let us first take the extreme limit in
-which the intracell hopping dominates, $t \gg 1$, so that the chain is fully dimerized with
-alternating bonds. Strong bonds of strength $t$ couple the sites $(0,1)$, $(2,3)$, $(4,5)$, \ldots
-and the coupling between $(1,2)$, $(3,4)$, \ldots is negligible. Each dimer is then an isolated
-two-level system with bonding and antibonding eigenstates at energies $\pm t$. The spectrum of the
-whole chain is this pair of levels repeated once for each dimer, and there is nothing at zero energy.
+intercell hopping fixed to $1$, between neighboring unit cells.
+
+Let us first take the extreme limit in which the intracell hopping dominates, $t \gg 1$, so that the
+chain is fully dimerized with alternating bonds. Strong bonds of strength $t$ couple the sites
+$(0,1)$, $(2,3)$, $(4,5)$, \ldots and the coupling between $(1,2)$, $(3,4)$, \ldots is negligible.
+Each dimer is then an isolated two-level system with a symmetric and an antisymmetric eigenstate at energies
+$\pm t$. The spectrum of the whole chain is this pair of levels repeated once for each dimer, and
+there is nothing at zero energy.
 
 Now let us take the opposite limit, $t \to 0$, in which the strong bonds are the intercell ones and
-the dimer pattern is shifted by one site. We leave the first site uncoupled, so that it is a dangling
-site, we couple $(1,2)$, $(3,4)$, \ldots, and we also leave the last site dangling. In the bulk this
-looks the same as the previous chain, since it has the same alternating dimer pattern shifted by one
-site, but the two ends are qualitatively different, because each end now has a site that is not
-coupled at all. When we diagonalize this chain, we obtain the same bonding and antibonding pairs at
-$\pm 1$ in the bulk, and also \textbf{two states pinned exactly at zero energy}, one localized at each
-end. Figure~\ref{fig:s03:ssh} shows the two chains side by side together with their spectra.
+the dimer pattern is shifted by one site. We leave the first site uncoupled, so that it is a
+dangling site, we couple $(1,2)$, $(3,4)$, \ldots, and we also leave the last site dangling. In the
+bulk this looks the same as the previous chain, since it has the same alternating dimer pattern
+shifted by one site. The two ends are qualitatively different, because each end now has a site that
+is not coupled at all.
+
+When we diagonalize this chain, we obtain the same symmetric and antisymmetric pairs at $\pm 1$ in the
+bulk, and also \textbf{two states pinned exactly at zero energy}, one localized at each end.
+Figure~\ref{fig:s03:ssh} shows the two chains side by side together with their spectra.
 
 \input{figures/s03f03_ssh}
 
-This is the minimal example of a topological phase. The fully dimerized chain of the first case is the
-\textbf{trivial phase}, which is gapped everywhere, including at the ends. The shifted chain of the
-second case is the \textbf{topological phase}, which is gapped in the bulk but has gapless modes at
-exactly zero energy at the edges. This construction looks very fine-tuned, and it is, since real
-chains have hopping between every pair of neighboring sites. The important part is what survives when
-we remove the fine-tuning. If we turn on a small coupling $t$ between the sites at the two ends that
-were decoupled, the zero modes are \emph{not} removed, as long as $t$ stays below the bulk hopping
-strength. Intuitively, for $t \ll 1$ we weakly couple an isolated zero-energy level to a gapped bulk,
-and a weak coupling cannot push a level all the way across a finite gap. In a more exact way, this is
-the deformation argument of Section 3.7. The Hamiltonians at different small $t$ are topologically
-equivalent, since they are connected without closing the bulk gap, so the invariant that protects the
-zero mode at $t=0$ also protects it when the coupling is finite.
+This is the minimal example of a topological phase. The fully dimerized chain of the first case is
+the \textbf{trivial phase}, which is gapped everywhere, including at the ends. The shifted chain of
+the second case is the \textbf{topological phase}, which is gapped in the bulk but has gapless modes
+at zero energy at the edges. The two chains look the same in the bulk energies, so only the
+wavefunctions of the bulk can tell them apart.
 
-We can make this fully precise with the Bloch Hamiltonian. With intracell hopping $t$ and intercell
-hopping normalized to $1$, the Hamiltonian in momentum space in the $(A,B)$ basis is the $2\times 2$
-matrix
+This construction looks very fine-tuned, and it is, since real chains have hopping between every
+pair of neighboring sites. The important part is what survives when we remove the fine-tuning. If we
+turn on a small intracell hopping $t$ in every cell, the zero modes are \emph{not} removed, as long
+as $t$ stays below the intercell hopping. Intuitively, for $t \ll 1$ we weakly couple an isolated
+zero-energy level to a gapped bulk, and a weak coupling cannot push a level all the way across a
+finite gap. In a more exact way, this is the deformation argument of Section 3.7. The Hamiltonians
+at different small $t$ are topologically equivalent, since they are connected without closing the
+bulk gap. So the invariant that protects the zero mode at $t=0$ also protects it when the coupling
+is finite.
+
+In a finite chain with $t\neq0$ the two end states are coupled a little through the chain, so their
+energies are not exactly zero. Each end state decays by a factor $t$ in every unit cell. As a result
+the splitting decreases as $t^{L/2}$ with the number of sites $L$, so it is exponentially small in a
+long chain.
+
+So far the topological phase was defined by the end states of a finite chain. Let us now see that
+the bulk alone, where there are no ends, can tell us if the open chain has them. We take the
+infinite chain, with the intracell hopping $t$ and the intercell hopping $1$, and we write its
+Hamiltonian in momentum space. In the $(A,B)$ basis it is the $2\times 2$ matrix
 
 \begin{equation}
 H(k) = \begin{pmatrix} 0 & d(k) \\ d^*(k) & 0 \end{pmatrix}
@@ -356,10 +398,10 @@ H(k) = \begin{pmatrix} 0 & d(k) \\ d^*(k) & 0 \end{pmatrix}
 \end{equation}
 
 with eigenvalues $E_\pm(k) = \pm|d(k)| = \pm\sqrt{1 + t^2 + 2t\cos k}$. The gap closes exactly when
-$d(k)=0$, which requires $t=1$ and $k=\pi$. This is the topological phase transition point, and it
-agrees with the qualitative separation between $t<1$ and $t>1$ above, since at $t=0$ the chain is in
-the limit where the end sites are fully dangling, which is topological, and at $t=1$ it becomes the
-fully symmetric gapless chain.
+$d(k)=0$, which for $t>0$ requires $t=1$ and $k=\pi$. There the two hoppings are equal and the chain is
+gapless, and this point separates the topological chain, $t<1$, from the trivial one, $t>1$. The
+energies only use the size of the complex number $d(k)$. Its phase does not appear in them, but it
+appears in the eigenvectors, and this is where the two insulators differ.
 
 The topological invariant here is the one-dimensional Berry phase that the lower-band Bloch state
 $|u_-(k)\rangle$ accumulates as $k$ goes once around the Brillouin zone, which is called the
@@ -369,27 +411,30 @@ $|u_-(k)\rangle$ accumulates as $k$ goes once around the Brillouin zone, which i
 \gamma = i \oint_{\text{BZ}} \langle u_-(k)|\partial_k u_-(k)\rangle\, dk \pmod{2\pi}.
 \end{equation}
 
-Geometrically, $\gamma/\pi$ counts how many times $d(k)$ winds around the origin as $k$ goes from $0$
-to $2\pi$. From (3.5), $d(k) = t + e^{ik}$ draws a unit circle centered at $(t,0)$ in the complex
-plane. This circle encloses the origin exactly when $|t|<1$, and it does not enclose it when $|t|>1$.
-This agrees with everything above, since $\gamma = \pm\pi$ for $t<1$, which means one winding, a
-topological insulator and gapless edge modes, and $\gamma = 0$ for $t>1$, which means no winding, a
-trivial insulator and no edge modes. The value of the Zak phase is in exact one-to-one correspondence
-with the presence or absence of a zero-energy edge state, and this is the one-dimensional version of
-the bulk-boundary correspondence of Section 3.7. Figure~\ref{fig:s03:winding} shows this winding
-together with the bands that it controls, and it shows that the two insulating phases cannot be
-distinguished from their spectra alone.
+Since only the phase of $d(k)$ enters in the eigenvectors, $\gamma$ is $\pi$ times the number of
+times that $d(k)$ winds around the origin as $k$ goes from $0$ to $2\pi$. From (3.5), $d(k) = t +
+e^{ik}$ draws a unit circle centered at $(t,0)$ in the complex plane. This circle encloses the
+origin exactly when $|t|<1$, and it does not enclose it when $|t|>1$. This agrees with everything
+above. For $t<1$ there is one winding and $\gamma = \pi$, which is a topological insulator with zero
+modes at its ends. For $t>1$ there is no winding and $\gamma = 0$, which is a trivial insulator with
+no end modes.
+
+The only way to go from one case to the other is to move the circle across the origin, and there
+$d(k)=0$ and the gap closes. So the invariant cannot change while the chain stays insulating, as
+long as the two sites of the cell have the same onsite energy.
+
+The value of the Zak phase is in exact one-to-one correspondence with the presence or absence of a
+zero-energy edge state. This is the one-dimensional version of the bulk-boundary correspondence of
+Section 3.7. Figure~\ref{fig:s03:winding} shows this winding together with the bands that it
+controls, and it shows that the two insulating phases cannot be distinguished from their spectra
+alone.
 
 \input{figures/s03f04_winding}
 
-This material appears only in the lecture and on the slides, and it has no counterpart in the
-notebook. The notebook \texttt{session3.ipynb} does not have a dedicated section on the SSH chain,
-and its numerical exercises start directly from two-dimensional ribbons, which are the quantum Hall
-and quantum anomalous Hall constructions of Sections 3.6 and 3.10. If you want to see the zero modes
-and the Zak-phase winding of (3.6) numerically, the direct way is to build by hand the finite chain
-with $N$ sites from Section 3.9, following the same tight-binding diagonalization method that we used
-for the finite islands in session 1. Then you can see how the two eigenvalues close to zero move away
-from zero as $t$ is increased above $1$.
+The notebook \texttt{session3.ipynb} has no section on the SSH chain. To see the zero modes
+numerically, you can build the finite chain of this section by hand and diagonalize it, as we did
+for the finite islands of Section 1.10. You will see that the two levels close to zero move away
+from zero when $t$ comes close to $1$, since there the end states extend through the whole chain.
 
 \section{Chern insulators without Landau levels from a gapped Dirac cone}
 
@@ -400,53 +445,70 @@ nothing in the derivation of the Chern number required a magnetic field or Landa
 question is if we can obtain a finite Chern number from an ordinary lattice band structure, using only
 terms that break time-reversal symmetry and that are entirely inside the lattice itself.
 
-The method is to look for a lattice that has a \textbf{massive Dirac equation} in its low-energy
-expansion. Several two-dimensional lattices have massless Dirac points in their band structure, such
-as the honeycomb lattice, the kagome lattice and a square lattice with $\pi$-flux, and this is the
-same Dirac cone that we derived for graphene in session 2. Close to one such point, the low-energy
-Hamiltonian has the form
+The Berry curvature is large where the filled and the empty band are close in energy. So the method
+is to look for a lattice that has a \textbf{massive Dirac equation}, which is a cone with a small
+gap, in its low-energy expansion. Several two-dimensional lattices have massless Dirac points in
+their band structure, such as the honeycomb lattice, the kagome lattice and a square lattice with
+$\pi$-flux. This is the same Dirac cone that we derived for graphene in session 2. Close to one such
+point, the low-energy Hamiltonian has the form
 
 \begin{equation}
 H(k) = k_x\,\sigma_x + \lambda\, k_y\,\sigma_y + m\,\sigma_z,
 \end{equation}
 
-with $\lambda = \pm 1$ fixed by the chirality of the lattice at this Dirac point, and $m$ a mass term
-that opens a gap, $E_\pm(k) = \pm\sqrt{k_x^2+k_y^2+m^2}$. We compute the Berry curvature of the lower
-band and integrate it, with the same procedure as in (3.4) but now over the small region of momentum
-space where the curvature is concentrated. This gives the Chern number of this single gapped Dirac
-cone,
+with $m$ a mass term that opens a gap, $E_\pm(k) = \pm\sqrt{k_x^2+k_y^2+m^2}$. The sign $\lambda =
+\pm 1$ is the chirality of this Dirac point. It says if the relative phase between the two
+components of the massless state grows or decreases when $k$ goes around the point. We compute the
+Berry curvature of the lower band and integrate it, with the same procedure as in (3.4) but now over
+the small region of momentum space where the curvature is concentrated. This gives the Chern number
+of this single gapped Dirac cone,
 
 \begin{equation}
 C_{\text{Dirac}} = \frac{1}{2}\,\mathrm{sgn}(m)\,\mathrm{sgn}(\lambda).
 \end{equation}
 
-The half-integer in (3.8) is not an inconsistency. A real lattice always has an even number of Dirac
-points related by time-reversal symmetry, and the honeycomb lattice has two, which are usually called
-$K$ and $K'$. Only the \emph{sum} of their contributions needs to be an integer.
+Its sign is the sign of the mass $m$ times the chirality $\lambda$, and it does not depend on the
+size of the gap $2|m|$. The half-integer in (3.8) is not an inconsistency. A lattice with time-reversal
+symmetry has an even number of such Dirac points, and the honeycomb lattice has two,
+which are usually called $K$ and $K'$. Only the \emph{sum} of their contributions needs to be an
+integer.
 
-This is where the choice of the mass term matters, and we will work out the two natural choices
-explicitly, because they give qualitatively different physics. At $K$ and $K'$ the chirality
-$\lambda$ has opposite sign, since the two points are time-reversal partners. Let us first open the
-gap with a staggered sublattice potential, which raises the onsite energy on one honeycomb sublattice
-and lowers it on the other. This mass term is an ordinary scalar potential, so it has the \emph{same}
-sign $m$ at both $K$ and $K'$. From (3.8), the two Dirac points then give Chern numbers of opposite
-sign, $+\tfrac12\,\mathrm{sgn}(m)$ and $-\tfrac12\,\mathrm{sgn}(m)$, which cancel. The result is $C=0$,
-which is an ordinary insulator that is topologically trivial, and this is the same kind of gap as in
-boron nitride. Now let us instead open the gap with a purely imaginary second-neighbor hopping, which
-is called the \textbf{Haldane coupling}. Physically, this term is a pattern of local orbital currents
-that circulate inside each hexagon, and it is odd under time reversal. This mass term changes sign
-between $K$ and $K'$ \emph{relative to} $\lambda$, so the two Dirac points now give Chern numbers of
-the \emph{same} sign, which add and do not cancel. The result is $C = \pm 1$, a real Chern insulator,
+This is where the choice of the mass term matters, and there are two natural choices, which give
+different physics. At $K$ and $K'$ the chirality $\lambda$ has opposite sign, since the two points
+are time-reversal partners. Let us first open the gap with a staggered sublattice potential, which
+raises the onsite energy on one honeycomb sublattice and lowers it on the other. This mass term is
+an ordinary scalar potential, so it has the \emph{same} sign $m$ at both $K$ and $K'$. From (3.8),
+the two Dirac points then give Chern numbers of opposite sign, $+\tfrac12\,\mathrm{sgn}(m)$ and
+$-\tfrac12\,\mathrm{sgn}(m)$, which cancel. The result is $C=0$, which is an ordinary insulator that
+is topologically trivial, and this is the same kind of gap as in boron nitride.
+
+Now let us instead open the gap with a purely imaginary second-neighbor hopping, which is called the
+\textbf{Haldane coupling}. Physically, this term is a pattern of local orbital currents that
+circulate inside each hexagon, and it is odd under time reversal. This mass term has opposite signs
+at $K$ and $K'$, and the chirality $\lambda$ does too. The product of the two signs is then the same
+at both points, which are also called valleys. So the two Dirac points now give Chern numbers of the
+\emph{same} sign, which add and do not cancel. The result is $C = \pm 1$, a real Chern insulator,
 built only from lattice hoppings and without any external magnetic field. This was the first model
-ever proposed with a finite and quantized Hall conductivity and zero net flux, and it is the mechanism
-to open a gap in the Dirac cone of session 2 that we were looking for. Figure~\ref{fig:s03:masses}
-shows the two cases side by side, each on the lattice and in the spectrum of a ribbon, where only the
-Haldane case has edge states that cross the gap. A gap can also be
-opened by combining an ordinary magnetization with spin-orbit coupling, which gives the same sign
-pattern as the Haldane term and an equivalent quantum anomalous Hall state. Both routes have material
-realizations. Physics similar to the Haldane model has been realized in twisted graphene bilayers on
-boron nitride, and the route with magnetism and spin-orbit coupling has been realized and measured in
-Cr-doped (Bi,Sb)$_2$Te$_3$.
+with a finite and quantized Hall conductivity and zero net flux.
+
+The result depends only on how the mass term itself behaves under time reversal. The staggered
+potential is even and its two halves cancel, while the Haldane coupling is odd and its two halves
+add. Figure~\ref{fig:s03:masses} shows the two cases side by side, each on the lattice and in the
+spectrum of a ribbon. The two gaps look the same in the bulk spectrum, but only the Haldane case has
+edge states that cross the gap.
+
+What happens when both mass terms are there? The staggered potential gives the mass $m$ at the two
+Dirac points. The Haldane coupling with the hopping $t_2$ gives the mass $+m_H$ at one of them and
+$-m_H$ at the other, with $m_H=3\sqrt3\,t_2$, so the two net masses are $m+m_H$ and $m-m_H$. When
+$|m|<|m_H|$ they have opposite signs, as for the Haldane coupling alone, and $C=\pm1$. When
+$|m|>|m_H|$ they have the same sign, the two halves cancel, and $C=0$. The gap closes at
+$|m|=|m_H|$, which is where the Chern number jumps.
+
+A gap can also be opened by combining an ordinary magnetization with spin-orbit coupling, which
+gives the same sign pattern as the Haldane term and an equivalent quantum anomalous Hall state. Both
+routes have material realizations. Physics similar to the Haldane model has been realized in twisted
+graphene bilayers on boron nitride, and the route with magnetism and spin-orbit coupling has been
+realized and measured in Cr-doped (Bi,Sb)$_2$Te$_3$.
 
 \input{figures/s03f05_masses}
 
@@ -454,22 +516,22 @@ Cr-doped (Bi,Sb)$_2$Te$_3$.
 Build the honeycomb ribbon with the Haldane coupling and without magnetic field, and check that the
 same chiral edge states of Section 3.6 appear, as the argument above predicts. Then, in the exercise
 on the Berry curvature, integrate the curvature separately for the Haldane coupling and for a
-sublattice imbalance. You should find a non-zero net Chern number for the Haldane case and a vanishing
-one for the sublattice imbalance, which is the difference between cancellation and addition that we
-worked out around (3.8). If you combine both terms and follow where the bulk gap, and then the edge
-states, close as their relative strength changes, you obtain the numerical version of the phase
-transition at $t=1$ of Section 3.9, now in two dimensions. The figures of the honeycomb Berry
-curvature and of the edge dispersion on the slides show this same computation, and the notebook is
-where you reproduce it yourself.
+sublattice imbalance. You should find a non-zero net Chern number for the Haldane case and a
+vanishing one for the sublattice imbalance. This is the difference between cancellation and addition
+that we worked out around (3.8). Then combine both terms and change their relative strength, and
+follow where the bulk gap closes and where the edge states disappear. This is the numerical version
+of the phase transition at $t=1$ of Section 3.9, now in two dimensions. The ribbon spectra of
+Figure~\ref{fig:s03:masses} are the same kind of calculation, with other parameters.
 \end{notebookbox}
 
 \section{Quantum spin Hall insulators}
 
 A Chern insulator needs broken time-reversal symmetry. The quantum spin Hall insulator is what we
 obtain if we keep time-reversal symmetry and still want a topological gapped state. We take two
-copies of the massive Dirac construction (3.7), one for each spin, with \textbf{opposite} mass for
-opposite spins, $m_\uparrow = -m_\downarrow$. From (3.8), the two spin sectors then have opposite
-Chern numbers,
+copies of the Haldane model of Section 3.10, one for each spin. In each copy the two Dirac points
+add their halves (3.8), so each spin has a Chern number of size one. We give the two copies
+\textbf{opposite} mass, $m_\uparrow = -m_\downarrow$, so the two spin sectors have opposite Chern
+numbers,
 
 \begin{equation}
 C_\uparrow = \pm 1, \qquad
@@ -478,36 +540,36 @@ C = C_\uparrow + C_\downarrow = 0, \qquad
 C_s \equiv C_\uparrow - C_\downarrow = \pm 2.
 \end{equation}
 
-Here $C_\uparrow$ is the Chern number of the whole spin-up sector of the lattice. Each Dirac
-point gives $\tfrac12$ by (3.8), and the two Dirac points add for each spin, as in the Haldane case of
-Section 3.10, so one spin sector has $C_\uparrow=\pm1$.
-
-The total Chern number $C$ vanishes, in agreement with the unbroken time-reversal symmetry, but the
-\textbf{spin} Chern number $C_s$ does not vanish, and it is $C_s$ that controls the edge physics. At
-each edge, spin-up propagates in one direction and spin-down propagates in the other direction, which
-is a \textbf{helical} edge state and not a chiral one.
+The total Chern number $C$ vanishes, so the charge Hall conductivity is zero, as time-reversal
+symmetry requires. The \textbf{spin} Chern number $C_s$ does not vanish, and it is $C_s$ that
+controls the edge physics. At each edge, spin-up propagates in one direction and spin-down
+propagates in the other direction. This is called a \textbf{helical} edge state, while the edge of a
+Chern insulator is chiral.
 
 The natural mechanism that gives this opposite-sign mass is spin-orbit coupling. The relativistic
-spin-orbit term has the structure $\mathbf{L}\cdot\mathbf{S}$, and its $z$-component, $L_zS_z$, acts
+spin-orbit term has the structure $\mathbf{L}\cdot\mathbf{S}$. Its $z$-component, $L_zS_z$, acts
 like an effective magnetic field that points in one direction for spin-up electrons and in the
 opposite direction for spin-down electrons. This is the opposite-sign mass structure that (3.9)
 needs, and it appears with no net magnetic field and no net breaking of time-reversal symmetry.
 Graphene itself, when we include its intrinsic spin-orbit coupling, which is very small, is
 technically a quantum spin Hall insulator through this mechanism. The effect is much larger, and
-accessible in experiments, in monolayer 1T$'$-WTe$_2$, where the quantum spin Hall effect survives up
-to 100 K.
+accessible in experiments, in monolayer 1T$'$-WTe$_2$, where the quantum spin Hall effect survives
+up to 100 K.
 
-There is a subtle point that we should state precisely. If spin were perfectly conserved, we could
-speak separately of the Chern number for spin-up and the Chern number for spin-down. Real materials
-have terms that mix spin, and spin-orbit coupling itself mixes spin to some degree, so one may worry
-that these terms could smoothly remove the protection of the helical edge states. They cannot, as
-long as time-reversal symmetry survives, and the reason is Kramers' theorem. For spin-1/2 electrons
-the time-reversal operator squares to $-1$, which forces an exact twofold degeneracy at every momentum
-that is its own time-reversal partner. These are the time-reversal-invariant momenta, which are
-$\Gamma$ and $X$ in this setup. This degeneracy exists with or without spin-mixing terms, so the
-crossing of the edge states at these momenta cannot be gapped by any perturbation that respects
-time-reversal symmetry, but only by one that breaks it. This protection mechanism is different from,
-and stronger than, what the picture of two independent Chern insulators would suggest by itself.
+So far we have treated the two spin sectors as independent, and here there is a subtle point. If
+spin were perfectly conserved, we could speak separately of the Chern number for spin-up and the
+Chern number for spin-down. Real materials have terms that mix spin, and spin-orbit coupling itself
+mixes spin to some degree, so one may worry that these terms could smoothly remove the protection of
+the helical edge states.
+
+They cannot, as long as time-reversal symmetry survives, and the reason is Kramers' theorem. For
+spin-1/2 electrons the time-reversal operator squares to $-1$, which forces an exact twofold
+degeneracy at every momentum that is its own time-reversal partner. These are the
+time-reversal-invariant momenta, which are $\Gamma$ and $X$ in this setup. This degeneracy exists
+with or without spin-mixing terms. The two edge states cross at such a momentum, and a gap there
+would need two different energies. So no perturbation that respects time-reversal symmetry can open
+a gap, and only one that breaks it can. This protection mechanism is different from, and stronger
+than, what the picture of two independent Chern insulators would suggest by itself.
 Figure~\ref{fig:s03:helical} compares the chiral and helical edge dispersions and shows what a term
 that breaks time-reversal symmetry does to the protected crossing.
 
@@ -518,7 +580,7 @@ time-reversal symmetry, since the band structure changes but the gapless crossin
 On the other hand, disorder that breaks time-reversal symmetry opens a real gap in the edge spectrum
 and removes the protection completely.
 
-\begin{notebookbox}{\texttt{session3.ipynb}, ``The quantum spin Hall state'' (Core), ``The robustness of the quantum spin Hall state'' (Core), ``Topological invariant of the quantum spin Hall state'', and ``Finite size effects in topological systems'' (Challenge, using exchange coupling plus Rashba spin-orbit coupling)}
+\begin{notebookbox}{\texttt{session3.ipynb}, ``The quantum spin Hall state'' (Core), ``The robustness of the quantum spin Hall state'' (Core), ``Topological invariant of the quantum spin Hall state'' (Challenge), and ``Finite size effects in topological systems'' (Challenge, using exchange coupling plus Rashba spin-orbit coupling)}
 Build the model with two copies of a Chern insulator and identify the helical pair of edge states by
 their spin projection and their propagation direction, which is the pattern in (3.9). Then add
 disorder that preserves or breaks time-reversal symmetry, and check that the gap only opens in the
@@ -530,59 +592,61 @@ second case. The note ``in the lab'' in this notebook section points to the meas
 
 We built all the tools of this session, which are the Chern number, the Zak phase and the
 bulk-boundary correspondence, around electronic band structures. However, none of the underlying
-mathematics requires electrons. The same invariants apply to any quantum excitation with a
-well-defined dispersion relation. Examples are \textbf{magnons}, which are the spin-wave excitations
-of an ordered magnet, and \textbf{spinons}, which are the fractionalized spin excitations of a quantum
-magnet. Both allow exactly the same treatment with Berry curvature and Chern number, and we will do it
-explicitly for magnon bands in session 6 and for spinon bands in session 8. More generally, the
-argument only needed a Hamiltonian, or more generally a matrix that describes how a wave propagates,
-so it applies to any system with a dispersion relation. This includes photonic systems, where light
-propagates through a periodic medium, and even purely classical mechanical systems, such as coupled
-pendula, vibrating lattices and electronic circuits, which have all been shown in tabletop experiments
-to have topologically protected modes. In the end, topology is a statement about the internal
-structure of the eigenvectors as a function of momentum, and this structure exists wherever there is a
-wave equation, quantum or classical.
+mathematics requires electrons, since the invariants only use the eigenvectors of a matrix over the
+Brillouin zone. The same invariants apply to any quantum excitation with a well-defined dispersion
+relation. Examples are \textbf{magnons}, which are the spin-wave excitations of an ordered magnet,
+and \textbf{spinons}, which are the fractionalized spin excitations of a quantum magnet. Both allow
+the same treatment with Berry curvature and Chern number. We will do it explicitly for magnon bands
+in Section 6.16, and in Section 8.9 we will see that spinons also have their own band structure.
 
-The main message of this session is the following. Topological systems have protected edge modes, and
-these modes are connected to a non-trivial value of a topological invariant that is computed only from
-the bulk. This happens in one and in two dimensions, and also in higher dimensions, and it is usually
-protected by a specific symmetry. For the Chern number this is translational symmetry and gauge
-invariance, and for the quantum spin Hall state it is time-reversal symmetry.
+In fact, the argument only needed a Hamiltonian, or more generally a matrix that describes how a
+wave propagates, so it applies to any system with a dispersion relation. This includes photonic
+systems, where light propagates through a periodic medium. It also includes classical systems, such
+as coupled pendula, vibrating lattices and electronic circuits, and all of them have shown
+topologically protected modes in tabletop experiments. In the end, topology is a statement about the
+internal structure of the eigenvectors as a function of momentum, and this structure exists wherever
+there is a wave equation, quantum or classical.
+
+The main message of this session is the following. Topological systems have protected edge modes,
+and these modes are connected to a non-trivial value of a topological invariant that is computed
+only from the bulk. This happens in one and in two dimensions, and also in higher dimensions, and it
+is usually protected by a specific symmetry. For the quantum spin Hall state this is time-reversal
+symmetry, while the Chern number needs no symmetry.
 
 \section{Closing summary}
 
 \begin{itemize}
 \item The Hall conductivity, computed with linear response theory from the wavefunction expansion
-  (3.1), becomes an integral of the Berry curvature over the Brillouin zone. For any gapped system it
-  is quantized to an integer, the \textbf{Chern number}, so that $\sigma_{xy} = C\,e^2/h$ (3.4).
-\item The quantum Hall state realizes this with flat Landau-level bands, and each of them gives Chern
-  number $1$. The bulk gap forces the current onto \textbf{chiral} edge states, with one direction per
-  edge, which is why they cannot backscatter and why the plateaus are quantized so sharply, as we saw
-  in Section 3.6.
+  (3.1), becomes an integral of the Berry curvature over the Brillouin zone. For any gapped system
+  it is quantized to an integer, the \textbf{Chern number}, so that $\sigma_{xy} = C\,e^2/h$ (3.4).
+\item The quantum Hall state realizes this with flat Landau-level bands, and each of them gives
+  Chern number $1$. The bulk gap forces the current onto \textbf{chiral} edge states, with one
+  direction per edge. This is why they cannot backscatter and why the plateaus are quantized so
+  sharply, as we saw in Section 3.6.
 \item \textbf{Topology} classifies Hamiltonians by whether their band structures can be continuously
   deformed into each other without closing the gap. The Chern number is the invariant of this
   classification, and an interface between regions with different Chern numbers must have a gapless
   state, which is the general \textbf{bulk-boundary correspondence} of Section 3.7.
-\item The \textbf{SSH model} is the minimal one-dimensional realization. It has a $2\times 2$ Bloch
-  Hamiltonian (3.5) whose lower-band Zak phase (3.6) is $0$ in the trivial phase or $\pi$ in the
-  topological phase, depending on whether the intracell hopping is larger or smaller than the
-  intercell hopping, and the topological phase has protected zero-energy modes at the ends of the
-  chain.
+\item The \textbf{SSH model} is the minimal one-dimensional realization. Its $2\times 2$ Bloch
+  Hamiltonian (3.5) has a lower-band Zak phase (3.6) of $0$ in the trivial phase and $\pi$ in the
+  topological phase. The phase depends on whether the intracell hopping is larger or smaller than
+  the intercell hopping, and the topological phase has protected zero-energy modes at the ends of
+  the chain.
 \item A lattice with a \textbf{massive Dirac equation} (3.7) gives Chern number $\tfrac12\,
   \mathrm{sgn}(m)\,\mathrm{sgn}(\lambda)$ for each Dirac point (3.8). Whether the contributions of
   Dirac points related by time reversal cancel or add depends only on how the mass term transforms
-  under time reversal. This is what separates a trivial gap, from a staggered sublattice potential,
-  from a real \textbf{Chern insulator}, which is the Haldane model. This is the answer to the opening
-  question of the session, which was what happens when we open a gap in the Dirac cone of the
-  honeycomb lattice.
-\item If we put together two copies of (3.7) with opposite masses, one for each spin, time-reversal
-  symmetry is preserved ($C=0$) and the spin Chern number $C_s=\pm2$ stays non-trivial (3.9). This is
-  the \textbf{quantum spin Hall insulator}, with helical edge states that are protected by Kramers
-  degeneracy and not by a broken symmetry.
-\item The same invariants apply beyond electrons, to magnons and spinons in sessions 6 and 8, and also
-  beyond quantum mechanics, to any system with a dispersion relation.
+  under time reversal. This is what separates the trivial gap of a staggered sublattice potential
+  from a real \textbf{Chern insulator}, which is the Haldane model. This is the answer to the
+  opening question of the session, which was what happens when we open a gap in the Dirac cone of
+  the honeycomb lattice.
+\item If we put together two copies of the Haldane model with opposite masses, one for each spin,
+  time-reversal symmetry is preserved ($C=0$) and the spin Chern number $C_s=\pm2$ stays non-trivial
+  (3.9). This is the \textbf{quantum spin Hall insulator}, with helical edge states that are
+  protected by Kramers degeneracy and not by a broken symmetry.
+\item The same invariants apply beyond electrons, for example to magnons, and also beyond quantum
+  mechanics, to any system with a dispersion relation.
 \end{itemize}
 
-In the next session we come back to the flat-band case from session 2 and study it in detail. We will
-see the full quantum Hall effect, Landau levels from first principles, and the fractional quantum Hall
-state.
+In the next session we come back to the flat-band case from session 2 and study it in detail. We
+will derive the Landau levels from the start, see the integer quantum Hall effect as a set of filled
+bands with $C=1$, and build the fractional quantum Hall state.

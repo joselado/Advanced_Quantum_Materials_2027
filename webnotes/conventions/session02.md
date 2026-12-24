@@ -5,8 +5,8 @@ Session 2 use. An agent that edits the session reads it first and does not work 
 checked with a number on 2026-11-21. Two drafts were written apart, and a third calculation settled each line where
 they differed or where only one of them had it. The energies are in units of the hopping $t$, and the figures take
 $t=\hbar=a=1$. The pyqula of the checks is the development tree of version 0.0.95, at commit 7567127. The notebook
-and the downloaded scripts run the release 0.0.96 of PyPI, and the two differences that matter here were read in its
-code and not run. They are in the bullets on the labels and on the density of states of pyqula. The figure scripts of
+and the downloaded scripts run the release of PyPI, which is 0.0.98 on 2026-12-24, and the two differences of the
+release 0.0.96, on the labels and on the density of states of pyqula, are gone there. The figure scripts of
 `webnotes/figures/session02/` and the Blender scripts `s02f02` to `s02f05` were read on the same day. They take the
 sign of the formula that they draw, $-t$ for the chain, the square, the Lieb and the kagome lattices, $+t$ for
 graphene as (2.19) does, and the matrix (2.13) for the chain with two sites per cell, while `band_sign_t` draws both
@@ -82,9 +82,9 @@ signs. A statement that is not on this sheet is checked before a page claims it.
   `triangular_lattice` has $\mathbf a_2=(-1/2,\sqrt3/2)$, `kagome_lattice` has $(2,0)$ and $(1,\sqrt3)$,
   `lieb_lattice` has $(2,0)$ and $(0,2)$, and `bichain` has its sites at $x=\pm0.5$.
 - `h.get_bands(kpath=[...])` takes the names of the points from `label2k`, in reduced coordinates. On the square and
-  Lieb lattices "X" is $(1/2,0)$ and "M" is $(1/2,1/2)$ in the development tree. In the release 0.0.96 of PyPI,
-  which the students install, "M" is $(1/2,0)$ on every lattice, read in its code, so there the path
-  `["G","X","M","G"]` of the square lattice never reaches $(\pi,\pi)$. A script for students gives the square and
+  Lieb lattices "X" is $(1/2,0)$ and "M" is $(1/2,1/2)$ in the development tree and in the
+  release 0.0.98. In the release 0.0.96 "M" was $(1/2,0)$ on every lattice, so there the path
+  `["G","X","M","G"]` of the square lattice never reached $(\pi,\pi)$. A script for students gives the square and
   Lieb paths as a list of reduced momenta, which both versions take as they are, and such a path has $-4$, $0$, $4$
   at $\Gamma$, $X$, $M$ with `tij=[-1.]`. On the honeycomb and triangular lattices "K" is $(-1/3,-1/3)$ and "K'" is
   $(1/3,1/3)$, on the kagome lattice "K" is $(-1/3,1/3)$, and "M" is $(1/2,0)$ on all three.
@@ -167,9 +167,8 @@ signs. A statement that is not on this sheet is checked before a page claims it.
   both spins, so its area is the number of bands, 1, 2 and 3 for the chain, the honeycomb and the kagome lattices,
   and the default spinful Hamiltonian doubles it, 0.318 for the chain at zero energy. So the notebook gives (2.16) up
   to the cell area and the sum over bands. With no `mode` it sums Lorentzians of half width `delta` over a mesh of
-  `nk` by `nk` momenta, and `mode="Green"` takes the Green function. The development tree also takes
-  `integration="triangle"`, which the release 0.0.96 does not have, read in its code, so a script for students does
-  not use it. The figure `kagome_dos` runs the script `g4_kagome_bands.py`, which calls `h.get_dos` with
+  `nk` by `nk` momenta, and `mode="Green"` takes the Green function. `integration="triangle"` works in the
+  development tree and in the release 0.0.98. The figure `kagome_dos` runs the script `g4_kagome_bands.py`, which calls `h.get_dos` with
   `tij=[-1.]`, `has_spin=False`, `delta=4e-2` and `nk=200`. So it is the density per cell for one spin, summed over the
   three bands, with the area 2.969 on its window from $-5t$ to $3t$, three states less the tails. The flat band is one
   state per cell in a Lorentzian of height $1/\pi\delta=7.96$, and with the tails of the other bands the peak at $2t$ is

@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 3 of 11 of this session</p>
 <h1 id="sec-6-4"><span class="num">6.4</span> Exchange splitting and antiferromagnetic order in numerical mean-field theory</h1>
-<p>Does the repulsive Hubbard chain order as a ferromagnet or as an antiferromagnet, and which of the two is lower in energy? Let us now see the method of Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a> in a real calculation, first for a ferromagnet away from half filling and then for an antiferromagnet at half filling. At half filling we arrive at an antiferromagnet with a gap, which is below the uniform solution by an energy that falls as <span class="math inline">\(1/U\)</span> at large <span class="math inline">\(U\)</span>.</p>
+<p>Does the repulsive Hubbard chain order as a ferromagnet or as an antiferromagnet, and which of the two is lower in energy? Let us now see the method of Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a> in a real calculation, first for a ferromagnet away from half filling and then for an antiferromagnet at half filling. We will see that at half filling the antiferromagnet has a gap and the lower energy, by a difference that falls as <span class="math inline">\(1/U\)</span> at large <span class="math inline">\(U\)</span>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,23 +179,23 @@ From before
 </div>
 <p>This is the Hubbard chain of Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a>, with the hopping <span class="math inline">\(t\)</span> between first neighbors and the onsite repulsion <span class="math inline">\(U\)</span> between the two spins of a site. The magnetization <span class="math inline">\(m\)</span> of one site is the difference between the densities of the two spins.</p>
 </div>
-<p>First we take the one-dimensional chain <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-1">(6.1)</a> with a unit cell of one site and <span class="math inline">\(n=0.2\)</span> electrons per site, and we solve it self-consistently. The resulting band structure shows an exchange splitting. The spin-up band, which is occupied up to the chemical potential, is at lower energy than the spin-down band, which is empty at this filling. The splitting between them is called the <strong>exchange splitting</strong>, and it grows with <span class="math inline">\(U\)</span>. Only spin-up states are occupied, so this is a fully polarized ferromagnetic solution with <span class="math inline">\(m\neq 0\)</span>.</p>
-<p>Now we take a unit cell with two sites, and we work at half filling. At <span class="math inline">\(U=0\)</span> there are two bands, one per site in the cell, and they cross at one point, so the system is metallic. When we turn on <span class="math inline">\(U&gt;0\)</span> a mean-field gap opens, and in real space the two sublattices get opposite spin polarization, with one site mostly up and its neighbor mostly down. The <em>net</em> magnetization is zero, but the <em>staggered</em> magnetization is not, and this is antiferromagnetic order. As always when a mean-field gap opens, it lowers the total electronic energy with respect to the state without a gap, because the states that the gap pushes down in energy are the occupied ones. The two solutions are drawn in <a href="#sch:s06:fm_afm_chain">Schematic 6.3</a>.</p>
+<p>First we take the one-dimensional chain <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-1">(6.1)</a> with a unit cell of one site and <span class="math inline">\(n=0.2\)</span> electrons per site, and we solve it self-consistently. The spin-up band, which is occupied up to the chemical potential, is at lower energy than the spin-down band, which is empty at this filling. The splitting between them is the <span class="math inline">\(Um\)</span> of Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a>. It is called the <strong>exchange splitting</strong>, and it grows with <span class="math inline">\(U\)</span>. Only spin-up states are occupied, so this is a fully polarized ferromagnetic solution with <span class="math inline">\(m\neq 0\)</span>.</p>
+<p>Now we take a unit cell with two sites, and we work at half filling. At <span class="math inline">\(U=0\)</span> there are two bands, one per site in the cell, and they cross at the Fermi level, so the system is metallic. When we turn on <span class="math inline">\(U&gt;0\)</span> a mean-field gap opens at this crossing, and in real space the two sublattices get opposite spin polarization, with one site mostly up and its neighbor mostly down. The <em>net</em> magnetization is zero, but the <em>staggered</em> magnetization is not, and this is antiferromagnetic order. As always when a mean-field gap opens, it lowers the total electronic energy with respect to the state without a gap, because the states that the gap pushes down in energy are the occupied ones. We see the two solutions in <a href="#sch:s06:fm_afm_chain">Schematic 6.3</a>.</p>
 <figure id="sch:s06:fm_afm_chain" class="schematic has-script">
 <img src="../figures/web/session06/fm_afm_chain.svg" loading="lazy" alt="Two cosine bands of a chain shifted in energy, with only the lower one filled up to the chemical potential, and a chain of sites with arrows that alternate up and down." />
 <div class="script-row">
 <a href="../scripts/session06/g2_chain_meanfield.py" class="script-dl" download="g2_chain_meanfield.py">Download the pyqula script</a> <span class="script-name"><code>g2_chain_meanfield.py</code></span>
 </div>
-<figcaption><strong>Schematic 6.3.</strong> The two solutions of the chain at <span class="math inline">\(U=4t\)</span>, computed with pyqula. (a) The ferromagnet at <span class="math inline">\(n=0.2\)</span>, which is <code>filling=0.1</code> in pyqula, with the momentum <span class="math inline">\(k\)</span> in units of the inverse lattice constant and the energy measured from the chemical potential <span class="math inline">\(\mu\)</span>. The spin-down band is shifted up by <span class="math inline">\(Um=0.8t\)</span> and is empty, and the spin-up band is filled up to <span class="math inline">\(\mu\)</span>. (b) The antiferromagnet at half filling, with a moment <span class="math inline">\(|m|=0.77\)</span> on every site and opposite signs on the two sublattices. The arrows are proportional to the local moment. Look at the bottoms of the two bands in (a), at <span class="math inline">\(-0.38t\)</span> and <span class="math inline">\(0.42t\)</span>, which are <span class="math inline">\(Um\)</span> apart.</figcaption>
+<figcaption><strong>Schematic 6.3.</strong> The two solutions of the chain at <span class="math inline">\(U=4t\)</span>, computed with pyqula. (a) The ferromagnet at <span class="math inline">\(n=0.2\)</span>, with the momentum <span class="math inline">\(k\)</span> in units of the inverse lattice constant and the energy measured from the chemical potential <span class="math inline">\(\mu\)</span>. The spin-up band is filled up to <span class="math inline">\(\mu\)</span> and the spin-down band is empty. Look at the bottoms of the two bands, at <span class="math inline">\(-0.38t\)</span> and <span class="math inline">\(0.42t\)</span>, which are <span class="math inline">\(Um=0.8t\)</span> apart. (b) The antiferromagnet at half filling, with a moment <span class="math inline">\(|m|=0.77\)</span> on every site and opposite signs on the two sublattices.</figcaption>
 </figure>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session6.ipynb"><code>session6.ipynb</code></a>, “(Reminder) Bandstructure of a tight binding chain with two sites” and “(Exercise) Magnetic order driven by interactions in a chain”</p>
 <p>Start from the band structure of the two-site chain without interactions, which is the metallic case with a crossing. Then turn on <span class="math inline">\(U\)</span> and see how the mean-field gap opens and how the spin pattern in real space becomes antiferromagnetic, which reproduces the exchange splitting of <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-2">(6.2)</a> directly. The ferromagnetic case with one site per cell and <span class="math inline">\(n=0.2\)</span>, which is <code>filling=0.1</code>, is the companion calculation, and it is in the cell “(Exercise) Intermediate coupling regime and Stoner instability”.</p>
 </div>
 <h1 class="sec-next" id="sec-6-5"><span class="num">6.5</span> Competition between the ferromagnet and the antiferromagnet</h1>
-<p>The Hubbard chain <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-1">(6.1)</a> has <em>two</em> kinds of self-consistent solution at the same filling and the same <span class="math inline">\(U\)</span>. The first is a uniform solution, with one site per cell and without the gap of the doubled cell. Its lowest state is the paramagnet below <span class="math inline">\(U=16t/\pi\approx5.1t\)</span> and a fully polarized ferromagnet above it, where the spin-up band is full and the spin-down band is empty. The second is an antiferromagnetic solution, with two sites per cell, which is insulating and gapped. Both are real fixed points of the self-consistency loop.</p>
-<p>Only one of them can be the true ground state, and we decide which one by comparing total energies. Here the gapped antiferromagnetic solution always has the lower energy. Below <span class="math inline">\(16t/\pi\)</span> the lowest uniform state is the paramagnet, which has no gap, and opening a gap pushes the occupied single-particle energies down. Above <span class="math inline">\(16t/\pi\)</span> the lowest uniform state is the saturated ferromagnet, which has the gap <span class="math inline">\(U-4t\)</span> too. There the antiferromagnet stays lower by about <span class="math inline">\(2t^2/U\)</span> per site, the energy of the virtual hops that the Pauli principle blocks in the ferromagnet.</p>
-<p>Let us follow how large this energy difference is as a function of <span class="math inline">\(U\)</span>. At <span class="math inline">\(U=0\)</span> the two configurations are the same, so the energy difference is zero. When <span class="math inline">\(U\)</span> grows from zero the gap opens and the energy difference grows with it. However, when <span class="math inline">\(U\)</span> keeps growing, the energy difference starts to <em>decrease</em> again, which is not what one would expect. In the limit <span class="math inline">\(U\to\infty\)</span>, which is the same as the limit where the kinetic energy can be neglected, the two configurations become degenerate. Numerically, this energy difference follows a <span class="math inline">\(1/U\)</span> form. In Section <a href="08-from-the-hubbard-dimer-to-the-heisenberg-model.html#sec-6-8">6.8</a> we will derive this exact <span class="math inline">\(1/U\)</span> scaling analytically from a completely independent calculation, which is a real cross-check between the mean-field numerics and a many-body perturbative treatment.</p>
+<p>At half filling the Hubbard chain <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-1">(6.1)</a> has <em>two</em> kinds of self-consistent solution at the same <span class="math inline">\(U\)</span>. The first is a uniform solution, with one site per cell and without the gap of the doubled cell. Its lowest state is the paramagnet below <span class="math inline">\(U=16t/\pi\approx5.1t\)</span> and a fully polarized ferromagnet above it, where the spin-up band is full and the spin-down band is empty. The second is an antiferromagnetic solution, with two sites per cell, which is insulating and gapped. Both are real fixed points of the self-consistency loop.</p>
+<p>Only one of them can be the true ground state, so we compare the total energies. Here the gapped antiferromagnetic solution always has the lower energy. Below <span class="math inline">\(16t/\pi\)</span> the lowest uniform state is the paramagnet, which has no gap, and opening a gap pushes the occupied single-particle energies down. Above <span class="math inline">\(16t/\pi\)</span> the lowest uniform state is the saturated ferromagnet, which has the gap <span class="math inline">\(U-4t\)</span> too. There the antiferromagnet stays lower by about <span class="math inline">\(2t^2/U\)</span> per site. This is the energy of the virtual hops, where an electron visits its neighbor and comes back. In the ferromagnet the Pauli principle blocks them.</p>
+<p>How large is this energy difference as a function of <span class="math inline">\(U\)</span>? We see it in panel (b) of <a href="#sch:s06:mf_chain">Schematic 6.4</a>. At <span class="math inline">\(U=0\)</span> the two configurations are the same, so the difference is zero. When <span class="math inline">\(U\)</span> grows from zero the gap opens and the difference grows with it. However, when <span class="math inline">\(U\)</span> keeps growing, the difference starts to <em>decrease</em> again, which is not what one would expect. The reason is that at large <span class="math inline">\(U\)</span> both states have one electron on each site, and only the hopping makes a difference between them. In the limit <span class="math inline">\(U\to\infty\)</span>, where the hopping can be neglected, the two configurations become degenerate. Numerically, the difference follows a <span class="math inline">\(1/U\)</span> form, and in Section <a href="08-from-the-hubbard-dimer-to-the-heisenberg-model.html#sec-6-8">6.8</a> we will derive this law from an independent calculation with two sites.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -224,7 +226,7 @@ To remember
 <div class="script-row">
 <a href="../scripts/session06/g2_chain_meanfield.py" class="script-dl" download="g2_chain_meanfield.py">Download the pyqula script</a> <span class="script-name"><code>g2_chain_meanfield.py</code></span>
 </div>
-<figcaption><strong>Schematic 6.4.</strong> The half-filled Hubbard chain in mean field, in units of <span class="math inline">\(t\)</span>. (a) The antiferromagnetic bands at <span class="math inline">\(U=4t\)</span>, computed with pyqula, have a gap <span class="math inline">\(Um=3.08t\)</span> at the Fermi level, with <span class="math inline">\(|m|=0.77\)</span>, and the dashed grey bands are the crossing at <span class="math inline">\(U=0\)</span>. The energy is measured from the Fermi level, and the momentum <span class="math inline">\(k\)</span> is in units of the inverse lattice constant. The zone of the cell of two sites ends at <span class="math inline">\(k=\pm\pi/2\)</span>, where the gap opens. (b) The energy per site that the antiferromagnet gains over the lowest uniform solution. The kink at <span class="math inline">\(16t/\pi\approx5.1t\)</span>, where the curve is largest, is where the lowest uniform solution changes from the paramagnet to the fully polarized ferromagnet, and above it the curve approaches <span class="math inline">\(2t^2/U\)</span>.</figcaption>
+<figcaption><strong>Schematic 6.4.</strong> The half-filled Hubbard chain in mean field, in units of <span class="math inline">\(t\)</span>. (a) The antiferromagnetic bands at <span class="math inline">\(U=4t\)</span>, with the energy measured from the Fermi level and the momentum <span class="math inline">\(k\)</span> in units of the inverse lattice constant. The gap <span class="math inline">\(Um=3.08t\)</span> opens at <span class="math inline">\(k=\pm\pi/2\)</span>, where the zone of the cell of two sites ends. The dashed grey bands are the crossing at <span class="math inline">\(U=0\)</span>. (b) The energy per site that the antiferromagnet gains over the lowest uniform solution. Look at the kink at <span class="math inline">\(16t/\pi\approx5.1t\)</span>, where this uniform solution changes from the paramagnet to the fully polarized ferromagnet. Above it the curve approaches <span class="math inline">\(2t^2/U\)</span>.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
@@ -232,7 +234,7 @@ In the lab
 </div>
 <p>A gap that the authors identify as a signature of magnetic order is measured in narrow graphene nanoribbons with zigzag edges. The ribbons were cut with a nanofabrication technique based on scanning tunneling microscopy, with well-defined edges. Zigzag ribbons narrower than <span class="math inline">\(7\)</span> nm show a band gap of about <span class="math inline">\(0.2\)</span> to <span class="math inline">\(0.3\)</span> eV, which can be identified as a signature of spin order along the edges, induced by the interaction. When the ribbons get wider, a transition from a semiconductor to a metal appears, which the article reads as the coupling between the two edges switching from antiferromagnetic to ferromagnetic. The measurement is in <a href="https://www.nature.com/articles/nature13831">this article</a>. That this gap plays the role of the gap <span class="math inline">\(Um\)</span> of the antiferromagnetic chain is our reading, since a ribbon is a strip of the honeycomb lattice with two edges, and not a chain.</p>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -242,8 +244,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session06/g2_quiz_bands_fm.svg" loading="lazy" alt="Two cosine bands of the same shape, one shifted up from the other, with the dashed line crossing the lower one near its bottom." /></li>
-<li><img src="../figures/web/session06/g2_quiz_bands_afm.svg" loading="lazy" alt="Two bands that are mirror images of each other, one below and one above the dashed line, with an empty window between them." /></li>
 <li><img src="../figures/web/session06/g2_quiz_bands_pm.svg" loading="lazy" alt="Two bands that cross each other on the dashed line at two momenta." /></li>
+<li><img src="../figures/web/session06/g2_quiz_bands_afm.svg" loading="lazy" alt="Two bands that are mirror images of each other, one below and one above the dashed line, with an empty window between them." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -251,10 +253,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. These are two copies of the band, <span class="math inline">\(\epsilon_k\)</span> and <span class="math inline">\(\epsilon_k+Um\)</span> with <span class="math inline">\(Um=0.8t\)</span>, and only the lower one is partly filled. This is the ferromagnet at <span class="math inline">\(n=0.2\)</span>, and the Fermi level cuts a band, so it is a metal.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The bands are <span class="math inline">\(\pm\sqrt{\epsilon_k^2+(Um/2)^2}\)</span>, with the gap <span class="math inline">\(Um=3.08t\)</span> at the Fermi level, since <span class="math inline">\(|m|=0.77\)</span>. The staggered moment opens the gap at <span class="math inline">\(k=\pm\pi/2\)</span>, where the bands of the cell of two sites crossed.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. Here the two bands of the cell of two sites cross at the Fermi level, so there is no gap. This is the paramagnet, with <span class="math inline">\(m=0\)</span>, whose bands are those of <span class="math inline">\(U=0\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The gap at the Fermi level is <span class="math inline">\(Um=3.08t\)</span>, since <span class="math inline">\(|m|=0.77\)</span>. The staggered moment opens the gap at <span class="math inline">\(k=\pm\pi/2\)</span>, where the bands of the cell of two sites crossed.</p></li>
 </ul>
 </div>
 </details>
@@ -286,7 +288,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -298,8 +300,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>It doubles, since the exchange energy grows with <span class="math inline">\(U\)</span>.</li>
-<li>It is halved.</li>
 <li>It is divided by four.</li>
+<li>It is halved.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -307,8 +309,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. With <span class="math inline">\(4t^2/U\)</span> and <span class="math inline">\(t=1\)</span> we get <span class="math inline">\(0.2\)</span> at <span class="math inline">\(U=20t\)</span> and <span class="math inline">\(0.1\)</span> at <span class="math inline">\(U=40t\)</span>. Doubling would give <span class="math inline">\(0.4\)</span> at <span class="math inline">\(U=40t\)</span>, while the two states become degenerate at <span class="math inline">\(U\to\infty\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. A <span class="math inline">\(1/U\)</span> law gives half the value when <span class="math inline">\(U\)</span> doubles. The law is the exchange coupling <span class="math inline">\(J=4t^2/U\)</span> of the Hubbard dimer, which is <span class="math inline">\(0.2t\)</span> at <span class="math inline">\(U=20t\)</span> and <span class="math inline">\(0.1t\)</span> at <span class="math inline">\(U=40t\)</span> for the cell of two sites. A mean-field calculation gives <span class="math inline">\(0.1995t\)</span> and <span class="math inline">\(0.0999t\)</span>.</p>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. A division by four needs a <span class="math inline">\(1/U^2\)</span> law. The product <span class="math inline">\(U(E_\text{FM}-E_\text{AFM})\)</span> is close to <span class="math inline">\(4t^2\)</span> at large <span class="math inline">\(U\)</span>, which gives <span class="math inline">\(0.2t\)</span> and <span class="math inline">\(0.1t\)</span> for the two values, and not <span class="math inline">\(0.05t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. A <span class="math inline">\(1/U\)</span> law gives half the value when <span class="math inline">\(U\)</span> doubles, which is <span class="math inline">\(0.2t\)</span> at <span class="math inline">\(U=20t\)</span> and <span class="math inline">\(0.1t\)</span> at <span class="math inline">\(U=40t\)</span>. A mean-field calculation gives <span class="math inline">\(0.1995t\)</span> and <span class="math inline">\(0.0999t\)</span>.</p>
 <figure class="quiz-fig schematic has-script">
 <img src="../figures/web/session06/ufactor.svg" loading="lazy" alt="Dots on a straight line of slope minus one on logarithmic axes, close to the dashed line four over U, with two marked points, one at the energy 0.1995 and one at 0.0999." />
 <div class="script-row">
@@ -316,8 +320,6 @@ Question
 </div>
 <figcaption>The energy difference <span class="math inline">\(E_\mathrm{FM}-E_\mathrm{AFM}\)</span> per cell of two sites of the mean-field chain, computed with pyqula, on logarithmic axes, with the line <span class="math inline">\(4t^2/U\)</span>. The two large dots are <span class="math inline">\(U=20t\)</span> and <span class="math inline">\(U=40t\)</span>.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. A division by four needs a <span class="math inline">\(1/U^2\)</span> law. The product <span class="math inline">\(U(E_\text{FM}-E_\text{AFM})\)</span> is close to <span class="math inline">\(4t^2\)</span> at large <span class="math inline">\(U\)</span>, which gives <span class="math inline">\(0.2t\)</span> and <span class="math inline">\(0.1t\)</span> for the two values, and not <span class="math inline">\(0.05t\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -335,7 +337,7 @@ Problem
 <p>which is an exchange splitting <span class="math inline">\(Um=U\)</span>. The state is self-consistent when the electrons, one per site, fill the whole spin-up band and leave the spin-down band empty. This needs the bottom of the spin-down band above the top of the spin-up band,</p>
 <p><span class="math display">\[-2t+U&gt;2t,\]</span></p>
 <p>meaning that <span class="math inline">\(U&gt;4t\)</span>. For <span class="math inline">\(U&lt;4t\)</span> the two bands overlap, so the lowest states include the bottom of the spin-down band, some electrons go there, and the moment is below one.</p>
-<p>In a calculation this is why a mean-field loop started from the field of the saturated state stays there, with <span class="math inline">\(|m|=1\)</span>, at <span class="math inline">\(U=4.1t\)</span>. At <span class="math inline">\(U=3.9t\)</span> the loop leaves the saturated state. Where it ends depends on <code>mix</code>, the weight of the new mean field in each step, and on <code>maxerror</code>, the change of the mean field below which the loop stops. With <code>mix=0.9</code> and the default <code>maxerror=1e-5</code> it stops close to the paramagnet, with <span class="math inline">\(|m|=0.025\)</span> on a mesh of <span class="math inline">\(40\)</span> cells and <span class="math inline">\(0.049\)</span> on a mesh of <span class="math inline">\(41\)</span> cells, a moment of one or two k-points. This end is an early stop. With a smaller <code>mix</code>, such as <span class="math inline">\(0.5\)</span>, or with <code>maxerror=1e-9</code>, the loop runs longer and reaches the antiferromagnet, which is lower in energy. In these runs its moment ends in the plane <span class="math inline">\(xy\)</span>, so <span class="math inline">\(|m|\)</span> is read from <span class="math inline">\(m_x\)</span>, <span class="math inline">\(m_y\)</span> and <span class="math inline">\(m_z\)</span>.</p>
+<p>In a calculation this is why a mean-field loop started from the field of the saturated state stays there, with <span class="math inline">\(|m|=1\)</span>, at <span class="math inline">\(U=4.1t\)</span>. At <span class="math inline">\(U=3.9t\)</span> the loop leaves the saturated state. When it runs until it is well converged, it reaches the antiferromagnet, which is lower in energy. The moment then lies in the plane <span class="math inline">\(xy\)</span>, so <span class="math inline">\(|m|\)</span> is read from <span class="math inline">\(m_x\)</span>, <span class="math inline">\(m_y\)</span> and <span class="math inline">\(m_z\)</span>. When the loop stops too early, it ends close to the paramagnet, with a small moment.</p>
 </div>
 </details>
 </div>

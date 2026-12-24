@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 7 of 15 of this session</p>
 <h1 id="sec-9-5b"><span class="num">9.5b</span> The Stoner instability</h1>
-<p>When does the spin response of a metal diverge, and at which wavevector <span class="math inline">\(q\)</span>? We will now see that the random phase approximation, applied to the spin channel, gives the condition <span class="math inline">\(U\chi_0(q,0)=1\)</span> of <a href="#eq-9-8">(9.8)</a>. At <span class="math inline">\(q=0\)</span> it is the Stoner criterion <span class="math inline">\(UD(E_F)=1\)</span> of a ferromagnet, and on the nested Fermi surface of the half-filled square lattice it is met first at <span class="math inline">\(Q=(\pi,\pi)\)</span>, which gives an antiferromagnet.</p>
+<p>When does the spin response of a metal diverge, and at which wavevector? We will now see that the random phase approximation, applied to the spin channel, gives the condition <span class="math inline">\(U\chi_0(q,0)=1\)</span> of <a href="#eq-9-8">(9.8)</a>. At <span class="math inline">\(q=0\)</span> it is the Stoner criterion <span class="math inline">\(UD(E_F)=1\)</span> of a ferromagnet, and on the nested Fermi surface of the half-filled square lattice it is met first at <span class="math inline">\(Q=(\pi,\pi)\)</span>, which gives an antiferromagnet.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -196,8 +198,8 @@ To remember
 </div>
 </details>
 </div>
-<p>At <span class="math inline">\(q=0\)</span> we use the limit <span class="math inline">\(q\to0\)</span> of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a>, <span class="math inline">\(\chi_0(0,0) = D(E_F)\)</span>, so <a href="#eq-9-8">(9.8)</a> becomes <span class="math inline">\(U\,D(E_F) = 1\)</span>. This is the <strong>Stoner criterion</strong> for itinerant ferromagnetism, which we wrote in <a href="../session6/index.html">Session 6</a> as <span class="math inline">\(U\,D(E_F)\geq1\)</span> in <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#eq-6-3">(6.3)</a>, where we found it from the self-consistent magnetization. It says that an interacting metal becomes magnetic once the product of the density of states at the Fermi level and the interaction strength is larger than one.</p>
-<p>However, <a href="#eq-9-8">(9.8)</a> is more general than the special case <span class="math inline">\(q=0\)</span>. For a Fermi surface with strong nesting, such as the half-filled square lattice of Section <a href="04b-nesting-and-the-divergence-of-the-lindhard-function.html#sec-9-4b">9.4b</a>, <span class="math inline">\(\chi_0(q,0)\)</span> has its <em>maximum</em> not at <span class="math inline">\(q=0\)</span> but at the nesting vector <span class="math inline">\(Q=(\pi,\pi)\)</span>, where it is already enhanced. At half filling <span class="math inline">\(\chi_0(\pi,\pi)\)</span> grows as the square of a logarithm, <span class="math inline">\(\ln^2(1/T)\)</span>, as we cool down, while <span class="math inline">\(\chi_0(0,0)\)</span> grows only as <span class="math inline">\(\ln(1/T)\)</span>. The instability threshold in <a href="#eq-9-8">(9.8)</a> is then reached first at <span class="math inline">\(Q=(\pi,\pi)\)</span> and not at <span class="math inline">\(q=0\)</span>. As a result, the system develops a <em>staggered</em> antiferromagnetic instability and not a uniform ferromagnetic one, and this happens at a smaller value of <span class="math inline">\(U\)</span> than the simple Stoner estimate predicts. The two patterns are drawn in <a href="#sch:s09:spin_patterns">Schematic 9.8</a>, and the Fermi surface that favors the second one is shown again below.</p>
+<p>At <span class="math inline">\(q=0\)</span> we use the limit <span class="math inline">\(q\to0\)</span> of <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a>, <span class="math inline">\(\chi_0(0,0) = D(E_F)\)</span>, so <a href="#eq-9-8">(9.8)</a> becomes <span class="math inline">\(U\,D(E_F) = 1\)</span>. This is the <strong>Stoner criterion</strong> for itinerant ferromagnetism, the same as <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#eq-6-3">(6.3)</a> of <a href="../session6/index.html">Session 6</a>. You can think of it as a competition. A magnetization gains interaction energy, but it costs kinetic energy, and the cost is small when many states sit at the Fermi level.</p>
+<p>However, <a href="#eq-9-8">(9.8)</a> is more general than the special case <span class="math inline">\(q=0\)</span>. For a Fermi surface with strong nesting, such as the half-filled square lattice of Section <a href="04b-nesting-and-the-divergence-of-the-lindhard-function.html#sec-9-4b">9.4b</a>, <span class="math inline">\(\chi_0(q,0)\)</span> has its <em>maximum</em> at the nesting vector <span class="math inline">\(Q=(\pi,\pi)\)</span>. As we cool down, <span class="math inline">\(\chi_0(\pi,\pi)\)</span> grows as the square of a logarithm, <span class="math inline">\(\ln^2(1/T)\)</span>, while <span class="math inline">\(\chi_0(0,0)\)</span> grows only as <span class="math inline">\(\ln(1/T)\)</span>. The threshold <a href="#eq-9-8">(9.8)</a> is then reached first at <span class="math inline">\(Q=(\pi,\pi)\)</span>. As a result, the system develops a <em>staggered</em> antiferromagnetic instability, at a smaller value of <span class="math inline">\(U\)</span> than the simple Stoner estimate predicts. The two patterns are drawn in <a href="#sch:s09:spin_patterns">Schematic 9.8</a>, and the Fermi surface that favors the second one is shown again below.</p>
 <figure id="sch:s09:spin_patterns" class="schematic">
 <img src="../figures/web/session09/spin_patterns.svg" loading="lazy" alt="A square lattice with all spins up, next to a square lattice with spins alternating up and down like a checkerboard." />
 <figcaption><strong>Schematic 9.8.</strong> The two spin patterns that the static spin response can favor. A response at <span class="math inline">\(q=0\)</span> builds a uniform magnetization. A response at <span class="math inline">\(Q=(\pi,\pi)\)</span> builds a magnetization that changes sign from site to site, which a uniform field does not feel.</figcaption>
@@ -208,10 +210,10 @@ To remember
 </figure>
 <figure id="sch:s09:stoner" class="schematic">
 <img src="../figures/web/session09/stoner.svg" loading="lazy" alt="A curve of the static response along a path in the Brillouin zone, with a sharp maximum at the corner M and two horizontal lines at the heights 0.26 and 0.68 of the ferromagnetic and the antiferromagnetic thresholds." />
-<figcaption><strong>Schematic 9.9.</strong> The static response <span class="math inline">\(\chi_0(q,0)\)</span> of the half-filled square lattice, from <a href="04-the-fermi-sea-and-the-lindhard-function.html#eq-9-4">(9.4)</a> with <span class="math inline">\(T=0.1t\)</span> on a <span class="math inline">\(240\times240\)</span> k-mesh, along the path <span class="math inline">\(\Gamma\)</span>, <span class="math inline">\(X\)</span>, <span class="math inline">\(M\)</span>, <span class="math inline">\(\Gamma\)</span>, in units of <span class="math inline">\(1/t\)</span>. The criterion <a href="#eq-9-8">(9.8)</a> is met when <span class="math inline">\(1/U\)</span> reaches the curve. The maximum is at <span class="math inline">\(M=(\pi,\pi)\)</span> with <span class="math inline">\(\chi_0=0.68/t\)</span>, and at <span class="math inline">\(\Gamma\)</span> the value is <span class="math inline">\(D(E_F)\approx0.26/t\)</span>. Here <span class="math inline">\(D(E_F)\)</span> is the density of states averaged over the thermal window at <span class="math inline">\(T=0.1t\)</span>, since at half filling <span class="math inline">\(D(E)\)</span> itself diverges at <span class="math inline">\(E=0\)</span>. The red line is met first, so the antiferromagnetic instability appears at <span class="math inline">\(U\approx1.5t\)</span>, and the ferromagnetic one needs <span class="math inline">\(U\approx3.8t\)</span>.</figcaption>
+<figcaption><strong>Schematic 9.9.</strong> The static response <span class="math inline">\(\chi_0(q,0)\)</span> of the half-filled square lattice, at <span class="math inline">\(T=0.1t\)</span>, along the path <span class="math inline">\(\Gamma\)</span>, <span class="math inline">\(X\)</span>, <span class="math inline">\(M\)</span>, <span class="math inline">\(\Gamma\)</span>. The criterion <a href="#eq-9-8">(9.8)</a> is met when <span class="math inline">\(1/U\)</span> reaches the curve. The maximum is at <span class="math inline">\(M=(\pi,\pi)\)</span> with <span class="math inline">\(\chi_0=0.68/t\)</span>, and at <span class="math inline">\(\Gamma\)</span> the value is <span class="math inline">\(D(E_F)\approx0.26/t\)</span>, averaged over the thermal window. The red line is met first, so the antiferromagnetic instability appears at <span class="math inline">\(U\approx1.5t\)</span>, and the ferromagnetic one needs <span class="math inline">\(U\approx3.8t\)</span>.</figcaption>
 </figure>
-<p>This is the connection that the course has been preparing. In <a href="../session1/index.html">Session 1</a> and <a href="../session6/index.html">Session 6</a> we obtained magnetism from the Hubbard model <a href="../session1/14-worked-example-2-magnetism.html#eq-1-7">(1.7)</a>. We applied mean-field theory directly to the <em>ordered</em> state and solved self-consistently for a non-zero magnetization <span class="math inline">\(m\)</span>, in Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-14">1.14</a> and in Section <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#sec-6-6">6.6</a>. In this session we have obtained the <em>same physics</em>, with the same threshold <span class="math inline">\(U\,D(E_F)=1\)</span> and the same preference for antiferromagnetism at half filling, without writing any ordered mean-field ansatz. Instead, we asked when the <em>paramagnetic</em>, disordered response function develops a divergence, which is the same logic as the classical susceptibility of Section <a href="02-the-response-of-a-classical-magnet-as-a-first-example.html#sec-9-2">9.2</a>. Mean-field theory and the response function are two ways to reach the same instability. The first one computes it from the side where the symmetry is broken, and the second one computes it only from the symmetric side, by following how this state becomes unstable.</p>
-<p>The same method, applied to different response channels and to different signs of the interaction, classifies a whole family of instabilities, which the table below lists. We worked out the magnetic case in detail, and the other two lines are the charge density wave of Section <a href="../session1/13-worked-example-1-the-charge-density-wave.html#sec-1-13">1.13</a> and the superconductivity of <a href="../session5/index.html">Session 5</a>, with the attractive interaction of Section <a href="../session5/04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-4">5.4</a>.</p>
+<p>Let us compare this with the magnetism of Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-14">1.14</a> and Section <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#sec-6-6">6.6</a>. There we applied mean-field theory directly to the <em>ordered</em> state of the Hubbard model <a href="../session1/14-worked-example-2-magnetism.html#eq-1-7">(1.7)</a>, and we solved self-consistently for a non-zero magnetization <span class="math inline">\(m\)</span>. Here we have obtained the <em>same physics</em>, with the same threshold <span class="math inline">\(U\,D(E_F)=1\)</span> and the same preference for antiferromagnetism at half filling, without any ordered ansatz. We only asked when the response of the <em>paramagnetic</em> state diverges, which is the same logic as the classical susceptibility of Section <a href="02-the-response-of-a-classical-magnet-as-a-first-example.html#sec-9-2">9.2</a>. So we reach the same instability from two sides, from the state where the symmetry is broken and from the symmetric state that becomes unstable.</p>
+<p>The same method, applied to different response channels and to different signs of the interaction, classifies a whole family of instabilities, which the table below lists. We have worked out the first line, magnetism. The other two lines are the charge density wave of Section <a href="../session1/13-worked-example-1-the-charge-density-wave.html#sec-1-13">1.13</a>, where the repulsion is between neighboring sites, and the superconductivity of <a href="../session5/index.html">Session 5</a>, with the attractive interaction of Section <a href="../session5/04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-4">5.4</a>.</p>
 <div class="center">
 <table>
 <thead>
@@ -229,8 +231,8 @@ To remember
 </tr>
 <tr>
 <td style="text-align: left;">Dimerization / charge density wave</td>
-<td style="text-align: left;">charge-phonon response</td>
-<td style="text-align: left;">repulsive</td>
+<td style="text-align: left;">charge response</td>
+<td style="text-align: left;">repulsive between neighbors</td>
 </tr>
 <tr>
 <td style="text-align: left;">Superconductivity</td>
@@ -246,7 +248,7 @@ In the lab
 </div>
 <p>Neutron diffraction measurements on single crystals of Cr<span class="math inline">\(_{1-x}\)</span>V<span class="math inline">\(_x\)</span> show that the ordering moment and the Néel temperature are continuously suppressed as <span class="math inline">\(x\)</span> approaches <span class="math inline">\(0.037\)</span>, a proposed quantum critical point. At the same time the wavevector of the spin density wave becomes more incommensurate as <span class="math inline">\(x\)</span> grows. At <span class="math inline">\(x_c=0.037\)</span> the authors find elastic scattering at four incommensurate wavevectors <span class="math inline">\(Q=(1\pm\delta_{1,2},0,0)\,2\pi/a\)</span>, which correspond to two spin density waves with Néel temperatures of <span class="math inline">\(19\)</span> K and <span class="math inline">\(300\)</span> K. They write that tuning Cr to this point does not suppress the antiferromagnetism, but gives a new spin order due to a new nesting of the Fermi surface of Cr. The measurement is in <a href="https://arxiv.org/abs/0807.3586">this article</a>. Our reading is that <a href="#eq-9-8">(9.8)</a> is met first at a nesting vector of the Fermi surface of Cr, which is neither <span class="math inline">\(q=0\)</span> nor a commensurate vector. So the order is a spin density wave with an incommensurate period, and not the ferromagnet of <span class="math inline">\(q=0\)</span> or the staggered order at <span class="math inline">\((\pi,\pi)\)</span> of the square lattice of this page.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -259,8 +261,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>At <span class="math inline">\(U\approx3.8t\)</span>, and it is ferromagnetic.</li>
-<li>At <span class="math inline">\(U\approx1.5t\)</span>, and it is antiferromagnetic.</li>
 <li>At <span class="math inline">\(U\approx1.5t\)</span>, and it is ferromagnetic.</li>
+<li>At <span class="math inline">\(U\approx1.5t\)</span>, and it is antiferromagnetic.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -268,15 +270,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The value <span class="math inline">\(U=3.8t\)</span> is <span class="math inline">\(1/0.26t\)</span>, which is the threshold for the ferromagnetic channel. At <span class="math inline">\(U=1.5t\)</span> the antiferromagnetic channel already satisfies <span class="math inline">\(U\chi_0(\pi,\pi)=1\)</span>, so the instability appears earlier.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The condition <span class="math inline">\(U\chi_0(q,0)=1\)</span> is first met at the largest <span class="math inline">\(\chi_0\)</span>. At <span class="math inline">\(Q=(\pi,\pi)\)</span> we get <span class="math inline">\(U=1/0.68t\approx1.5t\)</span>, and the response there is staggered.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. At <span class="math inline">\(U=1.5t\)</span> the ferromagnetic channel gives <span class="math inline">\(U\chi_0(0,0)=1.5\times0.26=0.39\)</span>, which is far from one. The ferromagnetic instability needs a larger <span class="math inline">\(U\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The condition <span class="math inline">\(U\chi_0(q,0)=1\)</span> is first met at the largest <span class="math inline">\(\chi_0\)</span>. At <span class="math inline">\(Q=(\pi,\pi)\)</span> we get <span class="math inline">\(U=1/0.68t\approx1.5t\)</span>, and the response there is staggered.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -286,8 +288,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The charge channel has the denominator <span class="math inline">\(1-U\chi_0\)</span> because it conserves particle number.</li>
-<li>The identity <span class="math inline">\(Un_\uparrow n_\downarrow=\tfrac{U}{4}(n^2-m^2)\)</span> makes the interaction repulsive for <span class="math inline">\(n\)</span> and attractive for <span class="math inline">\(m\)</span>.</li>
 <li>The spin response has no interaction contribution, so it stays at <span class="math inline">\(\chi_0\)</span>.</li>
+<li>The identity <span class="math inline">\(Un_\uparrow n_\downarrow=\tfrac{U}{4}(n^2-m^2)\)</span> makes the interaction repulsive for <span class="math inline">\(n\)</span> and attractive for <span class="math inline">\(m\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -295,7 +297,9 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Particle conservation holds for both channels, so it cannot decide. If the charge denominator were <span class="math inline">\(1-U\chi_0\)</span>, then <span class="math inline">\(U=1.5t\)</span> would give a charge divergence at <span class="math inline">\(Q\)</span> for a repulsive <span class="math inline">\(U\)</span>, which does not occur.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. If the spin response stayed at <span class="math inline">\(\chi_0\)</span>, there would be no Stoner instability at any <span class="math inline">\(U\)</span>. The ferromagnet that appears above <span class="math inline">\(U=1/\chi_0(0,0)\)</span> would not exist.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
 <p>This is true. The identity gives <span class="math inline">\(+\tfrac U4 n^2\)</span> and <span class="math inline">\(-\tfrac U4 m^2\)</span>. The charge denominator is <span class="math inline">\(1+U\chi_0\)</span>, which is <span class="math inline">\(1.68\)</span> at <span class="math inline">\(U=t\)</span> and <span class="math inline">\(\chi_0=0.68/t\)</span>, and the spin one is <span class="math inline">\(1-U\chi_0=0.32\)</span>.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session09/rpa_factor.svg" loading="lazy" alt="The ratio of the interacting to the bare response against U chi zero, falling slowly for the charge channel and diverging at one for the spin channel." />
@@ -304,13 +308,11 @@ Question
 <div class="eq-again">
 <p><span class="math display">\[\chi(q,\omega) = \frac{\chi_0(q,\omega)}{1 + U\,\chi_0(q,\omega)}. \tag{9.6}\]</span></p>
 </div></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. If the spin response stayed at <span class="math inline">\(\chi_0\)</span>, there would be no Stoner instability at any <span class="math inline">\(U\)</span>. The ferromagnet that appears above <span class="math inline">\(U=1/\chi_0(0,0)\)</span> would not exist.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -322,8 +324,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session09/g3_quiz_chi0_incomm.svg" loading="lazy" alt="A curve of chi zero along Gamma, X, M, Gamma with its highest point on the line from X to M, a dip at M and a lower peak after M." /></li>
-<li><img src="../figures/web/session09/g3_quiz_chi0_half.svg" loading="lazy" alt="A curve of chi zero along Gamma, X, M, Gamma with a sharp maximum at M." /></li>
 <li><img src="../figures/web/session09/g3_quiz_chi0_low.svg" loading="lazy" alt="A low curve of chi zero along Gamma, X, M, Gamma, flat near Gamma, lower at X and lowest at M." /></li>
+<li><img src="../figures/web/session09/g3_quiz_chi0_half.svg" loading="lazy" alt="A curve of chi zero along Gamma, X, M, Gamma with a sharp maximum at M." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -331,10 +333,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The maximum is on the line from <span class="math inline">\(X\)</span> to <span class="math inline">\(M\)</span>, at about <span class="math inline">\((\pi,0.6\pi)\)</span>, with <span class="math inline">\(0.25/t\)</span>, while at <span class="math inline">\(M\)</span> the curve has only <span class="math inline">\(0.16/t\)</span>. So the first instability, at <span class="math inline">\(U\approx3.9t\)</span>, is a spin density wave with an incommensurate wavevector. This metal has <span class="math inline">\(\mu=-t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The maximum is at <span class="math inline">\(M=(\pi,\pi)\)</span>, with <span class="math inline">\(0.68/t\)</span> against <span class="math inline">\(0.26/t\)</span> at <span class="math inline">\(\Gamma\)</span>. So <span class="math inline">\(U\chi_0(q,0)=1\)</span> is first met at <span class="math inline">\(M\)</span>, at <span class="math inline">\(U\approx1.5t\)</span>, and the order is staggered. This is the half-filled lattice, whose Fermi surface is the nested diamond.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The curve stays between <span class="math inline">\(0.09/t\)</span> and <span class="math inline">\(0.10/t\)</span> on the first half of the path from <span class="math inline">\(\Gamma\)</span> to <span class="math inline">\(X\)</span>, and it is only <span class="math inline">\(0.025/t\)</span> at <span class="math inline">\(M\)</span>. The small Fermi surface has no nesting at <span class="math inline">\((\pi,\pi)\)</span>, and the threshold is about <span class="math inline">\(U\approx10t\)</span>. This metal has <span class="math inline">\(\mu=-3t\)</span>, with a small Fermi circle around <span class="math inline">\(\Gamma\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The maximum is at <span class="math inline">\(M=(\pi,\pi)\)</span>, with <span class="math inline">\(0.68/t\)</span> against <span class="math inline">\(0.26/t\)</span> at <span class="math inline">\(\Gamma\)</span>. So <span class="math inline">\(U\chi_0(q,0)=1\)</span> is first met at <span class="math inline">\(M\)</span>, at <span class="math inline">\(U\approx1.5t\)</span>, and the order is staggered. This is the half-filled lattice, whose Fermi surface is the nested diamond.</p></li>
 </ul>
 </div>
 </details>

@@ -1,20 +1,20 @@
 ## Quantum spin Hall insulators {#sec-3-11 number="3.11a"}
 
-The quantum Hall state and the Haldane model both break time-reversal symmetry. Can a gapped state in two dimensions be topological when this symmetry holds? We will now see that it can, with two copies of a Chern insulator, one for each spin, that have opposite Chern numbers. The charge Hall conductivity then vanishes, and each edge has a pair of states that move in opposite directions with opposite spin.
+Can a gapped state in two dimensions be topological when time-reversal symmetry holds? The quantum Hall state and the Haldane model both break this symmetry. We will now see that it can, with two copies of a Chern insulator, one for each spin, that have opposite Chern numbers. The charge Hall conductivity then vanishes, and each edge has a pair of states that move in opposite directions with opposite spin.
 
 ::: {.recall eq="3.7 3.8"}
 These are the gapped Dirac cone of Section [3.10](#sec-3-10) and its Chern number. The Pauli matrices $\sigma$ act on the two sublattices, and $m$ is the mass that opens the gap. The sign $\lambda=\pm1$ is the chirality of the Dirac point, which is opposite at the two Dirac points $K$ and $K'$ of the honeycomb lattice.
 :::
 
-A Chern insulator needs broken time-reversal symmetry. The quantum spin Hall insulator is what we obtain if we keep time-reversal symmetry and still want a topological gapped state. We take two copies of the massive Dirac construction [(3.7)](#eq-3-7), one for each spin, with **opposite** mass for opposite spins, $m_\uparrow = -m_\downarrow$.
+A Chern insulator needs broken time-reversal symmetry. The quantum spin Hall insulator is what we obtain if we keep time-reversal symmetry and still want a topological gapped state. We take two copies of the Haldane model of Section [3.10b](#sec-3-10b), one for each spin. In each copy the two Dirac points [(3.7)](#eq-3-7) add their halves, so each spin has a Chern number of size one. We give the two copies **opposite** mass, $m_\uparrow = -m_\downarrow$.
 
 ::: key
 From [(3.8)](#eq-3-8), the two spin sectors then have opposite Chern numbers,
 
-$$C_\uparrow = \pm 1, \qquad
-C_\downarrow = -C_\uparrow, \qquad
-C = C_\uparrow + C_\downarrow = 0, \qquad
-C_s \equiv C_\uparrow - C_\downarrow = \pm 2. \tag{3.9}$$
+$$\begin{aligned}
+C_\uparrow &= \pm 1, &\qquad C_\downarrow &= -C_\uparrow,\\[4pt]
+C &= C_\uparrow + C_\downarrow = 0, &\qquad C_s &\equiv C_\uparrow - C_\downarrow = \pm 2.
+\end{aligned} \tag{3.9}$$
 
 The total Chern number $C$ vanishes, so the charge Hall conductivity is zero, as time-reversal symmetry requires. The spin Chern number $C_s$ does not vanish, and it gives each edge one state of each spin, which move in opposite directions.
 :::
@@ -39,9 +39,7 @@ which is [(3.9)](#eq-3-9). The sign of $m$ only decides which spin has $+1$.
 The last step is to see that time reversal is kept. Time reversal flips the spin and it exchanges $K$ and $K'$. The mass of spin up at $K$ is $+m$, and the mass of spin down at $K'$ is also $+m$, so the four masses are mapped onto each other. On the honeycomb lattice with a second-neighbor hopping $t_2$ of phase $\pm\pi/2$, the mass is $m=3\sqrt3\,t_2$ and the gap is $6\sqrt3\,t_2$, the same for both spins.
 :::
 
-Here $C_\uparrow$ is the Chern number of the whole spin-up sector of the lattice. Each Dirac point gives $\tfrac12$ by [(3.8)](#eq-3-8), and the two Dirac points add for each spin, as in the Haldane case of Section [3.10](#sec-3-10), so one spin sector has $C_\uparrow=\pm1$.
-
-The total Chern number $C$ vanishes, in agreement with the unbroken time-reversal symmetry, but the **spin** Chern number $C_s$ does not vanish, and it is $C_s$ that controls the edge physics. At each edge, spin-up propagates in one direction and spin-down propagates in the other direction, which is a **helical** edge state and not a chiral one.
+It is the **spin** Chern number $C_s$ that controls the edge physics. At each edge, spin-up propagates in one direction and spin-down propagates in the other direction. This is called a **helical** edge state, while the edge of a Chern insulator is chiral.
 
 ![A helical edge, which comes back in Section [5.18](#sec-5-18). On the same edge the spin-up electrons move in one direction. The spin-down electrons move in the other, and the two are drawn in a warm and a cold color. This is the pair of branches that follows from [(3.9)](#eq-3-9).](figures/s05f06_qsh.svg){alt="The edge of a quantum spin Hall insulator with spin-up and spin-down channels moving in opposite directions."}
 
@@ -52,9 +50,9 @@ The natural mechanism that gives this opposite-sign mass is spin-orbit coupling.
 ::: lab
 In a transport measurement we do not see this state in the Hall conductivity, which is zero. We see it in the conductance of the edge. Each edge has one state that moves in each direction, so an edge that connects two contacts gives the conductance $e^2/h$, which is a resistance $h/e^2=25.8$ k$\Omega$, with no parameter of the material in it. In monolayer WTe$_2$ the measured conductance is about $e^2/h$ per edge when the edge is short, and the effect is observed up to $100$ K. The measurement is in [this article](https://www.science.org/doi/10.1126/science.aan6003), which is also the one given in the notebook `session3.ipynb`.
 
-[](#sch:s03:qsh_conductance) shows the conductance of a clean ribbon when the chemical potential is moved through the gap. It is not the full experiment. The calculation has no disorder, no contacts and no temperature, so it gives the same value for any length of the edge, while the article gives the value $e^2/h$ for a short edge.
+[](#sch:s03:qsh_conductance) shows the conductance of a clean ribbon when the chemical potential is moved through the gap. The ribbon is connected to two leads made of the same ribbon, so the conductance counts the states that move to the right. It is not the full experiment. The calculation has no disorder, no contacts and no temperature, so it gives the same value for any length of the edge, while the article gives the value $e^2/h$ for a short edge.
 
-![The conductance $G$ of a clean honeycomb ribbon against the chemical potential $\mu$, in units of $e^2/h$ and of the first-neighbor hopping $t$. The ribbon has zigzag edges and $40$ sites across. The conductance is the transmission between two leads that are made of the same ribbon, so it counts the states that move to the right at the energy $\mu$. The blue line is the quantum spin Hall insulator, with the intrinsic spin-orbit coupling $0.1$ of the script, which gives the gap $0.9\,t$, drawn as the grey band. In the convention of the steps above, where the gap is $6\sqrt3\,t_2$, this is $t_2=0.087\,t$. The red dashed line is an ordinary insulator with the same gap, from a staggered sublattice potential $0.45\,t$. Inside the gap the first one gives $2$, which is $e^2/h$ for each of the two edges of the ribbon, and the second one gives $0$. Look at the grey band, since the two bulk gaps are the same and only the edge states make the difference.](figures/web/session03/g4_edge_conductance.svg){#sch:s03:qsh_conductance alt="Two curves of the conductance against the chemical potential. Inside the gap one curve is flat at two and the other is at zero, and both rise in steps outside the gap." script="g4_edge_conductance.py"}
+![The conductance $G$ of a clean honeycomb ribbon against the chemical potential $\mu$, in units of $e^2/h$ and of the first-neighbor hopping $t$. The blue line is the quantum spin Hall insulator, with the intrinsic spin-orbit coupling $0.1$ of the script, which is $t_2=0.087\,t$ in the convention of this page. The red dashed line is an ordinary insulator, with a staggered sublattice potential $0.45\,t$. Both have the same bulk gap $0.9\,t$, which is the grey band. Look at the values inside the gap. The first one gives $2$, which is $e^2/h$ for each of the two edges of the ribbon, and the second one gives $0$.](figures/web/session03/g4_edge_conductance.svg){#sch:s03:qsh_conductance alt="Two curves of the conductance against the chemical potential. Inside the gap one curve is flat at two and the other is at zero, and both rise in steps outside the gap." script="g4_edge_conductance.py"}
 :::
 
 ::: quiz
@@ -64,18 +62,17 @@ $$\sigma_{xy} = \frac{e^2}{h}\,\big(C_\uparrow + C_\downarrow\big).$$
 
 An insulator has $C_\uparrow=+1$ and $C_\downarrow=-1$. What do we find in it?
 
-- [ ] $\sigma_{xy}=e^2/h$, and one chiral mode at each edge.
-
-    This is false. The formula gives $(e^2/h)(1-1)=0$. A value $e^2/h$ needs for example $C_\uparrow=1$ and $C_\downarrow=0$, and two sectors with $C=+1$ give $2e^2/h$.
-
 - [x] $\sigma_{xy}=0$, and a helical pair of modes at each edge.
 
     This is true. The charge Hall conductivity is proportional to $C_\uparrow+C_\downarrow=0$. Each spin sector still has its own edge mode, and the two propagate in opposite directions on the same edge, which is a helical pair.
 
+- [ ] $\sigma_{xy}=e^2/h$, and one chiral mode at each edge.
+
+    This is false. The formula gives $(e^2/h)(1-1)=0$. A value $e^2/h$ needs for example $C_\uparrow=1$ and $C_\downarrow=0$, and two sectors with $C=+1$ give $2e^2/h$.
+
 - [ ] $\sigma_{xy}=0$, and no edge states, since the two spins cancel.
 
     This is false. The cancellation is only in the Hall conductivity. Each spin sector alone is a Chern insulator with $|C|=1$ and has one edge mode. A clean ribbon of this insulator has the conductance $2e^2/h$ inside the gap, one $e^2/h$ for each edge, and not zero.
-
 :::
 
 ::: quiz
@@ -89,18 +86,21 @@ The Chern number of one spin is the sum over the two valleys. Which mass gives $
 
     This is false. For each spin the two valleys give $+\tfrac12$ and $-\tfrac12$, so $C_\uparrow=C_\downarrow=0$. This mass is a staggered sublattice potential, which gives an ordinary insulator.
 
-- [ ] $m_{\tau s} = m\,\tau$
-
-    This is false. Every cone gives $+\tfrac12$, so $C_\uparrow=C_\downarrow=1$ and $\sigma_{xy}=2e^2/h$. This mass is the Haldane coupling for both spins, a Chern insulator that breaks time-reversal symmetry.
-
 - [x] $m_{\tau s} = m\,\tau\,s$
 
     This is true. The two cones of spin up give $\tfrac12+\tfrac12=1$, and those of spin down give $-\tfrac12-\tfrac12=-1$. The total is $C=0$ and the difference is $C_s=2$, which is the quantum spin Hall insulator.
 
+- [ ] $m_{\tau s} = m\,\tau$
+
+    This is false. Every cone gives $+\tfrac12$, so $C_\uparrow=C_\downarrow=1$ and $\sigma_{xy}=2e^2/h$. This mass is the Haldane coupling for both spins, a Chern insulator that breaks time-reversal symmetry.
 :::
 
 ::: quiz
 Each picture shows the bands of a ribbon against the momentum $k$ along the ribbon. The states of the lower edge are in color. Red is spin up and blue is spin down. Which ribbon is a quantum spin Hall insulator?
+
+- [x] ![The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle.](figures/web/session03/g4_quiz_ribbon_qsh.svg)
+
+    This is true. Inside the gap the lower edge has one red and one blue branch with opposite slopes. At the energy $0.2\,t$ they are $+0.44$ and $-0.44$, in units of $t$ times the lattice constant. So the two spins move in opposite directions on the same edge, which is a helical pair. The two branches cross at $k=\pi$. The ribbon has the intrinsic spin-orbit coupling of the notebook, with $C_\uparrow=-C_\downarrow$.
 
 - [ ] ![The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right.](figures/web/session03/g4_quiz_ribbon_chern.svg)
 
@@ -109,11 +109,6 @@ Each picture shows the bands of a ribbon against the momentum $k$ along the ribb
 - [ ] ![The bands of a ribbon with an empty gap. A short flat red line and a short flat blue line sit at the top of the lower bands.](figures/web/session03/g4_quiz_ribbon_trivial.svg)
 
     This is false. No state crosses the gap. The edge has a flat band of each spin, but it stays at the top of the valence band. The ribbon has a staggered sublattice potential $0.45\,t$, which gives an ordinary insulator with $C_\uparrow=C_\downarrow=0$. A small Zeeman field separates the two flat bands.
-
-- [x] ![The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle.](figures/web/session03/g4_quiz_ribbon_qsh.svg)
-
-    This is true. Inside the gap the lower edge has one red and one blue branch with opposite slopes. At the energy $0.2\,t$ they are $+0.44$ and $-0.44$, in units of $t$ times the lattice constant. So the two spins move in opposite directions on the same edge, which is a helical pair. The two branches cross at $k=\pi$. The ribbon has the intrinsic spin-orbit coupling of the notebook, with $C_\uparrow=-C_\downarrow$.
-
 :::
 
 :::: problem

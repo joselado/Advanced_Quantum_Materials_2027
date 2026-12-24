@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -177,7 +179,7 @@ From before
 </div>
 <p>The first equation is the entanglement entropy of a part <span class="math inline">\(A\)</span> of a system, computed from the eigenvalues of its reduced density matrix <span class="math inline">\(\rho_A\)</span>, which we get by tracing out the rest <span class="math inline">\(B\)</span>. The second is its value for the singlet of two spins, where each spin alone is in the maximally mixed state <span class="math inline">\(\tfrac12\mathbb 1\)</span>, so <span class="math inline">\(S=\log 2\)</span>.</p>
 </div>
-<p>There are two exactly solvable models that show how <a href="04-the-matrix-product-state-ansatz.html#eq-7-6">(7.6)</a> to <a href="04-the-matrix-product-state-ansatz.html#eq-7-7">(7.7)</a> scale with the system size. They are the key to the whole session, so let us go through them carefully.</p>
+<p>Two exactly solvable models show how the entropy <a href="04-the-matrix-product-state-ansatz.html#eq-7-6">(7.6)</a> scales with the size of the block. The first one is a chain of dimers, which we solve on this page, and the second one is the same construction in two dimensions, in Section <a href="07-two-dimensions-and-the-area-law.html#sec-7-7">7.7</a>.</p>
 <p>Let us take a one-dimensional chain of spin-1/2’s, but we couple the spins only in separate pairs. There is an antiferromagnetic bond between sites <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, another one between <span class="math inline">\(2\)</span> and <span class="math inline">\(3\)</span>, another one between <span class="math inline">\(4\)</span> and <span class="math inline">\(5\)</span>, and so on, and there is <em>no</em> coupling between different pairs,</p>
 <p><span class="math display">\[H = \sum_n J\,\mathbf{S}_{2n}\cdot\mathbf{S}_{2n+1}.\]</span></p>
 <p>We can solve this Hamiltonian exactly, because it is a sum of independent Heisenberg dimers. Its ground state is therefore an exact tensor product of singlets, with one singlet per dimer bond.</p>
@@ -190,8 +192,7 @@ To remember
 |\text{singlet}\rangle_{45} \otimes \cdots. \tag{7.8}\]</span></span></p>
 <p>A block of consecutive sites that cuts <span class="math inline">\(n_\text{cut}\)</span> of these singlets has the entanglement entropy <span class="math inline">\(S=n_\text{cut}\log 2\)</span>. This is at most <span class="math inline">\(2\log 2\)</span> for a block of any length, since only its two ends can cut a singlet.</p>
 </div>
-<p>Physically, this is a valence-bond product state, also called a dimer product state, which is the simplest example of a gapped state with short-range entanglement, and not a spin liquid. The ground state does not break any symmetry of this Hamiltonian, and it is separated from the lowest triplet excitation by a large gap, which is the singlet-triplet splitting of a single dimer. For this reason it is as far from criticality as a spin model can be.</p>
-<p>Now we divide the chain into two parts and ask for the entanglement entropy. Since <a href="#eq-7-8">(7.8)</a> is a tensor product over separate bonds, the reduced density matrix <span class="math inline">\(\rho_A\)</span> factorizes bond by bond. A dimer that is fully inside <span class="math inline">\(A\)</span>, or fully inside <span class="math inline">\(B\)</span>, gives a pure state in <span class="math inline">\(\rho_A\)</span>. So it gives zero to <span class="math inline">\(S\)</span>, with the same argument as for the product state in Section <a href="04-the-matrix-product-state-ansatz.html#sec-7-5">7.5</a>. The only bonds that contribute are the ones that are cut by the boundary between the two parts. Each cut bond gives the single-dimer result <a href="04-the-matrix-product-state-ansatz.html#eq-7-7">(7.7)</a>, <span class="math inline">\(\log 2\)</span>. The reason is that tracing out one half of a singlet always leaves the same maximally mixed single-site density matrix, regardless of the rest of the chain. So if the boundary cuts <span class="math inline">\(n_\text{cut}\)</span> bonds, <span class="math inline">\(S = n_\text{cut} \log 2\)</span>.</p>
+<p>Now we divide the chain into two parts and ask for the entanglement entropy. Since <a href="#eq-7-8">(7.8)</a> is a tensor product over separate bonds, the reduced density matrix <span class="math inline">\(\rho_A\)</span> factorizes bond by bond. A dimer that is fully inside <span class="math inline">\(A\)</span>, or fully inside <span class="math inline">\(B\)</span>, gives a pure state in <span class="math inline">\(\rho_A\)</span>. So it gives zero to <span class="math inline">\(S\)</span>, with the same argument as for the product state in Section <a href="04-the-matrix-product-state-ansatz.html#sec-7-5">7.5</a>. Only the bonds that are cut by the boundary between the two parts contribute, and each of them gives the single-dimer result <a href="04-the-matrix-product-state-ansatz.html#eq-7-7">(7.7)</a>, <span class="math inline">\(\log 2\)</span>. The reason is that tracing out one half of a singlet always leaves the same maximally mixed single-site density matrix, regardless of the rest of the chain. So if the boundary cuts <span class="math inline">\(n_\text{cut}\)</span> bonds, <span class="math inline">\(S = n_\text{cut} \log 2\)</span>.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the product of singlets (7.8) to the entropy of a block</span></summary>
 <div class="fold-body">
@@ -205,18 +206,19 @@ To remember
 </div>
 </details>
 </div>
-<p>Let us take a small subsystem <span class="math inline">\(A\)</span> whose two ends cut through two dimers, one on each side. Then two singlet bonds cross the boundary, so <span class="math inline">\(S = 2\log 2\)</span>. Let us now take a much larger subsystem <span class="math inline">\(A\)</span>, with a width of many dimers, whose ends again cut through one dimer each. The boundary still crosses only two singlet bonds, the ones at its two edges, so we get again <span class="math inline">\(S = 2\log 2\)</span>, with no change. <strong>The entanglement entropy of this state does not grow with the size of the subsystem</strong>. It is fully determined by the two points where the one-dimensional boundary is, for any distance between these two points.</p>
+<p>Let us take a small subsystem <span class="math inline">\(A\)</span> whose two ends cut through two dimers, one on each side. Then two singlet bonds cross the boundary, so <span class="math inline">\(S = 2\log 2\)</span>. A much larger subsystem <span class="math inline">\(A\)</span>, with a width of many dimers, whose ends again cut through one dimer each, also has only two cut singlets, and we get again <span class="math inline">\(S = 2\log 2\)</span>. <strong>The entanglement entropy of this state does not grow with the size of the subsystem</strong>, as <a href="#sch:s07:dimer_entropy">Schematic 7.8</a> shows. It is determined by the two points at the ends of the block, for any distance between them.</p>
 <figure id="sch:s07:dimer_entropy" class="schematic">
 <img src="../figures/web/session07/dimer_entropy.svg" loading="lazy" alt="The entropy of a block of sites against its length for a dimer product state, which alternates between one and two times log 2, and a dashed straight line for the volume law." />
-<figcaption><strong>Schematic 7.8.</strong> We compute the entropy of a block of <span class="math inline">\(\ell\)</span> sites, starting at site 1, in the dimer product state <a href="#eq-7-8">(7.8)</a>. The chain has 12 sites, the numbers come from the exact state, and a longer chain gives the same values. The entropy is drawn in units of <span class="math inline">\(\log 2\)</span>. It alternates between one and two times <span class="math inline">\(\log 2\)</span>, since the block cuts one or two singlets, and it never grows with <span class="math inline">\(\ell\)</span>. The dashed line is the volume law <span class="math inline">\(S=\ell\log 2\)</span> that a generic state of a long chain would follow. Look at the odd blocks, which cut only the singlet at their left end.</figcaption>
+<figcaption><strong>Schematic 7.8.</strong> The entropy of a block of <span class="math inline">\(\ell\)</span> sites, starting at site 1, in the dimer product state <a href="#eq-7-8">(7.8)</a> of 12 sites, in units of <span class="math inline">\(\log 2\)</span>. It alternates between one and two times <span class="math inline">\(\log 2\)</span>, since the block cuts one or two singlets. The dashed line is the volume law <span class="math inline">\(S=\ell\log 2\)</span> that a generic state of a long chain would follow. Look at the odd blocks, which cut only the singlet at their left end.</figcaption>
 </figure>
+<p>Physically, this is a valence-bond product state, also called a dimer product state, which is the simplest example of a gapped state with short-range entanglement, and not a spin liquid. It does not break any symmetry of the Hamiltonian, and a large gap separates it from the lowest triplet excitation, which is the singlet-triplet splitting of a single dimer. For this reason it is as far from criticality as a spin model can be.</p>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
 <p>Copper nitrate is a dimerized chain of spins 1/2, with the antiferromagnetic exchange <span class="math inline">\(J_1=0.44\)</span> meV inside the dimers and the ratio <span class="math inline">\(\alpha=J_2/J_1=0.24\)</span> between the weak and the strong bonds. Its excitations are measured with inelastic neutron scattering, and for magnetic fields below <span class="math inline">\(\mu_0H_{c1}=2.8\)</span> T its ground state is a singlet. The measurement is in <a href="https://arxiv.org/abs/1406.7596">this article</a>. The entropies that follow are our own calculation and not a measurement. Exact diagonalization of an open chain of 16 spins with <span class="math inline">\(J_2=0.24J_1\)</span> gives <span class="math inline">\(S=1.00\log 2\)</span> for a cut through a strong bond and <span class="math inline">\(0.035\log 2\)</span> for a cut through a weak bond. So the ground state of copper nitrate is close to the product of singlets <a href="#eq-7-8">(7.8)</a>.</p>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -231,22 +233,22 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session07/g3_quiz_block_14.svg" loading="lazy" alt="The chain of eight sites with four singlet arcs, and the sites 1 to 4 shaded." /></li>
 <li><img src="../figures/web/session07/g3_quiz_block_25.svg" loading="lazy" alt="The chain of eight sites with four singlet arcs, and the sites 2 to 5 shaded." /></li>
+<li><img src="../figures/web/session07/g3_quiz_block_14.svg" loading="lazy" alt="The chain of eight sites with four singlet arcs, and the sites 1 to 4 shaded." /></li>
 <li><img src="../figures/web/session07/g3_quiz_block_36.svg" loading="lazy" alt="The chain of eight sites with four singlet arcs, and the sites 3 to 6 shaded." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The block contains the dimers <span class="math inline">\((2,3)\)</span> and <span class="math inline">\((4,5)\)</span> completely, and its two boundaries fall between dimers. No singlet is cut, so the entropy is zero.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The block contains the dimer <span class="math inline">\((2,3)\)</span> but it cuts <span class="math inline">\((0,1)\)</span> at site 1 and <span class="math inline">\((4,5)\)</span> at site 4. Two singlets are cut and the entropy is <span class="math inline">\(2\log2\)</span>.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session07/dimer_block_14.svg" loading="lazy" alt="The eight sites with sites 1 to 4 shaded and the singlets (0,1) and (4,5) drawn in red." />
 <figcaption>Sites 1 to 4 cut the two red singlets.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The block contains the dimers <span class="math inline">\((2,3)\)</span> and <span class="math inline">\((4,5)\)</span> completely, and its two boundaries fall between dimers. No singlet is cut, so the entropy is zero.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The block cuts the dimer <span class="math inline">\((2,3)\)</span> at site 3 and the dimer <span class="math inline">\((6,7)\)</span> at site 6. Two singlets are cut and the entropy is <span class="math inline">\(2\log2\)</span>, not zero.</p>
 <figure class="quiz-fig schematic">
@@ -257,7 +259,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -268,24 +270,24 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><span class="math inline">\(\log 2\)</span>, since only the singlet <span class="math inline">\((0,1)\)</span> is cut.</li>
 <li><span class="math inline">\(0\)</span>, since the block contains one full dimer.</li>
 <li><span class="math inline">\(2\log 2\)</span>, since the block has two boundaries.</li>
-<li><span class="math inline">\(\log 2\)</span>, since only the singlet <span class="math inline">\((0,1)\)</span> is cut.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The dimer <span class="math inline">\((2,3)\)</span> is inside the block, and the dimer <span class="math inline">\((0,1)\)</span> is cut at the left end. The right end cuts nothing, so there is one cut singlet.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The site 1 is paired with site 0, which is outside the block. This singlet is cut and it adds <span class="math inline">\(\log2\)</span>, even if the dimer <span class="math inline">\((2,3)\)</span> is inside.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session07/dimer_block_13.svg" loading="lazy" alt="The eight sites with sites 1 to 3 shaded and the singlet (0,1) drawn in red." />
 <figcaption>Sites 1 to 3 cut one singlet, the red one.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The right boundary falls between the dimers <span class="math inline">\((2,3)\)</span> and <span class="math inline">\((4,5)\)</span> and cuts nothing. The block of the sites 2 to 5 also has two boundaries, and its entropy is zero, since both fall between dimers.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. The dimer <span class="math inline">\((2,3)\)</span> is inside the block, and the dimer <span class="math inline">\((0,1)\)</span> is cut at the left end. The right end cuts nothing, so there is one cut singlet.</p></li>
 </ul>
 </div>
 </details>

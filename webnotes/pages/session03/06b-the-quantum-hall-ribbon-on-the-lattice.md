@@ -2,9 +2,9 @@
 
 Do the flat Landau levels and the chiral edge states also appear in a lattice model, where we only diagonalize a matrix? We will now see that they do. A ribbon of the square lattice in a magnetic field has flat bands in the bulk and one branch at each edge that crosses the gap. At low field the spacing of the flat bands is the cyclotron energy of the continuum.
 
-Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular magnetic field and cut it into a ribbon of finite width, which has translational invariance along the ribbon but is finite across it. When we diagonalize this ribbon, we find the structure described above. There are flat bulk bands similar to Landau levels, and there are dispersive edge branches that cross the gap, with one branch confined to each edge and propagating in only one direction.
+Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular magnetic field and cut it into a ribbon of finite width. The ribbon has translational invariance along its length, so its bands depend on one momentum $k$, and it is finite across. When we diagonalize it, we find flat bulk bands similar to Landau levels, and dispersive edge branches that cross the gap.
 
-In the low-energy region the spacing between the flat bands approaches the equal spacing of a continuum two-dimensional electron gas in a magnetic field. So the tight-binding model reproduces the Landau problem in this limit, which we solve in Section [4.9](#sec-4-9). The notebook box below asks you to compute this band structure, with the flat bulk bands and the two edge branches that propagate in opposite directions.
+In the low-energy region the spacing between the flat bands approaches the equal spacing of a continuum two-dimensional electron gas in a magnetic field. So the tight-binding model reproduces the Landau problem in this limit, which we solve in Section [4.9](#sec-4-9).
 
 ::: key
 We take a ribbon of the square lattice with first-neighbor hopping $t$ and a magnetic flux $\alpha$ through each plaquette, in units of the flux quantum $h/e$. At low field, $\alpha\ll1$, the flat bands at the bottom of the band are
@@ -42,14 +42,16 @@ The last step is the edge. The center $y_0=m_0a=ka^2/2\pi\alpha$, which is $k\el
 The expansion of the cosine needs that the phase changes little over one magnetic length, meaning $\sqrt{2\pi\alpha}\ll1$. For $\alpha=0.02$ the first spacing of the lattice is $0.244\,t$ and $4\pi\alpha t$ is $0.251\,t$. For $\alpha=0.005$ the two differ by less than $1\%$.
 :::
 
+To read these spectra, you can think of the momentum $k$ as the position of the state across the ribbon. In the middle of the ribbon the energy does not depend on this position, so the band is flat. When the state comes to a wall its energy goes up, and this is the edge branch.
+
 ![The spectrum of a quantum Hall ribbon, which we compute in Section [4.5](#sec-4-5). The flat bulk levels are the Landau levels. The branches that bend up near the walls are the edge states, one for each edge. This panel is computed in the continuum with hard walls, and the lattice ribbon of the notebook gives the same picture. Look at the number of branches that cross the chemical potential, the translucent plane.](figures/s04f01_ribbon.svg){panel="a" alt="Flat Landau levels of a ribbon with the edge branches that bend up near the walls and cross the gap."}
 
 [](#sch:s03:g2_lattice_ribbon) shows the same spectrum on the lattice, without and with the field.
 
-![The bands of a ribbon of the square lattice with 40 sites across, near the bottom of the band, computed with pyqula. In (a) there is no field and every band disperses. In (b) the flux through each plaquette is $0.02$ of a flux quantum. The bands are flat in the middle of the zone, and the dashed lines are the continuum levels $-4t+\hbar\omega_c(n+\tfrac12)$ with $\hbar\omega_c=4\pi\alpha t=0.25\,t$. The first spacing of the lattice is $0.24\,t$. The color is the position across the ribbon, with the same scale in both panels. Look at the two ends of each flat band in (b), where the states are blue at one edge and red at the other, and the two slopes are opposite.](figures/web/session03/g2_lattice_ribbon.svg){#sch:s03:g2_lattice_ribbon alt="Two band structures of a ribbon against the momentum. Without field, many parabolic bands. With field, flat bands that bend up at both ends, blue on one side and red on the other." script="g2_square_ribbon.py"}
+![The bands of a ribbon of the square lattice with 40 sites across, near the bottom of the band, computed with pyqula. In (a) there is no field and every band disperses. In (b) the flux through each plaquette is $0.02$ of a flux quantum, and the dashed lines are the continuum levels $-4t+\hbar\omega_c(n+\tfrac12)$ with $\hbar\omega_c=4\pi\alpha t=0.25\,t$. The color is the position across the ribbon, with the same scale in both panels. Look at the two ends of each flat band in (b), where the states are blue at one edge and red at the other, and the two slopes are opposite.](figures/web/session03/g2_lattice_ribbon.svg){#sch:s03:g2_lattice_ribbon alt="Two band structures of a ribbon against the momentum. Without field, many parabolic bands. With field, flat bands that bend up at both ends, blue on one side and red on the other." script="g2_square_ribbon.py"}
 
 ::: lab
-In a Hall bar the Hall resistance on a plateau is $h/e^2=25.8$ k$\Omega$ divided by an integer. A plateau needs the chemical potential in a gap between two Landau levels, and a temperature with $k_BT$ much smaller than this gap. For a long time the quantum Hall effect was observed only at the temperature of liquid helium. In graphene, which is a single atomic layer of carbon, it is measured even at room temperature. The measurement is in [this article](https://www.science.org/doi/10.1126/science.1137201), which is the one given in the notebook `session3.ipynb`.
+In a Hall bar the Hall resistance on a plateau is $h/e^2=25.8$ k$\Omega$ divided by an integer, and a plateau needs $k_BT$ much smaller than the gap between two Landau levels. In graphene, which is a single atomic layer of carbon, the quantum Hall effect is measured even at room temperature. The measurement is in [this article](https://www.science.org/doi/10.1126/science.1137201), which is the one given in the notebook `session3.ipynb`.
 
 The honeycomb ribbon of the notebook box below is the model of this experiment. Its electrons are Dirac electrons, and the gap above their first Landau level grows as $\sqrt{B}$, as we derive in Section [4.10](#sec-4-10). At low field it is larger than the gap $\hbar\omega_c$ of a parabolic band, which grows only as $B$.
 :::
@@ -72,7 +74,6 @@ with $E_n(k)$ the energy of the band $n$ at the momentum $k$. In the spectrum of
 - [ ] They carry the quantized Hall current.
 
     This is false. With the chemical potential in a gap, a voltage $V$ between the edges gives the current $C(e^2/h)V$ through the edge branches, which are the only states with a slope. The flat bulk levels have no slope and contribute nothing.
-
 :::
 
 ::: quiz
@@ -86,35 +87,33 @@ Here $B$ is the magnetic field and $m^*$ is the effective mass. Which ribbon has
 
     This is false. The flat bands are $0.12\,t$ apart, which is the smallest spacing of the three. This ribbon has the flux $0.01$ per plaquette, in units of the flux quantum, and the spacing is close to $\hbar\omega_c=4\pi\times0.01\,t=0.13\,t$.
 
-- [ ] ![Bands of a ribbon with five flat bands, each one bending up at both ends.](figures/web/session03/g2_quiz_ribbon_mid.svg)
-
-    This is false. The flat bands are $0.18\,t$ apart, for the flux $0.015$ per plaquette. Another ribbon has only four flat bands in the same window, with a spacing of $0.24\,t$.
-
 - [x] ![Bands of a ribbon with four flat bands, each one bending up at both ends.](figures/web/session03/g2_quiz_ribbon_high.svg)
 
     This is true. The spacing $\hbar\omega_c$ grows in proportion to $B$, and here it is the largest, $0.24\,t$ for the flux $0.02$ per plaquette. The flat part of each band is also the widest, since a larger field moves the state across the ribbon over a wider range of $k$.
 
+- [ ] ![Bands of a ribbon with five flat bands, each one bending up at both ends.](figures/web/session03/g2_quiz_ribbon_mid.svg)
+
+    This is false. The flat bands are $0.18\,t$ apart, for the flux $0.015$ per plaquette. Another ribbon has only four flat bands in the same window, with a spacing of $0.24\,t$.
 :::
 
 ::: quiz
 The lowest Landau levels of a square lattice have the spacing
 
-$$\hbar\omega_c = 4\pi\alpha\,t,$$
+$$\hbar\omega_c = \frac{\hbar eB}{m^*},$$
 
-with $t$ the hopping and $\alpha$ the flux per plaquette in flux quanta. We double the hopping $t$ and keep the field. What happens to the spacing?
-
-- [ ] $\hbar\omega_c \to \hbar\omega_c/2$
-
-    This is false. Take $\alpha=0.02$. For $t=1$ the spacing is $0.25$ and for $t=2$ it is $0.50$, in the same units, so it does not decrease. A larger hopping gives a lighter particle and not a heavier one.
+with $B$ the magnetic field. The effective mass $m^*$ is the one at the bottom of the band. We double the first-neighbor hopping $t$ and keep the field. What happens to the spacing?
 
 - [x] $\hbar\omega_c \to 2\,\hbar\omega_c$
 
     This is true. The effective mass at the bottom of the band is $m^*=\hbar^2/2ta^2$, so a hopping twice as large gives half the mass, and $\omega_c=eB/m^*$ doubles.
 
+- [ ] $\hbar\omega_c \to \hbar\omega_c/2$
+
+    This is false. Take a flux of $0.02$ flux quanta per plaquette. For $t=1$ the spacing is $0.25$ and for $t=2$ it is $0.50$, in the same units, so it does not decrease. A larger hopping gives a lighter particle and not a heavier one.
+
 - [ ] $\hbar\omega_c \to \hbar\omega_c$
 
-    This is false. The field alone does not fix the spacing. For $\alpha=0.02$ we get $0.25$ with $t=1$ and $0.50$ with $t=2$, because the mass $m^*=\hbar^2/2ta^2$ depends on the hopping.
-
+    This is false. The field alone does not fix the spacing. For $0.02$ flux quanta per plaquette we get $0.25$ with $t=1$ and $0.50$ with $t=2$, because the mass $m^*=\hbar^2/2ta^2$ depends on the hopping.
 :::
 
 :::: problem

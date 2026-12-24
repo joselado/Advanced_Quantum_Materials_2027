@@ -158,7 +158,7 @@ check('sigma_xy rho_xy from the inverse of the resistivity tensor is 1/(1 + r^2)
 # page 19, where the gap stays open for +0.07 and closes for -0.07.
 gm = geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((20, 1))
 hm = gm.get_hamiltonian(has_spin=False)
-hm.add_orbital_magnetic_field(1 / (3 * np.sqrt(3) * 20))
+hm.add_periodic_peierls(1)             # one flux quantum through the cell
 hm.add_onsite(-0.25)
 c_qh = hm.get_chern(nk=8)
 c_h = {}

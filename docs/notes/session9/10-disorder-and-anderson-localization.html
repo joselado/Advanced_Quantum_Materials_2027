@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,16 +166,16 @@
   <article>
   <p class="crumb">Page 13 of 15 of this session</p>
 <h1 id="sec-9-10"><span class="num">9.10a</span> Disorder and Anderson localization</h1>
-<p>So far we have only discussed a <em>single</em> impurity. What happens when we put many impurities in the whole material? We will now see that one number, the inverse participation ratio, tells an extended state from a localized one, and that in the Aubry-André chain all the states change at once at <span class="math inline">\(V_0=2t\)</span>.</p>
-<p>A single impurity changes the ground state only a little. Many impurities, in particular when they are placed at random, can change it completely, because they break translational symmetry in the whole system and not only locally. It is useful to list all the possibilities, since there are three different regimes of translational symmetry to consider, and not only the symmetric and the non-symmetric ones.</p>
+<p>What happens to the electronic states of a material when we put impurities everywhere in it? We will now see that one number, the inverse participation ratio (IPR), tells a state that is extended over the whole material from one that is localized in a small region. In the Aubry-André chain, which is quasiperiodic, all the states change from one to the other at the same strength of the potential.</p>
+<p>A single impurity changes the ground state only a little. Many impurities, in particular when they are placed at random, can change it completely, because they break translational symmetry in the whole system. There are three regimes of translational symmetry to consider.</p>
 <ol type="1">
 <li><p><strong>Periodic.</strong> There is full translational symmetry. Every eigenstate is extended, with weight <span class="math inline">\(\sim 1/N\)</span> on each of <span class="math inline">\(N\)</span> sites.</p></li>
-<li><p><strong>Quasiperiodic.</strong> The system is not periodic, since there is no repeating unit cell, but it is not random either, since the potential follows a fixed and deterministic rule that never repeats. Here the eigenstates can be extended, critical, or fully localized, depending on the strength of the potential. Critical means neither extended nor localized, with an IPR that falls as a power of <span class="math inline">\(N\)</span> slower than <span class="math inline">\(1/N\)</span>.</p></li>
+<li><p><strong>Quasiperiodic.</strong> The system is not periodic, since there is no repeating unit cell, but it is not random either, since the potential follows a fixed and deterministic rule that never repeats. Here the eigenstates can be extended, localized, or critical, which means neither of the two, depending on the strength of the potential.</p></li>
 <li><p><strong>Strongly (randomly) disordered.</strong> The eigenstates are localized, and each of them has a finite localization length.</p></li>
 </ol>
 <p><strong>Quasiperiodic case.</strong> The standard model here is a 1D tight-binding chain with an onsite modulation at an irrational wavevector. It belongs to the Aubry-André-Harper family.</p>
 <p><span class="math display">\[H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) + V_0 \sum_n \cos(2\pi q\, n + \phi)\, c_n^\dagger c_n, \qquad q \notin \mathbb{Q}.\]</span></p>
-<p>Since <span class="math inline">\(q\)</span> is irrational, the potential never repeats exactly, so the chain has no translational symmetry at all. However, it is not random either, because the value of the potential at every site is completely fixed once we fix <span class="math inline">\(q\)</span> and <span class="math inline">\(\phi\)</span>. As we increase <span class="math inline">\(V_0\)</span> from zero, the eigenstates change from extended to a marginal, critical behavior with a power law close to the self-dual point of the model. This point is <span class="math inline">\(V_0 = 2t\)</span> in the plain Aubry-André model, and for <span class="math inline">\(V_0\)</span> well above it the states are exponentially localized.</p>
+<p>Since <span class="math inline">\(q\)</span> is irrational, the potential never repeats, but its value at every site is fixed once we fix <span class="math inline">\(q\)</span> and <span class="math inline">\(\phi\)</span>. As we increase <span class="math inline">\(V_0\)</span> from zero, the eigenstates are extended below the self-dual point of the model, which is <span class="math inline">\(V_0 = 2t\)</span> in the plain Aubry-André model. At this point they are critical, with a power law, and above it they are exponentially localized.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">Why the transition is at V0 = 2t</span></summary>
 <div class="fold-body">
@@ -186,7 +188,7 @@
 <p>becomes an equation for the amplitudes <span class="math inline">\(a_m\)</span>,</p>
 <p><span class="math display">\[\frac{V_0}{2}\left(a_{m+1}+a_{m-1}\right)-2t\cos(2\pi qm)\,a_m=E\,a_m .\]</span></p>
 <p>This is the same chain again, now in the index <span class="math inline">\(m\)</span>, with the hopping <span class="math inline">\(V_0/2\)</span> in the place of <span class="math inline">\(t\)</span> and the potential <span class="math inline">\(2t\)</span> in the place of <span class="math inline">\(V_0\)</span>. The two signs do not change the localization, since <span class="math inline">\(a_m\to(-1)^ma_m\)</span> changes the sign of the hopping, and a phase <span class="math inline">\(\pi\)</span> in the potential changes the sign of the cosine. A phase <span class="math inline">\(\phi\neq0\)</span> of the potential only gives the new hopping a phase. So the ratio <span class="math inline">\(V_0/2t\)</span> of the first chain becomes <span class="math inline">\(2t/V_0\)</span> in the second one.</p>
-<p>A state that is localized in <span class="math inline">\(n\)</span> is a sum of many plane waves, so it is extended in <span class="math inline">\(m\)</span>, and the other way round. So when all the states of the chain with <span class="math inline">\(V_0\)</span> are localized, all the states of the chain with <span class="math inline">\(4t^2/V_0\)</span> are extended. The transformation exchanges the two regimes, and the only strength that it maps onto itself is <span class="math inline">\(V_0=2t\)</span>, which is the self-dual point. On the rings of <a href="#sch:s09:aah_ipr">Schematic 9.15</a>, where <span class="math inline">\(q\)</span> is a ratio of two Fibonacci numbers, the same transformation is a discrete Fourier transform, and it holds exactly. On a ring the change <span class="math inline">\(a_m\to(-1)^ma_m\)</span> and the removal of the phase <span class="math inline">\(\phi\)</span> leave a mismatch on the bond that closes the ring. So the levels at <span class="math inline">\(V_0\)</span> are <span class="math inline">\(V_0/2t\)</span> times those at <span class="math inline">\(4t^2/V_0\)</span> only up to a small difference, which is <span class="math inline">\(0.015t\)</span> on <span class="math inline">\(233\)</span> sites and <span class="math inline">\(0.0035t\)</span> on <span class="math inline">\(987\)</span> sites at <span class="math inline">\(V_0=3t\)</span> and <span class="math inline">\(\phi=0.3\)</span>.</p>
+<p>A state that is localized in <span class="math inline">\(n\)</span> is a sum of many plane waves, so it is extended in <span class="math inline">\(m\)</span>, and the other way round. So when all the states of the chain with <span class="math inline">\(V_0\)</span> are localized, all the states of the chain with <span class="math inline">\(4t^2/V_0\)</span> are extended. The transformation exchanges the two regimes, and the only strength that it maps onto itself is <span class="math inline">\(V_0=2t\)</span>, which is the self-dual point. On the rings of <a href="#sch:s09:aah_ipr">Schematic 9.15</a>, where <span class="math inline">\(q\)</span> is a ratio of two Fibonacci numbers, the same transformation is a discrete Fourier transform. There the levels at <span class="math inline">\(V_0\)</span> are <span class="math inline">\(V_0/2t\)</span> times those at <span class="math inline">\(4t^2/V_0\)</span> up to a small difference. It comes from the bond that closes the ring, and at <span class="math inline">\(V_0=3t\)</span> and <span class="math inline">\(\phi=0.3\)</span> it is <span class="math inline">\(0.0035t\)</span> on <span class="math inline">\(987\)</span> sites.</p>
 </div>
 </details>
 </div>
@@ -199,19 +201,20 @@ To remember
 <p><span id="eq-9-12" class="eq"><span class="math display">\[\mathrm{IPR}(\psi) = \sum_i |\psi_i|^4, \qquad \sum_i |\psi_i|^2 = 1. \tag{9.12}\]</span></span></p>
 <p>It falls as <span class="math inline">\(1/N\)</span> for a state that is extended over <span class="math inline">\(N\)</span> sites, it stays finite for a localized state, and at the critical point it falls with a power of <span class="math inline">\(N\)</span> between the two.</p>
 </div>
-<p>An extended state with weight <span class="math inline">\(\sim 1/N\)</span> per site gives <span class="math inline">\(\mathrm{IPR} \sim N\cdot(1/N)^2 = 1/N\)</span>, which vanishes as the system grows. A localized state, with <span class="math inline">\(O(1)\)</span> weight on <span class="math inline">\(O(1)\)</span> sites, gives <span class="math inline">\(\mathrm{IPR} \sim O(1)\)</span>, which does not depend on the system size. A critical state is between the two, and its <span class="math inline">\(\mathrm{IPR}\)</span> follows a non-trivial power law in <span class="math inline">\(N\)</span>. This is a multifractal signature, which is different from both of the two clean limits. Figure <a href="#fig:s09:localization">9.6</a> shows the three eigenstates side by side, together with the scaling of <a href="#eq-9-12">(9.12)</a> with <span class="math inline">\(N\)</span>, which separates them in a quantitative way.</p>
+<p>You can think of the inverse of the <span class="math inline">\(\mathrm{IPR}\)</span> as roughly the number of sites where the state lives. An extended state with weight <span class="math inline">\(\sim 1/N\)</span> per site gives <span class="math inline">\(\mathrm{IPR} \sim N\cdot(1/N)^2 = 1/N\)</span>, which vanishes as the system grows. A localized state, with <span class="math inline">\(O(1)\)</span> weight on <span class="math inline">\(O(1)\)</span> sites, gives <span class="math inline">\(\mathrm{IPR} \sim O(1)\)</span>. A critical state has structure on every length scale, which is called multifractal, and its <span class="math inline">\(\mathrm{IPR}\)</span> follows a power law between these two. Figure <a href="#fig:s09:localization">9.6</a> shows the three eigenstates side by side, together with the scaling of <a href="#eq-9-12">(9.12)</a> with <span class="math inline">\(N\)</span>.</p>
+<p>In <a href="#sch:s09:aah_ipr">Schematic 9.15</a> we compute the <span class="math inline">\(\mathrm{IPR}\)</span> of the quasiperiodic chain against <span class="math inline">\(V_0\)</span>. All its eigenstates change at <span class="math inline">\(V_0=2t\)</span> at the same time. This means that the model has no mobility edge, which is an energy that separates extended states from localized ones.</p>
 <figure id="fig:s09:localization">
-<img src="../figures/s09f06_localization.svg" loading="lazy" alt="The three regimes of Section 9.10a, shown through their effect on an eigenstate of a chain of N=89 sites, with the weight |\psi_i|^2 of each site as a column." />
-<figcaption><strong>Figure 9.6.</strong> The three regimes of Section <a href="#sec-9-10">9.10a</a>, shown through their effect on an eigenstate of a chain of <span class="math inline">\(N=89\)</span> sites, with the weight <span class="math inline">\(|\psi_i|^2\)</span> of each site as a column. (a) With a periodic potential every eigenstate is a Bloch wave, with weight exactly <span class="math inline">\(1/N\)</span> on every site, and this height becomes smaller as the chain grows. (b) At the self-dual point of the quasiperiodic model the state is neither extended nor localized. It has structure on every length scale at the same time, with large peaks and smaller copies of the same pattern between them, and this state is called critical, or multifractal. (c) With really random disorder the state is concentrated on a few sites and it is strictly zero, to numerical precision, over most of the chain. <em>Note the three different vertical scales.</em> For this reason we need a number and not a visual check, and this number is the inverse participation ratio <a href="#eq-9-12">(9.12)</a>. (d) The IPR separates the three regimes by how it scales with system size, computed here for <span class="math inline">\(N=34\)</span> to <span class="math inline">\(610\)</span>. It goes as <span class="math inline">\(\mathrm{IPR}\sim 1/N\)</span> for extended states and as <span class="math inline">\(\mathrm{IPR}\sim O(1)\)</span> for localized ones, with an anomalous power <span class="math inline">\(N^{-\tau}\)</span> and <span class="math inline">\(0&lt;\tau&lt;1\)</span> for the critical state between them. On a log-log plot these are three straight lines with three different slopes.</figcaption>
+<img src="../figures/s09f06_localization.svg" loading="lazy" alt="The three regimes of this page, shown with one eigenstate of a chain of N=89 sites, with the weight |\psi_i|^2 of each site as a column." />
+<figcaption><strong>Figure 9.6.</strong> The three regimes of this page, shown with one eigenstate of a chain of <span class="math inline">\(N=89\)</span> sites, with the weight <span class="math inline">\(|\psi_i|^2\)</span> of each site as a column. (a) With a periodic potential every eigenstate is a Bloch wave, with weight exactly <span class="math inline">\(1/N\)</span> on every site. (b) At the self-dual point of the quasiperiodic model the state is critical, with large peaks and smaller copies of the same pattern between them. (c) With random disorder the state is concentrated on a few sites. <em>Note the three different vertical scales.</em> (d) The IPR against the system size, for <span class="math inline">\(N=34\)</span> to <span class="math inline">\(610\)</span>. It goes as <span class="math inline">\(\mathrm{IPR}\sim 1/N\)</span> for extended states and as <span class="math inline">\(\mathrm{IPR}\sim O(1)\)</span> for localized ones, with a power <span class="math inline">\(N^{-\tau}\)</span> and <span class="math inline">\(0&lt;\tau&lt;1\)</span> for the critical state between them.</figcaption>
 </figure>
 <figure id="sch:s09:aah_ipr" class="schematic has-script">
 <img src="../figures/web/session09/aah_ipr.svg" loading="lazy" alt="The mean inverse participation ratio on a logarithmic scale against the strength of the potential, for three sizes. The three curves are apart on the left, rise steeply at two, and join on the right." />
 <div class="script-row">
 <a href="../scripts/session09/g6_aah_ipr.py" class="script-dl" download="g6_aah_ipr.py">Download the pyqula script</a> <span class="script-name"><code>g6_aah_ipr.py</code></span>
 </div>
-<figcaption><strong>Schematic 9.15.</strong> The mean <span class="math inline">\(\mathrm{IPR}\)</span> of <a href="#eq-9-12">(9.12)</a> over all the eigenstates of the quasiperiodic chain, against <span class="math inline">\(V_0\)</span> in units of the hopping <span class="math inline">\(t\)</span>, for rings of <span class="math inline">\(N=55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites with <span class="math inline">\(\phi=0.3\)</span>, computed with pyqula. We take <span class="math inline">\(q\)</span> as a ratio of two Fibonacci numbers, <span class="math inline">\(610/987\)</span> for the largest ring, which is close to <span class="math inline">\((\sqrt5-1)/2\)</span> and keeps the ring periodic. Below <span class="math inline">\(V_0=2t\)</span> the three curves are apart, and at <span class="math inline">\(V_0=t\)</span> the product <span class="math inline">\(N\cdot\mathrm{IPR}\)</span> is about <span class="math inline">\(2\)</span> for all of them, which is the <span class="math inline">\(1/N\)</span> of extended states. Above <span class="math inline">\(V_0=2t\)</span> the three curves fall on top of each other, at a value that does not depend on <span class="math inline">\(N\)</span>, which is the signature of localized states. All the eigenstates change at the self-dual point at the same time, since this model has no mobility edge.</figcaption>
+<figcaption><strong>Schematic 9.15.</strong> The mean <span class="math inline">\(\mathrm{IPR}\)</span> of <a href="#eq-9-12">(9.12)</a> over all the eigenstates of the quasiperiodic chain, against <span class="math inline">\(V_0\)</span> in units of the hopping <span class="math inline">\(t\)</span>, for rings of <span class="math inline">\(N=55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites, computed with pyqula. Below <span class="math inline">\(V_0=2t\)</span> the three curves are apart, and at <span class="math inline">\(V_0=t\)</span> the product <span class="math inline">\(N\cdot\mathrm{IPR}\)</span> is about <span class="math inline">\(2\)</span> for all of them, which is the <span class="math inline">\(1/N\)</span> of extended states. Above <span class="math inline">\(V_0=2t\)</span> the three curves fall on top of each other, at a value that does not depend on <span class="math inline">\(N\)</span>, which is the signature of localized states.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -223,8 +226,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(1/N\)</span>, and it decreases as the chain grows.</li>
-<li><span class="math inline">\(1/10\)</span>, and it does not change as the chain grows.</li>
 <li><span class="math inline">\(10/N\)</span>, and it decreases as the chain grows.</li>
+<li><span class="math inline">\(1/10\)</span>, and it stays constant as the chain grows.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -232,15 +235,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The value <span class="math inline">\(1/N\)</span> is the IPR of an extended state. For <span class="math inline">\(N=100\)</span> our state has <span class="math inline">\(0.1\)</span>, ten times more than <span class="math inline">\(1/N=0.01\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. For ten sites with <span class="math inline">\(|\psi_i|^2=1/10\)</span> the sum is <span class="math inline">\(10\times(1/10)^2=0.1\)</span>. If the chain grows from <span class="math inline">\(N=100\)</span> to <span class="math inline">\(10^4\)</span> sites, the value stays <span class="math inline">\(0.1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The value <span class="math inline">\(10/N\)</span> would be <span class="math inline">\(0.001\)</span> for <span class="math inline">\(N=10^4\)</span>. The state still sits on ten sites, so its IPR is <span class="math inline">\(0.1\)</span> and not smaller.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. For ten sites with <span class="math inline">\(|\psi_i|^2=1/10\)</span> the sum is <span class="math inline">\(10\times(1/10)^2=0.1\)</span>. If the chain grows from <span class="math inline">\(N=100\)</span> to <span class="math inline">\(10^4\)</span> sites, the value stays <span class="math inline">\(0.1\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -251,25 +254,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>Critical, with <span class="math inline">\(N^{-\tau}\)</span> and <span class="math inline">\(\tau\approx0.5\)</span>.</li>
 <li>Extended, since the <span class="math inline">\(\mathrm{IPR}\)</span> decreases.</li>
 <li>Localized, since the <span class="math inline">\(\mathrm{IPR}\)</span> is finite.</li>
-<li>Critical, with <span class="math inline">\(N^{-\tau}\)</span> and <span class="math inline">\(\tau\approx0.5\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. An extended state has <span class="math inline">\(\mathrm{IPR}=1/N\)</span>, so doubling <span class="math inline">\(N\)</span> gives a factor <span class="math inline">\(0.5\)</span>. A factor <span class="math inline">\(0.7\)</span> is not this, even if the IPR decreases.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. A localized state does not change at all, so its factor is <span class="math inline">\(1\)</span>. The factor <span class="math inline">\(0.7\)</span> is not equal to one, and a finite IPR is not enough.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The factor is <span class="math inline">\(2^{-\tau}=0.7\)</span>, so <span class="math inline">\(\tau\approx0.5\)</span>. Extended states give <span class="math inline">\(\tau=1\)</span> and a factor <span class="math inline">\(0.5\)</span>, localized states give <span class="math inline">\(\tau=0\)</span> and a factor <span class="math inline">\(1\)</span>, so this is between them.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. An extended state has <span class="math inline">\(\mathrm{IPR}=1/N\)</span>, so doubling <span class="math inline">\(N\)</span> gives a factor <span class="math inline">\(0.5\)</span>. A factor <span class="math inline">\(0.7\)</span> is not this, even if the IPR decreases.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. A localized state does not change at all, so its factor is <span class="math inline">\(1\)</span>. The factor <span class="math inline">\(0.7\)</span> is not equal to one, and a finite IPR is not enough.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -280,18 +283,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session09/g6_quiz_aah_v1.svg" loading="lazy" alt="A logarithmic plot of the weight on each site, which stays in a narrow band near the same value on all the sites of the ring." /></li>
 <li><img src="../figures/web/session09/g6_quiz_aah_v3.svg" loading="lazy" alt="A logarithmic plot of the weight on each site, with one sharp peak near one and a steep fall on both sides of it." /></li>
+<li><img src="../figures/web/session09/g6_quiz_aah_v1.svg" loading="lazy" alt="A logarithmic plot of the weight on each site, which stays in a narrow band near the same value on all the sites of the ring." /></li>
 <li><img src="../figures/web/session09/g6_quiz_aah_v2.svg" loading="lazy" alt="A logarithmic plot of the weight on each site, which is spread over the whole ring with many spikes of very different heights." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The weight is spread over the whole ring, and <span class="math inline">\(N\cdot\mathrm{IPR}=1.20\)</span> on rings of <span class="math inline">\(55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites. So the <span class="math inline">\(\mathrm{IPR}\)</span> falls as <span class="math inline">\(1/N\)</span>, from <span class="math inline">\(0.0052\)</span> on <span class="math inline">\(233\)</span> sites to <span class="math inline">\(0.0012\)</span> on <span class="math inline">\(987\)</span> sites. This state is at <span class="math inline">\(V_0=t\)</span>, where every state is extended.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Almost all the weight sits on one site, <span class="math inline">\(0.91\)</span> of it, and the <span class="math inline">\(\mathrm{IPR}\)</span> is <span class="math inline">\(0.83\)</span> on rings of <span class="math inline">\(55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites. This state is at <span class="math inline">\(V_0=3t\)</span>, above the self-dual point, where every state is localized.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The weight is spread over the whole ring, and <span class="math inline">\(N\cdot\mathrm{IPR}=1.20\)</span> on rings of <span class="math inline">\(55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites. So the <span class="math inline">\(\mathrm{IPR}\)</span> falls as <span class="math inline">\(1/N\)</span>, from <span class="math inline">\(0.0052\)</span> on <span class="math inline">\(233\)</span> sites to <span class="math inline">\(0.0012\)</span> on <span class="math inline">\(987\)</span> sites. This state is at <span class="math inline">\(V_0=t\)</span>, where every state is extended.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This is a critical state, at the self-dual point <span class="math inline">\(V_0=2t\)</span>. Its <span class="math inline">\(\mathrm{IPR}\)</span> is <span class="math inline">\(0.23\)</span>, <span class="math inline">\(0.099\)</span> and <span class="math inline">\(0.062\)</span> on rings of <span class="math inline">\(55\)</span>, <span class="math inline">\(233\)</span> and <span class="math inline">\(987\)</span> sites. It falls as the ring grows, but more slowly than <span class="math inline">\(1/N\)</span>. From <span class="math inline">\(233\)</span> to <span class="math inline">\(987\)</span> sites, <span class="math inline">\(1/N\)</span> falls to <span class="math inline">\(0.24\)</span> of its value, and this <span class="math inline">\(\mathrm{IPR}\)</span> only to <span class="math inline">\(0.62\)</span> of its value.</p></li>
 </ul>

@@ -143,7 +143,9 @@ there and nowhere else. After it we run both builds, since the style is inline i
 
 The notes add three things in `template.py`. `secnav()` is the list of the pages of the session, a column at
 the left on a wide screen and a fold on a narrow one, with the page we are on marked. The text is a column of
-728 px, about 85 characters, which is the width where only 8 of the 997 display equations scroll sideways. `shell()` adds MathJax, `notes.js` and the style of the notes to the frame of the site.
+728 px, about 85 characters. A display equation that is wider is broken into lines, and `wideeq.py` finds it. The index
+page of a session lists under each title the question that opens the page, which `opening_question()` of `build.py`
+takes from its first paragraph, so this question has no link and no equation number in it. `shell()` adds MathJax, `notes.js` and the style of the notes to the frame of the site.
 
 The boxes have one look per role, and the list is at the top of `widgets/notes.css`. A new block takes the look
 of its role and does not get a color of its own.
@@ -584,8 +586,8 @@ that resolves the anchors and renders the blocks.
 
 ## The tools around the build
 
-Besides the build and the lint there are six tools, built on 2026-11-21 so that the next sessions cost less and
-go wrong less. Each has its own page of documentation.
+Besides the build and the lint there are eight tools. The first six were built on 2026-11-21 so that the next sessions
+cost less and go wrong less, and each has its own page of documentation. The last two are from 2026-12-24.
 
 - `inventory.py`, the pages of a session from the manifest, with what each has and its lint hits, and the
   skeleton of the plan of the session in `plans/sessionNN.md`. `python3 webnotes/inventory.py --session N --plan`.
@@ -600,6 +602,11 @@ go wrong less. Each has its own page of documentation.
   commands of this file do not show a phone, and the layout check is the phone check.
 - `build.py --verify`, which runs every check script of `checks/`, and the warning `AXES-WARNING` of
   `figures/style.py` for a plot without named axes. See `docs/layout_and_verify.md`.
+- `wideeq.py BUILD_DIR`, the display equations that are cut behind a scroll bar on a desktop screen, in about 20 s for a
+  session. An equation that it lists is broken into lines with `aligned` inside the same `$$...\tag{}$$`.
+- `quizorder.py`, how often the correct option of a quiz is at A, B and C. With `--write` it deals the positions of each
+  session from a balanced list with a fixed seed. Since the order can change, a text of a quiz does not say "the
+  first option". A quiz that is added changes the deal of its session, so we run it once after the quizzes are written.
 
 The order in which a session is done, with the test between the steps, is the skill `aqm-webnotes-session`, and
 the brief of the agents is `lecture_notes/WEB_NOTES_BRIEF.md`.

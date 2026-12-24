@@ -283,3 +283,28 @@ Result, the live path works, so every widget has the button "Run live in the bro
   6 to 10, as a lower bound, since a stopped run may not be counted. The lecturer then picked "Publish all now": the
   default build gives 171 pages, 0 errors, 17755 math fragments with 0 errors, a second build writes nothing, and
   commit 68829ee is pushed with the README line on Sessions 1 to 5 removed.
+- 2026-12-24, a polish of the web notes and of the `.tex`. The lecturer asked "polish the webnotes, improving the
+  pedagogical value if possible", then "polish also the tex notes", and later "fix things as you think it is best".
+  Web: a reading pass of the ten sessions that removes friction and adds no blocks. The text is about 4% shorter, 34
+  wide equations are broken with `aligned` (`webnotes/wideeq.py` measures them), the right option of the 345 quizzes is
+  spread over A, B and C (119, 115 and 111, by `webnotes/quizorder.py`), the captions are near 120 words or below, and
+  the index of a session shows the question of each page. Four checkers gave 71 findings, 65 applied then.
+  `.tex`: the corrections of the plans of November are carried over, the wording follows the web where it was clearer,
+  the captions are shorter, no line goes out of the margin, and $\mathbb 1$ of (2.1) prints (package `dsfont`). A script
+  compared the numbered equations of the `.tex` and of the web, and they agree. Three checkers gave 107
+  findings, 72 applied to the `.tex` and to the web. A last checker read these 72 and the decisions below, and
+  its seven findings are applied.
+  The open points were then decided by the coordinator, each with the smallest change: (9.11) stays and 9.9 separates
+  the induced moment from the correlation, the rule of 9.8 is a signature and not a proof, the prime of (5.10) is
+  gone, 6.16 uses the corner $\mathbf K$ of Section 2.11, the title of 4.12 has no "many-body", and conditions were
+  added in 3.9, 3.10, 5.12, 5.16, 5.18, 8.10 and 10.3. Panel (b) of Figure 9.1 was rendered again without a factor 1/2,
+  and Figure 1.3 now says "again in session 9". In the notebooks of Sessions 1 and 8 the label of the magnetization, the
+  axes of the Fermi surface and some comments are corrected.
+  In `session6.ipynb` the two cells that stopped with `MeanFieldConvergenceError` on the release 0.0.98 of pyqula have
+  `maxiter=20000` (second neighbor hopping) and `maxiter=4000` (Rashba chain), and page 6.11 follows. So the pages and
+  the notebooks have to be published together.
+  The check scripts and recipes are repaired for the changes of pyqula and dmrgpy since November, the sheets follow, and
+  `webnotes/conventions/PYQULA_VERSIONS.md` lists what will change with the next release. The final gate is the private
+  build with `--math`, 171 pages and 17014 math fragments with 0 errors, `lint.py` with 0 hits, `layout.py` with 0
+  findings on the 136 pages, and `build.py --verify` on the ten sessions with pyqula at 5ac054c2. There 140 of 142
+  runs were OK, and the two others failed only by rounding with three threads. Their bounds are corrected and both pass.

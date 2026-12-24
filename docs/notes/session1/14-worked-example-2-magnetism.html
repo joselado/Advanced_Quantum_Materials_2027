@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -191,7 +193,7 @@ To remember
 </div>
 <p>The sign of <span class="math inline">\(U\)</span> alone decides the physics. An attractive <span class="math inline">\(U&lt;0\)</span> drives superconductivity, which we discuss in Section <a href="#sec-1-15">1.15</a>, and a repulsive <span class="math inline">\(U&gt;0\)</span> drives magnetism, which is the topic of this section.</p>
 <p>The mean-field decoupling is done in the same way as before, but now we apply it separately to <span class="math inline">\(\langle c_{\uparrow}^\dagger c_\uparrow\rangle\)</span> and <span class="math inline">\(\langle c_\downarrow^\dagger
-c_\downarrow\rangle\)</span>, and we obtain a bilinear Hamiltonian with onsite energies that depend on the spin, through the magnetization <span class="math inline">\(m\)</span> of <a href="#eq-1-8">(1.8)</a>. Self-consistency gives <span class="math inline">\(m=0\)</span> automatically for <span class="math inline">\(U&lt;0\)</span>, and in the half-filled chain a finite <span class="math inline">\(m\)</span> for <span class="math inline">\(U&gt;0\)</span>, which is a real magnetic solution.</p>
+c_\downarrow\rangle\)</span>, and we obtain a bilinear Hamiltonian with onsite energies that depend on the spin, through the magnetization <span class="math inline">\(m\)</span> of <a href="#eq-1-8">(1.8)</a>. Each spin feels the density of the other one. For a repulsive <span class="math inline">\(U\)</span> a site with more spin up costs more energy to an electron of spin down, so the spin down avoids this site and the imbalance grows. Self-consistency gives <span class="math inline">\(m=0\)</span> automatically for <span class="math inline">\(U&lt;0\)</span>, and in the half-filled chain a finite <span class="math inline">\(m\)</span> for <span class="math inline">\(U&gt;0\)</span>, which is a real magnetic solution.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Hubbard term of (1.7) to the gap Um</span></summary>
 <div class="fold-body">
@@ -216,13 +218,14 @@ c_\downarrow\rangle\)</span>, and we obtain a bilinear Hamiltonian with onsite e
 <div class="script-row">
 <a href="../scripts/session01/g4_hubbard_chain.py" class="script-dl" download="g4_hubbard_chain.py">Download the pyqula script</a> <span class="script-name"><code>g4_hubbard_chain.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.13.</strong> The antiferromagnetic mean-field solution of <a href="#eq-1-7">(1.7)</a> at half filling, in units of <span class="math inline">\(t\)</span>, computed with pyqula for the chain with two sites per cell on a mesh of 400 cells. The dots are the computed values of <span class="math inline">\(U\)</span>, and the lines join them. On the left, the local moment <span class="math inline">\(m\)</span> of <a href="#eq-1-8">(1.8)</a> is exponentially small for small <span class="math inline">\(U\)</span>, <span class="math inline">\(0.03\)</span> at <span class="math inline">\(U=t\)</span>, and goes to <span class="math inline">\(1\)</span> when <span class="math inline">\(U\gg t\)</span>. On the right, the gap is <span class="math inline">\(Um\)</span>, so it grows linearly with <span class="math inline">\(U\)</span> and approaches <span class="math inline">\(U\)</span>, the dashed line. At <span class="math inline">\(U=3t\)</span> the moment is <span class="math inline">\(0.62\)</span> and the gap <span class="math inline">\(1.86\,t\)</span>. The script is checked against the self-consistency equation on a dense mesh and against a ring of 120 sites at <span class="math inline">\(U=3t\)</span>.</figcaption>
+<figcaption><strong>Schematic 1.13.</strong> The antiferromagnetic mean-field solution of <a href="#eq-1-7">(1.7)</a> for the half-filled chain, computed with pyqula. On the left, the local moment <span class="math inline">\(m\)</span> of <a href="#eq-1-8">(1.8)</a> is exponentially small for small <span class="math inline">\(U\)</span>, and it goes to <span class="math inline">\(1\)</span> when <span class="math inline">\(U\gg t\)</span>. On the right, the gap is <span class="math inline">\(Um\)</span>, so it approaches <span class="math inline">\(U\)</span>, the dashed line. At <span class="math inline">\(U=3t\)</span> the moment is <span class="math inline">\(0.62\)</span> and the gap <span class="math inline">\(1.86\,t\)</span>.</figcaption>
 </figure>
+<p>Why do the moments of neighboring sites point in opposite directions? An electron can hop to the next site only if its spin is opposite to the spin that is already there, as the two sites below show. The electrons lower their energy when they can hop, so opposite neighbors are favored.</p>
 <figure class="again panel">
 <img src="../figures/panel/s06f02_dimer_a.svg" loading="lazy" alt="Two sites with parallel spins and a blocked hop, and two sites with antiparallel spins and an allowed hop." />
 <figcaption><strong><a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#fig:s06:dimer">Figure 6.2</a>, one panel shown again.</strong> The two-site Hubbard problem, one panel shown again from <a href="../session6/index.html">Session 6</a>. With parallel spins the hop is forbidden by the Pauli principle. With antiparallel spins an electron can hop, and it pays the energy <span class="math inline">\(U\)</span> on the doubly occupied site.</figcaption>
 </figure>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -233,26 +236,26 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>An attractive interaction favors double occupation of a site, which has no net spin, so a local moment does not help.</li>
 <li>Time reversal is broken explicitly by the sign of <span class="math inline">\(U\)</span>.</li>
 <li>The spin is not conserved for <span class="math inline">\(U&lt;0\)</span>.</li>
+<li>An attraction favors a doubly occupied site, which has no moment.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. A negative <span class="math inline">\(U\)</span> in <a href="#eq-1-7">(1.7)</a> rewards a site that holds one electron of each spin. A moment moves electrons away from this configuration, so the energy goes up.</p>
-<div class="eq-again">
-<p><span class="math display">\[H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) + U\sum_n c_{n\uparrow}^\dagger c_{n\uparrow}\, c_{n\downarrow}^\dagger c_{n\downarrow}, \tag{1.7}\]</span></p>
-</div></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Time reversal exchanges up and down and takes the complex conjugate. The Hamiltonian <a href="#eq-1-7">(1.7)</a> does not change under both, for either sign of <span class="math inline">\(U\)</span>, so it keeps the symmetry in both cases. For <span class="math inline">\(U&gt;0\)</span> the same Hamiltonian has <span class="math inline">\(m\neq 0\)</span> as a spontaneous solution.</p>
 <div class="eq-again">
 <p><span class="math display">\[H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) + U\sum_n c_{n\uparrow}^\dagger c_{n\uparrow}\, c_{n\downarrow}^\dagger c_{n\downarrow}, \tag{1.7}\]</span></p>
 </div></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The hopping does not flip the spin, and the interaction depends only on the densities. So <span class="math inline">\(S_z\)</span> commutes with <span class="math inline">\(H\)</span> for any <span class="math inline">\(U\)</span>, positive or negative.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. A negative <span class="math inline">\(U\)</span> in <a href="#eq-1-7">(1.7)</a> rewards a site that holds one electron of each spin. A moment moves electrons away from this configuration, so the energy goes up.</p>
+<div class="eq-again">
+<p><span class="math display">\[H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) + U\sum_n c_{n\uparrow}^\dagger c_{n\uparrow}\, c_{n\downarrow}^\dagger c_{n\downarrow}, \tag{1.7}\]</span></p>
+</div></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -260,7 +263,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -272,8 +275,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(U\)</span></li>
-<li><span class="math inline">\(2t\)</span></li>
 <li><span class="math inline">\(Um\)</span></li>
+<li><span class="math inline">\(2t\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -281,10 +284,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. At <span class="math inline">\(U=3t\)</span> the moment is <span class="math inline">\(m=0.62\)</span> and the gap is <span class="math inline">\(1.86t\)</span>, not <span class="math inline">\(3t\)</span>. The gap reaches <span class="math inline">\(U\)</span> only at large <span class="math inline">\(U\)</span>, where <span class="math inline">\(m\)</span> goes to <span class="math inline">\(1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. At <span class="math inline">\(U=t\)</span> the moment is <span class="math inline">\(0.03\)</span> and the gap is only <span class="math inline">\(0.03t\)</span>. A gap of <span class="math inline">\(2t\)</span> is the one of the dimer at <span class="math inline">\(U=0\)</span>, whose two levels are at <span class="math inline">\(\pm t\)</span>, while the chain at <span class="math inline">\(U=0\)</span> has no gap.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Each spin feels a staggered potential <span class="math inline">\(\mp Um/2\)</span>, which opens the gap <span class="math inline">\(Um\)</span> at the edge of the zone. At <span class="math inline">\(U=3t\)</span> this is <span class="math inline">\(3\times0.62=1.86t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. At <span class="math inline">\(U=t\)</span> the moment is <span class="math inline">\(0.03\)</span> and the gap is only <span class="math inline">\(0.03t\)</span>. A gap of <span class="math inline">\(2t\)</span> is the one of the dimer at <span class="math inline">\(U=0\)</span>, whose two levels are at <span class="math inline">\(\pm t\)</span>, while the chain at <span class="math inline">\(U=0\)</span> has no gap.</p></li>
 </ul>
 </div>
 </details>
@@ -331,13 +334,13 @@ To remember
 <p>it turns as <span class="math inline">\(\Delta\to e^{2i\varphi}\Delta\)</span>, while every term <span class="math inline">\(c^\dagger c\)</span> stays the same. So a mean-field state with <span class="math inline">\(\Delta\neq0\)</span> breaks the gauge symmetry, and it has no fixed number of electrons, only a fixed parity.</p>
 </div>
 <p>This anomalous term, which is called a “pairing” term, looks qualitatively different from all the terms that we wrote so far, but it is a valid mean-field term. In the self-consistent solution, <span class="math inline">\(\Delta\)</span> is zero for repulsive interactions and can become nonzero for attractive ones, and this is the superconducting order parameter. The notebook of this session has no section on this example. To solve it numerically we need the Bogoliubov-de Gennes formalism, which we build in Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>.</p>
-<p>Why does this order break gauge symmetry? A gauge transformation multiplies each annihilation operator by <span class="math inline">\(e^{i\varphi}\)</span>, as in <a href="#eq-1-10">(1.10)</a>. Any term built from one creation operator and one annihilation operator, <span class="math inline">\(c^\dagger c\)</span>, is invariant under <a href="#eq-1-10">(1.10)</a>, since the two phases cancel. However, the pairing term in <a href="#eq-1-9">(1.9)</a> is built from <em>two</em> annihilation operators, or two creation operators, so under the same transformation it gets a phase <span class="math inline">\(e^{2i\varphi}\)</span>, or <span class="math inline">\(e^{-2i\varphi}\)</span>, which does not cancel. For this reason a superconductor with <span class="math inline">\(\Delta \neq 0\)</span> breaks the gauge symmetry of the Hamiltonian spontaneously, which is the case of broken gauge symmetry in the classification of Section <a href="11b-classifying-states-of-matter-by-the-symmetry-they-break.html#sec-1-11b">1.11b</a>.</p>
-<p>This is directly connected to the puzzle of Section <a href="05-a-warm-up-in-first-quantization-and-the-puzzle-that-breaks-it.html#sec-1-5">1.5</a> about a fluctuating number of electrons. To break gauge symmetry and to lose a fixed number of particles are, physically, the same statement. A mean-field superconductor does not have a fixed number of electrons, only a fixed parity. <a href="#sch:s01:gauge_phase">Schematic 1.14</a> shows the two cases in the complex plane.</p>
+<p>Why does this order break gauge symmetry? In a term with one creation operator and one annihilation operator the two phases of <a href="#eq-1-10">(1.10)</a> cancel. In the pairing term of <a href="#eq-1-9">(1.9)</a>, with <em>two</em> annihilation operators, they add. <a href="#sch:s01:gauge_phase">Schematic 1.14</a> shows the two cases in the complex plane. The Hamiltonian <a href="#eq-1-7">(1.7)</a> has as many creation as annihilation operators in each term, so it has the symmetry. A state with <span class="math inline">\(\Delta \neq 0\)</span> breaks it spontaneously, which is the case of broken gauge symmetry in the classification of Section <a href="11b-classifying-states-of-matter-by-the-symmetry-they-break.html#sec-1-11b">1.11b</a>.</p>
+<p>This is directly connected to the puzzle of Section <a href="05-a-warm-up-in-first-quantization-and-the-puzzle-that-breaks-it.html#sec-1-5">1.5</a> about a fluctuating number of electrons. To break gauge symmetry and to lose a fixed number of particles are, physically, the same statement. The pairing term creates or destroys two electrons at a time, so in a mean-field superconductor the number of electrons is not fixed, and only its parity is.</p>
 <figure id="sch:s01:gauge_phase" class="schematic">
 <img src="../figures/web/session01/gauge_phase.svg" loading="lazy" alt="Two unit circles in the complex plane, with the axes Re and Im. In the first, the factors of c and of c dagger are opposite rotations and the product stays at one. In the second, the pairing amplitude turns by twice the angle, to minus Delta for a quarter turn." />
 <figcaption><strong>Schematic 1.14.</strong> The phase of a term under the gauge transformation <a href="#eq-1-10">(1.10)</a>, in the complex plane with the real axis Re and the imaginary axis Im. In (a), the factors <span class="math inline">\(e^{i\varphi}\)</span> of <span class="math inline">\(c\)</span> and <span class="math inline">\(e^{-i\varphi}\)</span> of <span class="math inline">\(c^\dagger\)</span> cancel, so <span class="math inline">\(c^\dagger c\)</span> does not move. In (b), the two factors of <span class="math inline">\(c_ic_j\)</span> add, so <span class="math inline">\(\Delta\)</span> turns by the angle <span class="math inline">\(2\varphi\)</span>. For <span class="math inline">\(\varphi=\pi/2\)</span> it ends at <span class="math inline">\(-\Delta\)</span>.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -348,20 +351,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(1\)</span></li>
 <li><span class="math inline">\(-1\)</span></li>
+<li><span class="math inline">\(1\)</span></li>
 <li><span class="math inline">\(i\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Each operator gets <span class="math inline">\(e^{i\pi/2}=i\)</span>, so the product gets <span class="math inline">\(i^2=-1\)</span>. The factor <span class="math inline">\(1\)</span> appears only for <span class="math inline">\(\varphi=0\)</span> or <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Each operator gets a factor <span class="math inline">\(e^{i\varphi}\)</span>, so the product gets <span class="math inline">\(e^{2i\varphi}=e^{i\pi}=-1\)</span>. Only multiples of <span class="math inline">\(\pi\)</span> leave the term unchanged, so the pairing term is not gauge invariant.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Each operator gets <span class="math inline">\(e^{i\pi/2}=i\)</span>, so the product gets <span class="math inline">\(i^2=-1\)</span>. The factor <span class="math inline">\(1\)</span> appears only for <span class="math inline">\(\varphi=0\)</span> or <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The factor <span class="math inline">\(i\)</span> is what one operator gets at <span class="math inline">\(\varphi=\pi/2\)</span>. The term has two operators, and for <span class="math inline">\(\varphi=\pi/4\)</span> we would get <span class="math inline">\(e^{i\pi/2}=i\)</span>, and not for <span class="math inline">\(\pi/2\)</span>.</p></li>
+<p>This is false. The factor <span class="math inline">\(i\)</span> is what one operator gets at <span class="math inline">\(\varphi=\pi/2\)</span>. The term has two operators, so it gets <span class="math inline">\(i^2=-1\)</span>.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -369,7 +372,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -381,8 +384,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session01/g4_quiz_gauge_quarter.svg" loading="lazy" alt="The complex plane with the unit circle, a dashed arrow along the positive real axis and a solid arrow at 45 degrees." /></li>
-<li><img src="../figures/web/session01/g4_quiz_gauge_none.svg" loading="lazy" alt="The complex plane with the unit circle and a solid arrow along the positive real axis, on top of the dashed one." /></li>
 <li><img src="../figures/web/session01/g4_quiz_gauge_half.svg" loading="lazy" alt="The complex plane with the unit circle, a dashed arrow along the positive real axis and a solid arrow along the positive imaginary axis." /></li>
+<li><img src="../figures/web/session01/g4_quiz_gauge_none.svg" loading="lazy" alt="The complex plane with the unit circle and a solid arrow along the positive real axis, on top of the dashed one." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -390,10 +393,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. A turn by <span class="math inline">\(\pi/4\)</span> is the factor <span class="math inline">\(e^{i\varphi}\)</span> of one operator. The pair has two operators, so it gets <span class="math inline">\(e^{2i\varphi}=e^{i\pi/2}\)</span>, a turn by <span class="math inline">\(\pi/2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Only a term <span class="math inline">\(c^\dagger c\)</span> stays the same, since its two phases cancel. In <span class="math inline">\(c_ic_j\)</span> the two phases add, and <span class="math inline">\(\Delta\)</span> stays the same only for <span class="math inline">\(\varphi=0\)</span> or <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Each operator gets <span class="math inline">\(e^{i\pi/4}\)</span>, so <span class="math inline">\(\Delta\)</span> gets <span class="math inline">\(e^{i\pi/2}=i\)</span> and turns by <span class="math inline">\(\pi/2\)</span>, to the imaginary axis. Its size <span class="math inline">\(|\Delta|\)</span> does not change.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Only a term <span class="math inline">\(c^\dagger c\)</span> stays the same, since its two phases cancel. In <span class="math inline">\(c_ic_j\)</span> the two phases add, and <span class="math inline">\(\Delta\)</span> stays the same only for <span class="math inline">\(\varphi=0\)</span> or <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
 </ul>
 </div>
 </details>

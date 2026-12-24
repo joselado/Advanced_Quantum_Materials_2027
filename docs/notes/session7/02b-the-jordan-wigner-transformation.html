@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 2 of 12 of this session</p>
 <h1 id="sec-7-2b"><span class="num">7.2b</span> The Jordan-Wigner transformation</h1>
-<p>Fermions on two different sites anticommute, while spins commute, as we saw in Section <a href="01-two-regimes-of-many-body-physics.html#sec-7-2">7.2a</a>. How do we then write a spin with fermion operators? A string over the sites to the left carries the missing sign, so spin equals fermion times string, and the open XX chain of spins becomes a chain of free fermions.</p>
+<p>Fermions on two different sites anticommute, while spins commute, as we saw in Section <a href="01-two-regimes-of-many-body-physics.html#sec-7-2">7.2a</a>. How do we write a spin with fermion operators? We will now see that a product of signs over the sites to the left, called a string, carries the missing sign. With it the open XX chain of spins becomes a chain of free fermions.</p>
 <p>The two languages differ in one sign, and the Jordan-Wigner transformation is the exact rule that fixes it. Let us first look at a single site. A spinless fermionic site has a local Hilbert space of dimension two, empty or full, and a spin-1/2 site also has a local Hilbert space of dimension two, down or up. The first guess is <span class="math inline">\(c_i^\dagger \leftrightarrow S_i^+\)</span> and <span class="math inline">\(c_i \leftrightarrow S_i^-\)</span>, and on a single site this guess is correct. However, it fails when we have more than one site, since fermion operators on different sites anticommute, while spin operators on different sites commute. As a result, the naive identification gives the wrong relative signs between sites.</p>
 <p>To fix this, we add to each site an extra phase that depends on the occupations. This phase is a string operator over all the sites to the left, chosen so that the exchange of two fermions gives the minus sign that the spin operators do not have by themselves. This mapping is called the <strong>Jordan-Wigner transformation</strong>.</p>
 <div class="keybox">
@@ -172,12 +174,14 @@
 To remember
 </div>
 <p>The Jordan-Wigner transformation writes the spin operators of site <span class="math inline">\(i\)</span> with the fermion operators,</p>
-<p><span id="eq-7-2" class="eq"><span class="math display">\[S_i^+ = c_i^\dagger K_i, \qquad S_i^- = c_i K_i, \qquad S_i^z = n_i - \tfrac{1}{2}, \qquad
-K_i = \exp\!\left(i\pi \sum_{j&lt;i} n_j\right), \tag{7.2}\]</span></span></p>
+<p><span id="eq-7-2" class="eq"><span class="math display">\[\begin{aligned}
+S_i^+ &amp;= c_i^\dagger K_i, \qquad S_i^- = c_i K_i, \qquad S_i^z = n_i - \tfrac{1}{2},\\[4pt]
+K_i &amp;= \exp\!\left(i\pi \sum_{j&lt;i} n_j\right),
+\end{aligned} \tag{7.2}\]</span></span></p>
 <p>where <span class="math inline">\(n_j = c_j^\dagger c_j\)</span> is the fermion number operator on site <span class="math inline">\(j\)</span>, and an occupied site is an up spin. The string <span class="math inline">\(K_i\)</span> is the parity of the fermions to the left of site <span class="math inline">\(i\)</span>, so spin equals fermion times string.</p>
 </div>
-<p>The string operator <span class="math inline">\(K_i\)</span> is built only from the occupation numbers to the left of site <span class="math inline">\(i\)</span>. For this reason it commutes with all local operators on sites <span class="math inline">\(j \ge i\)</span>, and it counts, mod 2, how many fermions are to the left. We can check directly that <a href="#eq-7-2">(7.2)</a>, built in this way, gives the full <span class="math inline">\(SU(2)\)</span> commutation algebra of spin-1/2 operators on every site and between every pair of sites. For this check we only need the fermionic anticommutation relations for <span class="math inline">\(c_i,
-c_i^\dagger\)</span> and the string. In short, <em>spin equals fermion times string</em>. Figure <a href="#fig:s07:jwstring">7.1</a> shows what the string does. It counts the fermions to the left of site <span class="math inline">\(i\)</span> and gives their parity, so a change of a single occupation anywhere in that region changes the sign of <span class="math inline">\(S_i^+\)</span>. On this page the sites are counted from 1, as in Figure <a href="#fig:s07:jwstring">7.1</a>.</p>
+<p>You can think of <span class="math inline">\(c_i^\dagger\)</span> as an operator that brings a fermion from the left end of the chain to site <span class="math inline">\(i\)</span>. On its way it is exchanged with every fermion to the left of <span class="math inline">\(i\)</span>, and each exchange gives a factor <span class="math inline">\(-1\)</span>. The string cancels these signs, so <span class="math inline">\(S_i^+\)</span> has none.</p>
+<p>The string <span class="math inline">\(K_i\)</span> is built only from the occupation numbers to the left of site <span class="math inline">\(i\)</span>, so it commutes with all local operators on sites <span class="math inline">\(j \ge i\)</span>. With it, <a href="#eq-7-2">(7.2)</a> gives the full <span class="math inline">\(SU(2)\)</span> commutation algebra of spin-1/2 operators on every site and between every pair of sites. For this check we only need the fermionic anticommutation relations and the string. Figure <a href="#fig:s07:jwstring">7.1</a> shows that the string is nonlocal, since a change of a single occupation anywhere to the left of site <span class="math inline">\(i\)</span> changes the sign of <span class="math inline">\(K_i\)</span>. On this page the sites are counted from 1, as in the figure.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">Why the string turns anticommutation into commutation, from two sites to a ring</span></summary>
 <div class="fold-body">
@@ -196,18 +200,18 @@ S_2^+S_1^+=c_2^\dagger(1-2n_1)\,c_1^\dagger=-c_2^\dagger c_1^\dagger=c_1^\dagger
 </div>
 <figure id="fig:s07:jwstring">
 <img src="../figures/s07f01_jwstring.svg" loading="lazy" alt="Spin equals fermion times string." />
-<figcaption><strong>Figure 7.1.</strong> Spin equals fermion times string. On a single site the mapping is trivial, since an empty site is a down spin and an occupied site is an up spin, <span class="math inline">\(S^z_i = n_i -
-\tfrac 12\)</span>, as the ball and the arrow on each site show. The naive identification gives the wrong <em>relative</em> signs between sites, because fermion operators on different sites anticommute while spin operators on different sites commute. The string <span class="math inline">\(K_i\)</span> of <a href="#eq-7-2">(7.2)</a> corrects this sign, since it gives a factor <span class="math inline">\(-1\)</span> for every fermion to the left of site <span class="math inline">\(i\)</span>, which is the shaded strip. The two chains in the figure differ in the occupations of the sites 3 and 8, so the chain behind has three fermions to the left of the marked site <span class="math inline">\(i=6\)</span> and the chain in front has two, and this parity alone changes the sign of <span class="math inline">\(S_6^+ = c_6^\dagger K_6\)</span>. The string is nonlocal, and it carries the fermionic exchange sign that spins do not have by themselves.</figcaption>
+<figcaption><strong>Figure 7.1.</strong> Spin equals fermion times string. A ball is a fermion, and the arrow is the same site as a spin. The shaded strip is the string <span class="math inline">\(K_6\)</span> of the marked site 6, with a factor <span class="math inline">\(-1\)</span> for every fermion inside it. The two chains in the figure differ in the occupations of the sites 3 and 8. The chain behind has three fermions to the left of site 6 and the chain in front has two. Look at the values of <span class="math inline">\(K_6\)</span>, since this parity alone changes the sign of <span class="math inline">\(S_6^+ = c_6^\dagger K_6\)</span>.</figcaption>
 </figure>
-<p>This is the one explicit link in the course between the two languages that we have used. By <a href="#eq-7-2">(7.2)</a>, the fermionic operators of Sessions 1 to 5 are related to the spin operators of <a href="../session6/index.html">Session 6</a> and, as we will see, of <a href="../session8/index.html">Session 8</a>. So the two are not only analogous to each other. It also explains a practical choice that we make for the rest of this session. Since interacting fermionic Hamiltonians and interacting spin Hamiltonians are mathematically equivalent, we can work only in the spin representation from now on, and we will do so. The reason is that spin operators on different sites commute, so there is no fermionic sign to keep track of when we cut the chain, and this makes the counting of entanglement below clean.</p>
+<p>Let us check the mapping on a chain that we can solve in both languages, with the XX coupling <span class="math inline">\(J\sum_i(S^x_iS^x_{i+1}+S^y_iS^y_{i+1})\)</span>. The strings of two neighbors cancel, <span class="math inline">\(S^+_iS^-_{i+1}=c^\dagger_ic_{i+1}\)</span>, so the same Hamiltonian becomes free fermions with hopping <span class="math inline">\(J/2\)</span>. In <a href="#sch:s07:xx_spectrum">Schematic 7.3</a> the two languages give the same spectrum.</p>
 <figure id="sch:s07:xx_spectrum" class="schematic has-script">
 <img src="../figures/web/session07/xx_spectrum.svg" loading="lazy" alt="Energy levels against the number of fermions from 0 to 6, drawn as blue bars from the spin calculation, with a red dot from the fermion calculation on every bar, and ticks at minus one, zero and one on the energy axis." />
 <div class="script-row">
 <a href="../scripts/session07/g1_xx_chain_fermions.py" class="script-dl" download="g1_xx_chain_fermions.py">Download the pyqula script</a> <span class="script-name"><code>g1_xx_chain_fermions.py</code></span>
 </div>
-<figcaption><strong>Schematic 7.3.</strong> The same spectrum in two languages. We take an open chain of six spins with the XX coupling <span class="math inline">\(J\sum_i(S^x_iS^x_{i+1}+S^y_iS^y_{i+1})\)</span> and diagonalize it as a <span class="math inline">\(64\times64\)</span> matrix of spins, which gives the blue levels. With <a href="#eq-7-2">(7.2)</a> the strings of two neighbors cancel, <span class="math inline">\(S^+_iS^-_{i+1}=c^\dagger_ic_{i+1}\)</span>, so the same Hamiltonian becomes free fermions with hopping <span class="math inline">\(J/2\)</span>. The red dots are the sums of their single-particle levels, which are <span class="math inline">\(J\cos(\pi k/7)\)</span> with <span class="math inline">\(k=1\)</span> to <span class="math inline">\(6\)</span>. The two calculations agree level by level, and the number of fermions <span class="math inline">\(N\)</span> is the magnetization <span class="math inline">\(S^z_\text{tot}+3\)</span>. The energy is in units of <span class="math inline">\(J\)</span>. The pyqula script gives the single-particle levels and their sums, and the spin levels come from numpy, since pyqula does not diagonalize a chain of interacting quantum spins.</figcaption>
+<figcaption><strong>Schematic 7.3.</strong> The spectrum of an open XX chain of six spins, in units of <span class="math inline">\(J\)</span>. The blue levels come from the <span class="math inline">\(64\times64\)</span> matrix of the spins, computed with numpy. The red dots are the sums of the single-particle levels of the free fermions, which are <span class="math inline">\(J\cos(\pi k/7)\)</span> with <span class="math inline">\(k=1\)</span> to <span class="math inline">\(6\)</span>, and the pyqula script computes them. Look at how the two calculations agree level by level. The number of fermions <span class="math inline">\(N\)</span> is the magnetization <span class="math inline">\(S^z_\text{tot}+3\)</span>.</figcaption>
 </figure>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<p>By <a href="#eq-7-2">(7.2)</a> the fermionic operators of Sessions 1 to 5 are related to the spin operators of <a href="../session6/index.html">Session 6</a> and of <a href="../session8/index.html">Session 8</a>. Interacting fermionic Hamiltonians and interacting spin Hamiltonians are then equivalent, so from now on we work only with spins. Spin operators on different sites commute, so there is no fermionic sign to keep track of when we cut the chain, and this makes the counting of entanglement below simpler.</p>
+<div class="quiz quiz-pics" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -219,8 +223,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session07/g1_quiz_string_2.svg" loading="lazy" alt="A chain of six sites with fermions on the sites 2 and 5, a shaded strip over the sites 1 to 5, and the empty site 6 marked by a ring." /></li>
-<li><img src="../figures/web/session07/g1_quiz_string_4.svg" loading="lazy" alt="A chain of six sites with fermions on the sites 1, 2, 3 and 5, a shaded strip over the sites 1 to 5, and the empty site 6 marked by a ring." /></li>
 <li><img src="../figures/web/session07/g1_quiz_string_3.svg" loading="lazy" alt="A chain of six sites with fermions on the sites 2, 3 and 5, a shaded strip over the sites 1 to 5, and the empty site 6 marked by a ring." /></li>
+<li><img src="../figures/web/session07/g1_quiz_string_4.svg" loading="lazy" alt="A chain of six sites with fermions on the sites 1, 2, 3 and 5, a shaded strip over the sites 1 to 5, and the empty site 6 marked by a ring." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -228,10 +232,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Two fermions sit to the left of site 6, so <span class="math inline">\(K_6=(-1)^2=+1\)</span> and <span class="math inline">\(S_6^+=+c_6^\dagger\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Four fermions give <span class="math inline">\(K_6=(-1)^4=+1\)</span>. The string counts the parity and not the number, so four fermions act as zero.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Three fermions on the sites 1 to 5 give <span class="math inline">\(K_6=(-1)^3=-1\)</span>, so <span class="math inline">\(S_6^+=-c_6^\dagger\)</span>. If we take one fermion away from the left of site 6, <span class="math inline">\(K_6\)</span> goes back to <span class="math inline">\(+1\)</span> while <span class="math inline">\(c_6^\dagger\)</span> stays the same.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Four fermions give <span class="math inline">\(K_6=(-1)^4=+1\)</span>. The string counts the parity and not the number, so four fermions act as zero.</p></li>
 </ul>
 </div>
 </details>
@@ -248,7 +252,7 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(K_1=-1\)</span>, so <span class="math inline">\(S_1^+=-c_1^\dagger\)</span>.</li>
-<li><span class="math inline">\(K_1=1\)</span>, so <span class="math inline">\(S_1^+=c_1^\dagger\)</span> with no sign.</li>
+<li><span class="math inline">\(K_1=1\)</span>, so <span class="math inline">\(S_1^+=c_1^\dagger\)</span>.</li>
 <li><span class="math inline">\(K_1=0\)</span>, so <span class="math inline">\(S_1^+\)</span> vanishes.</li>
 </ol>
 </div>
@@ -265,7 +269,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -277,8 +281,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(J\,\big(c_i^\dagger c_{i+1}+c_{i+1}^\dagger c_i\big)\)</span></li>
-<li><span class="math inline">\(\tfrac J2\,\big(c_i^\dagger c_{i+1}+c_{i+1}^\dagger c_i\big)\)</span></li>
 <li><span class="math inline">\(\tfrac J2\,\big(c_i^\dagger c_{i+1}^\dagger+c_{i+1}c_i\big)\)</span></li>
+<li><span class="math inline">\(\tfrac J2\,\big(c_i^\dagger c_{i+1}+c_{i+1}^\dagger c_i\big)\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -286,10 +290,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. It misses the factor <span class="math inline">\(\tfrac12\)</span> of <span class="math inline">\(S^xS^x+S^yS^y=\tfrac12(S^+S^-+S^-S^+)\)</span>. On two sites with one fermion it gives the levels <span class="math inline">\(\pm J\)</span>, while the two spins give <span class="math inline">\(\pm J/2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. We write <span class="math inline">\(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y=\tfrac12(S_i^+S_{i+1}^-+S_i^-S_{i+1}^+)\)</span>, and the strings of two neighbors cancel, <span class="math inline">\(S_i^+S_{i+1}^-=c_i^\dagger c_{i+1}\)</span>. So the open XX chain is a chain of free fermions with the hopping <span class="math inline">\(J/2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This term creates or destroys two fermions, so it changes <span class="math inline">\(S^z_\text{tot}\)</span> by 2, while the XX coupling keeps <span class="math inline">\(S^z_\text{tot}\)</span>. It is the image of <span class="math inline">\(J\,(S_i^xS_{i+1}^x-S_i^yS_{i+1}^y)\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. We write <span class="math inline">\(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y=\tfrac12(S_i^+S_{i+1}^-+S_i^-S_{i+1}^+)\)</span>, and the strings of two neighbors cancel, <span class="math inline">\(S_i^+S_{i+1}^-=c_i^\dagger c_{i+1}\)</span>. So the open XX chain is a chain of free fermions with the hopping <span class="math inline">\(J/2\)</span>.</p></li>
 </ul>
 </div>
 </details>

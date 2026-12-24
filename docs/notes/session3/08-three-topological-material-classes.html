@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -165,7 +167,7 @@
   <p class="crumb">Page 8 of 16 of this session</p>
 <h1 id="sec-3-8"><span class="num">3.8</span> Three topological material classes</h1>
 <p>Which kinds of topological matter are there, and what makes them different from each other? We will now see three classes. All of them have a gap in the bulk and gapless states at the boundary, and they differ in the symmetry that they keep and in the kind of state that the boundary has.</p>
-<p>With the general tools in place, let us name three classes of topological matter, before we build explicit models for two of them.</p>
+<p>We name the three classes here, and in the rest of the session we build explicit models for the first two of them.</p>
 <ul>
 <li><p><strong>Chern insulators.</strong> They have a bulk Chern number <span class="math inline">\(C \neq 0\)</span> and chiral edge states, and time-reversal symmetry is necessarily broken, since we will see in Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a> that time-reversal symmetry forces <span class="math inline">\(\sigma_{xy}=0\)</span>. Without a backscattering channel there are no electrical losses at the edge, which makes them an attractive platform for dissipationless electronics.</p></li>
 <li><p><strong>Quantum spin Hall insulators.</strong> They are two copies of a Chern insulator, one for each spin, with opposite Chern numbers, so the net Chern number vanishes and time-reversal symmetry is preserved. However, the edge states are <strong>helical</strong>, meaning that spin-up and spin-down propagate in opposite directions along the same edge. This is the natural platform for dissipationless spin transport, which is spintronics.</p></li>
@@ -180,7 +182,7 @@
 Question
 </div>
 <div class="quiz-q">
-<p>An insulator has time-reversal symmetry and a total Chern number of zero. At each edge the two spins move in opposite directions. Which class is it?</p>
+<p>An insulator has time-reversal symmetry. Two states cross its gap at each edge, and they move in opposite directions. Which class is it?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -202,7 +204,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -214,8 +216,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(\sigma_{xy}=2e^2/h\)</span></li>
-<li><span class="math inline">\(\sigma_{xy}=0\)</span></li>
 <li><span class="math inline">\(\sigma_{xy}=e^2/h\)</span></li>
+<li><span class="math inline">\(\sigma_{xy}=0\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -223,10 +225,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the value for <span class="math inline">\(C_\uparrow=C_\downarrow=1\)</span>, which is two copies with the same sign. That system breaks time-reversal symmetry, and it is a Chern insulator with <span class="math inline">\(C=2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The two spins give opposite Hall currents, so no net charge flows across the sample. Spin up and spin down still move to opposite sides, which is a spin current, and each edge keeps its pair of states.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This counts only one of the two spins. We would get it for <span class="math inline">\(C_\uparrow=1\)</span> and <span class="math inline">\(C_\downarrow=0\)</span>, and then the two spins are not related by time reversal.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The two spins give opposite Hall currents, so no net charge flows across the sample. Spin up and spin down still move to opposite sides, which is a spin current, and each edge keeps its pair of states.</p></li>
 </ul>
 </div>
 </details>
@@ -243,9 +245,9 @@ From before
 </div>
 <p>This is the chain with two orbitals per cell of Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a>, with its Bloch Hamiltonian and its two bands, where <span class="math inline">\(\varphi\)</span> is the phase between neighboring cells. There the intracell hopping is <span class="math inline">\(1\)</span> and the intercell hopping is <span class="math inline">\(\eta\)</span>. In this section the intracell hopping is <span class="math inline">\(t\)</span> and the intercell hopping is <span class="math inline">\(1\)</span>, which is the same chain with <span class="math inline">\(\eta=1/t\)</span>, <span class="math inline">\(\varphi=-k\)</span> and all the energies multiplied by <span class="math inline">\(t\)</span>.</p>
 </div>
-<p>We now build the simplest model that shows this physics explicitly, which is the Su-Schrieffer-Heeger (SSH) chain. We already met it as the two-orbital chain of <a href="../session2/07-multi-orbital-band-structures.html#eq-2-13">(2.13)</a> in Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a>. It looks too simple to be useful, but we should take it seriously. One reason is that the simplest model for a topological superconductor, the Kitaev chain, has the form of this model when we write it with Majorana operators.</p>
+<p>We now build the simplest model that shows this physics explicitly, which is the Su-Schrieffer-Heeger (SSH) chain. We already met it as the two-orbital chain of <a href="../session2/07-multi-orbital-band-structures.html#eq-2-13">(2.13)</a> in Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a>. It looks too simple to be useful, but we should take it seriously, since it has a gapped bulk, and in one of its two phases the bulk forces states at its ends.</p>
 <p>We take a one-dimensional lattice with two sites per unit cell, <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, and two hopping amplitudes. The first one is an intracell hopping <span class="math inline">\(t\)</span>, within a unit cell, and the second one is an intercell hopping fixed to <span class="math inline">\(1\)</span>, between neighboring unit cells.</p>
-<p>Let us first take the extreme limit in which the intracell hopping dominates, <span class="math inline">\(t \gg 1\)</span>, so that the chain is fully dimerized with alternating bonds. Strong bonds of strength <span class="math inline">\(t\)</span> couple the sites <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((2,3)\)</span>, <span class="math inline">\((4,5)\)</span>, …, and the coupling between <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((3,4)\)</span>, … is negligible. Each dimer is then an isolated two-level system with bonding and antibonding eigenstates at energies <span class="math inline">\(\pm t\)</span>. The spectrum of the whole chain is this pair of levels repeated once for each dimer, and there is nothing at zero energy.</p>
+<p>Let us first take the extreme limit in which the intracell hopping dominates, <span class="math inline">\(t \gg 1\)</span>, so that the chain is fully dimerized with alternating bonds. Strong bonds of strength <span class="math inline">\(t\)</span> couple the sites <span class="math inline">\((0,1)\)</span>, <span class="math inline">\((2,3)\)</span>, <span class="math inline">\((4,5)\)</span>, …, and the coupling between <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((3,4)\)</span>, … is negligible. Each dimer is then an isolated two-level system with a symmetric and an antisymmetric eigenstate at energies <span class="math inline">\(\pm t\)</span>. The spectrum of the whole chain is this pair of levels repeated once for each dimer, and there is nothing at zero energy.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -260,7 +262,7 @@ To remember
 <p>The first step is one dimer. In the basis of its two sites <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> the Hamiltonian is a matrix with the hopping <span class="math inline">\(t\)</span> off the diagonal,</p>
 <p><span class="math display">\[H_{\text{dimer}} = \begin{pmatrix} 0 &amp; t \\ t &amp; 0 \end{pmatrix}, \qquad
 H_{\text{dimer}}\,\frac{1}{\sqrt2}\begin{pmatrix} 1 \\ \pm1 \end{pmatrix} = \pm t\,\frac{1}{\sqrt2}\begin{pmatrix} 1 \\ \pm1 \end{pmatrix}.\]</span></p>
-<p>So the eigenstates are the sum and the difference of the two sites, which are the bonding and the antibonding combination. The hopping enters this matrix with a positive sign, so the sum has the energy <span class="math inline">\(+t\)</span> and the difference has the energy <span class="math inline">\(-t\)</span>. With a hopping <span class="math inline">\(-t\)</span> the two energies would be exchanged, and nothing else would change.</p>
+<p>So the eigenstates are the sum and the difference of the two sites, which are the symmetric and the antisymmetric combination. The hopping enters this matrix with a positive sign, so the sum has the energy <span class="math inline">\(+t\)</span> and the difference has the energy <span class="math inline">\(-t\)</span>.</p>
 <p>The second step is the chain of <span class="math inline">\(N\)</span> dimers with no hopping between them. Its Hamiltonian is made of <span class="math inline">\(N\)</span> blocks <span class="math inline">\(H_{\text{dimer}}\)</span> on the diagonal, and the eigenvalues of such a matrix are the eigenvalues of its blocks. So there are <span class="math inline">\(N\)</span> levels at <span class="math inline">\(+t\)</span> and <span class="math inline">\(N\)</span> levels at <span class="math inline">\(-t\)</span>.</p>
 <p>The third step is to put back the intercell hopping <span class="math inline">\(1\)</span>, which is small compared with <span class="math inline">\(t\)</span>. We call <span class="math inline">\(|s_n\rangle=(|A_n\rangle+|B_n\rangle)/\sqrt2\)</span> the state with the energy <span class="math inline">\(+t\)</span> on the dimer <span class="math inline">\(n\)</span>. The intercell hopping joins the site <span class="math inline">\(B_n\)</span> with the site <span class="math inline">\(A_{n+1}\)</span>, and each of them has the amplitude <span class="math inline">\(1/\sqrt2\)</span>, so</p>
 <p><span class="math display">\[\langle s_n|H|s_{n+1}\rangle = \frac{1}{\sqrt2}\cdot 1\cdot\frac{1}{\sqrt2} = \frac12 .\]</span></p>
@@ -270,7 +272,7 @@ H_{\text{dimer}}\,\frac{1}{\sqrt2}\begin{pmatrix} 1 \\ \pm1 \end{pmatrix} = \pm 
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -281,29 +283,29 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Eight at <span class="math inline">\(+t\)</span> and none at zero energy.</li>
 <li>Four at <span class="math inline">\(+t\)</span> and none at zero energy.</li>
+<li>Eight at <span class="math inline">\(+t\)</span> and none at zero energy.</li>
 <li>Four at <span class="math inline">\(+t\)</span> and two at zero energy.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Each dimer is the matrix with <span class="math inline">\(t\)</span> off the diagonal and gives <span class="math inline">\(\pm t\)</span>. The trace of the Hamiltonian is zero, but eight levels at <span class="math inline">\(+t\)</span> would give <span class="math inline">\(8t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Each dimer has one level at <span class="math inline">\(+t\)</span>, which is the sum of its two sites, and one level at <span class="math inline">\(-t\)</span>, which is their difference. Four dimers give four levels at each energy, and no site is left uncoupled.</p>
 <figure class="quiz-fig again">
 <img src="../figures/s03f03_ssh.svg" loading="lazy" alt="Two chains of eight sites with their spectra, one with strong intracell bonds and a gap around zero, and one with strong intercell bonds and two levels at zero energy." />
 <figcaption><strong><a href="09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#fig:s03:ssh">Figure 3.3</a>, shown again.</strong> The dimerized chain, lower row, with the levels at <span class="math inline">\(\pm t\)</span> and a gap around zero.</figcaption>
 </figure></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Each dimer is the matrix with <span class="math inline">\(t\)</span> off the diagonal and gives <span class="math inline">\(\pm t\)</span>. The trace of the Hamiltonian is zero, but eight levels at <span class="math inline">\(+t\)</span> would give <span class="math inline">\(8t\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Each dimer gives one level at <span class="math inline">\(+t\)</span> and one at <span class="math inline">\(-t\)</span>, so the number at <span class="math inline">\(+t\)</span> equals the number at <span class="math inline">\(-t\)</span>. Four dimers use all eight sites, so with four levels at <span class="math inline">\(+t\)</span> the other four are at <span class="math inline">\(-t\)</span> and none is left at zero.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -313,8 +315,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(E(k)\simeq t+2\cos k\)</span></li>
-<li><span class="math inline">\(E(k)\simeq t+\cos k\)</span></li>
 <li><span class="math inline">\(E(k)=t\)</span></li>
+<li><span class="math inline">\(E(k)\simeq t+\cos k\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -322,10 +324,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This band would go from <span class="math inline">\(t-2\)</span> to <span class="math inline">\(t+2\)</span>. For <span class="math inline">\(t=4\)</span> and a chain of 40 sites the upper levels go from <span class="math inline">\(3.01\)</span> to <span class="math inline">\(4.99\)</span>, and not from <span class="math inline">\(2\)</span> to <span class="math inline">\(6\)</span>. The hopping between two dimer states is <span class="math inline">\(1/2\)</span> and not <span class="math inline">\(1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. Each of the two sites that the weak hopping joins has the amplitude <span class="math inline">\(1/\sqrt2\)</span>, so the hopping between neighboring dimer states is <span class="math inline">\(1/2\)</span>. A chain with the hopping <span class="math inline">\(1/2\)</span> has a band of width <span class="math inline">\(2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. A flat level needs zero hopping between the dimers. For <span class="math inline">\(t=4\)</span> and eight sites the four upper levels are <span class="math inline">\(3.22\)</span>, <span class="math inline">\(3.76\)</span>, <span class="math inline">\(4.37\)</span> and <span class="math inline">\(4.83\)</span>, so they are spread around <span class="math inline">\(t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. Each of the two sites that the weak hopping joins has the amplitude <span class="math inline">\(1/\sqrt2\)</span>, so the hopping between neighboring dimer states is <span class="math inline">\(1/2\)</span>. A chain with the hopping <span class="math inline">\(1/2\)</span> has a band of width <span class="math inline">\(2\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -352,7 +354,7 @@ Problem
 <div class="widget-label">
 Interactive
 </div>
-<p>Move the intracell hopping <span class="math inline">\(t\)</span> of <a href="09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#eq-3-5">(3.5)</a>, with the intercell hopping equal to one. The left panel shows <span class="math inline">\(d(k)=t+e^{ik}\)</span> in the complex plane, and the right panel shows the levels of an open chain with 20 cells. For <span class="math inline">\(t&lt;1\)</span> the curve encloses the origin, the winding is one, and two levels sit in the gap, one at each end. For <span class="math inline">\(t&gt;1\)</span> the curve does not enclose the origin and the gap is empty. At <span class="math inline">\(t=1\)</span> the curve touches the origin and the gap closes.</p>
+<p>This widget looks ahead to the next two pages. Move the intracell hopping <span class="math inline">\(t\)</span>, with the intercell hopping equal to one. The left panel shows <span class="math inline">\(d(k)=t+e^{ik}\)</span> in the complex plane, which is the element of the Bloch Hamiltonian <a href="09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#eq-3-5">(3.5)</a> that joins the two sites of a cell. The right panel shows the levels of an open chain with 20 cells. For <span class="math inline">\(t&lt;1\)</span> the curve goes once around the origin, and two levels sit in the gap, one at each end. For <span class="math inline">\(t&gt;1\)</span> the curve does not enclose the origin and the gap is empty. At <span class="math inline">\(t=1\)</span> the curve touches the origin and the gap closes.</p>
 <noscript><p class="widget-nojs">This widget needs JavaScript.</p></noscript>
 </div>
 <div class="comesback">

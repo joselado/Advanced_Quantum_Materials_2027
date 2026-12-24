@@ -220,8 +220,9 @@ check('notebook box: the second section has the bands of swave 0.4 and nodal_fwa
 # the notebook box says since 2026-11-22 "its bands touch zero energy at a node between M and Gamma", on the path
 # kpath=["G","K","M","G"] of that cell. First route, the path of the quiz with 2000 steps per segment: the f-wave stays
 # at 0.912 or more on Gamma-K and 2.0 on K-M, and on M-Gamma eps changes sign once, at (1/3, 0), where E reaches zero.
-# Second route, the labeled path of pyqula of the cell itself, whose replicas are K = (-1/3, 2/3), M = (-1/2, 1) and
-# Gamma = (-1, 1), with the zero at (-2/3, 1), one third of the way from M to Gamma
+# Second route, the labeled path of pyqula of the cell itself, with the zero one third of the way from M to Gamma. The
+# release 0.0.98 walks to the copies K = (-1/3, 2/3), M = (-1/2, 1) and Gamma = (-1, 1), the version on GitHub to
+# K = (-1/3, -1/3), M = (-1/2, 0) and Gamma = 0, so the corners are found up to a reciprocal vector
 check('notebook box: the cell takes kpath=["G","K","M","G"] for both pairings', gap.count('kpath=["G","K","M","G"]') == 2, True)
 Gp, Kp, Mp = np.zeros(3), np.array([1 / 3, 1 / 3, 0.]), np.array([0.5, 0., 0.])
 sp = np.linspace(0, 1, 2001)
@@ -241,23 +242,24 @@ os.chdir(tempfile.mkdtemp())
 from pyqula import klist
 kl = np.array(klist.get_kpath_labels(G, ['G', 'K', 'M', 'G'], write=False, nk=300))
 os.chdir(_cwd)
-iK = int(np.argmin(np.linalg.norm(kl - [-1 / 3, 2 / 3, 0.], axis=1)))
-iM = int(np.argmin(np.linalg.norm(kl - [-0.5, 1., 0.], axis=1)))
+dk = lambda q: np.linalg.norm((kl - q + 0.5) % 1 - 0.5, axis=1)       # distance to the closest copy of q
+iK, iM = int(np.argmin(dk([-1 / 3, -1 / 3, 0.]))), int(np.argmin(dk([-0.5, 0., 0.])))
 efl = np.array([np.abs(np.linalg.eigvalsh(Hf.get_hk_gen()(p))).min() for p in kl])
-check('notebook box, the labeled path of the cell: Gamma-K at least 0.91, K-M at least 1.9, and a zero on M-Gamma near (-2/3, 1)',
-      0 < iK < iM < len(kl) - 1 and np.allclose(kl[[0, iK, iM, -1]], [[0, 0, 0], [-1 / 3, 2 / 3, 0], [-0.5, 1, 0], [-1, 1, 0]], atol=2e-3)
+check('notebook box, the labeled path of the cell: Gamma-K at least 0.91, K-M at least 1.9, and a zero on M-Gamma one third of the way',
+      0 < iK < iM < len(kl) - 1 and max(dk([-1 / 3, -1 / 3, 0.])[iK], dk([-0.5, 0., 0.])[iM], *dk([0., 0., 0.])[[0, -1]]) < 2e-3
       and efl[:iK + 1].min() > 0.91 and efl[iK:iM + 1].min() > 1.9 and efl[iM:].min() < 2e-3
-      and np.allclose(kl[iM + int(np.argmin(efl[iM:]))], [-2 / 3, 1, 0], atol=5e-3),
+      and np.allclose(kl[iM + int(np.argmin(efl[iM:]))], kl[iM] + (kl[-1] - kl[iM]) / 3, atol=5e-3),
       (round(efl[:iK + 1].min(), 4), round(efl[iK:iM + 1].min(), 4), float('%.1e' % efl[iM:].min())))
 # decided on 2026-11-22, the list under (5.14): "proposed to be ferromagnetic-magnon-driven" and "proposed to be
 # antiferromagnetic-magnon-driven" in place of "often", so that it agrees with Section 5.4, which says that even which
 # quasiparticle mediates the attraction in an unconventional superconductor is often still an open question. This is a wording
-# with no number, and no stored source states a mediator, so the check reads the two pages.
-p04 = open(os.path.join(REPO, 'webnotes', 'pages', 'session05',
-                        '04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.md'), encoding='utf-8').read()
-p13 = open(os.path.join(REPO, 'webnotes', 'pages', 'session05',
-                        '13-nodal-singlet-order-d-wave-pairing-in-the-cuprates-and-the-angular-momentum-expansion.md'),
-           encoding='utf-8').read()
+# with no number, and no stored source states a mediator, so the check reads the two pages, with their line breaks as spaces,
+# also the break of a \text{} in two rows of the aligned equation.
+import re
+p04, p13 = (open(os.path.join(REPO, 'webnotes', 'pages', 'session05', name), encoding='utf-8').read() for name in
+            ('04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.md',
+             '13-nodal-singlet-order-d-wave-pairing-in-the-cuprates-and-the-angular-momentum-expansion.md'))
+p04, p13 = (' '.join(re.sub(r'\}\\\\\s*&\\text\{', ' ', p).split()) for p in (p04, p13))
 check('list under (5.14): the mediators are "proposed", as Section 5.4 says that the mediator is often still an open question',
       'is often still an open research question' in p04 and 'proposed to be ferromagnetic-magnon-driven' in p13
       and 'proposed to be antiferromagnetic-magnon-driven' in p13 and 'often ferromagnetic' not in p13

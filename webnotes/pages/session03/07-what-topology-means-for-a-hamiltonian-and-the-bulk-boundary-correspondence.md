@@ -1,6 +1,6 @@
 ## What topology means for a Hamiltonian, and the bulk-boundary correspondence {#sec-3-7 number="3.7"}
 
-Why does a state with a nonzero Chern number always have gapless states at its boundary, for any shape of the boundary? We will now see that this follows from one fact, which is that the Chern number is an integer. An integer cannot change while the gap is open, so at an interface between two different values the gap must close.
+Why does an insulator with a nonzero Chern number always have gapless states at its boundary, for any shape of the boundary? We will now see that this follows from one fact, which is that the Chern number is an integer. An integer cannot change while the gap is open, so at an interface between two different values the gap must close.
 
 ::: {.recall eq="3.4"}
 This is the Hall conductivity of Section [3.5](#sec-3-5). The integer $C$ is the Chern number, which is the integral of the Berry curvature $\Omega_n(k)$ of the filled bands over the Brillouin zone. It is an integer as long as the system has a gap.
@@ -20,11 +20,11 @@ $$N_\rightarrow - N_\leftarrow = C_1 - C_2 ,$$
 with an overall sign that depends on which direction we call positive. Only $C_1$ and $C_2$ enter, and no detail of the interface. The vacuum has $C=0$, so the edge of a sample with Chern number $C$ has a net number $|C|$ of chiral modes.
 :::
 
-The vacuum has $C=0$, since it is topologically trivial, so a quantum Hall state with $C=1$ always has a gapless edge state at every boundary with the vacuum. This is the edge physics of Section [3.6](#sec-3-6), now obtained from a completely general argument. Figure [3.2](#fig:s03:bulkboundary) shows the three steps of this argument in order.
+You can think of the vacuum as an insulator whose states do not depend on $k$, so it has no Berry curvature and $C=0$. The edge of a quantum Hall sample is then an interface of this kind, and we obtain the edge physics of Section [3.6](#sec-3-6) from a completely general argument. Figure [3.2](#fig:s03:bulkboundary) shows the three steps of this argument in order, and [](#sch:s03:interface_modes) shows them in a calculation.
 
-![The bulk-boundary correspondence, as an argument about an integer. A Hamiltonian changes slowly in space from $H_1$ on the left to $H_2$ on the right, which is the color of the backdrop. In the top row, the Chern number is an integer, so it cannot change continuously from $C_1=1$ to $C_2=0$ and it can only jump. In the middle row, a jump is only allowed where the quantization argument itself fails, which is where the gap closes. So the local gap must go to zero somewhere in the interface region, at the cross. This is drawn schematically, in the local-gap approximation. In the bottom row, the state that appears there is a gapless state bound to the interface. This argument does not use any detail of how the interface is built, and only $C_1$ and $C_2$ enter, which is why the edge state survives rough boundaries and impurities. If we take $H_2$ to be the vacuum, $C_2=0$, we obtain the chiral edge state of Figure [3.1](#fig:s03:chiraledge) from a completely general argument.](figures/s03f02_bulkboundary.svg){#fig:s03:bulkboundary number="3.2"}
+![The bulk-boundary correspondence, as an argument about an integer. A Hamiltonian changes slowly in space from $H_1$ on the left to $H_2$ on the right. In the top row the Chern number jumps from $C_1=1$ to $C_2=0$. In the middle row the local gap, drawn schematically, goes to zero at the cross. In the bottom row a gapless state is bound to the interface. Look at the position of the cross, since the three rows change at the same place. If $H_2$ is the vacuum, this is the chiral edge state of Figure [3.1](#fig:s03:chiraledge).](figures/s03f02_bulkboundary.svg){#fig:s03:bulkboundary number="3.2"}
 
-![The argument of Figure [3.2](#fig:s03:bulkboundary), now computed on a cylinder of the Haldane model with $t_2=0.1$. The staggered potential $M$ grows smoothly from $0$ to $t$ and goes back, so a region with $C=0$ sits between two regions with $C=1$. In (a) the local gap is the bulk gap of the Haldane model at the local value of $M$. It closes at the two crosses, where $M$ passes $3\sqrt3\,t_2$ and the Chern number jumps. In (b) the spectrum of the cylinder has only two branches inside the gap, one at each interface, with opposite velocities. The colors of the branches are the colors of the two crosses, so each branch sits where the local gap closes.](figures/web/session03/interface_modes.svg){#sch:s03:interface_modes alt="Left, a dashed profile of the staggered potential and a solid local gap that drops to zero at two points. Right, the bands of a cylinder with a blue and a red branch that cross the gap with opposite slopes."}
+![The argument of Figure [3.2](#fig:s03:bulkboundary), now computed on a cylinder of the Haldane model with $t_2=0.1$. The staggered potential $M$ grows smoothly from $0$ to $t$ and goes back, so a region with $C=0$ sits between two regions with $C=1$. In (a) the local gap, which is the bulk gap at the local value of $M$, closes at the two crosses, where the Chern number jumps. In (b) the cylinder has only two branches inside the gap, with opposite velocities. Look at the colors, since each branch has the color of the cross where it sits.](figures/web/session03/interface_modes.svg){#sch:s03:interface_modes alt="Left, a dashed profile of the staggered potential and a solid local gap that drops to zero at two points. Right, the bands of a cylinder with a blue and a red branch that cross the gap with opposite slopes."}
 
 The same argument explains the robustness that we used before. Let us put a local impurity at the edge of a quantum Hall sample. This only changes the microscopic details of the interface between the vacuum and the quantum Hall state. Since the topological excitation of the interface must exist for any such details, the edge state reorganizes itself around the impurity and is not scattered by it. This is a general mechanism, which is not special to the quantum Hall case, and it will appear again for every topological invariant that we see from now on.
 
@@ -39,37 +39,35 @@ The Hall conductivity of a gapped system is
 
 $$\sigma_{xy} = \frac{e^2}{h}\,C, \qquad C = \sum_{n\ \text{filled}}\frac{1}{2\pi}\int_{\text{BZ}}\Omega_n(k)\,d^2k,$$
 
-with $\Omega_n(k)$ the Berry curvature of the filled band $n$, and $C$ is an integer. A region with $C=1$ touches a region with $C=0$. Why must the gap close in between?
+with $\Omega_n(k)$ the Berry curvature of the filled band $n$. A region with $C=1$ touches a region with $C=0$. Why must the gap close in between?
 
 - [ ] Because a gapless state is needed for the current to flow in a gapped bulk.
 
     This is false. Two regions that both have $C=1$ can be joined with the gap open everywhere, and the Hall conductivity is the same on both sides. The gapless state is forced by the change of $C$ and not by the presence of a current.
 
-- [x] Because $C$ is an integer, and it can change only where the quantization argument fails, which is where the gap closes.
-
-    This is true. A quantized quantity cannot change continuously while the gap is open. An interface from $C=1$ to $C=0$ must then have a point where the local gap is zero.
-
 - [ ] Because the vacuum has no states and so it cannot have a gap.
 
     This is false. Replace the vacuum by a trivial insulator, such as boron nitride, with $C=0$ and a large gap. The interface with a $C=1$ region still has a gapless state, so the vacuum plays no role.
 
+- [x] Because $C$ is an integer and cannot change while the gap is open.
+
+    This is true. A quantized quantity cannot change continuously while the gap is open. An interface from $C=1$ to $C=0$ must then have a point where the local gap is zero.
 :::
 
 ::: quiz
 A honeycomb lattice has a Haldane coupling and a staggered potential $M$. A deformation changes $M$ linearly with a parameter $\lambda$, from $\lambda=0$ to $\lambda=1$. Each plot shows the bulk gap, in units of the hopping $t$, against $\lambda$. Along which deformation does the Chern number change?
 
-- [ ] ![A gap that falls along the path and stays above zero.](figures/web/session03/g2_quiz_gap_open.svg)
-
-    This is false. The gap falls from $0.90$ to $0.18$ and it never closes, so the integer cannot change. Here the Haldane coupling alone opens the gap $0.90$, and $M$ goes from $0$ to $0.36$. The Chern number has the size $1$ at both ends.
-
 - [x] ![A gap that falls to zero in the middle of the path and opens again.](figures/web/session03/g2_quiz_gap_closes.svg)
 
     This is true. The Haldane coupling alone opens the gap $0.90$, and $M$ goes from $0$ to $0.90$. The gap is $2|M-0.45|$, so it closes at $\lambda=0.5$ and opens again. This coupling is `add_haldane(0.1)` of pyqula, which is a second-neighbor hopping $t_2=0.087$, so the value $0.45$ is $3\sqrt3\,t_2$. The Chern number has the size $1$ at $\lambda=0$ and it is $0$ at $\lambda=1$. An integer can only change where the gap closes.
 
+- [ ] ![A gap that falls along the path and stays above zero.](figures/web/session03/g2_quiz_gap_open.svg)
+
+    This is false. The gap falls from $0.90$ to $0.18$ and it never closes, so the integer cannot change. Here the Haldane coupling alone opens the gap $0.90$, and $M$ goes from $0$ to $0.36$. The Chern number has the size $1$ at both ends.
+
 - [ ] ![A gap that grows along the path.](figures/web/session03/g2_quiz_gap_grows.svg)
 
     This is false. The gap grows from $0.18$ to $0.90$ and it never closes. Here $M$ goes from $0.54$ to $0.90$, which is above the value $0.45$ where the gap of this lattice closes. The Chern number is $0$ at both ends, so the two ends are the same trivial insulator.
-
 :::
 
 ::: quiz
@@ -79,14 +77,13 @@ A region with two filled Landau levels touches a region with one filled Landau l
 
     This is false. Take $C_1=C_2=1$, which is the same phase on both sides. There is no interface and the gap is open everywhere, but the sum would give two modes.
 
-- [ ] $C_1=2$
-
-    This is false. This is the answer for an edge with the vacuum, where $C_2=0$. Take $C_1=C_2=2$, which is again the same phase on both sides with no gapless state, while this rule would give two modes.
-
 - [x] $C_1-C_2=1$
 
     This is true. Only the difference of the two integers must be carried by the interface. The first Landau level is filled on both sides, so it does not end there, and only the second level does. Take a ribbon of the square lattice with the flux $0.02$ per plaquette, a potential step of $0.24\,t$ and the chemical potential at $-3.5\,t$. It has two filled levels on one side of the step and one on the other, and one branch at the step crosses the chemical potential.
 
+- [ ] $C_1=2$
+
+    This is false. This is the answer for an edge with the vacuum, where $C_2=0$. Take $C_1=C_2=2$, which is again the same phase on both sides with no gapless state, while this rule would give two modes.
 :::
 
 :::: problem

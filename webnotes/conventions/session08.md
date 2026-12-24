@@ -135,9 +135,9 @@ one line per bullet below, in the same order and the points of the old text incl
 - In pyqula the same flux is `square_lattice().get_supercell([1, 2])` with `add_orbital_magnetic_field(0.5)`. This is
   another gauge, with the bands $\pm2\sqrt{\sin^22\pi k_1+\cos^2\pi k_2}$ from $-2\sqrt2$ to $2\sqrt2$ and the Dirac
   points at the reduced momenta $(k_1,k_2)=(0,1/2)$ and $(1/2,1/2)$, which is $(0,\pi/2)$ and $(\pi,\pi/2)$. The gauge
-  moves the Dirac points and not the levels. With `get_supercell([2, 1])` the same call leaves every hopping real,
-  which is no flux, with the bands from $-4$ to 4. Both cells hold one flux quantum, the whole number that the sheet of
-  Session 4 asks for, and only the cell repeated along $y$ carries the field, since the vector potential of pyqula is
+  moves the Dirac points and not the levels. With `get_supercell([2, 1])` the same call raises a `ValueError`, and
+  `h.add_periodic_peierls(1)` gives there the same bands with $k_1$ and $k_2$ exchanged. Both cells hold one flux quantum, the whole number that the sheet of
+  Session 4 asks for, and only the cell repeated along $y$ takes the first call, since the vector potential of pyqula is
   along $x$ and changes only along $y$.
 - On a bipartite lattice the sign of $\chi$ is a gauge choice, and $\chi$ and $-\chi$ give the same levels on the open
   $6\times6$ lattice. On the triangular lattice it is not. `tij=[1., 0.5]` and `tij=[-1., -0.5]` fill complementary
@@ -307,4 +307,5 @@ check script of each page asserts the new text.
   $|a\rangle+|b\rangle$ or $|a\rangle-|b\rangle$ is the ground state. It now writes $|a\rangle=(01)(23)$ and
   $|b\rangle=(12)(30)$, in the order of the fold of the page.
 - The notebook, not a page, draws the Fermi surface with $k_x$ on the vertical axis under the label $k_y$, and sets the
-  filling on a $10\times10$ mesh. The notebook is not edited.
+  filling on a $10\times10$ mesh. Since 2026-12-24 the notebook draws $k_x$ on
+  the horizontal axis. The mesh of the filling is not changed.

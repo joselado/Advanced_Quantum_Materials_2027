@@ -26,19 +26,19 @@ After this session we can do the following tasks, and each of them has the secti
 - Compute the bands of the Kondo lattice per spin and the direct gap $2\gamma_K$ at the crossing, and say why the filling gives an insulator. This is in Section [8.12](#sec-8-12) and Section [8.13](#sec-8-13).
 
 ::: quiz
-A quantum spin liquid has an excitation with spin $1/2$ and no charge. It comes from the parton construction. Which excitation is it?
-
-- [x] The spinon.
-
-    This is true. The spinon is the fermion of the parton construction, which carries the spin of the electron. The magnon and the triplon have spin $1$, and the vison is a flux of the gauge field with no spin.
+A neutron excites a quantum spin liquid by a spin $1$. This spin splits into two equal parts. Which excitation is each part?
 
 - [ ] The magnon.
 
-    This is false. Flipping one spin of a ferromagnet changes $S^z$ by $1$. Its spin is $1$ and not $1/2$.
+    This is false. Flipping one spin of a ferromagnet changes $S^z$ by $1$. So one magnon already carries the whole spin $1$, and each part has only $1/2$.
 
 - [ ] The vison.
 
     This is false. The vison is a plaquette with a flipped flux, and it is a spin singlet. It carries no spin at all.
+
+- [x] The spinon.
+
+    This is true. Each part has spin $1/2$. The spinon is the fermion of the parton construction, which carries the spin of the electron and no charge. The magnon and the triplon have spin $1$, and the vison is a flux of the gauge field with no spin.
 :::
 
 ::: comesback

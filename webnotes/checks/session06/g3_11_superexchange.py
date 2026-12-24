@@ -203,8 +203,8 @@ check('caption dm_spiral, the drawing turns counterclockwise (a = pi/2 + i th, t
 # spin-orbit coupling": a chain of 10 sites with open ends, add_rashba(1.), U = 10, mf="XY", mix=0.9. The bond is sqrt 2
 # times a rotation of the spin by 90 degrees about y, a turn of the spin axes by -90 degrees per site maps it onto the plain
 # chain with the hopping sqrt 2, so the energy does not depend on the angle, and the random guess picks an angle between
-# 90 and 180 degrees. Without the Rashba line the neighbors are antiparallel. With the default maxite=1000 some guesses do
-# not converge, and maxite=4000 does.
+# 90 and 180 degrees. Without the Rashba line the neighbors are antiparallel. With the default maxiter=1000 some guesses do
+# not converge, and maxiter=4000 does.
 import json, tempfile
 nb = json.load(open(os.path.join(REPO, 'jupyter-notebooks', 'session6.ipynb')))['cells']
 ih = [j for j, c in enumerate(nb) if c['cell_type'] == 'markdown'
@@ -212,7 +212,7 @@ ih = [j for j, c in enumerate(nb) if c['cell_type'] == 'markdown'
 code = next(''.join(c['source']) for c in nb[ih[0] + 1:] if c['cell_type'] == 'code')
 check('notebook box and try-it, the cell is the open chain of 10 sites with add_rashba(1.) at U=10 and mf="XY"',
       len(ih) == 1 and 'get_supercell(10)' in code and 'h.add_rashba(1.)' in code and 'U = 10.' in code and 'mf="XY"' in code
-      and 'maxite' not in code, 'ok')
+      and 'maxiter=4000' in code, 'ok')
 os.chdir(tempfile.mkdtemp())
 from pyqula import geometry
 
@@ -243,9 +243,9 @@ check('notebook box, the Rashba bond is sqrt 2 times a rotation by 90 degrees ab
 INFO = {}
 
 
-def run(seed, rashba=True, maxite=4000):
+def run(seed, rashba=True, maxiter=4000):
     np.random.seed(seed)
-    kw = {} if maxite is None else dict(maxite=maxite)                  # None is the call of the cell, with no maxite
+    kw = {} if maxiter is None else dict(maxiter=maxiter)                  # None is the call with no maxiter
     try:
         hm, e = rashba_chain(rashba).get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, return_total_energy=True,
                                                                verbose=0, **kw)
@@ -255,7 +255,7 @@ def run(seed, rashba=True, maxite=4000):
     f = np.array([np.real(hm.extract(c)) for c in ('mx', 'my', 'mz')]).T
     n_ = m / np.linalg.norm(m, axis=1)[:, None]
     big = np.abs(m) > 0.05
-    INFO[(seed, rashba, maxite)] = (np.max(np.abs(n_[:, 2])), (f[big] / m[big]).min(), (f[big] / m[big]).max())
+    INFO[(seed, rashba, maxiter)] = (np.max(np.abs(n_[:, 2])), (f[big] / m[big]).min(), (f[big] / m[big]).max())
     return e, [np.degrees(np.arccos(np.clip(n_[i] @ n_[i + 1], -1, 1))) for i in range(9)]
 
 
@@ -267,16 +267,16 @@ check('notebook box and try-it, eight random guesses give the same energy within
 e0, a0 = run(0, rashba=False)
 check('try-it, without the Rashba line the neighbors are antiparallel, within 1 degree', all(x > 179 for x in a0),
       (round(min(a0), 3), round(max(a0), 3)))
-# corrected after the independent check of 2026-11-22 (k8): with the default maxite=1000 the loop stops without converging
-# in most runs. Of the guesses 0 to 7, at least five raise MeanFieldConvergenceError in the development tree (seven did when
-# this was written, all but the seed 1), and all eight converge with maxite=4000. The release 0.0.96 was not run.
+# corrected after the independent check of 2026-11-22 (k8): with the default maxiter=1000 the loop stops without converging
+# in most runs. Of the guesses 0 to 7, at least five raise MeanFieldConvergenceError, and all eight converge with
+# maxiter=4000. On 2026-12-24 all eight raised on the GitHub version, and all but the seed 1 on the release 0.0.98.
 import inspect
 from pyqula.scftk import spinspin as _spinspin
-fails = [run(s, maxite=None)[0] for s in range(8)]
+fails = [run(s, maxiter=None)[0] for s in range(8)]
 nfail = sum(isinstance(f, str) for f in fails)
-check('try-it, the default maxite of the loop is 1000, with it most of the guesses 0 to 7 do not converge in the call of '
-      'the cell, at least 5 of 8, and with maxite=4000 all of them do',
-      'maxite = 1000 if maxite is _MAXITE_UNSET else maxite' in inspect.getsource(_spinspin)
+check('try-it, the default maxiter of the loop is 1000, with it most of the guesses 0 to 7 do not converge, '
+      'at least 5 of 8, and with maxiter=4000, the call of the cell, all of them do',
+      'maxiter = 1000 if maxiter is _MAXITE_UNSET else maxiter' in inspect.getsource(_spinspin)
       and nfail >= 5 and isinstance(fails[0], str) and isinstance(fails[2], str)
       and all(not isinstance(r[0], str) for r in runs), (nfail, fails))
 # corrected after the independent check of 2026-11-22 (k1): the guess mf="XY" is a random field in the plane xy, the moments
@@ -305,6 +305,7 @@ check('notebook box, the guess XY is random in the plane xy, the moments of the 
       (np.round(zr, 3), np.round(fr, 3).tolist()[:2]))
 page = open(os.path.join(REPO, 'webnotes', 'pages', 'session06', '11-superexchange-as-the-origin-of-ferromagnetic-coupling.md'),
             encoding='utf-8').read()
-check('notebook box and try-it, the page says that the moments leave the plane and that most runs need maxite=4000',
-      'The moments of the solution leave this plane' in page and 'stops without converging in most runs' in page
+check('notebook box and try-it, the page says that the moments leave the plane and that most runs need maxiter=4000',
+      'The moments of the solution leave this plane' in page and 'The call has `maxiter=4000`, since with the default '
+      '`maxiter=1000` the loop stops without converging in most runs' in page
       and 'with the moments in the plane.' not in page, 'found')

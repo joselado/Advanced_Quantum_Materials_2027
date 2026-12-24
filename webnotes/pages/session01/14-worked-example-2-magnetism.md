@@ -23,7 +23,7 @@ For $U>0$ the antiferromagnetic mean field of the half-filled chain gives a mome
 The sign of $U$ alone decides the physics. An attractive $U<0$ drives superconductivity, which we discuss in Section [1.15](#sec-1-15), and a repulsive $U>0$ drives magnetism, which is the topic of this section.
 
 The mean-field decoupling is done in the same way as before, but now we apply it separately to $\langle c_{\uparrow}^\dagger c_\uparrow\rangle$ and $\langle c_\downarrow^\dagger
-c_\downarrow\rangle$, and we obtain a bilinear Hamiltonian with onsite energies that depend on the spin, through the magnetization $m$ of [(1.8)](#eq-1-8). Self-consistency gives $m=0$ automatically for $U<0$, and in the half-filled chain a finite $m$ for $U>0$, which is a real magnetic solution.
+c_\downarrow\rangle$, and we obtain a bilinear Hamiltonian with onsite energies that depend on the spin, through the magnetization $m$ of [(1.8)](#eq-1-8). Each spin feels the density of the other one. For a repulsive $U$ a site with more spin up costs more energy to an electron of spin down, so the spin down avoids this site and the imbalance grows. Self-consistency gives $m=0$ automatically for $U<0$, and in the half-filled chain a finite $m$ for $U>0$, which is a real magnetic solution.
 
 ::: {.steps title="From the Hubbard term of (1.7) to the gap Um"}
 We write $n_{n\sigma}=c_{n\sigma}^\dagger c_{n\sigma}$. On each site the Hubbard term is decoupled as in Section [1.12](#sec-1-12),
@@ -53,7 +53,9 @@ Let us now say *which* symmetry is broken here, using the formal definition in [
 
 Numerically, when we increase $U$ a **Mott gap** opens in the spectrum. It grows linearly with $U$ at large $U$, and it comes with the formation of a real local moment on every site. [](#sch:s01:afm_gap) shows both, computed from the mean-field equations of this section.
 
-![The antiferromagnetic mean-field solution of [(1.7)](#eq-1-7) at half filling, in units of $t$, computed with pyqula for the chain with two sites per cell on a mesh of 400 cells. The dots are the computed values of $U$, and the lines join them. On the left, the local moment $m$ of [(1.8)](#eq-1-8) is exponentially small for small $U$, $0.03$ at $U=t$, and goes to $1$ when $U\gg t$. On the right, the gap is $Um$, so it grows linearly with $U$ and approaches $U$, the dashed line. At $U=3t$ the moment is $0.62$ and the gap $1.86\,t$. The script is checked against the self-consistency equation on a dense mesh and against a ring of 120 sites at $U=3t$.](figures/web/session01/afm_gap.svg){#sch:s01:afm_gap alt="Two curves against U. The local moment rises from zero and saturates at one. The gap rises from zero and follows the line equal to U at large U." script="g4_hubbard_chain.py"}
+![The antiferromagnetic mean-field solution of [(1.7)](#eq-1-7) for the half-filled chain, computed with pyqula. On the left, the local moment $m$ of [(1.8)](#eq-1-8) is exponentially small for small $U$, and it goes to $1$ when $U\gg t$. On the right, the gap is $Um$, so it approaches $U$, the dashed line. At $U=3t$ the moment is $0.62$ and the gap $1.86\,t$.](figures/web/session01/afm_gap.svg){#sch:s01:afm_gap alt="Two curves against U. The local moment rises from zero and saturates at one. The gap rises from zero and follows the line equal to U at large U." script="g4_hubbard_chain.py"}
+
+Why do the moments of neighboring sites point in opposite directions? An electron can hop to the next site only if its spin is opposite to the spin that is already there, as the two sites below show. The electrons lower their energy when they can hop, so opposite neighbors are favored.
 
 ![The two-site Hubbard problem, one panel shown again from Session 6. With parallel spins the hop is forbidden by the Pauli principle. With antiparallel spins an electron can hop, and it pays the energy $U$ on the doubly occupied site.](figures/s06f02_dimer.svg){panel="a" alt="Two sites with parallel spins and a blocked hop, and two sites with antiparallel spins and an allowed hop."}
 
@@ -64,10 +66,6 @@ $$U\,n_{\uparrow}n_{\downarrow},\qquad m=\langle n_\uparrow\rangle-\langle n_\do
 
 Here $n_\sigma$ is the number of electrons of spin $\sigma$ on the site. For an attractive $U<0$ the self-consistent solution has $m=0$. Why does a finite $m$ not lower the energy?
 
-- [x] An attractive interaction favors double occupation of a site, which has no net spin, so a local moment does not help.
-
-    This is true. A negative $U$ in [(1.7)](#eq-1-7) rewards a site that holds one electron of each spin. A moment moves electrons away from this configuration, so the energy goes up.
-
 - [ ] Time reversal is broken explicitly by the sign of $U$.
 
     This is false. Time reversal exchanges up and down and takes the complex conjugate. The Hamiltonian [(1.7)](#eq-1-7) does not change under both, for either sign of $U$, so it keeps the symmetry in both cases. For $U>0$ the same Hamiltonian has $m\neq 0$ as a spontaneous solution.
@@ -75,6 +73,10 @@ Here $n_\sigma$ is the number of electrons of spin $\sigma$ on the site. For an 
 - [ ] The spin is not conserved for $U<0$.
 
     This is false. The hopping does not flip the spin, and the interaction depends only on the densities. So $S_z$ commutes with $H$ for any $U$, positive or negative.
+
+- [x] An attraction favors a doubly occupied site, which has no moment.
+
+    This is true. A negative $U$ in [(1.7)](#eq-1-7) rewards a site that holds one electron of each spin. A moment moves electrons away from this configuration, so the energy goes up.
 
 The sign of $U$ decides whether the spins of a site prefer to be unpaired or paired.
 :::
@@ -90,13 +92,13 @@ Here $n_\sigma$ is the number of electrons of spin $\sigma$ on the site. What is
 
     This is false. At $U=3t$ the moment is $m=0.62$ and the gap is $1.86t$, not $3t$. The gap reaches $U$ only at large $U$, where $m$ goes to $1$.
 
-- [ ] $2t$
-
-    This is false. At $U=t$ the moment is $0.03$ and the gap is only $0.03t$. A gap of $2t$ is the one of the dimer at $U=0$, whose two levels are at $\pm t$, while the chain at $U=0$ has no gap.
-
 - [x] $Um$
 
     This is true. Each spin feels a staggered potential $\mp Um/2$, which opens the gap $Um$ at the edge of the zone. At $U=3t$ this is $3\times0.62=1.86t$.
+
+- [ ] $2t$
+
+    This is false. At $U=t$ the moment is $0.03$ and the gap is only $0.03t$. A gap of $2t$ is the one of the dimer at $U=0$, whose two levels are at $\pm t$, while the chain at $U=0$ has no gap.
 :::
 
 :::: problem
@@ -147,9 +149,9 @@ it turns as $\Delta\to e^{2i\varphi}\Delta$, while every term $c^\dagger c$ stay
 
 This anomalous term, which is called a "pairing" term, looks qualitatively different from all the terms that we wrote so far, but it is a valid mean-field term. In the self-consistent solution, $\Delta$ is zero for repulsive interactions and can become nonzero for attractive ones, and this is the superconducting order parameter. The notebook of this session has no section on this example. To solve it numerically we need the Bogoliubov-de Gennes formalism, which we build in Section [5.8](#sec-5-8).
 
-Why does this order break gauge symmetry? A gauge transformation multiplies each annihilation operator by $e^{i\varphi}$, as in [(1.10)](#eq-1-10). Any term built from one creation operator and one annihilation operator, $c^\dagger c$, is invariant under [(1.10)](#eq-1-10), since the two phases cancel. However, the pairing term in [(1.9)](#eq-1-9) is built from *two* annihilation operators, or two creation operators, so under the same transformation it gets a phase $e^{2i\varphi}$, or $e^{-2i\varphi}$, which does not cancel. For this reason a superconductor with $\Delta \neq 0$ breaks the gauge symmetry of the Hamiltonian spontaneously, which is the case of broken gauge symmetry in the classification of Section [1.11b](#sec-1-11b).
+Why does this order break gauge symmetry? In a term with one creation operator and one annihilation operator the two phases of [(1.10)](#eq-1-10) cancel. In the pairing term of [(1.9)](#eq-1-9), with *two* annihilation operators, they add. [](#sch:s01:gauge_phase) shows the two cases in the complex plane. The Hamiltonian [(1.7)](#eq-1-7) has as many creation as annihilation operators in each term, so it has the symmetry. A state with $\Delta \neq 0$ breaks it spontaneously, which is the case of broken gauge symmetry in the classification of Section [1.11b](#sec-1-11b).
 
-This is directly connected to the puzzle of Section [1.5](#sec-1-5) about a fluctuating number of electrons. To break gauge symmetry and to lose a fixed number of particles are, physically, the same statement. A mean-field superconductor does not have a fixed number of electrons, only a fixed parity. [](#sch:s01:gauge_phase) shows the two cases in the complex plane.
+This is directly connected to the puzzle of Section [1.5](#sec-1-5) about a fluctuating number of electrons. To break gauge symmetry and to lose a fixed number of particles are, physically, the same statement. The pairing term creates or destroys two electrons at a time, so in a mean-field superconductor the number of electrons is not fixed, and only its parity is.
 
 ![The phase of a term under the gauge transformation [(1.10)](#eq-1-10), in the complex plane with the real axis Re and the imaginary axis Im. In (a), the factors $e^{i\varphi}$ of $c$ and $e^{-i\varphi}$ of $c^\dagger$ cancel, so $c^\dagger c$ does not move. In (b), the two factors of $c_ic_j$ add, so $\Delta$ turns by the angle $2\varphi$. For $\varphi=\pi/2$ it ends at $-\Delta$.](figures/web/session01/gauge_phase.svg){#sch:s01:gauge_phase alt="Two unit circles in the complex plane, with the axes Re and Im. In the first, the factors of c and of c dagger are opposite rotations and the product stays at one. In the second, the pairing amplitude turns by twice the angle, to minus Delta for a quarter turn."}
 
@@ -160,17 +162,17 @@ $$c\to c\,e^{i\varphi},\qquad c^\dagger\to c^\dagger e^{-i\varphi}.$$
 
 We take $\varphi=\pi/2$. By which factor does the pairing term $c_ic_j$ change?
 
-- [ ] $1$
-
-    This is false. Each operator gets $e^{i\pi/2}=i$, so the product gets $i^2=-1$. The factor $1$ appears only for $\varphi=0$ or $\varphi=\pi$.
-
 - [x] $-1$
 
     This is true. Each operator gets a factor $e^{i\varphi}$, so the product gets $e^{2i\varphi}=e^{i\pi}=-1$. Only multiples of $\pi$ leave the term unchanged, so the pairing term is not gauge invariant.
 
+- [ ] $1$
+
+    This is false. Each operator gets $e^{i\pi/2}=i$, so the product gets $i^2=-1$. The factor $1$ appears only for $\varphi=0$ or $\varphi=\pi$.
+
 - [ ] $i$
 
-    This is false. The factor $i$ is what one operator gets at $\varphi=\pi/2$. The term has two operators, and for $\varphi=\pi/4$ we would get $e^{i\pi/2}=i$, and not for $\pi/2$.
+    This is false. The factor $i$ is what one operator gets at $\varphi=\pi/2$. The term has two operators, so it gets $i^2=-1$.
 
 The pairing term changes by $e^{2i\varphi}$, so its phase is a physical quantity.
 :::
@@ -186,13 +188,13 @@ Which picture shows $\Delta$ after the transformation with $\varphi=\pi/4$?
 
     This is false. A turn by $\pi/4$ is the factor $e^{i\varphi}$ of one operator. The pair has two operators, so it gets $e^{2i\varphi}=e^{i\pi/2}$, a turn by $\pi/2$.
 
-- [ ] ![The complex plane with the unit circle and a solid arrow along the positive real axis, on top of the dashed one.](figures/web/session01/g4_quiz_gauge_none.svg)
-
-    This is false. Only a term $c^\dagger c$ stays the same, since its two phases cancel. In $c_ic_j$ the two phases add, and $\Delta$ stays the same only for $\varphi=0$ or $\varphi=\pi$.
-
 - [x] ![The complex plane with the unit circle, a dashed arrow along the positive real axis and a solid arrow along the positive imaginary axis.](figures/web/session01/g4_quiz_gauge_half.svg)
 
     This is true. Each operator gets $e^{i\pi/4}$, so $\Delta$ gets $e^{i\pi/2}=i$ and turns by $\pi/2$, to the imaginary axis. Its size $|\Delta|$ does not change.
+
+- [ ] ![The complex plane with the unit circle and a solid arrow along the positive real axis, on top of the dashed one.](figures/web/session01/g4_quiz_gauge_none.svg)
+
+    This is false. Only a term $c^\dagger c$ stays the same, since its two phases cancel. In $c_ic_j$ the two phases add, and $\Delta$ stays the same only for $\varphi=0$ or $\varphi=\pi$.
 :::
 
 ::: comesback

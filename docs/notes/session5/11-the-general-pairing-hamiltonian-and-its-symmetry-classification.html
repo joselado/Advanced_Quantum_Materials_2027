@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,36 +166,46 @@
   <article>
   <p class="crumb">Page 7 of 16 of this session</p>
 <h1 id="sec-5-11"><span class="num">5.11</span> The general pairing Hamiltonian and its symmetry classification</h1>
-<p>Up to now <span class="math inline">\(\Delta\)</span> has been a single number. If it depends on momentum and on spin, which combinations does Fermi statistics allow, and what sorts them? We will now see that the exchange of the two electrons of a pair gives one antisymmetry <a href="#eq-5-11">(5.11)</a> for every pairing. From it follows the rule <a href="#eq-5-12">(5.12)</a>, meaning that a spin singlet is even in <span class="math inline">\(\mathbf k\)</span> and a spin triplet is odd in <span class="math inline">\(\mathbf k\)</span>.</p>
+<p>Which pairings does Fermi statistics allow, when the pairing depends on the momentum and on the spin of the two electrons? Up to now <span class="math inline">\(\Delta\)</span> has been a single number. We will now see that the exchange of the two electrons of a pair gives one antisymmetry <a href="#eq-5-11">(5.11)</a> for every pairing. From it follows the rule <a href="#eq-5-12">(5.12)</a>, meaning that a spin singlet is even in <span class="math inline">\(\mathbf k\)</span> and a spin triplet is odd in <span class="math inline">\(\mathbf k\)</span>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
 </div>
 <div class="eq-again">
-<p><span class="math display">\[H_{\text{MF}} = -t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}. \tag{5.4}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H_{\text{MF}} = &amp;-t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma}\\[4pt]
+&amp;+ \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}.
+\end{aligned} \tag{5.4}\]</span></p>
 </div>
 <p>This is the mean-field Hamiltonian of the attractive chain of Section <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-5">5.5</a>. Its pairing term creates an <span class="math inline">\(\uparrow\)</span> and a <span class="math inline">\(\downarrow\)</span> electron on the same site <span class="math inline">\(n\)</span> with the amplitude <span class="math inline">\(\Delta_n\)</span>, and in a uniform superconductor <span class="math inline">\(\Delta_n=\Delta\)</span> is the same number on every site. This onsite pairing is the simplest case of the classification of this page.</p>
 </div>
 <p>In general the pairing order can depend on momentum and have a spin structure, <span class="math inline">\(\Delta_{\mathbf k,\sigma_1\sigma_2}\)</span> with <span class="math inline">\(\sigma_1,\sigma_2 \in
 \{\uparrow,\downarrow\}\)</span>. We can write it in a compact way as the <span class="math inline">\(2\times 2\)</span> pairing matrix <span class="math inline">\(\Delta_{\mathbf
 k} = \begin{pmatrix}\Delta_{\mathbf k,\uparrow\uparrow} &amp; \Delta_{\mathbf k,\uparrow\downarrow}\\
-\Delta_{\mathbf k,\downarrow\uparrow} &amp; \Delta_{\mathbf k,\downarrow\downarrow}\end{pmatrix}\)</span>, and it is built from a general mean-field Hamiltonian</p>
-<p><span id="eq-5-10" class="eq"><span class="math display">\[H_{\text{pair}} = -\frac{1}{2}\sum_{\mathbf k}{}^{\prime}\, \sum_{\sigma_1\sigma_2} \left[\Delta_{\mathbf k,\sigma_1\sigma_2}\, c_{\mathbf k\sigma_1}^\dagger c_{-\mathbf k\sigma_2}^\dagger + \Delta_{\mathbf k,\sigma_1\sigma_2}^*\, c_{-\mathbf k\sigma_2} c_{\mathbf k\sigma_1}\right]. \tag{5.10}\]</span></span></p>
+\Delta_{\mathbf k,\downarrow\uparrow} &amp; \Delta_{\mathbf k,\downarrow\downarrow}\end{pmatrix}\)</span>, which enters a general mean-field Hamiltonian</p>
+<p><span id="eq-5-10" class="eq"><span class="math display">\[H_{\text{pair}} = -\frac{1}{2}\sum_{\mathbf k} \sum_{\sigma_1\sigma_2} \left[\Delta_{\mathbf k,\sigma_1\sigma_2}\, c_{\mathbf k\sigma_1}^\dagger c_{-\mathbf k\sigma_2}^\dagger + \Delta_{\mathbf k,\sigma_1\sigma_2}^*\, c_{-\mathbf k\sigma_2} c_{\mathbf k\sigma_1}\right]. \tag{5.10}\]</span></span></p>
 <p>We use <a href="#eq-5-10">(5.10)</a> only for its symmetry, since its overall sign is the opposite of the one of <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a>. The real-space and reciprocal-space pictures of <span class="math inline">\(\Delta\)</span> are related by a Fourier transform. So we can also think of this order in terms of the pair wave function, as a function of the distance between the two paired electrons. The key step is to classify superconducting order only by the <em>symmetry</em> of <span class="math inline">\(\Delta_{\sigma\sigma&#39;}(\mathbf k)\)</span>. This symmetry alone controls how the superconductor responds to perturbations, such as disorder or magnetic fields, independently of the microscopic details.</p>
 <p>Fermionic antisymmetry, which comes from the fact that the operators <span class="math inline">\(c_{\mathbf k\sigma}^\dagger
 c_{-\mathbf k\sigma&#39;}^\dagger\)</span> anticommute, imposes</p>
 <p><span id="eq-5-11" class="eq"><span class="math display">\[\Delta_{\sigma\sigma&#39;}(\mathbf k) = -\Delta_{\sigma&#39;\sigma}(-\mathbf k), \tag{5.11}\]</span></span></p>
-<p>which is a minus sign under the <em>combined</em> operation of exchanging the spin indices and sending <span class="math inline">\(\mathbf k \to
--\mathbf k\)</span>. This combined statement holds for any type of pairing. The classification that has a physical meaning comes from splitting <span class="math inline">\(\Delta_{\sigma\sigma&#39;}(\mathbf k)\)</span> into a part that is symmetric and a part that is antisymmetric under spin exchange alone. Because of <a href="#eq-5-11">(5.11)</a>, this is the same as splitting it by its parity under <span class="math inline">\(\mathbf k \to -\mathbf k\)</span> alone.</p>
+<p>which holds for any type of pairing. You can think of <span class="math inline">\(\Delta\)</span> as the wave function of the pair, which changes sign when we exchange the two electrons. The exchange swaps the two spins and sends <span class="math inline">\(\mathbf k \to
+-\mathbf k\)</span> at the same time, so only the <em>combined</em> operation has a fixed sign. The classification comes from splitting <span class="math inline">\(\Delta_{\sigma\sigma&#39;}(\mathbf k)\)</span> into a part that is symmetric and a part that is antisymmetric under spin exchange alone. Because of <a href="#eq-5-11">(5.11)</a>, this is the same as splitting it by its parity under <span class="math inline">\(\mathbf k \to -\mathbf k\)</span> alone.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>Fermi statistics allows two kinds of pairing,</p>
-<p><span class="math display">\[\textbf{Spin singlet (even parity):} \quad \Delta(\mathbf k) = \Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = -\Delta_{\sigma&#39;\sigma}\ \text{(spin-antisymmetric)},\]</span></p>
-<p><span id="eq-5-12" class="eq"><span class="math display">\[\textbf{Spin triplet (odd parity):} \quad \Delta(\mathbf k) = -\Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = +\Delta_{\sigma&#39;\sigma}\ \text{(spin-symmetric)}. \tag{5.12}\]</span></span></p>
+<p><span class="math display">\[\begin{aligned}
+&amp;\textbf{Spin singlet (even parity):}\\[4pt]
+&amp;\Delta(\mathbf k) = \Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = -\Delta_{\sigma&#39;\sigma}\ \text{(spin-antisymmetric)},
+\end{aligned}\]</span></p>
+<p><span id="eq-5-12" class="eq"><span class="math display">\[\begin{aligned}
+&amp;\textbf{Spin triplet (odd parity):}\\[4pt]
+&amp;\Delta(\mathbf k) = -\Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = +\Delta_{\sigma&#39;\sigma}\ \text{(spin-symmetric)}.
+\end{aligned} \tag{5.12}\]</span></span></p>
 <p>Both lines come from the antisymmetry <a href="#eq-5-11">(5.11)</a> of every pairing. A pair that is antisymmetric in spin has to be even in <span class="math inline">\(\mathbf k\)</span>, and a pair that is symmetric in spin has to be odd in <span class="math inline">\(\mathbf k\)</span>.</p>
 </div>
+<p>For concreteness, onsite s-wave pairing, with <span class="math inline">\(\Delta(\mathbf k) = \Delta\)</span> constant, which comes from a local attractive interaction as in Section <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-5">5.5</a>, is even in <span class="math inline">\(\mathbf k\)</span>, and so it is spin-singlet. We draw it in real space in <a href="#sch:s05:pair_function">Schematic 5.10</a>, next to an odd pairing.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the anticommutation of the operators to (5.11) and (5.12)</span></summary>
 <div class="fold-body">
@@ -212,15 +224,15 @@ To remember
 </div>
 <figure id="sch:s05:pair_function" class="schematic">
 <img src="../figures/web/session05/pair_function.svg" loading="lazy" alt="Three stem plots of the pair amplitude in units of Delta zero against the distance r. Onsite s-wave has one stem of height one at r equal to zero, extended s-wave has two equal stems at r equal to plus and minus one, and p-wave has two stems of opposite sign at plus and minus one." />
-<figcaption><strong>Schematic 5.10.</strong> The pair amplitude <span class="math inline">\(\Delta(r)\)</span> of a chain, as a function of the distance <span class="math inline">\(r\)</span> between the two paired electrons. It is the Fourier transform of the <span class="math inline">\(\Delta(k)\)</span> written above each panel, computed on a ring of 64 sites, with <span class="math inline">\(r\)</span> in units of the lattice constant and <span class="math inline">\(\Delta(r)\)</span> in units of <span class="math inline">\(\Delta_0\)</span>. An even <span class="math inline">\(\Delta(k)\)</span> gives a pair amplitude that is even in <span class="math inline">\(r\)</span>. The odd <span class="math inline">\(p\)</span>-wave pairing, the one of <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#eq-5-20">(5.20)</a>, gives an odd pair amplitude. This one is zero at <span class="math inline">\(r=0\)</span>, so the two electrons never sit on the same site, as Pauli exclusion requires for a spin-symmetric pair.</figcaption>
+<figcaption><strong>Schematic 5.10.</strong> The pair amplitude <span class="math inline">\(\Delta(r)\)</span> of a chain, as a function of the distance <span class="math inline">\(r\)</span> between the two paired electrons. It is the Fourier transform of the <span class="math inline">\(\Delta(k)\)</span> written above each panel, with <span class="math inline">\(r\)</span> in units of the lattice constant and <span class="math inline">\(\Delta(r)\)</span> in units of <span class="math inline">\(\Delta_0\)</span>. An even <span class="math inline">\(\Delta(k)\)</span> gives a pair amplitude that is even in <span class="math inline">\(r\)</span>, and the odd <span class="math inline">\(p\)</span>-wave pairing of <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#eq-5-20">(5.20)</a> gives an odd one. Look at <span class="math inline">\(r=0\)</span> in the <span class="math inline">\(p\)</span>-wave panel, where the amplitude is zero.</figcaption>
 </figure>
-<p>For concreteness, onsite s-wave pairing, with <span class="math inline">\(\Delta(\mathbf k) = \Delta\)</span> constant, which comes from a local attractive interaction as in Section <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-5">5.5</a>, is even in <span class="math inline">\(\mathbf k\)</span>, and so it is spin-singlet.</p>
+<p>The two electrons of a <span class="math inline">\(p\)</span>-wave pair never sit on the same site, as Pauli exclusion requires for a spin-symmetric pair.</p>
 <p>This symmetry classification has a direct physical consequence. A spin-singlet superconductor whose gap has one sign on the whole Fermi surface is essentially insensitive to non-magnetic disorder, which is called Anderson’s theorem. The reason is that the pair wave function only depends on time-reversed partners, and non-magnetic disorder preserves them. A spin-triplet superconductor, on the other hand, is strongly suppressed even by weak non-magnetic disorder, because scattering mixes the different momentum directions between which the order parameter needs to keep coherent phase relations. This is the reason why spin-singlet s-wave superconductors are much more common in nature than spin-triplet ones. Essentially every real material has some level of non-magnetic disorder, and this disorder suppresses the triplet channel and the singlets that change sign, such as d-wave, and leaves the s-wave singlet intact.</p>
 <figure class="again">
 <img src="../figures/s05f03_gapsymmetry.svg" loading="lazy" alt="Several panels of the sign of the pairing function over the Brillouin zone, with positive regions raised and negative regions sunk." />
 <figcaption><strong><a href="13-nodal-singlet-order-d-wave-pairing-in-the-cuprates-and-the-angular-momentum-expansion.html#fig:s05:gapsymmetry">Figure 5.3</a>, shown again.</strong> The sign structure of <span class="math inline">\(\Delta(\mathbf k)\)</span> for several orders. A half turn of a panel sends <span class="math inline">\(\mathbf k\to-\mathbf k\)</span>, so panels that keep their signs have even parity and panels that flip them have odd parity, as in <a href="#eq-5-12">(5.12)</a>.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -232,28 +244,31 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>It has to be antisymmetric, which is a spin singlet.</li>
 <li>It has to be symmetric, which is a spin triplet.</li>
+<li>It has to be antisymmetric, which is a spin singlet.</li>
 <li>Nothing, since the spin part is independent of <span class="math inline">\(\mathbf k\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take <span class="math inline">\(\sum_k\sin k_x\,(c_{k\uparrow}c_{-k\downarrow}-c_{k\downarrow}c_{-k\uparrow})\)</span>. Relabeling <span class="math inline">\(k\to-k\)</span> in the second term shows that it cancels the first, so this singlet term is exactly zero.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The condition <a href="#eq-5-11">(5.11)</a> needs the total function to change sign. Since <span class="math inline">\(\sin k_x\)</span> is already odd, the spin part has to be even, which is the triplet of <a href="#eq-5-12">(5.12)</a>.</p>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The condition <a href="#eq-5-11">(5.11)</a> needs the total function to change sign. Since <span class="math inline">\(\sin k_x\)</span> is already odd, the spin part has to be symmetric, which is the triplet of <a href="#eq-5-12">(5.12)</a>.</p>
 <div class="eq-again">
-<p><span class="math display">\[\textbf{Spin triplet (odd parity):} \quad \Delta(\mathbf k) = -\Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = +\Delta_{\sigma&#39;\sigma}\ \text{(spin-symmetric)}. \tag{5.12}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+&amp;\textbf{Spin triplet (odd parity):}\\[4pt]
+&amp;\Delta(\mathbf k) = -\Delta(-\mathbf k), \qquad \Delta_{\sigma\sigma&#39;} = +\Delta_{\sigma&#39;\sigma}\ \text{(spin-symmetric)}.
+\end{aligned} \tag{5.12}\]</span></p>
 </div></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Take <span class="math inline">\(\sum_k\sin k_x\,(c_{k\uparrow}c_{-k\downarrow}-c_{k\downarrow}c_{-k\uparrow})\)</span>. Relabeling <span class="math inline">\(k\to-k\)</span> in the second term shows that it cancels the first, so this singlet term is exactly zero.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Take a constant <span class="math inline">\(\Delta_0\)</span>, which is even in <span class="math inline">\(\mathbf k\)</span>. The triplet combination <span class="math inline">\(\sum_k(c_{k\uparrow}c_{-k\downarrow}+c_{k\downarrow}c_{-k\uparrow})\)</span> is exactly zero, so the spin part is fixed by the parity in <span class="math inline">\(\mathbf k\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -263,8 +278,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session05/g3_quiz_pair_onsite.svg" loading="lazy" alt="Stems of the pair amplitude against r, with one stem of height one at r equal to zero and nothing at the other distances." /></li>
-<li><img src="../figures/web/session05/g3_quiz_pair_ext.svg" loading="lazy" alt="Stems of the pair amplitude against r, with two stems of the same height one at r equal to minus one and plus one." /></li>
 <li><img src="../figures/web/session05/g3_quiz_pair_p.svg" loading="lazy" alt="Stems of the pair amplitude against r, with two stems of opposite sign at r equal to minus one and plus one and nothing at r equal to zero." /></li>
+<li><img src="../figures/web/session05/g3_quiz_pair_ext.svg" loading="lazy" alt="Stems of the pair amplitude against r, with two stems of the same height one at r equal to minus one and plus one." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -272,10 +287,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. A single stem at <span class="math inline">\(r=0\)</span> is even, <span class="math inline">\(\Delta(-r)=\Delta(r)\)</span>, and its Fourier transform is the constant <span class="math inline">\(\Delta_0\)</span>, which is even in <span class="math inline">\(k\)</span>. Two electrons on the same site must have opposite spins, and this is the onsite singlet of the attractive chain.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The two stems are equal, so <span class="math inline">\(\Delta(-r)=\Delta(r)\)</span>, and the Fourier transform is <span class="math inline">\(2\Delta_0\cos k\)</span>, which is even in <span class="math inline">\(k\)</span>. An even pairing is a spin singlet, the extended <span class="math inline">\(s\)</span>-wave of the chain.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Here <span class="math inline">\(\Delta(-r)=-\Delta(r)\)</span>, so the Fourier transform is proportional to <span class="math inline">\(\sin k\)</span>, which is odd in <span class="math inline">\(k\)</span>. An odd pairing is a spin triplet, and the zero at <span class="math inline">\(r=0\)</span> is what Pauli exclusion asks for two equal spins.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The two stems are equal, so <span class="math inline">\(\Delta(-r)=\Delta(r)\)</span>, and the Fourier transform is <span class="math inline">\(2\Delta_0\cos k\)</span>, which is even in <span class="math inline">\(k\)</span>. An even pairing is a spin singlet, the extended <span class="math inline">\(s\)</span>-wave of the chain.</p></li>
 </ul>
 </div>
 </details>
@@ -293,7 +308,7 @@ Problem
 <p>The operators anticommute, so <span class="math inline">\(\{c_{n\uparrow},c_{n\uparrow}\}=2c_{n\uparrow}c_{n\uparrow}=0\)</span>. The onsite term vanishes, and two electrons of the same spin cannot pair on one site.</p>
 <p>For the bond we first write the creation part with an amplitude that is antisymmetric in the two sites,</p>
 <p><span class="math display">\[\Delta\sum_n c_{n+1,\uparrow}^\dagger c_{n\uparrow}^\dagger = \frac12\sum_{a,b}A(a-b)\,c_{a\uparrow}^\dagger c_{b\uparrow}^\dagger, \qquad A(1)=\Delta,\quad A(-1)=-\Delta,\]</span></p>
-<p>and <span class="math inline">\(A(r)=0\)</span> for the other distances. This <span class="math inline">\(A(r)\)</span> is odd in <span class="math inline">\(r\)</span>, with two values of opposite sign at <span class="math inline">\(r=\pm1\)</span>, which is the shape of the <span class="math inline">\(p\)</span>-wave panel of the figure above. In the figure, which of the two stems is positive depends on the sign conventions of <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#eq-5-20">(5.20)</a> and of the transform, while the odd shape does not. We go to momentum space with <span class="math inline">\(c_n^\dagger=N^{-1/2}\sum_k e^{\mp ikn}c_k^\dagger\)</span>, since the sign of the transform is a convention. The sum over the positions sets the second momentum to <span class="math inline">\(-k\)</span>, and what is left is <span class="math inline">\(f(k)=\sum_rA(r)\,e^{\mp ikr}\)</span>, the Fourier transform of <span class="math inline">\(A(r)\)</span>. Since <span class="math inline">\(A(-r)=-A(r)\)</span>, <span class="math inline">\(f(k)\)</span> is odd in <span class="math inline">\(k\)</span>. Only <span class="math inline">\(r=\pm1\)</span> enter, so for either sign of the transform</p>
+<p>and <span class="math inline">\(A(r)=0\)</span> for the other distances. This <span class="math inline">\(A(r)\)</span> is odd in <span class="math inline">\(r\)</span>, with two values of opposite sign at <span class="math inline">\(r=\pm1\)</span>. This is the shape of the <span class="math inline">\(p\)</span>-wave panel of the figure above, up to an overall sign that depends on the convention. We go to momentum space with <span class="math inline">\(c_n^\dagger=N^{-1/2}\sum_k e^{\mp ikn}c_k^\dagger\)</span>, since the sign of the transform is a convention. The sum over the positions sets the second momentum to <span class="math inline">\(-k\)</span>, and what is left is <span class="math inline">\(f(k)=\sum_rA(r)\,e^{\mp ikr}\)</span>, the Fourier transform of <span class="math inline">\(A(r)\)</span>. Since <span class="math inline">\(A(-r)=-A(r)\)</span>, <span class="math inline">\(f(k)\)</span> is odd in <span class="math inline">\(k\)</span>. Only <span class="math inline">\(r=\pm1\)</span> enter, so for either sign of the transform</p>
 <p><span class="math display">\[|f(k)| = \Delta\,|e^{ik}-e^{-ik}| = 2\Delta|\sin k|.\]</span></p>
 <p>This is the modulus of <span class="math inline">\(\Delta(k)\)</span> in <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#eq-5-20">(5.20)</a>, and the spectrum <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#eq-5-9">(5.9)</a> needs only this modulus. With the hopping <span class="math inline">\(-t\)</span> and the chemical potential <span class="math inline">\(\mu\)</span> of the same chain, the BdG levels are <span class="math inline">\(\pm\sqrt{(2t\cos k+\mu)^2+4\Delta^2\sin^2k}\)</span>. The pairing vanishes at <span class="math inline">\(k=0\)</span> and <span class="math inline">\(k=\pi\)</span>, as any odd pairing does, so the levels reach zero only when the band crosses the Fermi level at one of these two momenta, which is at <span class="math inline">\(|\mu|=2t\)</span>.</p>
 </div>

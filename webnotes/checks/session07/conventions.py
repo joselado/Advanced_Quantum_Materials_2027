@@ -1025,7 +1025,7 @@ def main():
     except AttributeError as err:
         fallback = str(err)
     site_s = quiet(sc.get_site_entropy, wf2, 0)
-    check('the settings of dmrgpy', sc6.maxm == 30 and sc6.nsweeps == 15 and sc6.cutoff == 1e-12 and sc6.dmrg_method == 'TWO_SITE'
+    check('the settings of dmrgpy', sc6.maxm == 64 and sc6.nsweeps == 15 and sc6.cutoff == 1e-12 and sc6.dmrg_method == 'TWO_SITE'
           and "has no attribute 'get_bond_entropy'" in fallback and abs(site_s - LN2) < 1e-6 and 'DMRGROOT' in nb7[0],
           'maxm = %d, nsweeps = %d, cutoff %.0e and %s by default, two sites fall back to exact diagonalization and '
           'get_bond_entropy raises AttributeError, sc.get_site_entropy(wf, 0) gives %.5f, and the notebook finds dmrgpy '

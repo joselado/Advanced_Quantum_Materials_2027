@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -203,23 +205,23 @@ To remember
 </div>
 </details>
 </div>
-<p>Each entry of <span class="math inline">\(H(\varphi)\)</span> is labelled by the pair of orbitals <span class="math inline">\((\alpha,\beta)\)</span> that it couples. The intracell hoppings <span class="math inline">\(t_{\alpha\beta}\)</span> enter this entry directly, with no phase, while the intercell hoppings <span class="math inline">\(\gamma_{\alpha\beta}\)</span> enter multiplied by the phase <span class="math inline">\(e^{\pm i\varphi}\)</span> that comes from the symmetry eigenvalue. This is the general method that we will use many times. First we count the orbitals per cell, which gives the size of the matrix. Then we put each hopping in the entry of its pair of orbitals, we multiply the intercell ones by <span class="math inline">\(e^{\pm i\varphi}\)</span>, and we diagonalize. Note that an intracell hopping between <em>different</em> orbitals goes off the diagonal, as the example below shows.</p>
+<p>You can think of <span class="math inline">\(H(\varphi)\)</span> as the Hamiltonian of a single cell that is closed on itself. A hopping that leaves the cell on one side comes back on the other side, and it brings the phase <span class="math inline">\(e^{\pm i\varphi}\)</span>. We will use the method of the box many times. We count the orbitals per cell, which gives the size of the matrix, we fill its entries with the hoppings and their phases, and we diagonalize.</p>
 <p>A concrete example makes this clear, and it comes back in <a href="../session3/index.html">Session 3</a>. We take a chain with two orbitals per cell, which we call <span class="math inline">\(A,B\)</span>. The intracell coupling between <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> is strong, of magnitude <span class="math inline">\(1\)</span>, and the intercell coupling <span class="math inline">\(\eta\)</span> between <span class="math inline">\(B\)</span> in one cell and <span class="math inline">\(A\)</span> in the next cell is weaker. The Bloch Hamiltonian <a href="#eq-2-12">(2.12)</a> is then purely off-diagonal,</p>
 <p><span id="eq-2-13" class="eq"><span class="math display">\[H(\varphi) = \begin{pmatrix} 0 &amp; 1+\eta\,e^{-i\varphi} \\ 1+\eta\,e^{i\varphi} &amp; 0 \end{pmatrix},
 \qquad \epsilon_\pm(\varphi) = \pm\left|1+\eta\,e^{-i\varphi}\right|. \tag{2.13}\]</span></span></p>
-<p>This chain with alternating hoppings is the Su-Schrieffer-Heeger (SSH) chain, and it appears again in Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a>, where it becomes a topological insulator. Figure <a href="#fig:s02:recipe">2.3</a> shows it as the chain of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a> described with a unit cell of two sites. Its single band folds into the two bands of <a href="#eq-2-13">(2.13)</a>, and a gap opens at the zone edge when <span class="math inline">\(\eta\)</span> moves away from <span class="math inline">\(1\)</span>.</p>
+<p>This chain with alternating hoppings is the Su-Schrieffer-Heeger (SSH) chain, and it appears again in Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a>, where it becomes a topological insulator. Figure <a href="#fig:s02:recipe">2.3</a> starts from <span class="math inline">\(\eta=1\)</span>, which is the uniform chain described with a unit cell of two sites. The cell is twice as long, so the zone is half as wide, and the single band has to fold into two bands to hold the same states. A gap opens at the zone edge when <span class="math inline">\(\eta\)</span> moves away from <span class="math inline">\(1\)</span>.</p>
 <figure id="fig:s02:recipe">
-<img src="../figures/s02f03_blochrecipe.svg" loading="lazy" alt="Reading a Bloch Hamiltonian from a lattice, shown as band folding." />
-<figcaption><strong>Figure 2.3.</strong> Reading a Bloch Hamiltonian from a lattice, shown as band folding. The number of orbitals per unit cell gives the size of the matrix. An intracell hopping enters the entry of its orbital pair with no phase, and an intercell hopping enters the corresponding entry multiplied by <span class="math inline">\(e^{\pm i\varphi}\)</span>. (a) The same chain with one site per cell, behind, and with two sites <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> per cell, in front. The intracell hopping <span class="math inline">\(1\)</span> is the thick bond and the intercell hopping <span class="math inline">\(\eta\)</span> is the thin one. Note that the intracell <span class="math inline">\(A\)</span>-<span class="math inline">\(B\)</span> hopping goes <em>off</em> the diagonal. For the chain with alternating hoppings <a href="#eq-2-13">(2.13)</a> this gives the two bands <span class="math inline">\(\epsilon_\pm=\pm|1+\eta e^{-i\varphi}|\)</span>. (b) For <span class="math inline">\(\eta=1\)</span> the two descriptions are the same chain. The band of the one-site cell, the grey tube, folds into the zone of the two-site cell, which is half as wide and ends at the translucent planes at <span class="math inline">\(\varphi=\pm\pi\)</span>. The two folded branches are the two bands, which touch at the zone edge. For <span class="math inline">\(\eta=0.6\)</span> they have a gap, and the gap closes exactly at <span class="math inline">\(\eta=1\)</span>. This is the Su-Schrieffer-Heeger chain of <a href="../session3/index.html">Session 3</a>.</figcaption>
+<img src="../figures/s02f03_blochrecipe.svg" loading="lazy" alt="Band folding in a chain." />
+<figcaption><strong>Figure 2.3.</strong> Band folding in a chain. (a) The same chain with one site per cell, and with two sites <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> per cell, where the intracell hopping is <span class="math inline">\(1\)</span> and the intercell hopping is <span class="math inline">\(\eta\)</span>. (b) For <span class="math inline">\(\eta=1\)</span> the two descriptions are the same chain. The band of the one-site cell, in grey, folds into the zone of the two-site cell, which is half as wide and ends at <span class="math inline">\(\varphi=\pm\pi\)</span>. The two folded branches, in blue, are the two bands of <a href="#eq-2-13">(2.13)</a>, which touch at the zone edge. Look at the same point for <span class="math inline">\(\eta=0.6\)</span>, where the two bands have a gap.</figcaption>
 </figure>
 <figure id="sch:s02:ssh_recipe" class="schematic has-script">
 <img src="../figures/web/session02/ssh_recipe.svg" loading="lazy" alt="A chain of two cells with sites A and B, a thick blue bond inside each cell and a thin red bond between cells, the 2 by 2 matrix with the same colors, and the two bands against the phase for eta equal to 0.6 and to 1." />
 <div class="script-row">
 <a href="../scripts/session02/g2_ssh_bands.py" class="script-dl" download="g2_ssh_bands.py">Download the pyqula script</a> <span class="script-name"><code>g2_ssh_bands.py</code></span>
 </div>
-<figcaption><strong>Schematic 2.8.</strong> The recipe of <a href="#eq-2-12">(2.12)</a> for the chain of <a href="#eq-2-13">(2.13)</a>. The cell has two sites, <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, so <span class="math inline">\(H(\varphi)\)</span> is a <span class="math inline">\(2\times2\)</span> matrix. The intracell hopping <span class="math inline">\(1\)</span>, in blue, enters the <span class="math inline">\(A\)</span>-<span class="math inline">\(B\)</span> entry with no phase. The intercell hopping <span class="math inline">\(\eta\)</span>, in red, enters the same entry with the phase <span class="math inline">\(e^{\mp i\varphi}\)</span>. On the right are the two bands that we get when we diagonalize <span class="math inline">\(H(\varphi)\)</span>, computed with pyqula, with the energy in units of the intracell hopping. For <span class="math inline">\(\eta=0.6\)</span> they have the gap <span class="math inline">\(2|1-\eta|=0.8\)</span> at <span class="math inline">\(\varphi=\pm\pi\)</span>, and for <span class="math inline">\(\eta=1\)</span> they touch there. Look at the zone edge, where the gap opens as <span class="math inline">\(\eta\)</span> moves away from <span class="math inline">\(1\)</span>.</figcaption>
+<figcaption><strong>Schematic 2.8.</strong> The recipe of <a href="#eq-2-12">(2.12)</a> for the chain of <a href="#eq-2-13">(2.13)</a>. The cell has two sites, <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, so <span class="math inline">\(H(\varphi)\)</span> is a <span class="math inline">\(2\times2\)</span> matrix. The intracell hopping <span class="math inline">\(1\)</span>, in blue, enters the <span class="math inline">\(A\)</span>-<span class="math inline">\(B\)</span> entry with no phase. The intercell hopping <span class="math inline">\(\eta\)</span>, in red, enters the same entry with the phase <span class="math inline">\(e^{\mp i\varphi}\)</span>. On the right are its two bands, with the energy in units of the intracell hopping. Look at the zone edge <span class="math inline">\(\varphi=\pm\pi\)</span>, where the bands for <span class="math inline">\(\eta=0.6\)</span> have the gap <span class="math inline">\(2|1-\eta|=0.8\)</span>.</figcaption>
 </figure>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -231,19 +233,19 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(\begin{pmatrix} 2\eta\cos\varphi &amp; 1 \\ 1 &amp; 2\eta\cos\varphi \end{pmatrix}\)</span></li>
-<li><span class="math inline">\(\begin{pmatrix} 0 &amp; \eta+e^{-i\varphi} \\ \eta+e^{i\varphi} &amp; 0 \end{pmatrix}\)</span></li>
 <li><span class="math inline">\(\begin{pmatrix} 0 &amp; 1+\eta e^{-i\varphi} \\ 1+\eta e^{i\varphi} &amp; 0 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\begin{pmatrix} 0 &amp; \eta+e^{-i\varphi} \\ \eta+e^{i\varphi} &amp; 0 \end{pmatrix}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This matrix has <span class="math inline">\(\eta\)</span> between equal sites of neighboring cells, <span class="math inline">\(A\)</span> to <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>. For <span class="math inline">\(\eta=1\)</span> our chain is the uniform chain, and at <span class="math inline">\(\varphi=\pi\)</span> its two folded bands touch at <span class="math inline">\(0\)</span>. This matrix gives <span class="math inline">\(-3\)</span> and <span class="math inline">\(-1\)</span> there.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Here the phase sits on the hopping <span class="math inline">\(1\)</span>, so this is the chain with <span class="math inline">\(\eta\)</span> inside the cell and <span class="math inline">\(1\)</span> between cells. <a href="../session3/index.html">Session 3</a> uses this form, where the hopping inside the cell is the variable one and the phase has the opposite sign. Take <span class="math inline">\(\eta=0\)</span>. Our chain then has no hopping between cells, so its <span class="math inline">\(H(\varphi)\)</span> has no <span class="math inline">\(\varphi\)</span>, while this matrix still has <span class="math inline">\(e^{-i\varphi}\)</span>. The bands are the same, since <span class="math inline">\(|\eta+e^{-i\varphi}|=|1+\eta e^{-i\varphi}|\)</span>, and only the eigenvectors differ. For <span class="math inline">\(\eta&lt;1\)</span> this difference changes the Zak phase of <a href="../session3/index.html">Session 3</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(\pi\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is false. This matrix has <span class="math inline">\(\eta\)</span> between equal sites of neighboring cells, <span class="math inline">\(A\)</span> to <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> to <span class="math inline">\(B\)</span>. In our chain the hopping between cells goes from <span class="math inline">\(B\)</span> to <span class="math inline">\(A\)</span>, so it belongs off the diagonal.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The hopping <span class="math inline">\(1\)</span> inside the cell enters the entry <span class="math inline">\((A,B)\)</span> with no phase. The hopping <span class="math inline">\(\eta\)</span> from <span class="math inline">\(B\)</span> to the next <span class="math inline">\(A\)</span> is <span class="math inline">\(\gamma_{BA}\)</span>, so it enters the entry <span class="math inline">\((B,A)\)</span> with <span class="math inline">\(e^{i\varphi}\)</span>, and its conjugate enters the entry <span class="math inline">\((A,B)\)</span> with <span class="math inline">\(e^{-i\varphi}\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Here the phase sits on the hopping <span class="math inline">\(1\)</span>, so this is the chain with <span class="math inline">\(\eta\)</span> inside the cell and <span class="math inline">\(1\)</span> between cells. Take <span class="math inline">\(\eta=0\)</span>. Our chain then has no hopping between cells, so its <span class="math inline">\(H(\varphi)\)</span> has no <span class="math inline">\(\varphi\)</span>, while this matrix still has <span class="math inline">\(e^{-i\varphi}\)</span>. The two matrices have the same bands, since <span class="math inline">\(|\eta+e^{-i\varphi}|=|1+\eta e^{-i\varphi}|\)</span>, and only their eigenvectors differ. This difference becomes important in <a href="../session3/index.html">Session 3</a>.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -262,9 +264,9 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(0\)</span> for both, so the bands touch.</li>
+<li><span class="math inline">\(0\)</span> for both.</li>
 <li><span class="math inline">\(\pm 2\)</span>.</li>
-<li><span class="math inline">\(\pm\eta\)</span> with a gap.</li>
+<li><span class="math inline">\(\pm\eta\)</span>, with a gap.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -283,7 +285,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -292,29 +294,30 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Three bands, in a zone three times narrower.</li>
 <li>One band, in the same zone.</li>
 <li>Three bands, in a zone three times wider.</li>
+<li>Three bands, in a zone three times narrower.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. At <span class="math inline">\(\varphi=0\)</span> the folded energies <span class="math inline">\(-2t\cos(2\pi m/3)\)</span> with <span class="math inline">\(m=0,1,2\)</span> are <span class="math inline">\(-2t\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(t\)</span>. A <span class="math inline">\(3\times 3\)</span> matrix has three eigenvalues at each <span class="math inline">\(\varphi\)</span>, so one band is not enough.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The zone has the width <span class="math inline">\(2\pi/(3a)\)</span>, which is smaller than <span class="math inline">\(2\pi/a\)</span>. A wider zone would need a shorter cell, and our cell is three times longer.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
 <p>This is true. The Bloch Hamiltonian is a <span class="math inline">\(3\times 3\)</span> matrix, so we get three bands. The cell is three times longer, so the zone is three times narrower, and the single band of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a> folds into it.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session02/fold_three.svg" loading="lazy" alt="A chain with dashed boxes of three sites, and three bands against the phase that fold the cosine band into a zone three times narrower, with the energies minus 2, 1 and 2 marked." />
 <figcaption>The chain with a cell of three sites. The three eigenvalues of the <span class="math inline">\(3\times3\)</span> Bloch Hamiltonian, computed with pyqula, are the branches <span class="math inline">\(-2t\cos[(\varphi+2\pi m)/3]\)</span> with <span class="math inline">\(m=0,1,2\)</span>, drawn for <span class="math inline">\(t=1\)</span>, where <span class="math inline">\(\varphi\)</span> is the phase per cell of three sites. At <span class="math inline">\(\varphi=0\)</span> they are <span class="math inline">\(-2t\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(t\)</span>.</figcaption>
 </figure>
 <div class="eq-again">
-<p><span class="math display">\[H = -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi
-= \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi, \qquad
-\boxed{\epsilon_\varphi = -2t\cos\varphi}. \tag{2.8}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H &amp;= -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi = \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi,\\[4pt]
+&amp;\boxed{\epsilon_\varphi = -2t\cos\varphi}.
+\end{aligned} \tag{2.8}\]</span></p>
 </div></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. At <span class="math inline">\(\varphi=0\)</span> the folded energies <span class="math inline">\(-2t\cos(2\pi m/3)\)</span> with <span class="math inline">\(m=0,1,2\)</span> are <span class="math inline">\(-2t\)</span>, <span class="math inline">\(t\)</span> and <span class="math inline">\(t\)</span>. A <span class="math inline">\(3\times 3\)</span> matrix has three eigenvalues at each <span class="math inline">\(\varphi\)</span>, so one band is not enough.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The zone has the width <span class="math inline">\(2\pi/(3a)\)</span>, which is smaller than <span class="math inline">\(2\pi/a\)</span>. A wider zone would need a shorter cell, and our cell is three times longer.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">

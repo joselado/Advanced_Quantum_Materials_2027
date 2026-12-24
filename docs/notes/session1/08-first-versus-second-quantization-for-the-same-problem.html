@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 6 of 12 of this session</p>
 <h1 id="sec-1-8"><span class="num">1.8</span> First versus second quantization for the same problem</h1>
-<p>When does second quantization cost more than first quantization? We will now see that for a Hamiltonian that is purely single-particle it never does, and that with interactions the Fock space grows as <span class="math inline">\(2^L\)</span> with the number of sites <span class="math inline">\(L\)</span>. The comparison takes first quantization as the <span class="math inline">\(L\times L\)</span> matrix of one particle, since for <span class="math inline">\(N\)</span> interacting electrons both languages need the <span class="math inline">\(\binom{L}{N}\)</span> states with <span class="math inline">\(N\)</span> electrons. At the end we come back to single particles, with the levels of a finite island and with graphene islands measured by STM.</p>
+<p>When does second quantization cost more than first quantization? We will now see that for a Hamiltonian that is purely single-particle it never does, and that with interactions the Fock space grows as <span class="math inline">\(2^L\)</span> with the number of sites <span class="math inline">\(L\)</span>. At the end we come back to single particles, with the levels of a finite island and with graphene islands measured by STM.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,12 +176,12 @@ From before
 </div>
 <p>This is the hopping between two sites of Section <a href="05-a-warm-up-in-first-quantization-and-the-puzzle-that-breaks-it.html#sec-1-6">1.6</a>, where <span class="math inline">\(c_1\)</span> destroys an electron at site 1, <span class="math inline">\(c_0^\dagger\)</span> creates one at site 0, and <span class="math inline">\(t\)</span> is the hopping. The second-quantized Hamiltonian <span class="math inline">\(\sum_{ij}t_{ij}c_i^\dagger c_j\)</span> of this page has the same form, with one term for every pair of orbitals <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
 </div>
-<p>For a tight-binding Hamiltonian that is purely single-particle, first and second quantization need in practice the same amount of work. Let us write the first-quantized Hamiltonian with hopping matrix elements <span class="math inline">\(t_{ij}\)</span> between orbitals <span class="math inline">\(i,j\)</span>. The second-quantized version has the same <span class="math inline">\(t_{ij}\)</span>, multiplied by <span class="math inline">\(c_i^\dagger c_j\)</span>. To diagonalize either of them we use the same unitary transformation <span class="math inline">\(U\)</span>, and we obtain the same eigenvalues. The only formal difference is that in first quantization the coefficients that diagonalize the Hamiltonian form a vector, while in second quantization they become operators. The physics is the same in both cases.</p>
+<p>For a tight-binding Hamiltonian that is purely single-particle, first and second quantization need in practice the same amount of work. Let us write the first-quantized Hamiltonian with hopping matrix elements <span class="math inline">\(t_{ij}\)</span> between orbitals <span class="math inline">\(i,j\)</span>. The second-quantized version has the same <span class="math inline">\(t_{ij}\)</span>, multiplied by <span class="math inline">\(c_i^\dagger c_j\)</span>. To diagonalize either of them we use the same unitary transformation <span class="math inline">\(U\)</span>, and we obtain the same eigenvalues. The only formal difference is that in first quantization the coefficients that diagonalize the Hamiltonian form a vector, while in second quantization they become operators, each of which creates an electron in one eigenstate. The physics is the same in both cases.</p>
 <h1 class="sec-next" id="sec-1-9"><span class="num">1.9</span> Where the two formalisms differ and the exponential growth of the many-body problem</h1>
 <p>The difference between the two languages appears as soon as we add real many-body interactions, and it grows very fast. Let us take only three sites, with a generic quartic interaction term, which has four operators, added to the kinetic Hamiltonian. We can no longer restrict ourselves to single-particle states, and we need the full Fock space. This contains the empty state, three states with one electron, three states with two electrons and one state with all three sites occupied, which gives a total of <span class="math inline">\(2^3 = 8\)</span> many-body states. Figure <a href="#fig:s01:fockspace">1.1</a> shows the two sides of this comparison explicitly.</p>
 <figure id="fig:s01:fockspace">
 <img src="../figures/s01f01_fockspace.svg" loading="lazy" alt="The exponential growth of the Fock space for three sites." />
-<figcaption><strong>Figure 1.1.</strong> The exponential growth of the Fock space for three sites. A single-particle tight-binding problem is an <span class="math inline">\(L\times L\)</span> matrix, on the left, where the raised dark entries are the first-neighbor hoppings of the chain in front of it. The interacting problem needs the full Fock space, on the right, where every site is empty or occupied. Each plate is one many-body state with a ball on every occupied site, and the <span class="math inline">\(2^L\)</span> states are ordered in columns by particle number. For <span class="math inline">\(L=3\)</span> this is <span class="math inline">\(8\)</span>, and for <span class="math inline">\(L\approx 20\)</span> it is already about a million, which is the limit of brute-force diagonalization.</figcaption>
+<figcaption><strong>Figure 1.1.</strong> The exponential growth of the Fock space for three sites. A single-particle tight-binding problem is an <span class="math inline">\(L\times L\)</span> matrix, on the left, where the raised dark entries are the first-neighbor hoppings of the chain in front of it. The interacting problem needs the full Fock space, on the right. Each plate is one many-body state with a ball on every occupied site, and the <span class="math inline">\(2^L\)</span> states are ordered in columns by particle number. For <span class="math inline">\(L=3\)</span> this is <span class="math inline">\(8\)</span>, and for <span class="math inline">\(L\approx 20\)</span> it is already about a million.</figcaption>
 </figure>
 <p>In general, for <span class="math inline">\(L\)</span> sites the single-particle problem is an <span class="math inline">\(L \times L\)</span> matrix, while the many-body problem is a <span class="math inline">\(2^L \times 2^L\)</span> matrix, and we need <span class="math inline">\(2^L\)</span> coefficients only to write the ground-state wave function. This is the reason why <span class="math inline">\(L \approx 20\)</span> is already close to the practical limit of what we can do by brute force. The exact rate of growth depends on the kind of site that we have. Spinful fermions have four states per site, which are empty, up, down and doubly occupied. Spinless fermions have two, and they are relevant when a single spin species is isolated by strong magnetism or a strong field. Pure spin sites, which we need in <a href="../session8/index.html">Session 8</a> for quantum magnets and Kondo systems, also give an exponential growth, but with a different underlying algebra.</p>
 <div class="keybox">
@@ -196,7 +198,8 @@ To remember
 <p>For <span class="math inline">\(L\)</span> sites the same count gives</p>
 <p><span class="math display">\[\sum_{N=0}^{L}\binom{L}{N}=2^L,\]</span></p>
 <p>which is the binomial expansion of <span class="math inline">\((1+1)^L\)</span>, or more directly two choices for each of the <span class="math inline">\(L\)</span> sites. A Hamiltonian that conserves <span class="math inline">\(N\)</span> has a matrix made of blocks of fixed <span class="math inline">\(N\)</span>. The largest block, with <span class="math inline">\(N=L/2\)</span>, still grows exponentially, and for <span class="math inline">\(L=20\)</span> it has <span class="math inline">\(\binom{20}{10}=184\,756\)</span> states out of <span class="math inline">\(2^{20}=1\,048\,576\)</span>.</p>
-<p>For spinful fermions every site has the four states empty, up, down and doubly occupied, so the count is <span class="math inline">\(4^L=2^{2L}\)</span>, the same as for <span class="math inline">\(2L\)</span> spinless orbitals. For three sites this gives <span class="math inline">\(64\)</span> states, while the single-particle matrix is <span class="math inline">\(6\times 6\)</span>.</p>
+<p>For spinful fermions every site has the four states empty, up, down and doubly occupied, so the count is <span class="math inline">\(4^L=2^{2L}\)</span>, the same as for <span class="math inline">\(2L\)</span> spinless orbitals.</p>
+<p>First quantization does not avoid this growth. For <span class="math inline">\(N\)</span> interacting spinless electrons it also needs the <span class="math inline">\(\binom{L}{N}\)</span> states of the block, and its small <span class="math inline">\(L\times L\)</span> matrix is the one of a single particle.</p>
 </div>
 </details>
 </div>
@@ -253,7 +256,7 @@ Problem
 <div class="script-row">
 <a href="../scripts/session01/g2_honeycomb_island.py" class="script-dl" download="g2_honeycomb_island.py">Download the pyqula script</a> <span class="script-name"><code>g2_honeycomb_island.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.8.</strong> The first levels of a hexagonal honeycomb island of 96 sites with zigzag edges, with <span class="math inline">\(H=-t\sum c_i^\dagger c_j\)</span> over first neighbors, computed with pyqula. The positions <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are in units of the bond length <span class="math inline">\(a\)</span>, and the energies in units of <span class="math inline">\(t\)</span>. The area of a disc is the density of the level on that site, averaged over the degenerate states of the level, which is proportional to what STM maps at that energy. A degenerate level is counted once, so the sixth level is the eighth state. The scale is the same in the three panels. The disc at the top right of the last panel is a density of <span class="math inline">\(0.03\)</span>, meaning that the electron is on that site with the probability <span class="math inline">\(0.03\)</span>. The lowest level has no node and its maximum at the center. The higher levels have nodes, so their weight moves away from the center, as for the higher states of a particle in a box. Look at where the largest discs sit.</figcaption>
+<figcaption><strong>Schematic 1.8.</strong> Three levels of a hexagonal honeycomb island of 96 sites, with <span class="math inline">\(H=-t\sum c_i^\dagger c_j\)</span> over first neighbors, computed with pyqula. The positions are in units of the bond length <span class="math inline">\(a\)</span>. The area of a disc is the density of the level on that site, averaged over its degenerate states, which is proportional to what STM maps at that energy. The disc at the top right gives the scale, a density of <span class="math inline">\(0.03\)</span>. Look at where the largest discs sit. The lowest level has its maximum at the center, and the higher levels have nodes, so their weight moves away from it.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
@@ -261,7 +264,7 @@ In the lab
 </div>
 <p>With low-temperature STM and scanning tunneling spectroscopy we measure the atomic structure and the local density of states of a single island. This was done for graphene quantum dots with edges in the zigzag direction, grown on an iridium(111) substrate, with sizes from a couple of nanometers up to about <span class="math inline">\(20\)</span> nm. The observed states are analogous to the states of a particle in a box for relativistic massless fermions, and they can be modeled quantitatively with a relativistic wave equation and with atomistic tight-binding calculations. The measurement is in <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.107.236803">this article</a>. Our reading is that these are the levels of the island close to <span class="math inline">\(E=0\)</span>, where the bands of graphene form Dirac cones. So they are not the lowest levels of <a href="#sch:s01:island_states">Schematic 1.8</a>, which lie close to the bottom of the band at <span class="math inline">\(-3t\)</span>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -271,8 +274,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>It grows, since the island has more sites.</li>
-<li>It shrinks, since more levels share the same range of energy.</li>
 <li>It vanishes at once for any larger size.</li>
+<li>It shrinks, since more levels share the band.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -284,10 +287,10 @@ Question
 <img src="../figures/web/session01/levels_vs_size.svg" loading="lazy" alt="Two rows of vertical lines, ten levels for N equal to 10 and a hundred levels for N equal to 100, in the same energy window." />
 <figcaption>The levels of an open chain for <span class="math inline">\(N=10\)</span> and <span class="math inline">\(N=100\)</span>. Both fill the same window from <span class="math inline">\(-2t\)</span> to <span class="math inline">\(2t\)</span>, so the spacing at the center is smaller for the larger chain.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The band has a fixed width, <span class="math inline">\(4t\)</span> for a chain. More sites put more levels in this window, so the levels become denser and approach the continuum.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. For <span class="math inline">\(N=100\)</span> the spacing at the center is still <span class="math inline">\(0.062t\)</span>, which is finite. It goes as <span class="math inline">\(2\pi t/(N+1)\)</span> and it vanishes only when <span class="math inline">\(N\to\infty\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The band has a fixed width, <span class="math inline">\(4t\)</span> for a chain. More sites put more levels in this window, so the levels become denser and approach the continuum.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -317,13 +320,13 @@ Question
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the second level, at <span class="math inline">\(E=-2.76t\)</span>. Each of its two degenerate states changes sign under <span class="math inline">\(\mathbf r\to-\mathbf r\)</span>, and its density on the central hexagon is small. Its weight sits at a mean distance of <span class="math inline">\(3.74\)</span> bond lengths from the center, against <span class="math inline">\(2.87\)</span> for the lowest level.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. With the hopping <span class="math inline">\(-t\)</span> the lowest state can be chosen positive on every site, by the theorem of Perron-Frobenius, so it has no node. Its density is largest on the central hexagon and falls toward the edge, as for the lowest state of a particle in a box, and its energy is <span class="math inline">\(-2.91t\)</span>.</p></li>
+<p>This is true. With the hopping <span class="math inline">\(-t\)</span> the lowest state can be chosen positive on every site, so it has no node. Its density is largest on the central hexagon and falls toward the edge, as for the lowest state of a particle in a box, and its energy is <span class="math inline">\(-2.91t\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This is the sixth level, at <span class="math inline">\(E=-2.34t\)</span>, counting a degenerate level once. Its density on the central hexagon is less than a hundredth of its largest value, and its weight sits toward the edge, at a mean distance of <span class="math inline">\(4.43\)</span> bond lengths from the center.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>The lowest level has no node. The higher levels have nodes, and up to the tenth level their mean distance from the center is larger than the <span class="math inline">\(2.87\)</span> bond lengths of the lowest level. Their largest discs are not always further out, since the fourth level, at <span class="math inline">\(-2.52t\)</span>, changes sign on a ring around the center and has its largest density on the central hexagon.</p>
+<p>The lowest level has no node, and in the two higher levels of the pictures the nodes move the weight away from the center.</p>
 </div>
 </details>
 </div>

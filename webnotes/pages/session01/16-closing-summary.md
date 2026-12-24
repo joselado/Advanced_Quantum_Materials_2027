@@ -32,10 +32,6 @@ After this session we can do the following tasks, and each of them has the secti
 ::: quiz
 Why does a mean-field superconductor not have a fixed number of electrons?
 
-- [x] The order parameter has a physical phase, so the gauge symmetry is broken, and this symmetry is the conservation of the particle number.
-
-    This is true. Once $\Delta\neq 0$ it changes under the gauge transformation, and the number is not fixed anymore. Only its parity survives.
-
 - [ ] The attractive interaction lets electrons escape from the sample.
 
     This is false. An isolated superconducting island has a fixed number of electrons in total, and the mean-field state still has $\Delta\neq 0$. The state is a superposition of $N$, $N\pm2$, $N\pm4$ and more electrons, with no electrons leaving.
@@ -43,6 +39,10 @@ Why does a mean-field superconductor not have a fixed number of electrons?
 - [ ] A superconductor breaks time-reversal symmetry.
 
     This is false. A conventional s-wave superconductor such as aluminum has a real $\Delta$ and keeps time-reversal symmetry. Its number of electrons is still not fixed.
+
+- [x] A superconductor breaks gauge symmetry.
+
+    This is true. The order parameter $\Delta\neq 0$ has a phase, which changes under the gauge transformation. This symmetry is the conservation of the particle number, so the number is not fixed anymore. Only its parity survives.
 
 The phase of $\Delta$ and the number of electrons are conjugate, so a fixed phase means an uncertain number.
 :::

@@ -861,7 +861,7 @@ def main():
     den3 = np.real(h3.get_vev(operator=None, nk=200))
     try:
         with quiet():
-            geometry.bichain().get_hamiltonian().get_mean_field_hamiltonian(U=3.0, mf="antiferro", maxite=2, nk=8)
+            geometry.bichain().get_hamiltonian().get_mean_field_hamiltonian(U=3.0, mf="antiferro", maxiter=2, nk=8)
         raised = None
     except Exception as err:
         raised = type(err).__name__
@@ -877,7 +877,7 @@ def main():
     htoy = geometry.chain().get_hamiltonian(tij=[-1.]).set_finite_system(n=60)
     htoy.add_onsite(vext)
     with quiet():
-        hmt = htoy.get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, maxerror=1e-8, constrains=['no_magnetism'])
+        hmt = htoy.get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, tol=1e-8, constraints=['no_magnetism'])
     n_t = np.real(hmt.get_vev(operator=None))
     c_t = np.real(np.diag(dense(hmt.intra)))[0::2] - vext - 2 * n_t
     lev_t = np.linalg.eigvalsh(dense(geometry.chain().get_hamiltonian(tij=[-1.], has_spin=False).set_finite_system(n=60).intra)
@@ -891,7 +891,7 @@ def main():
           'U=-3t the two sites differ by %.4f = U(n0-n1)/2, the toy of Session 10 has v_ext + 2 n_i + %.4f, minus the middle '
           'of the gap of its levels, the default filling=0.5 holds '
           '%.4f electrons on each site of the spinful chain and %.4f in a cell of two sites of the spinless one, filling=0.1 '
-          'holds %.3f per site, and maxite=2 raises %s' % (np.round(diag, 4), abs(step_c), c_t.mean(), den3[0], cell,
+          'holds %.3f per site, and maxiter=2 raises %s' % (np.round(diag, 4), abs(step_c), c_t.mean(), den3[0], cell,
                                                            dirs["ferroZ"][0][0], raised))
 
     rows = []
@@ -899,20 +899,21 @@ def main():
         mloop = loop(U, kring(8), mix=0.9)
         with quiet():
             hm = geometry.bichain().get_hamiltonian().get_mean_field_hamiltonian(U=U, mf="antiferro", mix=0.9)
-        rows.append((U, mloop, abs(np.real(hm.get_vev("mz", nk=8))[0]), abs(np.real(hm.get_vev("mz"))[0]),
+        same = abs(abs(np.real(hm.get_vev("mz"))[0]) - mloop) < 2e-4        # with no nk, the 8 cells of the loop
+        rows.append((U, mloop, abs(np.real(hm.get_vev("mz", nk=8))[0]) if same else np.nan, abs(np.real(hm.get_vev("mz", nk=30))[0]),
                      stagger(U * mloop / 2, kring(30)), chain_m(U)[0]))
     cdw = []
     for cc in (False, True):
         with quiet():
             hm = geometry.bichain().get_hamiltonian(has_spin=False).get_mean_field_hamiltonian(
                 V1=1.0, mf="CDW", mix=0.5, filling=0.5, compute_cross=cc, write=False)
-        d8, d30 = np.real(hm.get_vev(operator=None, nk=8)), np.real(hm.get_vev(operator=None))
+        d8, d30 = np.real(hm.get_vev(operator=None)), np.real(hm.get_vev(operator=None, nk=30))
         cdw.append((abs(d8[0] - d8[1]), abs(d30[0] - d30[1])))
     ok = all(abs(r[1] - r[2]) < 2e-4 and abs(r[3] - r[4]) < 2e-4 for r in rows)
     ok = ok and near([r[1] for r in rows], [0.192, 0.367, 0.621], 1e-3) and near([r[3] for r in rows], [0.138, 0.358, 0.621], 1e-3)
     ok = ok and abs(cdw[0][0] - rows[1][1]) < 2e-4 and abs(cdw[0][1] - rows[1][3]) < 2e-4 and near(cdw[1], [0.263, 0.235], 1e-3)
     check('the mesh of the loop and the mesh of get_vev', ok,
-          ', '.join('U=%.0f: the loop on 8 cells %.4f (pyqula %.4f), get_vev() on 30 cells %.4f (numpy %.4f), converged %.4f' % r for r in rows)
+          ', '.join('U=%.0f: the loop on 8 cells %.4f (get_vev() with no nk %.4f), get_vev(nk=30) %.4f (numpy %.4f), converged %.4f' % r for r in rows)
           + ', and the Hartree charge density wave at V=t is %.4f and %.4f, with the Fock term %.4f and %.4f' % (cdw[0] + cdw[1]))
 
     h0 = geometry.bichain().get_hamiltonian(has_spin=False)
@@ -922,12 +923,14 @@ def main():
     dd = np.real(hm.get_vev(operator=None))
     seeds = [stagger(s, kring(4000)) for s in (0.1, 0.01, 0.001)]
     cell_src, _ = cell_after('## Symmetry breaking in the spinless fermionic chain')
-    ok = abs(abs(dd[0] - dd[1]) - stagger(0.1, kring(30))) < 1e-4 and abs(stagger(0.1, kring(8)) - 0.1948) < 1e-4
+    dd30 = np.real(hm.get_vev(operator=None, nk=30))
+    ok = abs(abs(dd[0] - dd[1]) - stagger(0.1, kring(8))) < 1e-4 and abs(stagger(0.1, kring(8)) - 0.1948) < 1e-4
+    ok = ok and abs(abs(dd30[0] - dd30[1]) - stagger(0.1, kring(30))) < 1e-4 and abs(stagger(0.1, kring(30)) - 0.1417) < 1e-4
     ok = ok and near(seeds, [0.1394, 0.0213, 0.0029], 1e-4) and 'get_vev(operator=None)' in cell_src and 'cdw = 0.' in cell_src
     check('the cell of the notebook with cdw=0.1', ok,
-          'at V=0 the cell prints %.4f, the sum on 30 cells of get_vev, where 8 cells give %.4f and the converged value is %.4f, '
-          'and the imbalance goes to zero with the seed, %.4f and %.4f for 0.01 and 0.001'
-          % (abs(dd[0] - dd[1]), stagger(0.1, kring(8)), seeds[0], seeds[1], seeds[2]))
+          'at V=0 the cell prints %.4f, the sum on the 8 cells of the loop, where 30 cells give %.4f, the number that the release 0.0.98 '
+          'prints, and the converged value is %.4f, and the imbalance goes to zero with the seed, %.4f and %.4f for 0.01 and 0.001'
+          % (abs(dd[0] - dd[1]), abs(dd30[0] - dd30[1]), seeds[0], seeds[1], seeds[2]))
 
     hs = geometry.bichain().get_hamiltonian(has_spin=False)
     hsp = geometry.bichain().get_hamiltonian()
@@ -943,7 +946,7 @@ def main():
         pkl = os.path.exists('MF.pkl')
         try:
             with quiet():
-                again = hs.get_mean_field_hamiltonian(V1=3.0, mf=None, mix=0.5, filling=0.5, nk=20, maxite=3)
+                again = hs.get_mean_field_hamiltonian(V1=3.0, mf=None, load_mf=True, mix=0.5, filling=0.5, nk=20, maxiter=3)
             restart = abs(np.ptp(np.real(again.get_vev(operator=None, nk=20))) - np.ptp(np.real(first.get_vev(operator=None, nk=20)))) < 1e-4
         except Exception:
             restart = False
@@ -952,8 +955,8 @@ def main():
     ok = near(gC, [1, -1], 1e-12) and near(gF, [0.1, -0.1, 0.1, -0.1], 1e-12) and near(gA, [0.1, -0.1, -0.1, 0.1], 1e-12)
     check('the guesses', ok and near(np.real(np.diag(np.asarray(ha.intra))), gA, 1e-12) and restart and pkl,
           '"ferro" is the onsite %s on (1 up, 1 dn, 2 up, 2 dn), "antiferro" is %s, the same as add_antiferromagnetism(0.1), '
-          '"CDW" is %s, the sublattice index, and with mf=None the spinless loop starts from the MF.pkl that the last call left, '
-          'converging in 3 steps' % (gF, gA, gC))
+          '"CDW" is %s, the sublattice index, and with mf=None and load_mf=True the spinless loop starts from the MF.pkl that the '
+          'last call left, converging in 3 steps' % (gF, gA, gC))
 
     with quiet():
         hf6, Ef6 = geometry.bichain().get_hamiltonian().get_mean_field_hamiltonian(U=6.0, mf="ferro", mix=0.9, return_total_energy=True)
@@ -986,15 +989,16 @@ def main():
             hF, EF = hh_.get_mean_field_hamiltonian(U=U, mf=meanfield.guess(hh_, "ferro", fun=3.0), mix=0.9, nk=40, return_total_energy=True)
         strong.append((np.abs(np.real(hF.get_vev("mz", nk=40))).min(), hF.get_gap(), EF))
     ok = abs(m8 - 0.125) < 1e-12 and abs(fld6[0] - 6.0 / 16) < 1e-6 and np.allclose(arrows, 1) and hf6.get_gap() < 1e-6
-    ok = ok and abs(Ef6 - E8) < 1e-4 and abs(abs(np.real(hf6.get_vev("mz"))[0]) - m30) < 1e-6 and abs(m30 - 0.1) < 1e-12
+    ok = ok and abs(Ef6 - E8) < 1e-4 and abs(abs(np.real(hf6.get_vev("mz", nk=30))[0]) - m30) < 1e-6 and abs(m30 - 0.1) < 1e-12
+    ok = ok and abs(abs(np.real(hf6.get_vev("mz"))[0]) - m8) < 1e-6
     ok = ok and max(gaps) < 1e-9 and '#    h = h0.get_mean_field_hamiltonian(U=U,mf="ferro",mix=0.9)' in src18
     ok = ok and abs(strong[0][0] - 1) < 1e-6 and abs(strong[0][1] - 2) < 1e-6 and abs(strong[0][2]) < 1e-6 and strong[1][0] < 0.5
     check('the ferromagnetic guess of the notebook', ok,
           'at U=6t with nk=8 it ends at m = %.4f, one k-point of eight, with the field %.4f = U/16, no gap and the energy %.4f per '
-          'cell (numpy %.4f), get_vev("mz") reads %.4f on its 30 cells, and the arrows of cell 12 are all %.0f, the commented '
+          'cell (numpy %.4f), get_vev("mz") reads %.4f on 30 cells and the first number with no nk, and the arrows of cell 12 are all %.0f, the commented '
           'line of cell 18 gives the largest gap %.0e for its 40 values of U, and a strong seed gives m = %.3f, the gap %.3f = U - 4t '
           'and the energy %.3f at U=6t and falls back to |m| = %.3f at U=3t'
-          % (m8, fld6[0], Ef6, E8, abs(np.real(hf6.get_vev("mz"))[0]), arrows[0], max(gaps), strong[0][0], strong[0][1], strong[0][2], strong[1][0]))
+          % (m8, fld6[0], Ef6, E8, abs(np.real(hf6.get_vev("mz", nk=30))[0]), arrows[0], max(gaps), strong[0][0], strong[0][1], strong[0][2], strong[1][0]))
 
     Ucm = {}
     for nk in (10, 20):
@@ -1090,15 +1094,17 @@ def main():
           and 'which show the exchange field, so each arrow points against the moment of its site' in p11b,
           'the arrows are drawn from extract("mz"), the field -U m/2, so each arrow points against the moment of its site')
 
-    ok = r'\langle S_z\rangle = \tfrac12' in md11 and r'\\langle S_z \\rangle' in src15 and 'get_vev("mz")' in src15
+    ok = r'\langle S_z\rangle = \tfrac12' in md11 and r'\\langle n_\\uparrow \\rangle - \\langle n_\\downarrow \\rangle' in src15
+    ok = ok and 'S_z' not in src15 and 'get_vev("mz")' in src15                                    # the label since 2026-12-24
     check('the label of the dimer', ok and near(np.abs(m98), np.sqrt(1 - (2 / 9.8) ** 2), 1e-4),
           'cell 11 defines <S_z> as half of n_up - n_dn, and cell 15 plots get_vev("mz"), which is n_up - n_dn = %.4f at U=9.8t, '
-          'with the label <S_z>' % abs(m98[0]))
+          'with the label <n_up> - <n_dn>' % abs(m98[0]))
 
     md17 = cells[17]
-    check('the sign on the even sites', 'even sites have positive magnetization' in md17 and np.all(mom_c[0::2] < 0),
-          'the cell says that the even sites have a positive magnetization, and get_vev("mz") with the guess "antiferro" is '
-          '%+.4f there' % mom_c[0])
+    check('the sign on the even sites', 'the magnetization has opposite sign on even and odd sites' in md17
+          and np.all(mom_c[0::2] < 0) and np.all(mom_c[1::2] > 0),
+          'the cell says since 2026-12-24 that the magnetization has opposite sign on even and odd sites, and get_vev("mz") '
+          'with the guess "antiferro" is %+.4f on the even and %+.4f on the odd ones' % (mom_c[0], mom_c[1]))
 
     check('Delta as a number and as an energy, said in the caption and the key box', abs(dBCS / pair - Ua) < 1e-6
           and 'Here $\\Delta$ is an energy, the pair amplitude of [(1.9)](#eq-1-9) times the attraction' in p01

@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 7 of 16 of this session</p>
 <h1 id="sec-3-7"><span class="num">3.7</span> What topology means for a Hamiltonian, and the bulk-boundary correspondence</h1>
-<p>Why does a state with a nonzero Chern number always have gapless states at its boundary, for any shape of the boundary? We will now see that this follows from one fact, which is that the Chern number is an integer. An integer cannot change while the gap is open, so at an interface between two different values the gap must close.</p>
+<p>Why does an insulator with a nonzero Chern number always have gapless states at its boundary, for any shape of the boundary? We will now see that this follows from one fact, which is that the Chern number is an integer. An integer cannot change while the gap is open, so at an interface between two different values the gap must close.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -186,14 +188,14 @@ To remember
 <p><span class="math display">\[N_\rightarrow - N_\leftarrow = C_1 - C_2 ,\]</span></p>
 <p>with an overall sign that depends on which direction we call positive. Only <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> enter, and no detail of the interface. The vacuum has <span class="math inline">\(C=0\)</span>, so the edge of a sample with Chern number <span class="math inline">\(C\)</span> has a net number <span class="math inline">\(|C|\)</span> of chiral modes.</p>
 </div>
-<p>The vacuum has <span class="math inline">\(C=0\)</span>, since it is topologically trivial, so a quantum Hall state with <span class="math inline">\(C=1\)</span> always has a gapless edge state at every boundary with the vacuum. This is the edge physics of Section <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#sec-3-6">3.6</a>, now obtained from a completely general argument. Figure <a href="#fig:s03:bulkboundary">3.2</a> shows the three steps of this argument in order.</p>
+<p>You can think of the vacuum as an insulator whose states do not depend on <span class="math inline">\(k\)</span>, so it has no Berry curvature and <span class="math inline">\(C=0\)</span>. The edge of a quantum Hall sample is then an interface of this kind, and we obtain the edge physics of Section <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#sec-3-6">3.6</a> from a completely general argument. Figure <a href="#fig:s03:bulkboundary">3.2</a> shows the three steps of this argument in order, and <a href="#sch:s03:interface_modes">Schematic 3.9</a> shows them in a calculation.</p>
 <figure id="fig:s03:bulkboundary">
 <img src="../figures/s03f02_bulkboundary.svg" loading="lazy" alt="The bulk-boundary correspondence, as an argument about an integer." />
-<figcaption><strong>Figure 3.2.</strong> The bulk-boundary correspondence, as an argument about an integer. A Hamiltonian changes slowly in space from <span class="math inline">\(H_1\)</span> on the left to <span class="math inline">\(H_2\)</span> on the right, which is the color of the backdrop. In the top row, the Chern number is an integer, so it cannot change continuously from <span class="math inline">\(C_1=1\)</span> to <span class="math inline">\(C_2=0\)</span> and it can only jump. In the middle row, a jump is only allowed where the quantization argument itself fails, which is where the gap closes. So the local gap must go to zero somewhere in the interface region, at the cross. This is drawn schematically, in the local-gap approximation. In the bottom row, the state that appears there is a gapless state bound to the interface. This argument does not use any detail of how the interface is built, and only <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span> enter, which is why the edge state survives rough boundaries and impurities. If we take <span class="math inline">\(H_2\)</span> to be the vacuum, <span class="math inline">\(C_2=0\)</span>, we obtain the chiral edge state of Figure <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#fig:s03:chiraledge">3.1</a> from a completely general argument.</figcaption>
+<figcaption><strong>Figure 3.2.</strong> The bulk-boundary correspondence, as an argument about an integer. A Hamiltonian changes slowly in space from <span class="math inline">\(H_1\)</span> on the left to <span class="math inline">\(H_2\)</span> on the right. In the top row the Chern number jumps from <span class="math inline">\(C_1=1\)</span> to <span class="math inline">\(C_2=0\)</span>. In the middle row the local gap, drawn schematically, goes to zero at the cross. In the bottom row a gapless state is bound to the interface. Look at the position of the cross, since the three rows change at the same place. If <span class="math inline">\(H_2\)</span> is the vacuum, this is the chiral edge state of Figure <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#fig:s03:chiraledge">3.1</a>.</figcaption>
 </figure>
 <figure id="sch:s03:interface_modes" class="schematic">
 <img src="../figures/web/session03/interface_modes.svg" loading="lazy" alt="Left, a dashed profile of the staggered potential and a solid local gap that drops to zero at two points. Right, the bands of a cylinder with a blue and a red branch that cross the gap with opposite slopes." />
-<figcaption><strong>Schematic 3.9.</strong> The argument of Figure <a href="#fig:s03:bulkboundary">3.2</a>, now computed on a cylinder of the Haldane model with <span class="math inline">\(t_2=0.1\)</span>. The staggered potential <span class="math inline">\(M\)</span> grows smoothly from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> and goes back, so a region with <span class="math inline">\(C=0\)</span> sits between two regions with <span class="math inline">\(C=1\)</span>. In (a) the local gap is the bulk gap of the Haldane model at the local value of <span class="math inline">\(M\)</span>. It closes at the two crosses, where <span class="math inline">\(M\)</span> passes <span class="math inline">\(3\sqrt3\,t_2\)</span> and the Chern number jumps. In (b) the spectrum of the cylinder has only two branches inside the gap, one at each interface, with opposite velocities. The colors of the branches are the colors of the two crosses, so each branch sits where the local gap closes.</figcaption>
+<figcaption><strong>Schematic 3.9.</strong> The argument of Figure <a href="#fig:s03:bulkboundary">3.2</a>, now computed on a cylinder of the Haldane model with <span class="math inline">\(t_2=0.1\)</span>. The staggered potential <span class="math inline">\(M\)</span> grows smoothly from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> and goes back, so a region with <span class="math inline">\(C=0\)</span> sits between two regions with <span class="math inline">\(C=1\)</span>. In (a) the local gap, which is the bulk gap at the local value of <span class="math inline">\(M\)</span>, closes at the two crosses, where the Chern number jumps. In (b) the cylinder has only two branches inside the gap, with opposite velocities. Look at the colors, since each branch has the color of the cross where it sits.</figcaption>
 </figure>
 <p>The same argument explains the robustness that we used before. Let us put a local impurity at the edge of a quantum Hall sample. This only changes the microscopic details of the interface between the vacuum and the quantum Hall state. Since the topological excitation of the interface must exist for any such details, the edge state reorganizes itself around the impurity and is not scattered by it. This is a general mechanism, which is not special to the quantum Hall case, and it will appear again for every topological invariant that we see from now on.</p>
 <div class="lab">
@@ -203,20 +205,20 @@ In the lab
 <p>This argument can be tested by writing the interface on purpose. In a film of a magnetic topological insulator, magnetic domains were written with the tip of a magnetic force microscope, with each domain in the quantum anomalous Hall state. Transport measurements show a chiral one-dimensional conduction along the walls between the domains, at the places where the walls were written. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aan5991">this article</a>.</p>
 <p>We can read this experiment with the result of this page. Two domains with opposite magnetization are related by time reversal, so their Chern numbers are <span class="math inline">\(C\)</span> and <span class="math inline">\(-C\)</span>. The wall between them then has a net number <span class="math inline">\(2|C|\)</span> of chiral modes, which is two for <span class="math inline">\(|C|=1\)</span>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
 <p>The Hall conductivity of a gapped system is</p>
 <p><span class="math display">\[\sigma_{xy} = \frac{e^2}{h}\,C, \qquad C = \sum_{n\ \text{filled}}\frac{1}{2\pi}\int_{\text{BZ}}\Omega_n(k)\,d^2k,\]</span></p>
-<p>with <span class="math inline">\(\Omega_n(k)\)</span> the Berry curvature of the filled band <span class="math inline">\(n\)</span>, and <span class="math inline">\(C\)</span> is an integer. A region with <span class="math inline">\(C=1\)</span> touches a region with <span class="math inline">\(C=0\)</span>. Why must the gap close in between?</p>
+<p>with <span class="math inline">\(\Omega_n(k)\)</span> the Berry curvature of the filled band <span class="math inline">\(n\)</span>. A region with <span class="math inline">\(C=1\)</span> touches a region with <span class="math inline">\(C=0\)</span>. Why must the gap close in between?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
 <li>Because a gapless state is needed for the current to flow in a gapped bulk.</li>
-<li>Because <span class="math inline">\(C\)</span> is an integer, and it can change only where the quantization argument fails, which is where the gap closes.</li>
 <li>Because the vacuum has no states and so it cannot have a gap.</li>
+<li>Because <span class="math inline">\(C\)</span> is an integer and cannot change while the gap is open.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -224,15 +226,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Two regions that both have <span class="math inline">\(C=1\)</span> can be joined with the gap open everywhere, and the Hall conductivity is the same on both sides. The gapless state is forced by the change of <span class="math inline">\(C\)</span> and not by the presence of a current.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. A quantized quantity cannot change continuously while the gap is open. An interface from <span class="math inline">\(C=1\)</span> to <span class="math inline">\(C=0\)</span> must then have a point where the local gap is zero.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. Replace the vacuum by a trivial insulator, such as boron nitride, with <span class="math inline">\(C=0\)</span> and a large gap. The interface with a <span class="math inline">\(C=1\)</span> region still has a gapless state, so the vacuum plays no role.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. A quantized quantity cannot change continuously while the gap is open. An interface from <span class="math inline">\(C=1\)</span> to <span class="math inline">\(C=0\)</span> must then have a point where the local gap is zero.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -241,25 +243,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session03/g2_quiz_gap_open.svg" loading="lazy" alt="A gap that falls along the path and stays above zero." /></li>
 <li><img src="../figures/web/session03/g2_quiz_gap_closes.svg" loading="lazy" alt="A gap that falls to zero in the middle of the path and opens again." /></li>
+<li><img src="../figures/web/session03/g2_quiz_gap_open.svg" loading="lazy" alt="A gap that falls along the path and stays above zero." /></li>
 <li><img src="../figures/web/session03/g2_quiz_gap_grows.svg" loading="lazy" alt="A gap that grows along the path." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The gap falls from <span class="math inline">\(0.90\)</span> to <span class="math inline">\(0.18\)</span> and it never closes, so the integer cannot change. Here the Haldane coupling alone opens the gap <span class="math inline">\(0.90\)</span>, and <span class="math inline">\(M\)</span> goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(0.36\)</span>. The Chern number has the size <span class="math inline">\(1\)</span> at both ends.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The Haldane coupling alone opens the gap <span class="math inline">\(0.90\)</span>, and <span class="math inline">\(M\)</span> goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(0.90\)</span>. The gap is <span class="math inline">\(2|M-0.45|\)</span>, so it closes at <span class="math inline">\(\lambda=0.5\)</span> and opens again. This coupling is <code>add_haldane(0.1)</code> of pyqula, which is a second-neighbor hopping <span class="math inline">\(t_2=0.087\)</span>, so the value <span class="math inline">\(0.45\)</span> is <span class="math inline">\(3\sqrt3\,t_2\)</span>. The Chern number has the size <span class="math inline">\(1\)</span> at <span class="math inline">\(\lambda=0\)</span> and it is <span class="math inline">\(0\)</span> at <span class="math inline">\(\lambda=1\)</span>. An integer can only change where the gap closes.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The gap falls from <span class="math inline">\(0.90\)</span> to <span class="math inline">\(0.18\)</span> and it never closes, so the integer cannot change. Here the Haldane coupling alone opens the gap <span class="math inline">\(0.90\)</span>, and <span class="math inline">\(M\)</span> goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(0.36\)</span>. The Chern number has the size <span class="math inline">\(1\)</span> at both ends.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The gap grows from <span class="math inline">\(0.18\)</span> to <span class="math inline">\(0.90\)</span> and it never closes. Here <span class="math inline">\(M\)</span> goes from <span class="math inline">\(0.54\)</span> to <span class="math inline">\(0.90\)</span>, which is above the value <span class="math inline">\(0.45\)</span> where the gap of this lattice closes. The Chern number is <span class="math inline">\(0\)</span> at both ends, so the two ends are the same trivial insulator.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -269,8 +271,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(C_1+C_2=3\)</span></li>
-<li><span class="math inline">\(C_1=2\)</span></li>
 <li><span class="math inline">\(C_1-C_2=1\)</span></li>
+<li><span class="math inline">\(C_1=2\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -278,10 +280,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take <span class="math inline">\(C_1=C_2=1\)</span>, which is the same phase on both sides. There is no interface and the gap is open everywhere, but the sum would give two modes.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the answer for an edge with the vacuum, where <span class="math inline">\(C_2=0\)</span>. Take <span class="math inline">\(C_1=C_2=2\)</span>, which is again the same phase on both sides with no gapless state, while this rule would give two modes.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Only the difference of the two integers must be carried by the interface. The first Landau level is filled on both sides, so it does not end there, and only the second level does. Take a ribbon of the square lattice with the flux <span class="math inline">\(0.02\)</span> per plaquette, a potential step of <span class="math inline">\(0.24\,t\)</span> and the chemical potential at <span class="math inline">\(-3.5\,t\)</span>. It has two filled levels on one side of the step and one on the other, and one branch at the step crosses the chemical potential.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is the answer for an edge with the vacuum, where <span class="math inline">\(C_2=0\)</span>. Take <span class="math inline">\(C_1=C_2=2\)</span>, which is again the same phase on both sides with no gapless state, while this rule would give two modes.</p></li>
 </ul>
 </div>
 </details>

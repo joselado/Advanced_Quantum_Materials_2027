@@ -965,6 +965,10 @@ except the last two, which the lecturer picked on 2026-11-22.
 
 ### For the lecturer
 
+Decided on 2026-12-24 by the coordinator, after the lecturer said "fix things as you think it is best". (9.11) stays and the text around it
+names the two quantities, and the italic rule of 9.8 became "a signature of a topological phase, but not a proof of
+it". The list is kept as the record.
+
 These two points would change a numbered equation, a convention or a rule that the .tex states, so the rule leaves them
 to the lecturer. Each one comes with candidate texts, and the pages keep their present wording until the pick. The
 lecturer picked the two first points of the former list on 2026-11-22, and they are the last two points of the list

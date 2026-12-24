@@ -243,12 +243,13 @@ with tempfile.TemporaryDirectory() as tmp:
 check('script: the clean LDOS is the same on every site with nsuper = 2 and 5', np.ptp(np.concatenate([l2, l5])) < 1e-10,
       (round(float(l2[0]), 6), float(np.ptp(np.concatenate([l2, l5])))))
 # the unit of the caption, 10^-3/t: the clean LDOS of pyqula is the density of states per site and per unit of energy,
-# (1/N) sum_k (delta/pi)/((E - e_k)^2 + delta^2) on the same 150 x 150 mesh, so the map is in units of 1/t
-k150 = 2 * np.pi * np.arange(150) / 150
-e150 = -2 * (np.cos(k150)[:, None] + np.cos(k150)[None, :])
-lor = ((0.05 / np.pi) / ((-3.4 - e150) ** 2 + 0.05 ** 2)).mean()
-check('caption of friedel2d: the LDOS of pyqula is per site and per t, the Lorentzian density of states on the same mesh',
-      abs(l2[0] - lor) < 1e-10, (round(float(l2[0]), 6), round(lor, 6)))
+# (1/N) sum_k (delta/pi)/((E - e_k)^2 + delta^2) of the infinite lattice, here on a converged mesh of 2000 x 2000, so the map
+# is in units of 1/t. In two dimensions the embedding integrates over k with an adaptive rule, and it does not read nk
+k2000 = 2 * np.pi * np.arange(2000) / 2000
+e2000 = -2 * (np.cos(k2000)[:, None] + np.cos(k2000)[None, :])
+lor = ((0.05 / np.pi) / ((-3.4 - e2000) ** 2 + 0.05 ** 2)).mean()
+check('caption of friedel2d: the LDOS of pyqula is per site and per t, the Lorentzian density of states of the infinite lattice',
+      abs(l2[0] - lor) < 1e-5, (round(float(l2[0]), 6), round(lor, 6)))
 
 # the caption of friedel2d: the change of the LDOS at one energy falls as 1/r in two dimensions, one power slower than
 # the density, and the broadening damps it as e^{-2 delta r/v_F}, over v_F/(2 delta) = 14 sites. The T-matrix of the

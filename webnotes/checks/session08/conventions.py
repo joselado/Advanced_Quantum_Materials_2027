@@ -610,15 +610,20 @@ def main():
     flux_q = T10[up_, up_].conj() * H0[up_, lo] * T10[lo, lo] * H0[lo, up_]
     flux_q = flux_q / abs(flux_q)
     hz = geometry.square_lattice().get_supercell([2, 1]).get_hamiltonian(has_spin=False)
-    hz.add_orbital_magnetic_field(0.5)
-    Ez_ = mesh_levels(hz, 20)
-    real = all(np.abs(np.imag(dense(t_.m))).max() < 1e-12 for t_ in hz.get_multicell().hopping) and np.abs(np.imag(dense(hz.intra))).max() < 1e-12
+    try:                                             # the Landau gauge is not periodic on the cell doubled along x
+        hz.copy().add_orbital_magnetic_field(0.5); refused = False
+    except ValueError as err:
+        refused = 'not periodic' in str(err)
+    hz.add_periodic_peierls(1)                       # one flux quantum through the cell, in the gauge of the cell
+    genz = hz.get_hk_gen()
+    zerr = max(abs(np.linalg.eigvalsh(genz([a, b, 0.0]))[1] - 2 * np.sqrt(np.sin(2 * np.pi * b) ** 2 + np.cos(np.pi * a) ** 2)) for a, b in qq)
     ok = qerr < 1e-12 and dp == [(0.0, 0.5), (0.5, 0.5)] and abs(np.abs(E2).max() - np.sqrt(8)) < 1e-12 and abs(flux_q + 1) < 1e-12
-    ok = ok and real and abs(Ez_.min() + 4) < 1e-9 and abs(Ez_.max() - 4) < 1e-9
+    ok = ok and refused and zerr < 1e-12
     check('the pi-flux lattice of pyqula', ok,
           'get_supercell([1, 2]) with add_orbital_magnetic_field(0.5) has 2 sqrt(sin^2 2pi k1 + cos^2 pi k2) to %.0e, from '
-          '-%.3f to %.3f, Phi = %+.0f, and its Dirac points at (k1, k2) = %s, while get_supercell([2, 1]) keeps every hopping '
-          'real, with the bands from %.0f to %.0f' % (qerr, np.abs(E2).max(), np.abs(E2).max(), flux_q.real, dp, Ez_.min(), Ez_.max()))
+          '-%.3f to %.3f, Phi = %+.0f, and its Dirac points at (k1, k2) = %s, while on get_supercell([2, 1]) that call raises a '
+          'ValueError, and add_periodic_peierls(1) gives there the same bands with k1 and k2 exchanged, to %.0e'
+          % (qerr, np.abs(E2).max(), np.abs(E2).max(), flux_q.real, dp, zerr))
     M6, i6 = open_square(6)
     flip = np.abs(np.linalg.eigvalsh(-M6) - np.linalg.eigvalsh(M6)).max()
     n = 300
@@ -781,7 +786,7 @@ def main():
     vq = {}
     for JK in (0.6, 0.8):
         hk2 = KondoLatticeHamiltonian(geometry.chain().get_hamiltonian(has_spin=True))
-        hk2 = quiet(hk2.get_mean_field_hamiltonian, J=2 * JK, filling=0.5, nk=400, mf=([0.3 + 0j], [0.0]), T=2e-3, maxite=3000)
+        hk2 = quiet(hk2.get_mean_field_hamiltonian, J=2 * JK, filling=0.5, nk=400, mf=([0.3 + 0j], [0.0]), T=2e-3, maxiter=3000)
         vq[JK] = (abs(hk2.hybridization[0]), float(np.real(hk2.local_occupation[0])))
     ok = abs(flat(0.4) - 0.3121) < 1e-4 and abs(gmin - flat(0.4)) < 1e-5 and abs(gch[0.6] - 0.2827) < 1e-4 and abs(gch[0.8] - 0.5270) < 1e-4
     ok = ok and all(abs(vq[JK][0] - gch[JK]) < 2e-4 and abs(vq[JK][1] - 1) < 1e-6 for JK in vq)
@@ -889,11 +894,11 @@ def main():
     (kb, eb_, cb) = hb_.get_bands(operator="dispersive_electrons", kpath=["G", "K", "M", "G"])
     ok = z == [-0.5, 0.5] and np.allclose(M, [[-2, 0, 0.25, 0], [0, -2, 0, 0.25], [0.25, 0, 0, 0], [0, 0.25, 0, 0]])
     ok = ok and np.allclose(M1, [-1, -1, 1, 1]) and len(fhop) == 6 and all(np.allclose(np.abs(m), 0.025 * np.eye(2)) for m in fhop)
-    ok = ok and abs(fb_fill - 0.529) < 1e-3 and np.min(cb) >= -1e-12 and np.max(cb) <= 1 + 1e-12 and np.min(cb) < 0.05 and np.max(cb) > 0.95
+    ok = ok and abs(fb_fill - 0.5) < 1e-3 and np.min(cb) >= -1e-12 and np.max(cb) <= 1 + 1e-12 and np.min(cb) < 0.05 and np.max(cb) > 0.95
     check('H2HFH', ok,
           'the conduction site at z = -0.5 and the Kondo site at +0.5 at E = 0, JK is the hopping +JK between them, which is '
           '-gamma_K of (8.21), J a hopping of '
-          'the Kondo sites to six neighbors whose band set_filling puts at its filling %.3f at zero, an add_onsite after the '
+          'the Kondo sites to six neighbors whose band H2HFH puts at its filling %.3f at zero, an add_onsite after the '
           'call moves both levels, and the weight runs from %.2f to %.2f' % (fb_fill, np.min(cb), np.max(cb)))
     Ec = tri_band(K1, K2) - 2.0
     res = {}

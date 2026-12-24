@@ -1,12 +1,12 @@
 ## Topological magnons {#sec-6-16 number="6.16"}
 
-Once magnons have a real band structure, which is a dispersion $E(\mathbf k)$ over the Brillouin zone, we can ask about *magnon* bands the same question that we have already asked twice about *electronic* bands. Can this band structure have a nontrivial topological invariant? We will now see that it can. A honeycomb ferromagnet with a Dzyaloshinskii-Moriya term is the Haldane model for magnons, with two magnon bands of Chern number $\pm1$ and chiral magnon modes at its edges.
+Can the bands of magnons have a Chern number, as the bands of electrons do? We will now see that they can. A honeycomb ferromagnet with a Dzyaloshinskii-Moriya term is the Haldane model for magnons, with two magnon bands of Chern number $\pm1$ and chiral magnon modes at its edges.
 
 ::: {.recall eq="3.8"}
 This is the Chern number of one gapped Dirac cone $k_x\sigma_x+\lambda k_y\sigma_y+m\sigma_z$, from Section [3.10](#sec-3-10). The mass is $m$, and the chirality $\lambda=\pm1$ has opposite signs at the two Dirac points $K$ and $K'$ of the honeycomb lattice. A mass that also changes sign between $K$ and $K'$, as a term that is odd under time reversal does, makes the two halves add up to $C=\pm1$.
 :::
 
-To see this, we use again the Chern number [(3.4)](#eq-3-4) of Session 3 and Session 4, where the Berry curvature $\Omega(\mathbf k)$ of a Bloch band is integrated over the Brillouin zone and gives an integer. This is the third time that we apply it, now to the bosonic tight-binding Hamiltonian of the magnons of Section [6.14](#sec-6-14) instead of an electronic one.
+We use the Chern number [(3.4)](#eq-3-4) of Session 3, where the Berry curvature $\Omega(\mathbf k)$ of a Bloch band is integrated over the Brillouin zone and gives an integer. This integral only needs the Bloch states of the band, and it does not ask whether the particle is an electron or a boson. So we can apply it to the bosonic tight-binding Hamiltonian of the magnons of Section [6.14](#sec-6-14).
 
 ::: key
 The Chern number of a magnon band is
@@ -18,9 +18,9 @@ with the Berry curvature $\Omega(\mathbf k)$ of its Bloch states. We take a hone
 
 We add to the plain Heisenberg exchange a spin-orbit coupling of the Dzyaloshinskii-Moriya type of Section [6.12](#sec-6-12). This term plays the same role as the complex second-neighbor hopping of the Haldane model for electrons in Section [3.10b](#sec-3-10b). It introduces complex phases in the magnon hopping amplitudes. These phases can open a gap in the magnon band structure at finite energy, and give the bands on both sides of this gap a nonzero Chern number [(6.10)](#eq-6-10).
 
-When we put such a topological magnon Hamiltonian on a ribbon, the bulk-boundary correspondence of Section [3.7](#sec-3-7) guarantees chiral magnon edge modes inside the gap. These modes propagate in only one direction along each edge, and they are the magnon analogue of the chiral electronic edge states of a Chern insulator. They carry spin and energy and not charge, but they are topologically protected in the same sense as their electronic counterparts. It is the same tool that we used for electrons in Session 3 and Session 4, now applied to magnon bands.
+When we put such a topological magnon Hamiltonian on a ribbon, the bulk-boundary correspondence of Section [3.7](#sec-3-7) guarantees chiral magnon edge modes inside the gap. These modes propagate in only one direction along each edge, and they are the magnon analogue of the chiral electronic edge states of a Chern insulator. They carry spin and energy and not charge, but they are topologically protected in the same sense as their electronic counterparts.
 
-[](#sch:s06:dm_honeycomb) shows this on a honeycomb ferromagnet, with $J<0$. The magnon hops between first neighbors with $t=|J|S$, and the Dzyaloshinskii-Moriya term gives a second-neighbor hopping with phase $\pm\pi/2$, with opposite signs on the two sublattices. This is the Haldane model of Section [3.10b](#sec-3-10b), up to the constant onsite energy $3|J|S$, with $t_2=DS$, so the gap at $K$ is $6\sqrt3\,t_2$.
+[](#sch:s06:dm_honeycomb) shows this on a honeycomb ferromagnet, with $J<0$. The magnon hops between first neighbors with $t=|J|S$, and the Dzyaloshinskii-Moriya term gives a second-neighbor hopping with phase $\pm\pi/2$, with opposite signs on the two sublattices. This is the Haldane model with $t_2=DS$, and the constant onsite energy $3|J|S$ only moves the two bands up together. Without the Dzyaloshinskii-Moriya term the bands touch at $K$, and with it they have a gap there. The lower band still starts at zero at $\Gamma$. This is the Goldstone mode of the Heisenberg part, and the new term does not move it.
 
 ::: {.steps title="From the Dzyaloshinskii-Moriya term to a complex hopping"}
 We take the simplest case, one pair of second neighbors $i$ and $j$. We write the term as $D\,\nu_{ij}\,\hat z\cdot(\mathbf S_i\times\mathbf S_j)$, with $\nu_{ij}=+1$ when the path from $i$ to $j$ through their common neighbor turns left, and $\nu_{ij}=-1$ when it turns right. Each pair enters the sum once. With $S^\pm=S^x\pm iS^y$ the cross product is
@@ -36,7 +36,7 @@ meaning that the magnon hops between $i$ and $j$ with the amplitude $\pm iDS=DS\
 The Heisenberg part gives the hopping $-|J|S$ between first neighbors and the onsite energy $z|J|S$, as in Section [6.14](#sec-6-14), with $z=3$ on the honeycomb lattice. Together this is the Haldane model with $t=|J|S$, $t_2=DS$ and the phase $\pi/2$, plus $3|J|S$ on every site.
 :::
 
-![The honeycomb lattice with the phases of the Dzyaloshinskii-Moriya term, and the magnon bands. (a) Second-neighbor hopping $t_2=DS$ with phase $+\pi/2$ on the $A$ sites and $-\pi/2$ on the $B$ sites, which is $D>0$. (b) The magnon bands along $\Gamma$, $K$, $M$, $\Gamma$, computed with pyqula for $|J|S=1$ and $DS=0.1$, which is `h.add_haldane(-0.1155)`, with the onsite energy $3|J|S$. The energy is in units of $|J|S$. The lower band starts at zero at $\Gamma$. This is the Goldstone mode of the Heisenberg part, and the Dzyaloshinskii-Moriya term does not move it. The gap at $K$ goes from $2.48$ to $3.52$, so it is $1.04$. The grey dashed bands are the case $DS=0$, where the bands touch at $K$. The two bands have opposite Chern numbers, $\pm1$.](figures/web/session06/dm_honeycomb.svg){#sch:s06:dm_honeycomb alt="A honeycomb lattice with arrows on the second neighbors around one hexagon, and two magnon bands, the lower one starting at zero at Gamma, with a gap at the K point." script="g5_magnon_honeycomb.py"}
+![The honeycomb lattice with the phases of the Dzyaloshinskii-Moriya term, and the magnon bands. (a) Second-neighbor hopping $t_2=DS$ with phase $+\pi/2$ on the $A$ sites and $-\pi/2$ on the $B$ sites, which is $D>0$. (b) The magnon bands along $\Gamma$, $K$, $M$, $\Gamma$ for $|J|S=1$ and $DS=0.1$, computed with pyqula, with the energy in units of $|J|S$. The grey dashed bands are the case $DS=0$. Look at the gap at $K$, which goes from $2.48$ to $3.52$, so it is $1.04$. The two bands have opposite Chern numbers, $\pm1$.](figures/web/session06/dm_honeycomb.svg){#sch:s06:dm_honeycomb alt="A honeycomb lattice with arrows on the second neighbors around one hexagon, and two magnon bands, the lower one starting at zero at Gamma, with a gap at the K point." script="g5_magnon_honeycomb.py"}
 
 ![The chiral edge states of a Chern insulator, seen from above. The topological magnon bands have the same edge structure, with spin and energy carried by the magnons instead of charge.](figures/s03f01_chiraledge.svg){alt="A sample with arrows that skip along the edge in one direction on each edge, and an impurity that the edge mode goes around."}
 
@@ -51,9 +51,9 @@ A magnon band gap has bands with Chern numbers $\pm1$. What do we find on the ed
 
     This is false. The bulk-boundary correspondence counts Chern numbers and does not use charge. In the Haldane model with $C=\pm1$ the same counting gives one chiral branch, and for magnons it carries spin and heat.
 
-- [x] One chiral magnon branch crosses the gap on each edge, and the two edges have opposite directions.
+- [x] One chiral magnon branch on each edge.
 
-    This is true. The chiral edge branches carry spin and energy, one per unit of Chern number. On the two edges of a ribbon they run in opposite directions.
+    This is true. One chiral branch crosses the gap on each edge for each unit of Chern number, and it carries spin and energy. On the two edges of a ribbon the branches run in opposite directions.
 
 - [ ] Branches in both directions on the same edge.
 
@@ -67,11 +67,11 @@ We reverse the sign of the Dzyaloshinskii-Moriya vector. What happens to the top
 
     This is false. Reversing the vector is a mirror operation, so the spectrum is the same. In the Haldane model the phases $+\pi/2$ and $-\pi/2$ give identical gaps, and only $C$ changes sign.
 
-- [x] The Chern numbers change sign, and the edge branches run the other way.
+- [x] The Chern numbers change sign.
 
-    This is true. This term plays the role of the complex hopping of the Haldane model, and reversing its sign reverses the phases. The Berry curvature changes sign, so the Chern numbers change sign too.
+    This is true. This term plays the role of the complex hopping of the Haldane model, and reversing its sign reverses the phases. The Berry curvature changes sign, so the Chern numbers change sign too, and the edge branches run the other way.
 
-    ![The edge states of a magnon ribbon with zigzag edges and $48$ sites across, for $|J|S=1$ and $DS=\pm0.1$, computed with pyqula. The energy is in units of $|J|S$, the momentum $k$ along the ribbon is in units of the inverse period, and the grey strip is the gap of the bulk. Blue states sit at the lower edge and red states at the upper edge. The branch of the lower edge rises for one sign and falls for the other, and the upper edge does the opposite. Every site has the onsite energy $3|J|S$ of the bulk, while a spin at the edge has two neighbors. With $2|J|S$ on these sites one branch of each edge still crosses the gap, in the same direction.](figures/web/session06/ribbon_magnons.svg){alt="Two band structures of a ribbon with a grey strip in the middle. In each a blue branch of the lower edge and a red branch of the upper edge cross the strip with opposite slopes, and the slopes are exchanged between the two panels." script="g5_magnon_ribbon.py"}
+    ![The edge states of a magnon ribbon with zigzag edges, for $|J|S=1$ and $DS=\pm0.1$, computed with pyqula. The energy is in units of $|J|S$, the momentum $k$ along the ribbon is in units of the inverse period, and the grey strip is the gap of the bulk. Blue states sit at the lower edge and red states at the upper edge. Look at the blue branch, which rises for one sign and falls for the other. The edge sites have the onsite energy $3|J|S$ of the bulk here. With $2|J|S$, for their two neighbors, one branch of each edge still crosses the gap in the same direction.](figures/web/session06/ribbon_magnons.svg){alt="Two band structures of a ribbon with a grey strip in the middle. In each a blue branch of the lower edge and a red branch of the upper edge cross the strip with opposite slopes, and the slopes are exchanged between the two panels." script="g5_magnon_ribbon.py"}
 
 - [ ] Nothing, since the term is quadratic.
 
@@ -81,10 +81,6 @@ We reverse the sign of the Dzyaloshinskii-Moriya vector. What happens to the top
 ::: quiz
 Each picture shows the magnon bands of a ribbon with zigzag edges. The grey strip is the gap of the bulk. In this strip and on its borders, blue marks the states of the lower edge. Red marks those of the upper edge. Which ribbon has bulk bands with $C=\pm1$?
 
-- [x] ![The bands of a ribbon with a grey strip in the middle, crossed by a blue branch and a red branch with opposite slopes.](figures/web/session06/g5_quiz_ribbon_chern.svg)
-
-    This is true. One branch of each edge crosses the gap, and the two run in opposite directions, which is the count of a gap with $|C|=1$. This ribbon has the Dzyaloshinskii-Moriya term $DS=0.1$, with the gap $1.04$ in units of $|J|S$.
-
 - [ ] ![The bands of a ribbon with a grey strip that no branch crosses. A flat blue branch sits at its bottom and a flat red branch at its top.](figures/web/session06/g5_quiz_ribbon_trivial.svg)
 
     This is false. The gap has the same size, $1.04$, but no branch crosses it, so $C=0$. The flat branches of the edges stay at its two borders. This ribbon has no Dzyaloshinskii-Moriya term, and its onsite energy is larger by $1.04$ on one sublattice.
@@ -92,6 +88,10 @@ Each picture shows the magnon bands of a ribbon with zigzag edges. The grey stri
 - [ ] ![The bands of a ribbon with no grey strip. The lower and the upper bands meet at a flat grey branch in the middle, the states of both zigzag edges.](figures/web/session06/g5_quiz_ribbon_gapless.svg)
 
     This is false. The lower and the upper bands meet, so there is no gap, and the lower band has no Chern number of its own. This ribbon has no Dzyaloshinskii-Moriya term.
+
+- [x] ![The bands of a ribbon with a grey strip in the middle, crossed by a blue branch and a red branch with opposite slopes.](figures/web/session06/g5_quiz_ribbon_chern.svg)
+
+    This is true. One branch of each edge crosses the gap, and the two run in opposite directions, which is the count of a gap with $|C|=1$. This ribbon has the Dzyaloshinskii-Moriya term $DS=0.1$, with the gap $1.04$ in units of $|J|S$.
 :::
 
 :::: problem
@@ -106,7 +106,7 @@ where $\boldsymbol\delta$ are the three vectors from a site of $A$ to its first 
 
 $$m(\mathbf k) = iDS\sum_{n}\big(e^{i\mathbf k\cdot\mathbf b_n}-e^{-i\mathbf k\cdot\mathbf b_n}\big) = -2DS\sum_n\sin(\mathbf k\cdot\mathbf b_n),$$
 
-and on $B$ the phases are reversed, which gives $-m(\mathbf k)$. At $K$ the three phases $\mathbf K\cdot\boldsymbol\delta$ are $0$ and $\pm2\pi/3$, so $f(\mathbf K)=1+e^{2\pi i/3}+e^{-2\pi i/3}=0$ and the first-neighbor term vanishes. The three products $\mathbf K\cdot\mathbf b_n$ are all $2\pi/3$ modulo $2\pi$, so $\sum_n\sin(\mathbf K\cdot\mathbf b_n)=3\sqrt3/2$ and $m(\mathbf K)=-3\sqrt3\,DS$. The two energies are $3|J|S\mp3\sqrt3\,DS$, and the gap at $K$ is $6\sqrt3\,DS$, which is $1.04\,|J|S$ for $DS=0.1\,|J|S$.
+and on $B$ the phases are reversed, which gives $-m(\mathbf k)$. At $K$ the three phases $\mathbf K\cdot\boldsymbol\delta$ are $0$ and $\pm2\pi/3$, so $f(\mathbf K)=1+e^{2\pi i/3}+e^{-2\pi i/3}=0$ and the first-neighbor term vanishes. For the corner $\mathbf K$ of Section [2.11](#sec-2-11) the three products $\mathbf K\cdot\mathbf b_n$ are all $-2\pi/3$ modulo $2\pi$, so $\sum_n\sin(\mathbf K\cdot\mathbf b_n)=-3\sqrt3/2$ and $m(\mathbf K)=3\sqrt3\,DS$. At the other corner $\mathbf K'=-\mathbf K$ the sign of $m$ is the opposite. The two energies are $3|J|S\pm3\sqrt3\,DS$ at both corners, and the gap at $K$ is $6\sqrt3\,DS$, which is $1.04\,|J|S$ for $DS=0.1\,|J|S$.
 
 At $\Gamma$ all the sines vanish and $f=3$, so the two energies are $3|J|S\pm3|J|S$, which are $0$ and $6|J|S$. The zero is the Goldstone mode of Section [6.15](#sec-6-15) for the Heisenberg part alone. The Dzyaloshinskii-Moriya term keeps only the rotations about $z$, and the ferromagnet along $z$ does not break them, so here the zero is not protected by a broken symmetry. It survives because each site has as many left turns as right turns to its second neighbors. So at $\Gamma$ the Dzyaloshinskii-Moriya hops into a site add up to zero, and a uniform tilt of all the spins costs no energy.
 
@@ -121,7 +121,7 @@ Construct a magnon Hamiltonian with a spin-orbit term of Dzyaloshinskii-Moriya t
 :::
 
 ::: {.tryit notebook="session6.ipynb" cell="Topological magnons in 2D magnets"}
-In the cell, `h.add_haldane(0.1)` sets the complex hopping that plays the role of the Dzyaloshinskii-Moriya term. Change it to `-0.1` and run the cell again. In the ribbon the branch of each edge that crosses the gap now runs the other way, which is the change of sign of the Chern numbers. The cell does not compute the Chern number. A call of `h.get_chern()` after the line with `h.set_filling(0.0)` and `h.add_onsite(0.5)` gives 0.0 for both signs, since zero energy is then below both bands.
+In the cell, `h.add_haldane(0.1)` sets the complex hopping that plays the role of the Dzyaloshinskii-Moriya term. Change it to `-0.1` and run the cell again. In the ribbon the branch of each edge that crosses the gap now runs the other way, which is the change of sign of the Chern numbers. The cell does not compute the Chern number. A call of `h.get_chern()` after the line with `h.set_filling(0.0)` and `h.add_onsite(0.5)` gives 0.0 for both signs, since zero energy is then below both bands. The bands of this page with $DS=0.1$ have only the first-neighbor hopping, `tij=[1.]`, and `h.add_haldane(-0.1155)`.
 :::
 
 The companion notebook goes further than these notes in two places, with exercises on electronic and magnetic symmetry breaking in graphene multilayers and on many-body spin response functions. We do not derive them here, so they are independent work with the notebook, and the spin response functions come back in Session 9.

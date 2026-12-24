@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 3 of 16 of this session</p>
 <h1 id="sec-3-3"><span class="num">3.3</span> Where perturbation theory breaks down</h1>
-<p>When can we trust the expansion <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a>? We will now see that the perturbation has to be small compared with the distance between the levels. In three important cases of this course this is not true, and no finite order of the expansion gives the answer.</p>
+<p>When can we trust an expansion in powers of a small perturbation? We will now see that the perturbation has to be small compared with the distance between the levels. In three important cases of this course this is not true, and no finite order of the expansion gives the answer.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -175,7 +177,7 @@ From before
 </div>
 <p>This is the first-order result of Section <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#sec-3-2">3.2</a>. A perturbation <span class="math inline">\(\lambda V\)</span> mixes the other states <span class="math inline">\(|m\rangle\)</span> of the unperturbed Hamiltonian <span class="math inline">\(H_0\)</span> into the state <span class="math inline">\(|n\rangle\)</span>, with the amplitude <span class="math inline">\(\lambda\alpha_m\)</span>. The energies <span class="math inline">\(\varepsilon_n\)</span> and <span class="math inline">\(\varepsilon_m\)</span> are the ones of <span class="math inline">\(H_0\)</span>.</p>
 </div>
-<p>Before we use <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a>, we should say when it fails, because several of the most important phenomena in this course appear in this failure. The expansion <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> assumes that we are in the <em>perturbative regime</em>, where a small change in the input, which is the strength of the perturbation, gives a small change in the output. This is not always the case. We name three cases now, because we will see each of them in detail later in the course. The simplest example is a system of two levels, which is shown in <a href="#sch:s03:perturb_gap">Schematic 3.3</a>.</p>
+<p>The expansion <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> assumes that we are in the <em>perturbative regime</em>, where a small change in the input, which is the strength of the perturbation, gives a small change in the output. The simplest example is a system of two levels, which is shown in <a href="#sch:s03:perturb_gap">Schematic 3.3</a>.</p>
 <figure id="sch:s03:perturb_gap" class="schematic">
 <img src="../figures/web/session03/perturb_gap.svg" loading="lazy" alt="Two curves against the ratio of the perturbation to the level spacing, a straight dashed line for the first order and a curve that bends over and saturates for the exact result." />
 <figcaption><strong>Schematic 3.3.</strong> Two levels at <span class="math inline">\(-\Delta\)</span> and <span class="math inline">\(+\Delta\)</span> that are coupled by a perturbation <span class="math inline">\(\lambda V\)</span>. The red dashed line is the amplitude of the first-order term of <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a>, which grows linearly with <span class="math inline">\(\lambda V/\Delta\)</span>. The blue line is the exact amplitude of the upper level in the perturbed ground state, which saturates at <span class="math inline">\(1/\sqrt{2}\)</span>. The two agree within a few percent only in the shaded region. Look at where the lines separate, since this is where a finite order of the expansion is not enough.</figcaption>
@@ -188,18 +190,19 @@ To remember
 <p><span class="math display">\[\lambda\,|\langle m|V|n\rangle| \ll |\varepsilon_n-\varepsilon_m| \qquad \text{for every } m\neq n.\]</span></p>
 <p>The perturbation has to be small compared with the distance to every other level, and a gap protects the expansion. In a metal this condition is not enough, since the number of states with a small amplitude grows with the size of the system.</p>
 </div>
+<p>Several of the most important phenomena of this course appear where the expansion fails. We name three of them now, and each of them comes back later in detail.</p>
 <ul>
 <li><p>An impurity in a metal gives rise to the <strong>orthogonality catastrophe</strong>. In a large metal the many-body ground state after the perturbation becomes orthogonal to the original ground state, even for a very small perturbation. So no Taylor expansion of finite order in <span class="math inline">\(\lambda\)</span> can connect the two.</p></li>
-<li><p>A quantum spin, which is a local magnetic moment, coupled to a metal gives rise to the <strong>Kondo effect</strong>. The relevant energy scale, which is the Kondo temperature, is a non-perturbative function of the coupling constant, and no order of perturbation theory in this coupling gives it. We will study the Kondo impurity and the Kondo lattice in detail in Section <a href="../session8/11-from-a-single-kondo-impurity-to-the-kondo-lattice.html#sec-8-11">8.11</a>, and here we only mention it as a first sign that ordinary perturbation theory has a strict limit.</p></li>
+<li><p>A quantum spin, which is a local magnetic moment, coupled to a metal gives rise to the <strong>Kondo effect</strong>. The relevant energy scale, which is the Kondo temperature, is a non-perturbative function of the coupling constant, and no order of perturbation theory in this coupling gives it. We will study the Kondo impurity and the Kondo lattice in Section <a href="../session8/11-from-a-single-kondo-impurity-to-the-kondo-lattice.html#sec-8-11">8.11</a>.</p></li>
 <li><p><strong>Superconductivity</strong> is also non-perturbative, since the BCS gap does not appear at any finite order in the interaction strength if we start from the normal state. In <a href="../session5/index.html">Session 5</a> we will see that the gap comes instead from a mean-field Hamiltonian, the Bogoliubov-de Gennes Hamiltonian of Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>.</p></li>
 </ul>
 <p>We can see the first of these cases in a small calculation. We take a ring at half filling, we add an impurity on one site, and we compute the overlap between the two ground states. For a metal the overlap keeps falling when the ring grows, and for the same impurity in an insulator it does not, as we see in <a href="#sch:s03:orthogonality">Schematic 3.4</a>.</p>
 <figure id="sch:s03:orthogonality" class="schematic">
 <img src="../figures/web/session03/orthogonality.svg" loading="lazy" alt="Overlap of the ground states with and without an impurity against the size of a ring, falling slowly for a metal and flat for a gapped ring." />
-<figcaption><strong>Schematic 3.4.</strong> The overlap between the ground state of a ring at half filling and the ground state with an impurity of strength <span class="math inline">\(V\)</span> on one site, against the number of sites <span class="math inline">\(N\)</span>. The hopping is <span class="math inline">\(1\)</span>, and the gapped ring has a staggered potential <span class="math inline">\(\pm1\)</span>. In the metal the overlap keeps decreasing as a power law, with an exponent <span class="math inline">\(0.05\)</span> for <span class="math inline">\(V=3\)</span> and <span class="math inline">\(0.01\)</span> for <span class="math inline">\(V=1\)</span> from the last points. The decay is slow, so only the trend matters. In the gapped ring the overlap is constant already for the smallest ring, <span class="math inline">\(N=10\)</span>. Look at the two groups of lines, since the metal has no value of <span class="math inline">\(N\)</span> where the overlap stops changing.</figcaption>
+<figcaption><strong>Schematic 3.4.</strong> The overlap between the ground state of a ring at half filling and the ground state with an impurity of strength <span class="math inline">\(V\)</span> on one site, against the number of sites <span class="math inline">\(N\)</span>. The hopping is <span class="math inline">\(1\)</span>, and the gapped ring has a staggered potential <span class="math inline">\(\pm1\)</span>. In the metal the overlap keeps decreasing as a slow power law. In the gapped ring the overlap is constant already for the smallest ring, <span class="math inline">\(N=10\)</span>. Look at the two groups of lines, since the metal has no value of <span class="math inline">\(N\)</span> where the overlap stops changing.</figcaption>
 </figure>
-<p>For every model that we build in this session we stay inside the regime where <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> holds. For now, it is enough to know that this is not always the case.</p>
-<div class="quiz" data-correct="B" data-fb="1">
+<p>For every model that we build in this session we stay inside the regime where <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> holds.</p>
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -209,8 +212,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The impurity breaks the translation symmetry of the metal.</li>
-<li>Every finite order keeps a large overlap with the old ground state when <span class="math inline">\(\lambda\)</span> is small, while the exact overlap is zero.</li>
 <li>The perturbation is too strong at every order.</li>
+<li>For small <span class="math inline">\(\lambda\)</span> every finite order has an overlap near one.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -218,27 +221,27 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. An impurity also breaks the translation symmetry of an insulator. Take a ring with hopping <span class="math inline">\(1\)</span>, a staggered potential <span class="math inline">\(\pm1\)</span> and an impurity of strength <span class="math inline">\(1\)</span>. The overlap of the two ground states is <span class="math inline">\(0.996\)</span> for <span class="math inline">\(10\)</span> sites and also for <span class="math inline">\(1026\)</span> sites, so perturbation theory works there.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. A truncated expansion differs from the old ground state only by terms that are small for small <span class="math inline">\(\lambda\)</span>. Its overlap with the old state stays close to one, so it never reaches a state that is orthogonal to it.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. Take a ring with hopping <span class="math inline">\(1\)</span> and no gap, and an impurity of strength <span class="math inline">\(0.1\)</span>. Every term of the series is small, and the overlap still falls, from <span class="math inline">\(0.9997\)</span> for <span class="math inline">\(10\)</span> sites to <span class="math inline">\(0.9991\)</span> for <span class="math inline">\(1026\)</span> sites, and it does not stop. The problem is the missing gap and not the strength.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. A truncated expansion differs from the old ground state only by terms that are small for small <span class="math inline">\(\lambda\)</span>. Its overlap with the old state stays close to one, so it never reaches a state that is orthogonal to it.</p></li>
 </ul>
 </div>
 </details>
 </div>
 <h1 class="sec-next" id="sec-3-4"><span class="num">3.4</span> The Hall conductivity from linear response</h1>
-<p>How does a current that flows across an applied voltage follow from the perturbed states? We will now see that it is given by matrix elements of the velocity between filled and empty bands, divided by the square of their energy difference.</p>
+<p>How do we compute the current that flows perpendicular to an applied voltage? We will now see that it is given by matrix elements of the velocity between filled and empty bands, divided by the square of their energy difference.</p>
 <p>Now we apply <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> to the measurement that will bring us to topology, which is the transverse conductivity, also called the Hall conductivity. We take a two-dimensional material, apply a voltage in the <span class="math inline">\(y\)</span> direction, and ask what current flows in the <span class="math inline">\(x\)</span> direction. In momentum space, a voltage in <span class="math inline">\(y\)</span> enters as a perturbation proportional to <span class="math inline">\(\partial H/\partial k_y\)</span>, since it shifts <span class="math inline">\(k_y\)</span> through the Peierls substitution. The current operator in the <span class="math inline">\(x\)</span> direction is, up to the electron charge, the group-velocity operator <span class="math inline">\(\partial H/\partial k_x\)</span>. Both are the kind of matrix element that appears in <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a>.</p>
-<p>When we put <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> into the definition of the Hall conductivity, we obtain an expression with two velocity operators and an energy denominator. This is the Kubo formula.</p>
+<p>When we put <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a> into the definition of the Hall conductivity, we obtain an expression with two velocity operators, one from the voltage and one from the current. The energy difference appears squared. One power is the denominator of <a href="02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#eq-3-1">(3.1)</a>, and the other one appears when we write the voltage with the velocity operator. This is the Kubo formula.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>The Hall conductivity for filled bands <span class="math inline">\(n\)</span> and empty bands <span class="math inline">\(m\)</span> is</p>
-<p><span id="eq-3-2" class="eq"><span class="math display">\[\sigma_{xy} \;\propto\; \sum_{n\ \text{filled}} \sum_{m\ \text{empty}} \int_{\text{BZ}}
-\frac{d^2k}{(2\pi)^2}\;
-\frac{\langle n|\partial_{k_x}H|m\rangle\langle m|\partial_{k_y}H|n\rangle - (x\leftrightarrow y)}
-{(\varepsilon_n - \varepsilon_m)^2}. \tag{3.2}\]</span></span></p>
+<p><span id="eq-3-2" class="eq"><span class="math display">\[\begin{aligned}
+\sigma_{xy} \;\propto\; &amp;\sum_{n\ \text{filled}} \sum_{m\ \text{empty}} \int_{\text{BZ}}\frac{d^2k}{(2\pi)^2}\;\\[4pt]
+&amp;\frac{\langle n|\partial_{k_x}H|m\rangle\langle m|\partial_{k_y}H|n\rangle - (x\leftrightarrow y)}{(\varepsilon_n - \varepsilon_m)^2}.
+\end{aligned} \tag{3.2}\]</span></span></p>
 <p>The states <span class="math inline">\(|n\rangle\)</span> and <span class="math inline">\(|m\rangle\)</span> are the Bloch states at the momentum <span class="math inline">\(k\)</span>, with the energies <span class="math inline">\(\varepsilon_n\)</span> and <span class="math inline">\(\varepsilon_m\)</span>, and <span class="math inline">\(\partial_{k_x}H\)</span> is the velocity operator along <span class="math inline">\(x\)</span>. The numerator changes sign when we exchange <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, and the constant in front has the size <span class="math inline">\(e^2/\hbar\)</span>.</p>
 </div>
 <div class="fold steps">
@@ -261,7 +264,7 @@ To remember
 <p><span class="math display">\[j_x = -e\int_{\text{BZ}}\frac{d^2k}{(2\pi)^2}\,\langle v_x\rangle,\]</span></p>
 <p>and only the second term is left, which is proportional to <span class="math inline">\(E\)</span>. The Hall conductivity is the ratio <span class="math inline">\(j_x/E\)</span>.</p>
 <p>The last step is to take several filled bands. We sum over the filled bands <span class="math inline">\(n\)</span>, and <span class="math inline">\(m\)</span> runs over all the other bands. When <span class="math inline">\(n\)</span> and <span class="math inline">\(m\)</span> are both filled, the pair appears twice, once as <span class="math inline">\((n,m)\)</span> and once as <span class="math inline">\((m,n)\)</span>. The numerator changes sign when we exchange <span class="math inline">\(n\)</span> and <span class="math inline">\(m\)</span>, and the denominator does not, so these two terms cancel. Only the pairs with <span class="math inline">\(m\)</span> empty are left, which is <a href="#eq-3-2">(3.2)</a>.</p>
-<p>What is left is the constant in front of <a href="#eq-3-2">(3.2)</a>. For the voltage along <span class="math inline">\(y\)</span> and the current along <span class="math inline">\(x\)</span> of this section, the factors above give <span class="math inline">\(-ie^2/\hbar\)</span>. The factor <span class="math inline">\(i\)</span> makes the result real, since the numerator is a number minus its complex conjugate, which is purely imaginary. The sign of the charge does not matter, since the charge enters twice, once in the potential energy and once in the current. The sign of the constant changes when we exchange <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, meaning the current along <span class="math inline">\(y\)</span> for a voltage along <span class="math inline">\(x\)</span>, and this is the only choice here that changes it. Section <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#sec-3-5">3.5</a> uses this constant together with the Berry curvature.</p>
+<p>The factors above also give the constant in front of <a href="#eq-3-2">(3.2)</a>, which is <span class="math inline">\(-ie^2/\hbar\)</span>. The numerator is a number minus its complex conjugate, which is purely imaginary, so the factor <span class="math inline">\(i\)</span> makes the result real. The constant is for the voltage along <span class="math inline">\(y\)</span> and the current along <span class="math inline">\(x\)</span> of this section, and it changes sign for a voltage along <span class="math inline">\(x\)</span> and a current along <span class="math inline">\(y\)</span>. Section <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#sec-3-5">3.5</a> uses it together with the Berry curvature.</p>
 </div>
 </details>
 </div>
@@ -297,7 +300,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -310,18 +313,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(4\,\sigma_{xy}\)</span></li>
 <li><span class="math inline">\(\sigma_{xy}\)</span></li>
+<li><span class="math inline">\(4\,\sigma_{xy}\)</span></li>
 <li><span class="math inline">\(\dfrac{\sigma_{xy}}{4}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This counts only the two velocities of the numerator. Take <span class="math inline">\(H=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+(\cos k_x+\cos k_y-1)\,\sigma_z\)</span>, where the formula gives <span class="math inline">\(e^2/h\)</span> in size. For <span class="math inline">\(2H\)</span> it gives <span class="math inline">\(e^2/h\)</span> again, and not <span class="math inline">\(4e^2/h\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Each of the two velocities in the numerator gets a factor <span class="math inline">\(2\)</span>, and each of the two energy differences in the denominator also gets a factor <span class="math inline">\(2\)</span>. The states do not change, so the factor <span class="math inline">\(4\)</span> cancels.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. This counts only the two velocities of the numerator. Take <span class="math inline">\(H=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+(\cos k_x+\cos k_y-1)\,\sigma_z\)</span>, where the formula gives <span class="math inline">\(e^2/h\)</span> in size. For <span class="math inline">\(2H\)</span> it gives <span class="math inline">\(e^2/h\)</span> again, and not <span class="math inline">\(4e^2/h\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This counts only the denominator. For <span class="math inline">\(H=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+(\cos k_x+\cos k_y-1)\,\sigma_z\)</span> the formula gives <span class="math inline">\(e^2/h\)</span> in size for <span class="math inline">\(H\)</span> and for <span class="math inline">\(2H\)</span>, and not <span class="math inline">\(e^2/4h\)</span>.</p></li>
 </ul>

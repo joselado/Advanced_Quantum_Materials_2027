@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -165,9 +167,9 @@
   <p class="crumb">Page 2 of 16 of this session</p>
 <h1 id="sec-3-2"><span class="num">3.2</span> Linear response theory and how a measurement reads the wavefunctions</h1>
 <p>How can a measurement tell us something about the wavefunctions of a material? We will now see that the response to a small perturbation is fixed by the states and the energies of the unperturbed system. The result that we need is the first-order formula <a href="#eq-3-1">(3.1)</a>, and the rest of the session is built on it.</p>
-<p>To see why a bulk band structure can have an invariant at all, we need a tool that connects the wavefunctions of a Hamiltonian to something that we can measure. This tool is linear response theory, and the idea behind it is very general. We perturb the system at a position <span class="math inline">\(x\)</span> and time <span class="math inline">\(t\)</span>, and then we measure an observable, such as the charge, the current, the magnetization or the heat, at another position <span class="math inline">\(x&#39;\)</span> and time <span class="math inline">\(t&#39;\)</span>. Linear response theory tells us that this measured response depends only on the electronic structure of the unperturbed material.</p>
+<p>To see why a bulk band structure can have an invariant at all, we need a tool that connects the wavefunctions of a Hamiltonian to something that we can measure. This tool is linear response theory. We perturb the system at a position <span class="math inline">\(x\)</span> and time <span class="math inline">\(t\)</span>, and then we measure an observable, such as the charge, the current, the magnetization or the heat, at another position <span class="math inline">\(x&#39;\)</span> and time <span class="math inline">\(t&#39;\)</span>. When the perturbation is small, this response depends only on the electronic structure of the unperturbed material.</p>
 <p>Before we specialize to the Hall conductivity, let us look at two examples. Let us put an impurity in a two-dimensional metal and look at how the electron density, or the local density of states, is modulated around it. Linear response theory shows that this modulation pattern, which is called the Friedel oscillation, directly contains the Fermi wavelength of the electron gas, and this is what scanning tunneling microscopy uses in practice.</p>
-<p>In a similar way, when we scatter neutrons on a magnetic material, the magnetic moment of the neutron couples to the local moments in the sample. The resulting scattering pattern gives both the magnetic structure and its excitations, in particular magnons, which we build in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>. It is useful to keep both examples in mind as the general result of the formalism that we build next.</p>
+<p>In a similar way, when we scatter neutrons on a magnetic material, the magnetic moment of the neutron couples to the local moments in the sample. The resulting scattering pattern gives both the magnetic structure and its excitations, in particular magnons, which we build in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>. In both examples a small perturbation reads a property that the material already has without it.</p>
 <figure class="again panel">
 <img src="../figures/panel/s09f01_nesting_ab.svg" loading="lazy" alt="A one-dimensional band with its two Fermi points and the static response function with a logarithmic peak at twice the Fermi wavevector." />
 <figcaption><strong><a href="../session9/04b-nesting-and-the-divergence-of-the-lindhard-function.html#fig:s09:nesting">Figure 9.1</a>, one panel shown again.</strong> The origin of the Friedel oscillation, which is the response of a metal to an impurity. In (a) the vector <span class="math inline">\(2k_F\)</span> connects the two Fermi points of a chain. In (b) the static response has its peak at this vector, so the density around the impurity oscillates with the wavevector <span class="math inline">\(2k_F\)</span>. We derive this response in Section <a href="../session9/04-the-fermi-sea-and-the-lindhard-function.html#sec-9-4">9.4</a>.</figcaption>
@@ -205,7 +207,7 @@ E_n(\lambda) = \varepsilon_n + \lambda\,E^{(1)} + \mathcal{O}(\lambda^2),\]</spa
 </div>
 </details>
 </div>
-<p>Everything that we do in the rest of this session, which is the Hall conductivity, the Berry curvature and the Chern number, comes directly from putting <a href="#eq-3-1">(3.1)</a> into the definition of some observable.</p>
+<p>To obtain the response of an observable, we take its expectation value in the state <a href="#eq-3-1">(3.1)</a> and we keep the terms that are linear in <span class="math inline">\(\lambda\)</span>. In Section <a href="03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> we do this for the current, and the Hall conductivity, the Berry curvature and the Chern number come out of it.</p>
 <div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
@@ -219,7 +221,7 @@ Question
 <ol type="A">
 <li>It decreases, since the two states become more similar.</li>
 <li>It does not change, since it depends only on <span class="math inline">\(V\)</span>.</li>
-<li>It grows, and the expansion stops being valid once the amplitude is of order one.</li>
+<li>It grows, until the expansion is no longer valid.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -235,7 +237,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -247,8 +249,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(-\dfrac{\lambda v}{\Delta}\)</span></li>
-<li><span class="math inline">\(-\dfrac{\lambda v}{2\Delta}\)</span></li>
 <li><span class="math inline">\(\left(\dfrac{\lambda v}{2\Delta}\right)^2\)</span></li>
+<li><span class="math inline">\(-\dfrac{\lambda v}{2\Delta}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -256,10 +258,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The distance between the two levels is <span class="math inline">\(2\Delta\)</span> and not <span class="math inline">\(\Delta\)</span>. For <span class="math inline">\(\lambda v=0.2\)</span> and <span class="math inline">\(\Delta=1\)</span> this option gives <span class="math inline">\(-0.2\)</span>, and the normalized ground state of the exact diagonalization has <span class="math inline">\(-0.099\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The ground state has <span class="math inline">\(\varepsilon_n=-\Delta\)</span> and the upper level has <span class="math inline">\(\varepsilon_m=+\Delta\)</span>, so the denominator is <span class="math inline">\(-2\Delta\)</span>. For <span class="math inline">\(\lambda v=0.2\)</span> and <span class="math inline">\(\Delta=1\)</span> this gives <span class="math inline">\(-0.1\)</span>, and the value in the normalized exact ground state is <span class="math inline">\(-0.099\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This is the probability to find the system in the upper level, which is of second order in <span class="math inline">\(\lambda\)</span>. For <span class="math inline">\(\lambda v=0.2\)</span> and <span class="math inline">\(\Delta=1\)</span> it is <span class="math inline">\(0.01\)</span>, while the amplitude is <span class="math inline">\(-0.1\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The ground state has <span class="math inline">\(\varepsilon_n=-\Delta\)</span> and the upper level has <span class="math inline">\(\varepsilon_m=+\Delta\)</span>, so the denominator is <span class="math inline">\(-2\Delta\)</span>. For <span class="math inline">\(\lambda v=0.2\)</span> and <span class="math inline">\(\Delta=1\)</span> this gives <span class="math inline">\(-0.1\)</span>, and the value in the normalized exact ground state is <span class="math inline">\(-0.099\)</span>.</p></li>
 </ul>
 </div>
 </details>

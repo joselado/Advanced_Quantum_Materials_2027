@@ -1,20 +1,22 @@
 ## The interacting Hamiltonian and the origin of attractive interactions {#sec-5-4 number="5.4"}
 
-Electrons repel each other, so where does an attraction between them come from, and how does it give a pair amplitude? We will now see that a phonon gives an effective attraction at frequencies below its own frequency $\omega_0$. In the second part of the page this attraction gives the mean-field Hamiltonian [(5.4)](#eq-5-4), with a pairing $\Delta_n$ that can be nonzero only for $U<0$.
+Electrons repel each other, so where does an attraction between them come from, and how does it pair them? We will now see that a phonon gives an effective attraction at frequencies below its own frequency $\omega_0$. In the second part of the page this attraction gives the mean-field Hamiltonian [(5.4)](#eq-5-4), with a pairing $\Delta_n$ that can be nonzero only for $U<0$.
 
 As in Section [1.12](#sec-1-12), we start from the general interacting Hamiltonian $H = \sum_{ij}t_{ij}c_i^\dagger
-c_j + \sum_{ijkl}V_{ijkl}c_i^\dagger c_j^\dagger c_k c_l$. The interaction $V_{ijkl}$ can come from the plain electrostatic Coulomb repulsion, which is repulsive, but it can also be an *effective* interaction mediated by another quasiparticle in the material. Examples are phonons, which are lattice vibrations, magnons, which are fluctuations of a magnetic moment, plasmons, which are collective charge fluctuations, and even more exotic mediators such as skyrmion fluctuations or valence fluctuations. For superconductivity, what matters is not the microscopic origin of $V_{ijkl}$ but its net sign in the channel that turns out to be relevant, and superconductivity requires this channel to be effectively *attractive*. [](#sch:s05:phonon_exchange) shows the simplest case, where two electrons interact through a phonon. At frequencies below the phonon frequency $\omega_0$ the phonon term is attractive, and above it the term is repulsive.
+c_j + \sum_{ijkl}V_{ijkl}c_i^\dagger c_j^\dagger c_k c_l$. The interaction $V_{ijkl}$ can come from the plain electrostatic Coulomb repulsion, which is repulsive, but it can also be an *effective* interaction mediated by another quasiparticle in the material. Examples are phonons, which are lattice vibrations, magnons, which are fluctuations of a magnetic moment, and plasmons, which are collective charge fluctuations. For superconductivity, what matters is not the microscopic origin of $V_{ijkl}$ but its net sign, which has to be effectively *attractive*.
 
-![Interaction mediated by a phonon. (a) One electron deforms the lattice, and the second one feels it. (b) The effective interaction $V_\mathrm{eff}(\omega)=V_c-(2g^2/\omega_0)/[1-(\omega/\omega_0)^2]$ in units of $2g^2/\omega_0$, against the frequency $\omega$ in units of $\omega_0$, with the Coulomb part $V_c=0.5$. It is $V_c-1=-0.5$ at $\omega=0$ and negative for every $\omega<\omega_0$, so the net sign of the channel is attractive there. Above $\omega_0$ it is positive, and it goes down to $V_c$ at high frequency.](figures/web/session05/phonon_exchange.svg){#sch:s05:phonon_exchange alt="Two electron lines joined by a wavy phonon line, and the effective interaction against frequency, which is negative below the phonon frequency and positive above it."}
+[](#sch:s05:phonon_exchange) shows the simplest case, where two electrons interact through a phonon. You can think of a first electron that passes and pulls the ions towards it. The ions are heavy and slow, so the lattice is still deformed when the second electron arrives, and the deformation attracts it. This works at frequencies below the phonon frequency $\omega_0$, where the phonon term is attractive, and above it the term is repulsive.
+
+![Interaction mediated by a phonon. (a) One electron deforms the lattice, and the second one feels it. (b) The effective interaction $V_\mathrm{eff}(\omega)=V_c-(2g^2/\omega_0)/[1-(\omega/\omega_0)^2]$ in units of $2g^2/\omega_0$, against the frequency $\omega$ in units of $\omega_0$. Here $g$ is the coupling of the electrons to the phonon, and the Coulomb part is $V_c=0.5$. Look at the sign, which is negative for every $\omega<\omega_0$ and positive above $\omega_0$.](figures/web/session05/phonon_exchange.svg){#sch:s05:phonon_exchange alt="Two electron lines joined by a wavy phonon line, and the effective interaction against frequency, which is negative below the phonon frequency and positive above it."}
 
 This is the natural point to distinguish the two families of superconductors.
 
 - **Conventional superconductors**, where the attractive channel is mediated by phonons. This is the case that we understand best. Mean-field theory, which is called BCS theory, works well at the quantitative level, and the critical temperatures of simple conventional superconductors such as aluminum or lead can be predicted from theory.
 
-- **Unconventional superconductors**, where the attraction is mediated by anything that is not a phonon, such as antiferromagnetic or ferromagnetic magnons, plasmons, valence fluctuations, charge fluctuations and others. Here we do not have a predictive theory that is equally reliable. Even to identify *which* quasiparticle mediates the attraction in a given unconventional superconductor is often still an open research question. It is one of the major unsolved problems of the field.
+- **Unconventional superconductors**, where the attraction is mediated by anything that is not a phonon, such as antiferromagnetic or ferromagnetic magnons, plasmons, or fluctuations of the valence, of the charge or of skyrmions. Here we do not have a predictive theory that is equally reliable. Even to identify *which* quasiparticle mediates the attraction in a given unconventional superconductor is often still an open research question. It is one of the major unsolved problems of the field.
 
 ::: lab
-In our reading, a phonon mechanism can be tested with isotopes, since in the Born-Oppenheimer picture a heavier isotope changes the phonons and not the electrons. In sulfur hydride at high pressure, [this article](https://www.nature.com/articles/nature14964) sees a sharp drop of the resistivity to zero, and magnetic susceptibility measurements confirm a $T_c$ of $203$ K. The same article reports a pronounced isotope shift of $T_c$ in sulfur deuteride, which it calls suggestive of an electron-phonon mechanism consistent with BCS theory. The probes are the resistivity and the magnetic susceptibility. Our reading is that deuterium, which is heavier than hydrogen, lowers the phonon frequency $\omega_0$ of [](#sch:s05:phonon_exchange), and with it the window of frequencies where the interaction is attractive.
+In our reading, a phonon mechanism can be tested with isotopes, since in the Born-Oppenheimer picture a heavier isotope changes the phonons and not the electrons. In sulfur hydride at high pressure, [this article](https://www.nature.com/articles/nature14964) sees a sharp drop of the resistivity to zero, and magnetic susceptibility measurements confirm a $T_c$ of $203$ K. The same article reports a pronounced isotope shift of $T_c$ in sulfur deuteride, which it calls suggestive of an electron-phonon mechanism consistent with BCS theory. Our reading is that deuterium, which is heavier than hydrogen, lowers the phonon frequency $\omega_0$ of [](#sch:s05:phonon_exchange), and with it the window of frequencies where the interaction is attractive.
 :::
 
 ## The mean-field pairing Hamiltonian in detail {#sec-5-5 number="5.5"}
@@ -26,11 +28,14 @@ cc\rangle$.
 This is the Hubbard chain of Section [1.14](#sec-1-14), with the hopping $t$ between first neighbors and the onsite interaction $U$ between the two spins of a site, written with the densities $n_{n\sigma}=c_{n\sigma}^\dagger c_{n\sigma}$. There $U>0$ is the Coulomb repulsion, and it gives a magnet.
 :::
 
-We take the simplest interacting Hamiltonian that can give superconductivity, which is a one-dimensional tight-binding chain with an attractive onsite interaction between opposite spins,
+We take the simplest interacting Hamiltonian that can give superconductivity, which is a one-dimensional tight-binding chain with an attractive onsite interaction between opposite spins. From the phonon we keep only the net sign at low frequency, so one constant $U<0$ takes the place of the effective interaction,
 
-$$H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + U\sum_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger c_{n\downarrow} c_{n\uparrow}, \qquad U<0. \tag{5.2}$$
+$$\begin{aligned}
+H = &-t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma}\\[4pt]
+&+ U\sum_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger c_{n\downarrow} c_{n\uparrow}, \qquad U<0.
+\end{aligned} \tag{5.2}$$
 
-This is the Hubbard model of equation [(1.7)](#eq-1-7) in Session 1, now with $U = -|U| < 0$. It is the attractive branch of the same Hamiltonian, and its repulsive branch gives rise to magnetism, which is the topic of Session 6, where the chain comes back as [(6.1)](#eq-6-1). This time we do the mean-field decoupling of the quartic term in the *pairing* channel, also called the particle-particle channel, instead of the density channel. We define the order parameter
+This is the attractive branch of the Hubbard model [(1.7)](#eq-1-7), and its repulsive branch comes back in Session 6 as [(6.1)](#eq-6-1). This time we do the mean-field decoupling of the quartic term in the *pairing* channel, also called the particle-particle channel, instead of the density channel. We define the order parameter
 
 $$\Delta_n \equiv U\langle c_{n\downarrow}c_{n\uparrow}\rangle, \tag{5.3}$$
 
@@ -46,7 +51,10 @@ This is the same Wick-type factorization that we used in all of Session 1, now a
 ::: key
 The mean-field Hamiltonian of the attractive chain is
 
-$$H_{\text{MF}} = -t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}. \tag{5.4}$$
+$$\begin{aligned}
+H_{\text{MF}} = &-t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma}\\[4pt]
+&+ \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}.
+\end{aligned} \tag{5.4}$$
 
 The pairing $\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle$ of [(5.3)](#eq-5-3) is found self-consistently, and it is exactly zero for $U>0$, the repulsive case, while it can become nonzero for $U<0$, the attractive case. This is the superconducting order parameter, and it is the term that breaks gauge symmetry.
 :::
@@ -71,28 +79,28 @@ The chain has one such term on every site, with its own $\Delta_n$. The hopping 
 
 [](#sch:s05:g1_gap_against_u) shows what this loop gives for the attractive chain at a low density, with the settings of the notebook. The pairing is finite for every $U<0$ of the plot, and it grows fast with the attraction.
 
-![The self-consistent pairing $|\Delta|$ of the attractive chain [(5.2)](#eq-5-2) against the strength $|U|$ of the attraction, both in units of the hopping $t$, computed with pyqula. The chain has $0.2$ electrons per site, which is `filling=0.1`, and the loop uses `nk=100` and `mix=0.5`, the settings of the notebook. The values are those of the pyqula of GitHub, whose loop keeps the density fixed. At $U=-1$, $-1.5$ and $-2$ the values are $0.10$, $0.22$ and $0.36$, so twice the attraction gives a pairing $3.5$ times larger. At every point the smallest energy of the bands is $|\Delta|$. At $|U|=0.5$ a mesh of $100$ momenta gives $0.017$, against $0.015$ on a dense mesh, so the plot starts at $|U|=0.75$, where the two agree. Look at how the curve bends up, since $|\Delta|$ grows faster than $|U|$.](figures/web/session05/g1_gap_against_u.svg){#sch:s05:g1_gap_against_u alt="Six dots of the pairing against the strength of the attraction, on a curve that rises and bends upward." script="g1_meanfield_swave_chain.py"}
+![The self-consistent pairing $|\Delta|$ of the attractive chain [(5.2)](#eq-5-2) against the strength $|U|$ of the attraction, both in units of the hopping $t$, computed with pyqula. The chain has $0.2$ electrons per site, which is `filling=0.1`. At $U=-1$, $-1.5$ and $-2$ the values are $0.10$, $0.22$ and $0.36$. Look at how the curve bends up, since twice the attraction gives a pairing $3.5$ times larger.](figures/web/session05/g1_gap_against_u.svg){#sch:s05:g1_gap_against_u alt="Six dots of the pairing against the strength of the attraction, on a curve that rises and bends upward." script="g1_meanfield_swave_chain.py"}
 
 ::: quiz
 Near $\Delta=0$, one step of the mean-field loop for the pairing gives
 
 $$\Delta_\text{new}=-U g\,\Delta.$$
 
-Here $g>0$ is the pair susceptibility of the bands. We take $g$ finite near $\Delta=0$, as at a finite temperature, and $Ug<1$. We start from a small $\Delta\neq0$ with $U>0$. Which self-consistent solution does the loop find?
+Here $g>0$ is the pair susceptibility at a finite temperature. We start from a small $\Delta\neq0$, with $U>0$ and $Ug<1$. What does the pairing do in the loop?
 
-- [ ] A finite $\Delta$, since any pair amplitude sustains itself.
+- [ ] It grows to a finite value.
 
-    This is false. For one site with $U=+t$ and $\mu=0$, the doubly occupied state costs $+t$, while the empty and the singly occupied states have energy $0$. The ground states have $\langle c_\downarrow c_\uparrow\rangle=0$, so there is no pair amplitude to sustain.
+    This is false. For one site with $U=+t$ and $\mu=0$, the doubly occupied state costs $+t$, while the empty and the singly occupied states have energy $0$. The ground states have $\langle c_\downarrow c_\uparrow\rangle=0$, so there is no finite value to go to.
 
-- [x] Only $\Delta=0$.
+- [ ] It stays at the first guess.
 
-    This is true. A finite fixed point needs $-Ug=1$, which is impossible for $U>0$ and $g>0$. So every finite guess comes back with the opposite sign, and no finite $\Delta$ reproduces itself. For $U<0$ the factor $-Ug$ is positive, and a finite $\Delta$ can be self-consistent. The loop reaches $\Delta=0$ only when $g$ stays finite. In a metal at zero temperature $g$ grows as $\Delta$ goes to zero, so the plain loop can jump between $+\Delta$ and $-\Delta$ and never settle. With `filling=0.1`, `nk=100` and `mix=0.5` at `U=1.0`, the loop of pyqula does not converge.
-
-- [ ] The loop keeps the guess, since the step does not depend on the sign of $U$.
-
-    This is false. The sign of $U$ enters the step as a prefactor. Take a finite $g$, as at a finite temperature, with $Ug=0.5$ at $U>0$. Then the loop gives $\Delta_\text{new}=-0.5\,\Delta$ in each step, so the guess does not stay.
+    This is false. The interaction $U$ enters the step as a prefactor. Take $Ug=0.5$. Then the loop gives $\Delta_\text{new}=-0.5\,\Delta$ in each step, so the guess does not stay.
 
     ![The loop for $Ug=0.5$ with a finite $g$, with $\Delta$ and $\Delta_\text{new}$ in units of the first guess $\Delta_0=1$. Each step flips the sign and halves the guess, from $1$ to $-0.5$ and $0.25$, so the iteration goes to zero.](figures/web/session05/pairing_cobweb.svg){alt="A staircase between a line of slope minus one half and the diagonal, which spirals into the origin."}
+
+- [x] It goes to $\Delta=0$.
+
+    This is true. A finite fixed point needs $-Ug=1$, which is impossible for $U>0$ and $g>0$. Every guess comes back with the opposite sign and a smaller size, so only $\Delta=0$ is left. For $U<0$ the factor $-Ug$ is positive, and a finite $\Delta$ can be self-consistent. In a metal at zero temperature $g$ grows as $\Delta$ goes to zero, so for $U>0$ the plain loop can jump between $+\Delta$ and $-\Delta$ and never settle.
 :::
 
 ::: quiz

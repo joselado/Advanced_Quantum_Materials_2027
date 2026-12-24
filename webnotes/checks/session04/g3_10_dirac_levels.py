@@ -136,7 +136,7 @@ with tempfile.TemporaryDirectory() as d:
         cs = []
         for mu in (0.25, -0.25, -0.6, -0.77):     # below the zero level, above it, above n = 1, above n = 2
             hh = g.get_hamiltonian(has_spin=False)
-            hh.add_orbital_magnetic_field(1 / (3 * np.sqrt(3) * n))
+            hh.add_periodic_peierls(1)            # one flux quantum through the cell
             hh.add_onsite(mu)                     # moves the levels up by mu, so zero energy sits at -mu
             cs.append(int(round(hh.get_chern(nk=8))))
         # the problem, the parabolic band: the square lattice with the flux 1/15 per plaquette, spinless, in the gaps
@@ -158,7 +158,7 @@ with tempfile.TemporaryDirectory() as d:
         for nn in (10, 20):
             gw = geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((nn, 1))
             hw = gw.get_hamiltonian(has_spin=False)
-            hw.add_orbital_magnetic_field(1 / (3 * np.sqrt(3) * nn))
+            hw.add_periodic_peierls(1)
             hk = hw.get_hk_gen()
             ks = np.linspace(0, 1, 18, endpoint=False)
             ee = []
@@ -174,7 +174,7 @@ with tempfile.TemporaryDirectory() as d:
         gz = geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((20, 1))
         for sgn in (1, -1):
             hz = gz.get_hamiltonian(has_spin=False)
-            hz.add_orbital_magnetic_field(sgn / (3 * np.sqrt(3) * 20))
+            hz.add_periodic_peierls(sgn)
             ez, vz = np.linalg.eigh(hz.get_hk_gen()([0., 0., 0.]))
             Zl = vz[:, np.abs(ez) < 1e-3]
             PA = np.diag((np.array(gz.sublattice) > 0).astype(float))

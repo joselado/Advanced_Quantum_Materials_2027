@@ -10,7 +10,7 @@ for n in ns:
     g = geometry.honeycomb_lattice_square_cell().rotate(90) # rectangular cell of 4 sites, bond length 1
     g = g.get_supercell((n, 1)) # magnetic supercell of 4n sites
     h = g.get_hamiltonian(has_spin=False) # spinless Hamiltonian with first-neighbor hopping 1
-    h.add_orbital_magnetic_field(1/(3*np.sqrt(3)*n)) # flux per unit area, in flux quanta
+    h.add_periodic_peierls(1) # one flux quantum through the magnetic supercell
     e = np.linalg.eigvalsh(h.get_hk_gen()([0., 0., 0.])) # energies at k = 0
     levels.append(np.sort(e[np.argsort(np.abs(e))[:nstates]])) # the levels 0, +-1, +-2 and +-3
 levels = np.array(levels) # levels[i] are the states closest to zero energy at the flux fluxes[i]

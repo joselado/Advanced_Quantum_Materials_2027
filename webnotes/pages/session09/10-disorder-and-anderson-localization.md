@@ -1,12 +1,12 @@
 ## Disorder and Anderson localization {#sec-9-10 number="9.10a"}
 
-So far we have only discussed a *single* impurity. What happens when we put many impurities in the whole material? We will now see that one number, the inverse participation ratio, tells an extended state from a localized one, and that in the Aubry-André chain all the states change at once at $V_0=2t$.
+What happens to the electronic states of a material when we put impurities everywhere in it? We will now see that one number, the inverse participation ratio (IPR), tells a state that is extended over the whole material from one that is localized in a small region. In the Aubry-André chain, which is quasiperiodic, all the states change from one to the other at the same strength of the potential.
 
-A single impurity changes the ground state only a little. Many impurities, in particular when they are placed at random, can change it completely, because they break translational symmetry in the whole system and not only locally. It is useful to list all the possibilities, since there are three different regimes of translational symmetry to consider, and not only the symmetric and the non-symmetric ones.
+A single impurity changes the ground state only a little. Many impurities, in particular when they are placed at random, can change it completely, because they break translational symmetry in the whole system. There are three regimes of translational symmetry to consider.
 
 1.  **Periodic.** There is full translational symmetry. Every eigenstate is extended, with weight $\sim 1/N$ on each of $N$ sites.
 
-2.  **Quasiperiodic.** The system is not periodic, since there is no repeating unit cell, but it is not random either, since the potential follows a fixed and deterministic rule that never repeats. Here the eigenstates can be extended, critical, or fully localized, depending on the strength of the potential. Critical means neither extended nor localized, with an IPR that falls as a power of $N$ slower than $1/N$.
+2.  **Quasiperiodic.** The system is not periodic, since there is no repeating unit cell, but it is not random either, since the potential follows a fixed and deterministic rule that never repeats. Here the eigenstates can be extended, localized, or critical, which means neither of the two, depending on the strength of the potential.
 
 3.  **Strongly (randomly) disordered.** The eigenstates are localized, and each of them has a finite localization length.
 
@@ -14,7 +14,7 @@ A single impurity changes the ground state only a little. Many impurities, in pa
 
 $$H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) + V_0 \sum_n \cos(2\pi q\, n + \phi)\, c_n^\dagger c_n, \qquad q \notin \mathbb{Q}.$$
 
-Since $q$ is irrational, the potential never repeats exactly, so the chain has no translational symmetry at all. However, it is not random either, because the value of the potential at every site is completely fixed once we fix $q$ and $\phi$. As we increase $V_0$ from zero, the eigenstates change from extended to a marginal, critical behavior with a power law close to the self-dual point of the model. This point is $V_0 = 2t$ in the plain Aubry-André model, and for $V_0$ well above it the states are exponentially localized.
+Since $q$ is irrational, the potential never repeats, but its value at every site is fixed once we fix $q$ and $\phi$. As we increase $V_0$ from zero, the eigenstates are extended below the self-dual point of the model, which is $V_0 = 2t$ in the plain Aubry-André model. At this point they are critical, with a power law, and above it they are exponentially localized.
 
 ::: {.steps title="Why the transition is at V0 = 2t"}
 We take the simplest case first, the phase $\phi=0$. We write an eigenstate as a sum of plane waves, whose wavevectors are the multiples $2\pi qm$ of the wavevector of the potential,
@@ -35,7 +35,7 @@ $$\frac{V_0}{2}\left(a_{m+1}+a_{m-1}\right)-2t\cos(2\pi qm)\,a_m=E\,a_m .$$
 
 This is the same chain again, now in the index $m$, with the hopping $V_0/2$ in the place of $t$ and the potential $2t$ in the place of $V_0$. The two signs do not change the localization, since $a_m\to(-1)^ma_m$ changes the sign of the hopping, and a phase $\pi$ in the potential changes the sign of the cosine. A phase $\phi\neq0$ of the potential only gives the new hopping a phase. So the ratio $V_0/2t$ of the first chain becomes $2t/V_0$ in the second one.
 
-A state that is localized in $n$ is a sum of many plane waves, so it is extended in $m$, and the other way round. So when all the states of the chain with $V_0$ are localized, all the states of the chain with $4t^2/V_0$ are extended. The transformation exchanges the two regimes, and the only strength that it maps onto itself is $V_0=2t$, which is the self-dual point. On the rings of [](#sch:s09:aah_ipr), where $q$ is a ratio of two Fibonacci numbers, the same transformation is a discrete Fourier transform, and it holds exactly. On a ring the change $a_m\to(-1)^ma_m$ and the removal of the phase $\phi$ leave a mismatch on the bond that closes the ring. So the levels at $V_0$ are $V_0/2t$ times those at $4t^2/V_0$ only up to a small difference, which is $0.015t$ on $233$ sites and $0.0035t$ on $987$ sites at $V_0=3t$ and $\phi=0.3$.
+A state that is localized in $n$ is a sum of many plane waves, so it is extended in $m$, and the other way round. So when all the states of the chain with $V_0$ are localized, all the states of the chain with $4t^2/V_0$ are extended. The transformation exchanges the two regimes, and the only strength that it maps onto itself is $V_0=2t$, which is the self-dual point. On the rings of [](#sch:s09:aah_ipr), where $q$ is a ratio of two Fibonacci numbers, the same transformation is a discrete Fourier transform. There the levels at $V_0$ are $V_0/2t$ times those at $4t^2/V_0$ up to a small difference. It comes from the bond that closes the ring, and at $V_0=3t$ and $\phi=0.3$ it is $0.0035t$ on $987$ sites.
 :::
 
 The tool that we use to distinguish these regimes is the **inverse participation ratio (IPR)**.
@@ -48,11 +48,13 @@ $$\mathrm{IPR}(\psi) = \sum_i |\psi_i|^4, \qquad \sum_i |\psi_i|^2 = 1. \tag{9.1
 It falls as $1/N$ for a state that is extended over $N$ sites, it stays finite for a localized state, and at the critical point it falls with a power of $N$ between the two.
 :::
 
-An extended state with weight $\sim 1/N$ per site gives $\mathrm{IPR} \sim N\cdot(1/N)^2 = 1/N$, which vanishes as the system grows. A localized state, with $O(1)$ weight on $O(1)$ sites, gives $\mathrm{IPR} \sim O(1)$, which does not depend on the system size. A critical state is between the two, and its $\mathrm{IPR}$ follows a non-trivial power law in $N$. This is a multifractal signature, which is different from both of the two clean limits. Figure [9.6](#fig:s09:localization) shows the three eigenstates side by side, together with the scaling of [(9.12)](#eq-9-12) with $N$, which separates them in a quantitative way.
+You can think of the inverse of the $\mathrm{IPR}$ as roughly the number of sites where the state lives. An extended state with weight $\sim 1/N$ per site gives $\mathrm{IPR} \sim N\cdot(1/N)^2 = 1/N$, which vanishes as the system grows. A localized state, with $O(1)$ weight on $O(1)$ sites, gives $\mathrm{IPR} \sim O(1)$. A critical state has structure on every length scale, which is called multifractal, and its $\mathrm{IPR}$ follows a power law between these two. Figure [9.6](#fig:s09:localization) shows the three eigenstates side by side, together with the scaling of [(9.12)](#eq-9-12) with $N$.
 
-![The three regimes of Section [9.10a](#sec-9-10), shown through their effect on an eigenstate of a chain of $N=89$ sites, with the weight $|\psi_i|^2$ of each site as a column. (a) With a periodic potential every eigenstate is a Bloch wave, with weight exactly $1/N$ on every site, and this height becomes smaller as the chain grows. (b) At the self-dual point of the quasiperiodic model the state is neither extended nor localized. It has structure on every length scale at the same time, with large peaks and smaller copies of the same pattern between them, and this state is called critical, or multifractal. (c) With really random disorder the state is concentrated on a few sites and it is strictly zero, to numerical precision, over most of the chain. *Note the three different vertical scales.* For this reason we need a number and not a visual check, and this number is the inverse participation ratio [(9.12)](#eq-9-12). (d) The IPR separates the three regimes by how it scales with system size, computed here for $N=34$ to $610$. It goes as $\mathrm{IPR}\sim 1/N$ for extended states and as $\mathrm{IPR}\sim O(1)$ for localized ones, with an anomalous power $N^{-\tau}$ and $0<\tau<1$ for the critical state between them. On a log-log plot these are three straight lines with three different slopes.](figures/s09f06_localization.svg){#fig:s09:localization number="9.6"}
+In [](#sch:s09:aah_ipr) we compute the $\mathrm{IPR}$ of the quasiperiodic chain against $V_0$. All its eigenstates change at $V_0=2t$ at the same time. This means that the model has no mobility edge, which is an energy that separates extended states from localized ones.
 
-![The mean $\mathrm{IPR}$ of [(9.12)](#eq-9-12) over all the eigenstates of the quasiperiodic chain, against $V_0$ in units of the hopping $t$, for rings of $N=55$, $233$ and $987$ sites with $\phi=0.3$, computed with pyqula. We take $q$ as a ratio of two Fibonacci numbers, $610/987$ for the largest ring, which is close to $(\sqrt5-1)/2$ and keeps the ring periodic. Below $V_0=2t$ the three curves are apart, and at $V_0=t$ the product $N\cdot\mathrm{IPR}$ is about $2$ for all of them, which is the $1/N$ of extended states. Above $V_0=2t$ the three curves fall on top of each other, at a value that does not depend on $N$, which is the signature of localized states. All the eigenstates change at the self-dual point at the same time, since this model has no mobility edge.](figures/web/session09/aah_ipr.svg){#sch:s09:aah_ipr alt="The mean inverse participation ratio on a logarithmic scale against the strength of the potential, for three sizes. The three curves are apart on the left, rise steeply at two, and join on the right." script="g6_aah_ipr.py"}
+![The three regimes of this page, shown with one eigenstate of a chain of $N=89$ sites, with the weight $|\psi_i|^2$ of each site as a column. (a) With a periodic potential every eigenstate is a Bloch wave, with weight exactly $1/N$ on every site. (b) At the self-dual point of the quasiperiodic model the state is critical, with large peaks and smaller copies of the same pattern between them. (c) With random disorder the state is concentrated on a few sites. *Note the three different vertical scales.* (d) The IPR against the system size, for $N=34$ to $610$. It goes as $\mathrm{IPR}\sim 1/N$ for extended states and as $\mathrm{IPR}\sim O(1)$ for localized ones, with a power $N^{-\tau}$ and $0<\tau<1$ for the critical state between them.](figures/s09f06_localization.svg){#fig:s09:localization number="9.6"}
+
+![The mean $\mathrm{IPR}$ of [(9.12)](#eq-9-12) over all the eigenstates of the quasiperiodic chain, against $V_0$ in units of the hopping $t$, for rings of $N=55$, $233$ and $987$ sites, computed with pyqula. Below $V_0=2t$ the three curves are apart, and at $V_0=t$ the product $N\cdot\mathrm{IPR}$ is about $2$ for all of them, which is the $1/N$ of extended states. Above $V_0=2t$ the three curves fall on top of each other, at a value that does not depend on $N$, which is the signature of localized states.](figures/web/session09/aah_ipr.svg){#sch:s09:aah_ipr alt="The mean inverse participation ratio on a logarithmic scale against the strength of the potential, for three sizes. The three curves are apart on the left, rise steeply at two, and join on the right." script="g6_aah_ipr.py"}
 
 ::: quiz
 The inverse participation ratio of a normalized state $\psi$ is
@@ -65,13 +67,13 @@ A state has the same weight on $10$ sites. On all the other sites it is zero. Wh
 
     This is false. The value $1/N$ is the IPR of an extended state. For $N=100$ our state has $0.1$, ten times more than $1/N=0.01$.
 
-- [x] $1/10$, and it does not change as the chain grows.
-
-    This is true. For ten sites with $|\psi_i|^2=1/10$ the sum is $10\times(1/10)^2=0.1$. If the chain grows from $N=100$ to $10^4$ sites, the value stays $0.1$.
-
 - [ ] $10/N$, and it decreases as the chain grows.
 
     This is false. The value $10/N$ would be $0.001$ for $N=10^4$. The state still sits on ten sites, so its IPR is $0.1$ and not smaller.
+
+- [x] $1/10$, and it stays constant as the chain grows.
+
+    This is true. For ten sites with $|\psi_i|^2=1/10$ the sum is $10\times(1/10)^2=0.1$. If the chain grows from $N=100$ to $10^4$ sites, the value stays $0.1$.
 :::
 
 ::: quiz
@@ -81,6 +83,10 @@ $$\mathrm{IPR}=\sum_i|\psi_i|^4 .$$
 
 We double the length of the chain. The $\mathrm{IPR}$ of a state changes by a factor $0.7$. Which regime is this?
 
+- [x] Critical, with $N^{-\tau}$ and $\tau\approx0.5$.
+
+    This is true. The factor is $2^{-\tau}=0.7$, so $\tau\approx0.5$. Extended states give $\tau=1$ and a factor $0.5$, localized states give $\tau=0$ and a factor $1$, so this is between them.
+
 - [ ] Extended, since the $\mathrm{IPR}$ decreases.
 
     This is false. An extended state has $\mathrm{IPR}=1/N$, so doubling $N$ gives a factor $0.5$. A factor $0.7$ is not this, even if the IPR decreases.
@@ -88,10 +94,6 @@ We double the length of the chain. The $\mathrm{IPR}$ of a state changes by a fa
 - [ ] Localized, since the $\mathrm{IPR}$ is finite.
 
     This is false. A localized state does not change at all, so its factor is $1$. The factor $0.7$ is not equal to one, and a finite IPR is not enough.
-
-- [x] Critical, with $N^{-\tau}$ and $\tau\approx0.5$.
-
-    This is true. The factor is $2^{-\tau}=0.7$, so $\tau\approx0.5$. Extended states give $\tau=1$ and a factor $0.5$, localized states give $\tau=0$ and a factor $1$, so this is between them.
 :::
 
 ::: quiz
@@ -101,13 +103,13 @@ $$\mathrm{IPR}=\sum_n|\psi_n|^4 .$$
 
 Which state keeps its $\mathrm{IPR}$ when the ring grows?
 
-- [ ] ![A logarithmic plot of the weight on each site, which stays in a narrow band near the same value on all the sites of the ring.](figures/web/session09/g6_quiz_aah_v1.svg)
-
-    This is false. The weight is spread over the whole ring, and $N\cdot\mathrm{IPR}=1.20$ on rings of $55$, $233$ and $987$ sites. So the $\mathrm{IPR}$ falls as $1/N$, from $0.0052$ on $233$ sites to $0.0012$ on $987$ sites. This state is at $V_0=t$, where every state is extended.
-
 - [x] ![A logarithmic plot of the weight on each site, with one sharp peak near one and a steep fall on both sides of it.](figures/web/session09/g6_quiz_aah_v3.svg)
 
     This is true. Almost all the weight sits on one site, $0.91$ of it, and the $\mathrm{IPR}$ is $0.83$ on rings of $55$, $233$ and $987$ sites. This state is at $V_0=3t$, above the self-dual point, where every state is localized.
+
+- [ ] ![A logarithmic plot of the weight on each site, which stays in a narrow band near the same value on all the sites of the ring.](figures/web/session09/g6_quiz_aah_v1.svg)
+
+    This is false. The weight is spread over the whole ring, and $N\cdot\mathrm{IPR}=1.20$ on rings of $55$, $233$ and $987$ sites. So the $\mathrm{IPR}$ falls as $1/N$, from $0.0052$ on $233$ sites to $0.0012$ on $987$ sites. This state is at $V_0=t$, where every state is extended.
 
 - [ ] ![A logarithmic plot of the weight on each site, which is spread over the whole ring with many spikes of very different heights.](figures/web/session09/g6_quiz_aah_v2.svg)
 

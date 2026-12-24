@@ -14,7 +14,7 @@ which are in the figures of the same slides, and the SVG of ham_learning.py that
 the bins, which were not shown to be the cause.
 
 The numbers that break first when pyqula, numpy or the BLAS library change are the magnetic state of the mean field
-from the seed 0, the moment of 5e-7 of the guess mf="potential", the Monte Carlo of the figures with their seeds and
+from the seed 0, the small moment of the guess mf="potential", the Monte Carlo of the figures with their seeds and
 the side of the bin edge on which the levels at 0.7 fall. Their tolerances are tight, so a failure there asks for a
 new number on the sheet and not for a new convention.
 
@@ -336,6 +336,7 @@ def main():
     """Runs every check. The pyqula and dmrgpy calls may write files, so the caller runs this in a temporary folder."""
     from pyqula import geometry, algebra
     from pyqula.latticeising import LatticeIsing
+    from pyqula.scftk.convergence import MeanFieldConvergenceError
     from dmrgpy import spinchain
     t0 = time.time()
     rng = np.random.default_rng(2026)
@@ -689,12 +690,11 @@ def main():
                                 stored / out_in))
 
     out = {}
-    for name, kw in (('constraint', dict(constrains=['no_magnetism'])), ('guess', dict(mf='potential'))):
+    for name, kw in (('constraint', dict(constraints=['no_magnetism'], tol=1e-8)), ('guess', dict(mf='potential', tol=1e-6))):
         h = geometry.chain().get_hamiltonian(tij=[-1.]).set_finite_system(n=60)
         h.add_onsite(vext)
         np.random.seed(0)
-        hmf, Etot = quiet(h.get_mean_field_hamiltonian, U=4., filling=40 / 120, mix=0.3, maxerror=1e-8,
-                          return_total_energy=True, **kw)
+        hmf, Etot = quiet(h.get_mean_field_hamiltonian, U=4., filling=40 / 120, mix=0.3, return_total_energy=True, **kw)
         dens, mom = moments(hmf)
         on = np.real(np.diag(algebra.todense(hmf.intra)))[0::2] - vext - 2 * dens
         h0 = geometry.chain().get_hamiltonian(tij=[-1.], has_spin=False).set_finite_system(n=60)
@@ -702,18 +702,25 @@ def main():
         out[name] = (np.abs(dens - hist[-1]).max(), np.abs(mom).max(), np.ptp(on), np.mean(on), Etot, (lev[19] + lev[20]) / 2)
     ok = out['constraint'][0] < 1e-10 and out['constraint'][1] < 1e-12 and out['constraint'][2] < 1e-9
     ok = ok and abs(out['constraint'][3] - 0.0477) < 5e-4 and abs(out['constraint'][3] + out['constraint'][5]) < 1e-6
-    ok = ok and out['guess'][0] < 1e-10 and 1e-8 < out['guess'][1] < 1e-5
+    try:                                    # the moment grows with the steps, so a loop with a smaller tol has a larger one, or
+        hs8 = quiet(h.get_mean_field_hamiltonian, U=4., filling=40 / 120, mix=0.3, tol=1e-8, mf='potential')       # no end
+        grows = np.abs(moments(hs8)[1]).max() > np.abs(out['guess'][1])
+    except MeanFieldConvergenceError:
+        grows = True
+    ok = ok and out['guess'][0] < 1e-6 and 1e-12 < out['guess'][1] < 1e-5 and grows
     check('the same loop in pyqula', ok,
           'a spinful open chain of 60 sites with tij=[-1.], the well in add_onsite and get_mean_field_hamiltonian(U=4, '
-          'filling=40/120, mix=0.3) gives the density of the toy to %.0e with constrains=["no_magnetism"], where the '
+          'filling=40/120, mix=0.3) gives the density of the toy to %.0e with constraints=["no_magnetism"], where the '
           'onsite energy is v_ext + 2 n(i) + %.4f, minus the middle %.4f of the gap between the levels 20 and 21 of '
-          'v_ext + 2 n(i), and to %.0e with the guess mf="potential", where a moment of %.0e appears'
+          'v_ext + 2 n(i), and to %.0e with the guess mf="potential" and tol=1e-6, where a moment of %.0e appears, which grows '
+          'with the steps, so tol=1e-8 raises or ends with a moment'
           % (out['constraint'][0], out['constraint'][3], out['constraint'][5], out['guess'][0], out['guess'][1]))
 
     h = geometry.chain().get_hamiltonian(tij=[-1.]).set_finite_system(n=60)
     h.add_onsite(vext)
-    np.random.seed(0)
-    hmf, Emag = quiet(h.get_mean_field_hamiltonian, U=4., filling=40 / 120, mix=0.3, return_total_energy=True)
+    np.random.seed(0)                       # the direction of the moment turns a little at every step, so the error falls as
+    hmf, Emag = quiet(h.get_mean_field_hamiltonian, U=4., filling=40 / 120, mix=0.3, tol=5e-3,      # one over their number
+                      return_total_energy=True)
     dm, mm = moments(hmf)
     para = uhf(vext, 4.0, (np.full(60, 1 / 3), np.full(60, 1 / 3)))
     start = np.random.default_rng(0).uniform(0, 1, (2, 60))
@@ -721,11 +728,11 @@ def main():
     kick = 1e-6 * np.random.default_rng(1).normal(size=60)
     kicked = uhf(vext, 4.0, (para[0] + kick, para[1] - kick))
     ok = abs(para[2] - out['constraint'][4]) < 1e-6 and abs(para[2] + 58.0094) < 5e-5 and abs(Emag + 61.79) < 0.01
-    ok = ok and abs(np.linalg.norm(mm, axis=1).max() - 0.769) < 0.002 and abs(np.abs(mm[:, 2]).max() - 0.352) < 0.002
+    ok = ok and abs(np.linalg.norm(mm, axis=1).max() - 0.769) < 0.002 and abs(np.abs(mm[:, 2]).max() - 0.344) < 0.002
     ok = ok and abs(np.abs(mag[0] - mag[1]).max() - 0.769) < 0.002 and abs(mag[2] + 61.4175) < 0.001
     ok = ok and abs(np.abs(kicked[0] - kicked[1]).max() - 0.769) < 0.002 and abs(kicked[2] + 61.80) < 0.005
     check('a random start of the mean field', ok,
-          'the default random guess with the seed 0 ends at the total energy %.4f, below %.4f of the state with equal '
+          'the default random guess with the seed 0 and tol=5e-3 ends at the total energy %.4f, below %.4f of the state with equal '
           'spins, with a local moment up to %.3f along an axis of its own (%.3f along z), and a collinear loop in numpy '
           'gives %.4f for equal spins, %.4f with the moment %.3f from a random start, and %.4f with the moment %.3f '
           'from equal spins with a kick of 1e-6'

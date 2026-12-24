@@ -84,32 +84,35 @@ for U in (1.2, 2.4):
 say('text: the call of the notebook cell gives the two sides of the jump, below 0.015 at 1.2t and 0.200 at 2.4t',
     side[1.2] < 0.015 and abs(side[2.4] - 0.2) < 1e-3, side)
 # corrected after the independent check of 2026-11-22 (k2): the cell as written, nk=300, with its title
-# np.round(np.mean(np.abs(h.get_vev("mz"))), 2), where get_vev sums over its own mesh of 30 k-points. Its title shows 0.0
-# at 1.2t, 0.13 at 1.8t and 0.2 at 2.4t, and 0.13 at 1.8t also with nk=301. The state at 1.8t is above m = 0 in energy, by
+# np.round(np.mean(np.abs(h.get_vev("mz"))), 2), where get_vev sums over the mesh of the loop. Its title shows 0.01 at
+# 1.2t, 0.09 at 1.8t and 0.2 at 2.4t, and 0.08 at 1.8t with nk=301. Up to the release 0.0.98 get_vev sums over 30
+# k-points, and the title shows 0.0, 0.13 and 0.2. The state at 1.8t is above m = 0 in energy, by
 # two routes: the total energy of pyqula against the paramagnet -(4t/pi) sin(pi n/2) + U n^2/4, and the closed form E(m)
-# at the moment of the mesh of the loop. It is not an early stop: with maxerror=1e-12, or with mix=0.5, the loop ends in
+# at the moment of the mesh of the loop. It is not an early stop: with tol=1e-12, or with mix=0.5, the loop ends in
 # the same state. In the continuum E(m) has no stationary point between 0 and 0.2 at 1.8t, since its slope is positive
 # there, so the state is kept by the finite k-mesh, a moment of a whole number of k-points of the loop.
 title, edge = {}, {}
-for nk, U, kw in ((300, 1.2, {}), (300, 1.8, {}), (300, 2.4, {}), (301, 1.8, {}), (300, 1.8, dict(maxerror=1e-12, maxite=5000)),
+for nk, U, kw in ((300, 1.2, {}), (300, 1.8, {}), (300, 2.4, {}), (301, 1.8, {}), (300, 1.8, dict(tol=1e-12, maxiter=5000)),
                   (300, 1.8, dict(mix=0.5))):
     hc = geometry.chain().get_hamiltonian()
     kw = dict(dict(mix=0.9), **kw)
     hc, ec = hc.get_mean_field_hamiltonian(U=U, filling=0.1, mf="ferro", nk=nk, return_total_energy=True, verbose=0, **kw)
     mm_ = float(np.mean(np.abs(np.real(hc.get_vev("mz", nk=nk)))))
-    title[(nk, U, tuple(kw.items()))] = (float(np.round(np.mean(np.abs(hc.get_vev("mz"))), 2)), mm_, ec)
+    shown, on30 = (float(np.round(np.mean(np.abs(hc.get_vev("mz", **k_))), 2)) for k_ in ({}, dict(nk=30)))
+    title[(nk, U, tuple(kw.items()))] = (shown, mm_, ec, on30)
 base = lambda nk, U: title[(nk, U, (('mix', 0.9),))]
 Epm = lambda U: -4 / np.pi * np.sin(0.1 * np.pi) + U * 0.01
 above = {nk: (base(nk, 1.8)[2] - Epm(1.8), Eu(base(nk, 1.8)[1], 0.2, 1.8)) for nk in (300, 301)}
 same = [v for k, v in title.items() if k[0] == 300 and k[1] == 1.8]
 slope18 = [np.pi / 2 * 4 / np.pi * np.sin(0.1 * np.pi) * np.sin(np.pi * m / 2) - 1.8 * m / 2 for m in np.linspace(1e-4, 0.2, 2000)]
-say('text: the cell as written shows 0.0 at 1.2t, 0.13 at 1.8t and 0.2 at 2.4t in its title, 0.13 at 1.8t also for nk=301, '
-    'a state above m = 0 in energy by pyqula and by the closed form, the same with maxerror=1e-12 and mix=0.5, and with no '
+say('text: the cell as written shows 0.01 at 1.2t, 0.09 at 1.8t and 0.2 at 2.4t in its title, 0.08 at 1.8t for nk=301, '
+    'and 0.0, 0.13 and 0.2 with the 30 k-points of the release 0.0.98, a state above m = 0 in energy by pyqula and by the closed form, the same with tol=1e-12 and mix=0.5, and with no '
     'stationary point of E(m) between 0 and 0.2 at 1.8t',
-    base(300, 1.2)[0] == 0.0 and base(300, 1.8)[0] == 0.13 and base(300, 2.4)[0] == 0.2 and base(301, 1.8)[0] == 0.13
+    [base(*x)[0] for x in ((300, 1.2), (300, 1.8), (300, 2.4), (301, 1.8))] == [0.01, 0.09, 0.2, 0.08]
+    and [base(*x)[3] for x in ((300, 1.2), (300, 1.8), (300, 2.4))] == [0.0, 0.13, 0.2]
     and all(a > 1e-4 and b > 1e-4 for a, b in above.values())
     and all(abs(v[1] - base(300, 1.8)[1]) < 1e-6 and abs(v[2] - base(300, 1.8)[2]) < 1e-7 for v in same) and len(same) == 3
-    and abs(base(300, 1.8)[1] - 26 / 300) < 1e-3 and abs(base(301, 1.8)[1] - 28 / 301) < 1e-3 and min(slope18) > 0,
+    and abs(base(300, 1.8)[1] - 26 / 300) < 1e-3 and abs(base(301, 1.8)[1] - 23.8 / 301) < 1e-3 and min(slope18) > 0,
     ({k[:2]: (v[0], round(v[1], 4)) for k, v in title.items()}, {nk: (round(a, 6), round(b, 6)) for nk, (a, b) in above.items()}))
 # Figure 6.1 is the model f(m) = tanh(s m), whose crossing m0 grows continuously from zero at s = 1
 m0s = [brentq(lambda m: np.tanh(s * m) - m, 1e-6, 1.0) for s in (1.001, 1.01, 1.1, 1.5)]

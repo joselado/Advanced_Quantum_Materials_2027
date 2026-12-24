@@ -21,7 +21,7 @@ It is cleaner to invert this relation and to define new operators that are label
 $$\Psi_\varphi^\dagger = \frac{1}{\sqrt L}\sum_n e^{in\varphi}\, c_n^\dagger, \qquad
 c_n^\dagger = \frac{1}{\sqrt L}\sum_\varphi e^{-in\varphi}\, \Psi_\varphi^\dagger, \tag{2.7}$$
 
-which is an ordinary Fourier transform between real space and the space of Bloch phases. Here we close the chain into a ring of $L$ sites, as in Section [2.4](#sec-2-4), so that $\varphi$ takes the $L$ values $2\pi m/L$, and at the end we take $L\to\infty$. The factor $1/\sqrt L$ makes the transform unitary, so $\Psi_\varphi^\dagger|0\rangle$ is the state [(2.6)](#eq-2-6) normalized to one, and [(2.8)](#eq-2-8) below does not change with it. Putting [(2.7)](#eq-2-7) into [(2.5)](#eq-2-5) gives
+which is an ordinary Fourier transform between real space and the space of Bloch phases. Here we close the chain into a ring of $L$ sites, as in Section [2.4](#sec-2-4), so that $\varphi$ takes the $L$ values $2\pi m/L$, and at the end we take $L\to\infty$. The factor $1/\sqrt L$ makes the transform unitary, so $\Psi_\varphi^\dagger|0\rangle$ is the state [(2.6)](#eq-2-6) normalized to one, and [(2.8)](#eq-2-8) below does not change with it. Now we put [(2.7)](#eq-2-7) into [(2.5)](#eq-2-5). The operator $c_{n+1}$ is the Hermitian conjugate of $c_{n+1}^\dagger$, so its phase has the opposite sign, and we get
 
 $$\sum_n c_n^\dagger c_{n+1} = \frac{1}{L}\sum_{n,\varphi,\varphi'} e^{-in\varphi}\,e^{i\varphi'(n+1)}\,
 \Psi_\varphi^\dagger \Psi_{\varphi'} = \sum_{\varphi,\varphi'} e^{i\varphi'}\,\delta_{\varphi\varphi'}\,
@@ -33,9 +33,10 @@ L\,\delta_{\varphi\varphi'}$, and the factor $L$ cancels the $1/L$ of the two no
 ::: key
 The chain [(2.5)](#eq-2-5) is diagonal in the Bloch phases,
 
-$$H = -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi
-= \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi, \qquad
-\boxed{\epsilon_\varphi = -2t\cos\varphi}. \tag{2.8}$$
+$$\begin{aligned}
+H &= -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi = \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi,\\[4pt]
+&\boxed{\epsilon_\varphi = -2t\cos\varphi}.
+\end{aligned} \tag{2.8}$$
 
 For $t>0$ the band has its bottom $-2t$ at $\varphi=0$ and its top $2t$ at $\varphi=\pi$, so its width is $4t$.
 :::
@@ -44,9 +45,9 @@ This is our first band structure, and we obtained it without writing down an inf
 
 Some features of this dispersion should be discussed explicitly, since they appear again and again in the course. Near the bottom of the band ($\varphi=0$), $\epsilon_\varphi \approx -2t + t\varphi^2$, which is a parabola that opens upward. Near the top of the band ($\varphi=\pi$), we write $\varphi=\pi+\delta$ and obtain $\epsilon_\varphi\approx 2t-t\delta^2$, which is a parabola that opens downward. The two curvatures have *opposite* sign. We define the effective mass in Section [2.9](#sec-2-9). With it, this means that low-energy quasiparticles near the bottom of the band behave like ordinary electrons with positive mass, while those near the top behave like holes with negative mass.
 
-Near the middle of the band, at $\varphi=\pi/2$ where $\epsilon_\varphi$ crosses zero, the dispersion is closer to linear than to quadratic. This is a first sign of the Dirac-like physics that we will see in detail in Section [2.11](#sec-2-11). All of this is shown in Figure [2.2](#fig:s02:cosband), which also shows the density of states of this band.
+Near the middle of the band, at $\varphi=\pi/2$ where $\epsilon_\varphi$ crosses zero, the dispersion is closer to linear than to quadratic. This is a first sign of the Dirac-like physics that we will see in detail in Section [2.11](#sec-2-11). All of this is shown in Figure [2.2](#fig:s02:cosband), which also shows the density of states of this band, the number of states at each energy. It diverges at both band edges, where the slope of the band vanishes and many phases have nearly the same energy.
 
-![The one-dimensional band $\epsilon_\varphi=-2t\cos\varphi$ of [(2.8)](#eq-2-8), drawn for $t=1$, with the grey tubes showing its local forms. Near the band bottom the dispersion is an upward parabola, and quasiparticles behave as ordinary electrons with positive mass. Near the top the curvature has the opposite sign and they behave as holes. Near midband it is locally linear, which is a first sign of the Dirac physics of Section [2.11](#sec-2-11). The slope is the group velocity [(2.17)](#eq-2-17) and the curvature is the inverse effective mass [(2.18)](#eq-2-18), and both are read from this one curve. On the right is the resulting density of states [(2.16)](#eq-2-16), cut at the top of the drawing, which diverges at both band edges, at the same points where the group velocity vanishes.](figures/s02f02_cosband.svg){#fig:s02:cosband number="2.2"}
+![The one-dimensional band $\epsilon_\varphi=-2t\cos\varphi$ of [(2.8)](#eq-2-8), drawn for $t=1$, with the grey tubes showing its local forms. Near the bottom it is a parabola that opens upward, and near the top a parabola that opens downward. Near the middle it is close to a line, and its slope is the group velocity [(2.17)](#eq-2-17) of Section [2.9](#sec-2-9). On the right is the density of states [(2.16)](#eq-2-16) of this band. Look at its two peaks, which sit at the band edges. They diverge, and the drawing cuts them.](figures/s02f02_cosband.svg){#fig:s02:cosband number="2.2"}
 
 ::: quiz
 The band of the chain with the hopping $t$ between neighbors is
@@ -55,15 +56,15 @@ $$\epsilon_\varphi=-2t\cos\varphi.$$
 
 Where is its minimum when $t<0$?
 
-- [x] At $\varphi=\pi$.
-
-    This is true. For $t<0$ the band is $+2|t|\cos\varphi$, which is the same curve upside down. The minimum $-2|t|$ then moves from $\varphi=0$ to $\varphi=\pi$.
-
 - [ ] At $\varphi=0$, as for $t>0$.
 
     This is false. For $t=-1$ the energy at $\varphi=0$ is $+2$, which is the top of the band. The bottom is $-2$, at $\varphi=\pi$.
 
     ![The band $-2t\cos\varphi$ for $t=+1$ and for $t=-1$, computed with pyqula, with the energy in units of $|t|$. The second curve is the first one turned upside down, so the energy at $\varphi=0$ is $-2$ for the first and $+2$ for the second.](figures/web/session02/band_sign_t.svg){alt="Two cosine bands against the phase from minus pi to pi, one with its minimum at phi equal to zero and one with its maximum there, with the energies minus 2 and 2 marked."}
+
+- [x] At $\varphi=\pi$.
+
+    This is true. For $t<0$ the band is $+2|t|\cos\varphi$, which is the same curve upside down. The minimum $-2|t|$ then moves from $\varphi=0$ to $\varphi=\pi$.
 
 - [ ] At $\varphi=\pi/2$.
 
@@ -99,7 +100,7 @@ pyqula builds a band in the same way from its argument `tij`, where the place $m
 
 [](#sch:s02:chain_eta) shows the chain with its two hoppings, and the band of [(2.9)](#eq-2-9) for three values of $\eta$.
 
-![The chain with a second-neighbor hopping. On the left, the first-neighbor hopping $t$ is the straight bond, and the second-neighbor hopping $\eta$ is an arc over one site. On the right, the band of [(2.9)](#eq-2-9) computed with pyqula for $t=1$ and $\eta=0$, $0.2$ and $0.5$, with the energy in units of $t$. For $\eta=0.2$ the band has one minimum and one maximum, as for $\eta=0$. For $\eta=0.5$, which is above $t/4$, the point $\varphi=\pi$ becomes a local minimum at $\epsilon=t$, and two new maxima at $1.5\,t$ appear next to it. Look at the zone edge $\varphi=\pm\pi$, where the maximum of the band for $\eta=0$ becomes a dip for $\eta=0.5$.](figures/web/session02/chain_eta.svg){#sch:s02:chain_eta alt="A chain with straight bonds between neighbors and arcs between second neighbors, and three cosine bands against the phase where the one with the largest second-neighbor hopping has an extra dip at the zone edge." script="g2_chain_second_neighbor.py"}
+![The chain with a second-neighbor hopping. On the left, the first-neighbor hopping $t$ is the straight bond, and the second-neighbor hopping $\eta$ is an arc over one site. On the right, the band of [(2.9)](#eq-2-9) for $\eta=0$, $0.2$ and $0.5$ in units of $t$, with the energy in the same units. Look at the zone edge $\varphi=\pm\pi$. For $\eta=0.2$ it is still the maximum of the band, as for $\eta=0$. For $\eta=0.5$ it is a dip, and two new maxima appear next to it.](figures/web/session02/chain_eta.svg){#sch:s02:chain_eta alt="A chain with straight bonds between neighbors and arcs between second neighbors, and three cosine bands against the phase where the one with the largest second-neighbor hopping has an extra dip at the zone edge." script="g2_chain_second_neighbor.py"}
 
 ::: quiz
 The first-neighbor hopping of a chain is $t$, and the second-neighbor hopping is $\eta$. Its band is
@@ -112,13 +113,13 @@ What is the energy at $\varphi=\pi/2$?
 
     This is false. Take $t=1$ and $\eta=0.2$. The first term vanishes, but the second gives $-0.4\cos\pi=+0.4$, which is not zero.
 
-- [x] $2\eta$
-
-    This is true. The nearest-neighbor term vanishes, since $\cos(\pi/2)=0$. The second-neighbor term gives $-2\eta\cos\pi=+2\eta$.
-
 - [ ] $-2\eta$
 
     This is false. For $\eta=0.2$ we get $-0.4\cos\pi$, and since $\cos\pi=-1$ the result is $+0.4$ and not $-0.4$.
+
+- [x] $2\eta$
+
+    This is true. The nearest-neighbor term vanishes, since $\cos(\pi/2)=0$. The second-neighbor term gives $-2\eta\cos\pi=+2\eta$.
 
 The second-neighbor term has the phase $2\varphi$, so it is not zero where the first one is.
 :::
@@ -142,7 +143,7 @@ Which band has a local minimum at $\varphi=\pi$?
 
     This is false. This is the band for $\eta=0.2$. It is flatter at $\varphi=\pi$ than the band for $\eta=0$, but its curvature there is $-0.4$, which is negative, so $\varphi=\pi$ is still a maximum.
 
-A second-neighbor hopping above $t/4$ turns the top of the band at $\varphi=\pi$ into a local minimum.
+A second-neighbor hopping that is large enough turns the top of the band at $\varphi=\pi$ into a local minimum.
 :::
 
 :::: problem

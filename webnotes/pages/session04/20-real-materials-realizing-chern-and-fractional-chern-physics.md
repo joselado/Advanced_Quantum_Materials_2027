@@ -10,11 +10,13 @@ This is the Hall conductivity of a set of filled bands, from Section [4.3](#sec-
 
 The Chern insulator at zero field is not only a theoretical idea. Chromium-doped $(\text{Bi,Sb})_2\text{Te}_3$, which is a magnetically doped topological insulator, breaks time-reversal symmetry through real magnetism and realizes an integer quantized Hall conductance with no applied field. This is the route with magnetism and spin-orbit coupling of Section [3.10b](#sec-3-10b). Twisted graphene bilayers aligned with a boron nitride substrate realize the same physics with a different mechanism, which is based on orbital currents and not on magnetic moments.
 
-On the fractional side, twisted two-dimensional materials can host topological flat bands. Their mathematical structure is similar to the one of an artificial pseudo-magnetic field, which comes from the elastic reconstruction of the lattice and not from a real field. Twisted bilayers of molybdenum ditelluride (MoTe$_2$) are a recent and striking example, and they show real fractional quantum Hall physics at zero magnetic field. A flat band with a Chern number can be built already on the honeycomb lattice of Section [3.10b](#sec-3-10b), as [](#sch:s04:flat_chern_band) shows.
+On the fractional side, twisted two-dimensional materials can host topological flat bands. Their mathematical structure is similar to the one of an artificial pseudo-magnetic field, which comes from the elastic reconstruction of the lattice and not from a real field. Twisted bilayers of molybdenum ditelluride (MoTe$_2$) are a recent example, and they show real fractional quantum Hall physics at zero magnetic field.
+
+A flat band with a Chern number can be built already on the honeycomb lattice of Section [3.10b](#sec-3-10b), as [](#sch:s04:flat_chern_band) shows. The lower band has $C=1$ in both panels. In (a) it disperses over more than twice the gap. In (b) it is almost flat, so when it is partially filled the interactions decide the ground state, as in a partially filled Landau level.
 
 ![The fractional charge and the anyon statistics of Section [4.18](#sec-4-18). A fractional Chern state at zero field has to realize the same physics. In (a) the quasihole has a charge of magnitude $e/m$. In (b) the exchange phase $\pi/m$ is strictly between the bosonic and the fermionic value. Look at the bar at the bottom, where the phase for $m=3$ is drawn.](figures/s04f06_quasihole.svg){alt="A dimple in a flat density profile for a quasihole, and a loop of one quasihole around another with the exchange phase."}
 
-![A flat band with Chern number one and no magnetic field, computed with pyqula on the honeycomb lattice, along a path of the Brillouin zone. The second-neighbor hopping is $t_2e^{i\phi}$, the energies are in units of the first-neighbor hopping $t$, and the grey strip is the gap. In (a) the Haldane model of Section [3.10b](#sec-3-10b), with $t_2=0.1$ and $\phi=\pi/2$, has a lower band with $C=1$. This band disperses over $2.5\,t$, more than twice the gap of $1.04\,t$. In (b) we take a larger second-neighbor hopping $t_2=0.3$ with the phase $\phi=0.4\pi$, and we add a third-neighbor hopping $t_3=-0.2\,t$. The lower band keeps $C=1$ and becomes almost flat, with a width of $0.21\,t$, 14 times smaller than the gap. In a band like this, at partial filling, the interactions decide the ground state, as in a partially filled Landau level. In both panels the energies are shifted so that the lower band is centred at zero. In pyqula the imaginary part $t_2\sin\phi$ enters times $2/\sqrt3$, so (a) is `h.add_haldane(0.1155)`, with the gap $1.04\,t$ of Section [3.10b](#sec-3-10b), and not the `h.add_haldane(0.1)` of Section [3.5](#sec-3-5), which has the gap $0.90\,t$. Look at the width of the lower band against the grey strip.](figures/web/session04/flat_chern_band.svg){#sch:s04:flat_chern_band alt="Two band structures of the honeycomb lattice along a path of the Brillouin zone, with the gap as a grey strip, a dispersive lower band on the left and an almost flat lower band on the right, both marked C equal to one." script="g5_haldane_t3_bands.py"}
+![A flat band with Chern number one and no magnetic field, on the honeycomb lattice, along a path of the Brillouin zone. The second-neighbor hopping is $t_2e^{i\phi}$, the energies are in units of the first-neighbor hopping $t$, and the grey strip is the gap. (a) The Haldane model of Section [3.10b](#sec-3-10b), with $t_2=0.1$ and $\phi=\pi/2$. (b) A larger $t_2=0.3$ with $\phi=0.4\pi$, and a third-neighbor hopping $t_3=-0.2\,t$. In both panels the energies are shifted so that the lower band is centred at zero. Look at the width of the lower band against the grey strip. It is $2.5\,t$ against $1.04\,t$ in (a), and $0.21\,t$, 14 times smaller than the gap, in (b).](figures/web/session04/flat_chern_band.svg){#sch:s04:flat_chern_band alt="Two band structures of the honeycomb lattice along a path of the Brillouin zone, with the gap as a grey strip, a dispersive lower band on the left and an almost flat lower band on the right, both marked C equal to one." script="g5_haldane_t3_bands.py"}
 
 ::: {.lab ours="38.7 kΩ"}
 In twisted bilayer MoTe$_2$ the Hall resistance $R_{xy}$ is measured at zero magnetic field. Near the filling $\nu=-1$, which is one hole per moiré unit cell, it has an integer plateau quantized to $h/e^2$ within $0.1\%$, while the longitudinal resistance $R_{xx}$ vanishes. At $\nu=-2/3$ it has a plateau feature at $3h/2e^2$ within $1\%$, while $R_{xx}$ remains small. In a magnetic field both features shift linearly, with slopes that match the Chern numbers $-1$ and $-2/3$. The value $3h/2e^2$ is $38.7$ k$\Omega$. In our reading, since $R_{xx}$ is small there, its inverse is close to the Hall conductance $\tfrac23\,e^2/h$, two thirds of the $e^2/h$ that [(4.1)](#eq-4-1) gives for a filled band with $|C|=1$. The measurement is in [this article](https://arxiv.org/abs/2308.02657).
@@ -23,18 +25,17 @@ In twisted bilayer MoTe$_2$ the Hall resistance $R_{xy}$ is measured at zero mag
 ::: quiz
 In twisted bilayers of MoTe$_2$ there is no applied magnetic field. What plays the role of the lowest Landau level?
 
+- [x] A flat band with a nonzero Chern number.
+
+    This is true. The flat band has a Chern number and a structure similar to a Landau level. It comes from the twisted lattice itself and not from a field. With interactions, a partially filled band can then give fractional states.
+
 - [ ] The spin-orbit coupling of the substrate.
 
     This is false. Spin-orbit coupling alone keeps time-reversal symmetry, and a time-reversal symmetric band has a zero total Chern number. A Chern band needs time reversal to be broken, for example by valley polarization.
 
-- [x] A topological flat band with nonzero Chern number that the twisted lattice itself produces.
-
-    This is true. The flat band has a Chern number and a structure similar to a Landau level. It comes from the lattice and not from a field. With interactions, a partially filled band can then give fractional states.
-
 - [ ] A superconducting gap.
 
     This is false. A superconducting gap gives zero resistance. The fractional Chern state is an insulator in the bulk, with a Hall conductivity that is a fraction of $e^2/h$. Its flat band with a Chern number is what plays the role of the lowest Landau level.
-
 :::
 
 ::: quiz
@@ -51,7 +52,6 @@ Each picture shows the two bands of a honeycomb lattice at zero field. The lower
 - [x] ![Two bands along the same path, with the gap as a grey strip. The blue lower band is almost flat, far below the upper band.](figures/web/session04/g5_quiz_band_flat_chern.svg)
 
     This is true. The band has $|C|=1$, like a Landau level, and it is flat, with the width $0.21\,t$ against the gap $2.97\,t$. An interaction energy larger than the width and smaller than the gap then decides the ground state at partial filling, as in a partially filled Landau level. This lattice has the second-neighbor hopping $t_2=0.3$ with the phase $0.4\pi$, and the third-neighbor hopping $t_3=-0.2\,t$.
-
 :::
 
 ## Closing summary {#sec-4-21 number="4.21"}
@@ -64,7 +64,7 @@ In this session we used two tools of Session 3, the Chern number [(3.4)](#eq-3-4
 
 - An insulating bulk still conducts because a nonzero Chern number gives chiral edge states without backscattering at the boundary of the sample, as we saw in Section [4.5](#sec-4-5). We can see them directly in the band structures of ribbons.
 
-- Landau levels come from minimal coupling [(4.3)](#eq-4-3) or, on a lattice, from the Peierls substitution [(4.4)](#eq-4-4). Schrödinger electrons give equally spaced levels $E_n=\hbar\omega_c(n+\tfrac12)$, equation [(4.6)](#eq-4-6), while Dirac electrons give $E_n\propto\sqrt{nB}$, equation [(4.7)](#eq-4-7), and this explains the much higher temperature scale of the quantum Hall effect in graphene.
+- Landau levels come from minimal coupling [(4.3)](#eq-4-3) or, on a lattice, from the Peierls substitution [(4.4)](#eq-4-4). Schrödinger electrons give equally spaced levels $E_n=\hbar\omega_c(n+\tfrac12)$, equation [(4.6)](#eq-4-6), while Dirac electrons give $E_n\propto\sqrt{nB}$, equation [(4.7)](#eq-4-7). With the large velocity of the electrons in graphene the first level is roughly one order of magnitude higher than the spacing in GaAs at the same field of a few tesla. This explains the higher temperature scale of its quantum Hall effect.
 
 - In the symmetric gauge, the wavefunctions of the lowest Landau level are holomorphic, $\psi_m(z)\propto z^m e^{-|z|^2/4\ell_B^2}$, equation [(4.10)](#eq-4-10). The many-body state of the filled LLL is the Vandermonde determinant times a collective Gaussian, equation [(4.11)](#eq-4-11).
 
@@ -93,14 +93,13 @@ A Laughlin quasihole and a Majorana half of an electron both show fractionalizat
 
     This is false. The fractional Chern states of twisted MoTe$_2$ appear at zero applied field. A Kitaev chain in the topological phase needs a p-wave pairing, and the field is only one way to get it.
 
-- [x] In both, correlations give excitations that are not the electron, with only a part of its charge or of its degrees of freedom.
+- [x] In both, the excitations are only a part of an electron.
 
-    This is true. The mechanisms are different, since one comes from correlations in a flat band and the other from pairing in a superconductor. In both cases the excitations are not the electron itself.
+    This is true. The mechanisms are different, since one comes from correlations in a flat band and the other from pairing in a superconductor. In both cases the excitations are not the electron itself, and they have only a part of its charge or of its degrees of freedom.
 
 - [ ] Both appear in a system of weakly interacting electrons.
 
     This is false. For electrons without interaction in a partially filled lowest Landau level, there are many degenerate states and no gap, so no Laughlin state. The Laughlin state needs strong interactions.
-
 :::
 
 ::: comesback

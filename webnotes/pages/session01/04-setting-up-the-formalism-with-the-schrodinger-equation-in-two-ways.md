@@ -2,7 +2,7 @@
 
 Why is the Schrödinger equation of one electron easy to solve, and the one of many electrons hard? We will now see that the many-electron problem can be written in two languages, first and second quantization. The one property that separates them is whether the number of particles is fixed.
 
-Every quantum mechanical system is described by the Schrödinger equation, which is built from a Hamiltonian acting on a wave function, where for our purposes we can think of the Hamiltonian as a matrix. If we know the wave function at time zero and the Hamiltonian, in principle we can integrate this equation forward in time and know the state at any later time. This statement is completely general, and it holds both when the wave function describes one particle and when it describes a whole many-body system. In practice, however, the difference is very large. Single-particle problems can always be solved exactly, in every case that is relevant for us. Many-body problems in general cannot, and the difficulty grows very fast with the size of the system, as we will see in a concrete way below.
+Every quantum mechanical system is described by the Schrödinger equation, which is built from a Hamiltonian acting on a wave function, where for our purposes we can think of the Hamiltonian as a matrix. If we know the wave function at time zero and the Hamiltonian, in principle we can integrate this equation forward in time and know the state at any later time. This statement is completely general, and it holds both when the wave function describes one particle and when it describes a whole many-body system. In practice, however, the difference is very large. Single-particle problems can always be solved exactly, in every case that is relevant for us. Many-body problems in general cannot, because the motion of each particle depends on where all the others are. The difficulty grows very fast with the size of the system, as we will see in a concrete way below.
 
 Most of the quantum matter that we are interested in is truly many-body. So we need a systematic way to deal with this difficulty, even if this way is often approximate, and this is what we build in this session.
 
@@ -18,12 +18,12 @@ First quantization assumes that the number of particles is fixed, and this assum
 A wave function has a fixed number of coordinates, one for each particle, so first quantization keeps the number of particles $N$ fixed. Second quantization also describes states where $N$ fluctuates, such as a superposition of zero and two electrons.
 :::
 
-![A dot with two levels and its Fock states sorted by the number of electrons. First quantization stays inside one column, here the one with a single electron. Second quantization also allows states that mix columns, such as an equal superposition of zero and two electrons.](figures/web/session01/fixed_vs_free_number.svg){#sch:s01:fixed_vs_free_number alt="States of a dot with two levels, with zero, one and two electrons, and an arrow that links the empty and the full dot."}
+![A dot with two levels and its Fock states, one for each way to occupy the levels, sorted by the number of electrons. First quantization stays inside one column, here the one with a single electron. Second quantization also allows states that mix columns, such as an equal superposition of zero and two electrons.](figures/web/session01/fixed_vs_free_number.svg){#sch:s01:fixed_vs_free_number alt="States of a dot with two levels, with zero, one and two electrons, and an arrow that links the empty and the full dot."}
 
 ::: quiz
 A dot has two levels. Which state can we write as a wave function with a fixed number of coordinates?
 
-- [x] One electron in a superposition of the lower and the upper level.
+- [x] One electron in a superposition of the two levels.
 
     This is true. The wave function is $\psi(x)=a\psi_0(x)+b\psi_1(x)$, and it has one coordinate. The number of electrons is one for both terms.
 
@@ -33,7 +33,7 @@ A dot has two levels. Which state can we write as a wave function with a fixed n
 
 - [ ] An equal superposition of one electron and two electrons.
 
-    This is false. One term has the coordinate $x$ and the other has $x_1$ and $x_2$, so no single function describes both terms. The mean of $1.5$ electrons is not the reason, since the mean $1$ of zero and two electrons fails in the same way. Second quantization can write this state as a vector of the Fock space, but for electrons it is not a physical state, since it mixes an odd and an even number of fermions.
+    This is false. One term has the coordinate $x$ and the other has $x_1$ and $x_2$, so no single function describes both terms. For electrons this is also not a physical state, since it mixes an odd and an even number of fermions.
 
 A wave function needs a fixed number of coordinates. States that mix different numbers of electrons need second quantization.
 :::

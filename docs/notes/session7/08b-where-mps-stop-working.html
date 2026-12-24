@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 8 of 12 of this session</p>
 <h1 id="sec-7-8b"><span class="num">7.8b</span> Where MPS stop working</h1>
-<p>When does the bound <a href="08-why-mps-work-in-1d-and-where-they-stop-working.html#eq-7-10">(7.10)</a> stop a matrix product state? It does so whenever the entanglement entropy of the state is larger than <span class="math inline">\(\log \chi\)</span> for every bond dimension <span class="math inline">\(\chi\)</span> that we can store. We will now see that this happens after a quench, in two dimensions and in highly excited states, and that in each case the bond dimension has to grow exponentially.</p>
+<p>When does a matrix product state stop working? It does so whenever the entanglement entropy of the state is larger than <span class="math inline">\(\log \chi\)</span> for every bond dimension <span class="math inline">\(\chi\)</span> that we can store. We will now see that this happens after a quench, in two dimensions and in highly excited states, and that in each case the bond dimension has to grow exponentially.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,7 +176,8 @@ From before
 </div>
 <p>This is the bound of Section <a href="08-why-mps-work-in-1d-and-where-they-stop-working.html#sec-7-8">7.8a</a> on the entanglement entropy <span class="math inline">\(S\)</span> that an MPS of bond dimension <span class="math inline">\(\chi\)</span> can hold across one bond. It comes from the Schmidt decomposition at that bond, which has at most <span class="math inline">\(\chi\)</span> terms, and only <span class="math inline">\(\chi\)</span> equal Schmidt weights reach it.</p>
 </div>
-<p>The bound tells us directly where MPS must fail, which is whenever the true entanglement entropy is larger than what a practical bond dimension can give through <a href="08-why-mps-work-in-1d-and-where-they-stop-working.html#eq-7-10">(7.10)</a>. In practice this happens in four cases. The first case is dynamics over long times, since after a quench the entanglement grows <em>linearly</em> with time and not logarithmically, as <a href="#sch:s07:quench_entropy">Schematic 7.11</a> shows for a small chain. The second case is systems in more than one dimension. There the length of the boundary in the area law grows with the system size, as we saw in Section <a href="07-two-dimensions-and-the-area-law.html#sec-7-7">7.7</a>. So <span class="math inline">\(\chi\)</span> has to grow too, often exponentially in the linear size of the subsystem. The third case is highly excited states, since the area law is a statement about ground states and not about general eigenstates. The fourth case is, more generally, states far from equilibrium.</p>
+<p>In practice the bound stops an MPS in four cases. The first case is dynamics over long times. After a quench, which is a sudden change of the Hamiltonian, the entanglement grows <em>linearly</em> with time and not logarithmically, as <a href="#sch:s07:quench_entropy">Schematic 7.11</a> shows for a small chain. You can think of the quench as a source of pairs of entangled excitations that move apart. As time passes, more and more pairs have one partner on each side of the cut.</p>
+<p>The second case is systems in more than one dimension. There the length of the boundary in the area law grows with the system size, as we saw in Section <a href="07-two-dimensions-and-the-area-law.html#sec-7-7">7.7</a>. So <span class="math inline">\(\chi\)</span> has to grow too, often exponentially in the linear size of the subsystem. The third case is highly excited states, since the area law is a statement about ground states and not about general eigenstates. The fourth case is, more generally, states far from equilibrium.</p>
 <p>However, when the physics stays close to a gapped 1D ground state, MPS can be used for more than the ground-state problem. With a higher cost, they can be used for time evolution, excited states and open quantum systems, routinely in 1D and in some cases in 2D.</p>
 <div class="keybox">
 <div class="keybox-label">
@@ -200,13 +203,13 @@ To remember
 </div>
 <figure id="sch:s07:quench_entropy" class="schematic">
 <img src="../figures/web/session07/quench_entropy.svg" loading="lazy" alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing three horizontal dashed lines for the bond dimensions 2, 4 and 8." />
-<figcaption><strong>Schematic 7.11.</strong> The entropy of half of a transverse-field Ising chain with 12 sites after a quench, from exact time evolution. The chain starts with all spins up along <span class="math inline">\(z\)</span> and evolves with <span class="math inline">\(H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-J\sum_i\sigma^x_i\)</span>, which is the critical point of the chain, and the time is in units of <span class="math inline">\(\hbar/J\)</span>. The entropy is drawn as <span class="math inline">\(S/\log 2\)</span>, which is the entropy in bits. Each dashed line is the largest entropy <span class="math inline">\(\log \chi\)</span> that an MPS with that bond dimension can hold. Look at how the curve crosses the lines for <span class="math inline">\(\chi=2\)</span>, <span class="math inline">\(\chi=4\)</span> and <span class="math inline">\(\chi=8\)</span> in turn. It turns over at <span class="math inline">\(t\approx4\)</span> only because the chain is finite.</figcaption>
+<figcaption><strong>Schematic 7.11.</strong> The entropy of half of a transverse-field Ising chain with 12 sites after a quench, from exact time evolution. The chain starts with all spins up along <span class="math inline">\(z\)</span> and evolves with <span class="math inline">\(H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-J\sum_i\sigma^x_i\)</span>, and the time is in units of <span class="math inline">\(\hbar/J\)</span>. The entropy is drawn in bits, <span class="math inline">\(S/\log 2\)</span>. Each dashed line is the largest entropy <span class="math inline">\(\log \chi\)</span> that an MPS with that bond dimension can hold. Look at how the curve crosses the lines for <span class="math inline">\(\chi=2\)</span>, <span class="math inline">\(\chi=4\)</span> and <span class="math inline">\(\chi=8\)</span> in turn. It turns over at <span class="math inline">\(t\approx4\)</span> only because the chain is finite.</figcaption>
 </figure>
 <figure class="again">
 <img src="../figures/s07f02_arealaw.svg" loading="lazy" alt="A chain of dimers and a square lattice of tetramers, with the bonds cut by the boundary of a region drawn in red." />
 <figcaption><strong><a href="07-two-dimensions-and-the-area-law.html#fig:s07:arealaw">Figure 7.2</a>, shown again.</strong> In two dimensions the boundary of a region grows with its size, so the number of cut bonds grows too. Look at panel (b), where doubling the linear size of <span class="math inline">\(A\)</span> doubles the number of cut bonds. An MPS that runs through the lattice cuts a line of this length, so its bond dimension must grow exponentially with the width of the system.</figcaption>
 </figure>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -219,24 +222,24 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>The needed <span class="math inline">\(\chi\)</span> grows exponentially with time.</li>
 <li>The state stops being normalized after a quench.</li>
 <li>The Hamiltonian becomes nonlocal after a quench.</li>
-<li>The entropy soon exceeds <span class="math inline">\(\log \chi\)</span>, so <span class="math inline">\(\chi\)</span> must grow exponentially with time.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The evolution with a Hamiltonian is unitary, so <span class="math inline">\(\langle\psi|\psi\rangle=1\)</span> at all times. The norm is not what grows after a quench.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. A quench only changes the parameters. For example <span class="math inline">\(J=1\)</span> becomes <span class="math inline">\(J=2\)</span> and the Hamiltonian is still a sum of nearest-neighbor terms.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The bound <span class="math inline">\(S\le\log \chi\)</span> needs <span class="math inline">\(\chi\ge e^{S}\)</span>, and a linear growth of <span class="math inline">\(S\)</span> makes this <span class="math inline">\(\chi\)</span> grow exponentially. For this reason long-time dynamics is hard for MPS.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session07/quench_entropy.svg" loading="lazy" alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing horizontal dashed lines for the bond dimensions 2, 4 and 8." />
 <figcaption>The half-chain entropy after a quench passes each limit <span class="math inline">\(\log \chi\)</span> at a finite time.</figcaption>
 </figure></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The evolution with a Hamiltonian is unitary, so <span class="math inline">\(\langle\psi|\psi\rangle=1\)</span> at all times. The norm is not what grows after a quench.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. A quench only changes the parameters. For example <span class="math inline">\(J=1\)</span> becomes <span class="math inline">\(J=2\)</span> and the Hamiltonian is still a sum of nearest-neighbor terms.</p></li>
 </ul>
 </div>
 </details>

@@ -16,7 +16,7 @@ $$\sigma_{xy} = C\,\frac{e^2}{h}, \qquad C = N_{\text{filled}} = N_{\text{edge}}
 Here $N_{\text{filled}}$ is the number of filled Landau levels of a parabolic band without spin, where no level is degenerate, and $N_{\text{edge}}$ is the number of chiral modes at one edge. A degenerate level, as in graphene, counts once for each of its copies. The bulk is an insulator, and the current flows in the modes at the edge. All the modes of one edge propagate in the same direction, so they cannot be scattered backwards.
 :::
 
-This raises a puzzle. We have an insulator, with a gap between Landau levels, but $\sigma_{xy}$ is a *conductivity*, which means that some electron has to move somewhere. The answer is that any real sample has an edge, and at this edge the bulk gap closes. Gapless edge states appear, and they carry the current that [(3.4)](#eq-3-4) predicts.
+This raises a puzzle. We have an insulator, with a gap between Landau levels, but $\sigma_{xy}$ is a *conductivity*, which means that some electron has to move somewhere. The answer is that any real sample has an edge. The wall at the edge pushes the energy of the Landau levels up, so every filled level has to cross the chemical potential there. These crossings are gapless edge states, and they carry the current that [(3.4)](#eq-3-4) predicts.
 
 ::: {.steps title="From one chiral edge mode to the conductance of (3.4)"}
 We take the simplest case, which is one mode at one edge, with the dispersion $\varepsilon(k)$ along the edge. The edge has the length $L$, and the mode moves in the positive direction, so $\varepsilon(k)$ grows with $k$. An electron in the state $k$ of this mode has the velocity $v(k)=\hbar^{-1}\,d\varepsilon/dk$, and it gives the current $-e\,v(k)/L$.
@@ -39,18 +39,18 @@ The current flows along the sample and the voltage is across it, so the ratio $I
 The last step is to take $C$ modes at the edge. They all propagate in the same direction, and each of them gives $e^2/h$, so the conductance is $C\,e^2/h$. For the two results to agree, the number of chiral modes at one edge has to be the Chern number of the filled levels. An impurity cannot change this value, since it would have to send an electron backwards, and the edge has no state that goes backwards.
 :::
 
-These edge states have another key property, which is that on a given edge the states propagate in only *one* direction. The top edge of a sample carries current in one direction only, and the bottom edge carries it in the opposite direction only. A mode that propagates in a single direction is called **chiral**, and chirality is what protects the quantum Hall state against disorder. An electron in a chiral edge mode cannot backscatter, since there is no state that propagates in the opposite direction at the same edge and the same energy. Without a backscattering channel there is no resistance in this channel.
+These edge states have another key property. The states of the top edge propagate in *one* direction only, and the ones of the bottom edge propagate in the opposite direction only. A mode that propagates in a single direction is called **chiral**, and chirality is what protects the quantum Hall state against disorder. An electron in a chiral edge mode cannot backscatter, since there is no state that propagates in the opposite direction at the same edge and the same energy. Without a backscattering channel there is no resistance along the edge, which is why the Hall plateaus are quantized so sharply.
 
 Figure [3.1](#fig:s03:chiraledge) shows both parts of this picture, the closed bulk orbits that carry no current and the skipping orbits that carry all of it. It also shows what happens when an impurity is put in their way.
 
-![Chiral edge states, and why they cannot be backscattered, seen from above with $B$ out of the page. (a) A quantum Hall sample. In the bulk the electrons move on closed cyclotron orbits and do not go anywhere, and the system is an insulator with a gap between Landau levels. At the boundary these orbits cannot close. They skip along the edge, and for a given direction of $B$ they skip in one direction only, which is opposite on the two edges. Propagation in a single direction is what the word **chiral** means, and it carries the current that $\sigma_{xy}=C\,e^2/h$ predicts, even though the bulk is gapped. (b) The consequence. An impurity at the edge can deflect the mode. However, there is no state that propagates in the opposite direction at the same edge and the same energy for it to scatter *into*, so the mode goes around the obstacle and continues. Without a backscattering channel there is no resistance, which is why the Hall plateaus are quantized so sharply. If we reverse the sign of $B$, all the arrows are reversed at the same time.](figures/s03f01_chiraledge.svg){#fig:s03:chiraledge number="3.1"}
+![Chiral edge states, and why they cannot be backscattered, seen from above with $B$ out of the page. In (a) the electrons in the bulk move on closed cyclotron orbits and do not go anywhere. At the boundary these orbits cannot close, and they skip along the edge. Look at the arrows, since each edge has one direction only, which is opposite on the two edges. In (b) an impurity sits at the edge. There is no state that goes backwards at this edge, so the mode goes around the impurity and continues. If we reverse the sign of $B$, all the arrows are reversed.](figures/s03f01_chiraledge.svg){#fig:s03:chiraledge number="3.1"}
 
 ::: lab
 In a Hall bar we measure the Hall resistance. On a plateau the longitudinal conductivity vanishes, so the Hall resistance is $h/Ce^2$, which is $25.8$ k$\Omega$ for $C=1$ and $12.9$ k$\Omega$ for $C=2$, with no parameter of the material in it. For this reason the plateau is used as a standard of resistance. The plateau needs a thermal energy $k_BT$ that is much smaller than the gap between the Landau levels, and for a long time it was only seen at the temperature of liquid helium. In graphene the quantum Hall effect is measured even at room temperature. The measurement is in [this article](https://www.science.org/doi/10.1126/science.1137201), which is the one given in the notebook `session3.ipynb`.
 
 [](#sch:s03:g1_landau_plateau) shows what the temperature does to the plateaus of equally spaced Landau levels. It is not the full experiment. There the axis is the electron density or the magnetic field, and a plateau in the density needs localized states, which this calculation does not have.
 
-![The Hall conductivity of equally spaced Landau levels against the chemical potential $\mu$, for three temperatures. The levels are at $\hbar\omega_c(n+1/2)$, and each of them has $C=1$, so we add the occupations of the levels, which are Fermi functions. For $k_BT=0.02\,\hbar\omega_c$ the value stays within $1\%$ of $e^2/h$ over $82\%$ of the first gap. For $k_BT=0.1\,\hbar\omega_c$ this range is $14\%$ of the gap, and for $k_BT=0.3\,\hbar\omega_c$ it is $2\%$. Look at the steps, since the temperature has to be a small fraction of the level spacing for a flat plateau. Only clean levels are computed, with no disorder and no edge.](figures/web/session03/g1_landau_plateau.svg){#sch:s03:g1_landau_plateau alt="Three curves of the Hall conductivity against the chemical potential, a sharp staircase with steps at the Landau levels for the lowest temperature and an almost straight line for the highest one."}
+![The Hall conductivity of equally spaced Landau levels against the chemical potential $\mu$, for three temperatures. The levels are at $\hbar\omega_c(n+1/2)$, and each of them has $C=1$. Look at the steps, since the temperature has to be a small fraction of the level spacing for a flat plateau. For $k_BT=0.02\,\hbar\omega_c$ the value stays within $1\%$ of $e^2/h$ over $82\%$ of the first gap, and for $k_BT=0.1\,\hbar\omega_c$ over $14\%$ of it.](figures/web/session03/g1_landau_plateau.svg){#sch:s03:g1_landau_plateau alt="Three curves of the Hall conductivity against the chemical potential, a sharp staircase with steps at the Landau levels for the lowest temperature and an almost straight line for the highest one."}
 :::
 
 ::: quiz
@@ -64,16 +64,15 @@ Here $C$ is the number of filled Landau levels. The chemical potential is in the
 
     This is false. One mode and $e^2/h$ belong to the gap above the first Landau level. With two levels filled, the ribbon spectrum has two branches that cross the chemical potential at one edge.
 
-- [ ] $2e^2/h$ and four modes, two in each direction.
-
-    This is false. The modes of one edge all go in the same direction, and the ones that go backwards are on the other edge. Four modes on one edge would give $\sigma_{xy}=4e^2/h$, and two modes going back and two going forward could be backscattered by an impurity.
-
 - [x] $2e^2/h$ and two modes.
 
     This is true. Each filled Landau level has $C=1$, so two filled levels give $C=2$. The number of chiral modes at one edge is equal to $C$, and all of them propagate in the same direction.
 
     ![A ribbon with the chemical potential between the second and the third Landau level. Each edge has two crossings, marked by the circles, and the slopes at one edge have the same sign.](figures/web/session03/ribbon_modes.svg){alt="Ribbon spectrum with flat Landau levels that bend up at both walls, and the chemical potential between the second and the third level with two crossings at each edge."}
 
+- [ ] $2e^2/h$ and four modes, two in each direction.
+
+    This is false. The modes of one edge all go in the same direction, and the ones that go backwards are on the other edge. Four modes on one edge would give $\sigma_{xy}=4e^2/h$, and two modes going back and two going forward could be backscattered by an impurity.
 :::
 
 ::: quiz
@@ -94,7 +93,6 @@ Which plot shows the same ribbon in the field $-B$?
 - [x] ![Bands of a ribbon with flat levels and with the red and the blue branches exchanged with respect to the plot of the question.](figures/web/session03/g1_quiz_ribbon_reversed.svg)
 
     This is true. The energies are the same, and the two colors are exchanged. The branch of each edge now has the opposite slope, so each edge state propagates in the opposite direction. The number of edge modes is the same, and $\sigma_{xy}$ changes sign, since the Chern number of every Landau level changes sign.
-
 :::
 
 :::: problem

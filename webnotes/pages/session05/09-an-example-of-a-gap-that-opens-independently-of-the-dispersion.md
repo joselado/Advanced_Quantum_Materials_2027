@@ -1,6 +1,6 @@
 ## An example of a gap that opens independently of the dispersion {#sec-5-9 number="5.9"}
 
-Does the gap of a uniform pairing depend on the band structure, and what changes when $\Delta(\mathbf k)$ has nodes? We will now see that a uniform $\Delta$ opens a full gap for any dispersion and any chemical potential inside the band. For a $\Delta(\mathbf k)$ that depends on momentum, one Fermi surface has three possible outcomes, which are a metal, a full gap and a nodal superconductor.
+Does the gap of a superconductor depend on its band structure, and when can a part of the Fermi surface stay without a gap? We will now see that a uniform $\Delta$ opens a full gap for any dispersion and any chemical potential inside the band. For a $\Delta(\mathbf k)$ that depends on momentum, one Fermi surface has three possible outcomes, which are a metal, a full gap and a nodal superconductor.
 
 ::: {.recall eq="5.9"}
 This is the quasiparticle energy of Section [5.8](#sec-5-8), the eigenvalues of the BdG matrix of one band. Here $\varepsilon(\mathbf k)$ is the band measured from the chemical potential, and $\Delta(\mathbf k)$ is the pair amplitude.
@@ -10,11 +10,11 @@ Equation [(5.9)](#eq-5-9) already tells us where the gap opens. For a uniform $\
 
 For concreteness, let us take the single-orbital square lattice with $\varepsilon(\mathbf k) = -2t\left(\cos k_x + \cos k_y\right) - \mu$, as in [(2.14)](#eq-2-14). We choose a chemical potential such that the electron band, which is the physical one, and its spurious mirror, the hole band, cross. When we turn on a constant $\Delta$, a gap of size $2|\Delta|$ opens at every such crossing, for *any* choice of the chemical potential along this dispersion. This is what [](#sch:s05:gap_any_mu) shows for a chain and three chemical potentials. The curve moves and the Fermi momentum moves, and the minimum of $E(k)$ stays at $|\Delta|$.
 
-![The quasiparticle energy $E(k)$ for $\varepsilon(k)=-2t\cos k-\mu$ and $\Delta=0.3t$, for $\mu=-1.2t$, $0$ and $1.2t$, computed with pyqula, with the energy in units of $t$ and the momentum $k$ in units of the inverse lattice constant. The minimum is at $k_F$, where $\varepsilon=0$, which is $k_F=0.93$, $1.57$ and $2.21$, and it has the same value $|\Delta|=0.3t$ in the three cases. Look at the three minima, which move with $\mu$ and stay at the same height.](figures/web/session05/gap_any_mu.svg){#sch:s05:gap_any_mu alt="Three curves of the quasiparticle energy against momentum, each with a minimum at its own Fermi momentum and all at the height 0.3." script="g2_swave_chain_mu.py"}
+![The quasiparticle energy $E(k)$ for $\varepsilon(k)=-2t\cos k-\mu$ and $\Delta=0.3t$, for $\mu=-1.2t$, $0$ and $1.2t$, computed with pyqula, with the energy in units of $t$ and the momentum $k$ in units of the inverse lattice constant. The minimum is at $k_F$, where $\varepsilon=0$, which is $k_F=0.93$, $1.57$ and $2.21$. Look at the three minima, which move with $\mu$ and stay at the same height $|\Delta|=0.3t$.](figures/web/session05/gap_any_mu.svg){#sch:s05:gap_any_mu alt="Three curves of the quasiparticle energy against momentum, each with a minimum at its own Fermi momentum and all at the height 0.3." script="g2_swave_chain_mu.py"}
 
-The same statement holds if we do the calculation on the triangular lattice instead of the square lattice. As we move the chemical potential across the band of the triangular lattice, a uniform $\Delta$ still opens a gap everywhere the physical and the spurious bands cross, as [](#sch:s05:g2_swave_triangular_mu) shows for three chemical potentials. This is the general signature of *conventional* superconductivity, which is fully gapped, since a uniform $\Delta(\mathbf k)$ that does not depend on momentum always gaps the whole Fermi surface, regardless of the microscopic details.
+The same statement holds if we do the calculation on the triangular lattice instead of the square lattice. As we move the chemical potential across the band of the triangular lattice, a uniform $\Delta$ still opens a gap everywhere the physical and the spurious bands cross, as [](#sch:s05:g2_swave_triangular_mu) shows for three chemical potentials. This is the general signature of *conventional* superconductivity, which is fully gapped regardless of the microscopic details.
 
-![The BdG bands of the triangular lattice with the uniform pairing `h.add_pairing(mode="swave", delta=0.4)` of the notebook, computed with pyqula along $\Gamma$, $K$, $M$, $\Gamma$ for three chemical potentials. The energy is in units of the hopping $|t|$, and the color is the electron weight. In pyqula the hopping is $+1$, so the band runs from $-3$ at $K$ to $6$ at $\Gamma$, and `h.add_onsite(x)` is the chemical potential $\mu=-x$. For $\mu=3$ and $\mu=0$ the electron and the hole band cross between $\Gamma$ and $K$ and between $M$ and $\Gamma$, and for $\mu=-2.5$ on both sides of $K$. A gap opens at every crossing, and the smallest energy is $|\Delta|=0.4$ in the three cases. Look at where the arrows sit, since they move with $\mu$ while their length $2|\Delta|=0.8$ stays the same.](figures/web/session05/g2_swave_triangular_mu.svg){#sch:s05:g2_swave_triangular_mu alt="Three panels of bands along Gamma, K, M, Gamma, colored from red for a hole to blue for an electron. In each panel the bands have gaps of the same size at two momenta, which are different in the three panels." script="g2_swave_triangular_mu.py"}
+![The BdG bands of the triangular lattice with the uniform pairing $|\Delta|=0.4$, computed with pyqula along $\Gamma$, $K$, $M$, $\Gamma$ for three chemical potentials. The energy is in units of the hopping $|t|$, and the color is the electron weight. In pyqula the hopping is $+1$, so the band runs from $-3$ at $K$ to $6$ at $\Gamma$. The arrows mark the gap at the crossings of the electron and the hole band. Look at where they sit, since they move with $\mu$ while their length $2|\Delta|=0.8$ stays the same.](figures/web/session05/g2_swave_triangular_mu.svg){#sch:s05:g2_swave_triangular_mu alt="Three panels of bands along Gamma, K, M, Gamma, colored from red for a hole to blue for an electron. In each panel the bands have gaps of the same size at two momenta, which are different in the three panels." script="g2_swave_triangular_mu.py"}
 
 ::: notebookbox
 **Notebook check-in:** [`session5.ipynb`](https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session5.ipynb), "Superconductivity, full spectral function and electron spectral function" (Core), and "The impact of superconductivity in an electronic structure" (Challenge)
@@ -30,7 +30,7 @@ Not every pairing function $\Delta(\mathbf k)$ is independent of momentum, and t
 
 2.  **Conventional (s-wave) superconductivity.** Here $\Delta(\mathbf k) \ne 0$ everywhere on the Fermi surface, so $E(\mathbf k)$ in [(5.9)](#eq-5-9) stays away from zero everywhere, and there is a full gap.
 
-3.  **Unconventional, nodal superconductivity.** Here $\Delta(\mathbf k)$ vanishes along some lines or points of the Brillouin zone. Wherever the Fermi surface crosses one of these nodal lines, $E(\mathbf k) = 0$ even though $\Delta \ne 0$ nearby. The system is gapped in most of reciprocal space, but it stays gapless, which means metallic, at isolated momenta or along nodal lines.
+3.  **Unconventional, nodal superconductivity.** Here $\Delta(\mathbf k)$ vanishes along some lines or points of the Brillouin zone. Wherever the Fermi surface crosses one of these nodal lines, $E(\mathbf k) = 0$ even though $\Delta \ne 0$ nearby. The system is gapped in most of reciprocal space, but it stays gapless, which means metallic, at isolated momenta or along nodal lines. The example below is the *d-wave* pairing $\Delta_0(\cos k_x-\cos k_y)$, which vanishes on the diagonals $k_x=\pm k_y$ and which we build in Section [5.13](#sec-5-13).
 
 ::: key
 On one Fermi surface the smallest quasiparticle energy is set by the pairing on that surface,
@@ -40,11 +40,11 @@ $$\min_{\mathbf k} E(\mathbf k) \approx \min_{\varepsilon(\mathbf k)=0}|\Delta(\
 This is exact for a uniform $\Delta$ and for a node on the Fermi surface, where both sides vanish. It is close when $\Delta(\mathbf k)$ changes slowly with the band energy within an energy $|\Delta|$ of the Fermi surface, $|\partial\Delta/\partial\varepsilon|\ll1$ there. So $\Delta=0$ gives a metal, a $\Delta(\mathbf k)$ with no zero on the Fermi surface a full gap, and a zero on it a nodal superconductor.
 :::
 
-The left side is never larger than the right side, since $E=|\Delta|$ on the Fermi surface. Take the extended $s$-wave $\Delta_0(\cos k_x+\cos k_y)$ at $\mu=-t$, where $\partial\Delta/\partial\varepsilon=-\Delta_0/2t$. For $\Delta_0=t$ the smallest energy is $0.447\,t$, against $0.5\,t$ on the Fermi surface. For $\Delta_0=0.1\,t$ it is $0.0499\,t$ against $0.05\,t$, so the two agree when $\Delta_0\ll t$.
+![One Fermi surface with three outcomes. Each panel shows the Brillouin zone with a small Fermi pocket around $\Gamma$. The height of the tube standing on the pocket is the quasiparticle energy there, which is $|\Delta(\mathbf k)|$, since $\varepsilon=0$ on the Fermi surface. (a) Without pairing the whole pocket is at zero energy, which is a metal. (b) A constant $\Delta_0$ lifts every point of it by the same amount, which gives a full gap. (c) The $d$-wave gap [(5.13)](#eq-5-13) vanishes on the zone diagonals, the red lines. Look at the four places where the pocket crosses them, which stay gapless.](figures/s05f02_fsgap.svg){#fig:s05:fsgap number="5.2"}
 
-![One Fermi surface with three outcomes. Each panel shows the Brillouin zone with a small Fermi pocket around $\Gamma$. The height of the tube standing on the pocket is the minimum of the quasiparticle energy $E(\mathbf k)=\sqrt{\varepsilon(\mathbf k)^2+|\Delta(\mathbf k)|^2}$ as we go once around it. Since $\varepsilon=0$ on the Fermi surface, this minimum is $|\Delta|$ evaluated there, which is why the pairing function only matters *on* the Fermi surface. (a) Without pairing the whole pocket is at zero energy, which is a metal. (b) A constant $\Delta_0$ lifts every point of it by the same amount, which gives a full gap. (c) The $d$-wave gap [(5.13)](#eq-5-13) vanishes on the zone diagonals, the red lines, and the pocket crosses them in four places, so four gapless points survive in a superconductor that is gapped everywhere else. Nodes in other parts of the zone do not appear in the spectrum, and only nodes that intersect the Fermi surface give gapless quasiparticles.](figures/s05f02_fsgap.svg){#fig:s05:fsgap number="5.2"}
+Figure [5.2](#fig:s05:fsgap) shows the three cases next to each other, in the Brillouin zone and as the gap along the Fermi surface. A gapless quasiparticle needs $\varepsilon=0$ and $\Delta=0$ at the same $\mathbf k$, so a node in another part of the zone gives none. The high-temperature cuprate superconductors are the standard example of scenario 3 in real materials. They are real superconductors, but their gap function has nodes, so parts of their Fermi surface stay gapless even in the superconducting state. This division into three cases holds for any lattice geometry, and the notebook checks it for the Fermi surfaces of the square and of the triangular lattice.
 
-Figure [5.2](#fig:s05:fsgap) shows the three cases next to each other, in the Brillouin zone and as the gap along the Fermi surface. The Fermi surface is the only place where the gap can be read at all. The high-temperature cuprate superconductors are the standard example of scenario 3 in real materials. They are real superconductors, but their gap function has nodes, so parts of their Fermi surface stay gapless even in the superconducting state. This division into three cases holds for any lattice geometry, and the notebook checks it for the Fermi surfaces of the square and of the triangular lattice.
+As a check of the approximate sign in the key box, take the extended $s$-wave $\Delta_0(\cos k_x+\cos k_y)$ at $\mu=-t$. For $\Delta_0=0.1\,t$ the smallest energy is $0.0499\,t$, against $0.05\,t$ on the Fermi surface, while for $\Delta_0=t$ it is $0.447\,t$ against $0.5\,t$.
 
 ::: lab
 STM measures the tunneling conductance, which follows the electron density of states of the sample. In magic-angle twisted trilayer graphene, spectroscopic signatures of superconductivity appear in a density window that spans two to three holes per moiré unit cell. They are pronounced dips in the tunneling conductance at the Fermi level, with coherence peaks that are gradually suppressed at higher temperatures and magnetic fields. The authors write that the evolution of the conductance with doping is consistent with a gate-tunable transition from a gapped to a nodal superconductor. The measurement is in [this article](https://www.nature.com/articles/s41586-022-04715-z). Our reading, from the three cases above, is that a full gap leaves no states below the gap. A nodal gap leaves states down to zero energy, so the two give dips of different shapes.
@@ -53,6 +53,12 @@ STM measures the tunneling conductance, which follows the electron density of st
 ::: quiz
 The $d$-wave gap [(5.13)](#eq-5-13) vanishes on the diagonals $k_x=\pm k_y$. A small Fermi pocket is centered at $X=(\pi,0)$. Is the superconductor nodal?
 
+- [x] No, since the pocket does not touch a diagonal.
+
+    This is true. Only nodes that cross the Fermi surface give gapless quasiparticles. Near $X$ we have $\cos k_x-\cos k_y\approx-2$, so $E$ in [(5.9)](#eq-5-9) stays finite all around the pocket.
+
+    ![The $d$-wave gap $\Delta_d=\Delta_0(\cos k_x-\cos k_y)$ in units of $\Delta_0$, with a pocket of radius $0.5$ around $\Gamma$ and one around $X$. The dashed square is the first Brillouin zone, so the pocket at $X$ shows on both of its sides. The white diagonals are the nodes. They cross the first pocket in four points and miss the second one, where $|\Delta_d|$ stays at $1.88\Delta_0$, just below $2\Delta_0$.](figures/web/session05/pockets_nodes.svg){alt="A color map of the d-wave gap over reciprocal space, with white diagonals, a circle at the center crossed by them at four points, and circles at the left and right edges of the zone that they do not reach."}
+
 - [ ] Yes, since every $d$-wave order has gapless points.
 
     This is false. Take $\Delta_d=\Delta_0(\cos k_x-\cos k_y)$ and a pocket around $X$. All its points have $k_x\approx\pi$ and $k_y\approx0$, so $|\Delta_d|\approx2\Delta_0$ and $E$ is close to $2\Delta_0$ there. The nodes exist, but they are not on the Fermi surface.
@@ -60,12 +66,6 @@ The $d$-wave gap [(5.13)](#eq-5-13) vanishes on the diagonals $k_x=\pm k_y$. A s
 - [ ] Yes, with four nodes on the pocket.
 
     This is false. Four nodes appear for a pocket around $\Gamma$, which the two diagonals cross in four points. A small pocket around $X$ has $|k_x|-|k_y|\approx\pi$, so it is far from the line $k_x=\pm k_y$.
-
-- [x] No, since the pocket does not touch a diagonal.
-
-    This is true. Only nodes that cross the Fermi surface give gapless quasiparticles. Near $X$ we have $\cos k_x-\cos k_y\approx-2$, so $E$ in [(5.9)](#eq-5-9) stays finite all around the pocket.
-
-    ![The $d$-wave gap $\Delta_d=\Delta_0(\cos k_x-\cos k_y)$ in units of $\Delta_0$, with a pocket of radius $0.5$ around $\Gamma$ and one around $X$. The dashed square is the first Brillouin zone, so the pocket at $X$ shows on both of its sides. The white diagonals are the nodes. They cross the first pocket in four points and miss the second one, where $|\Delta_d|$ stays at $1.88\Delta_0$, just below $2\Delta_0$.](figures/web/session05/pockets_nodes.svg){alt="A color map of the d-wave gap over reciprocal space, with white diagonals, a circle at the center crossed by them at four points, and circles at the left and right edges of the zone that they do not reach."}
 :::
 
 ::: quiz
@@ -75,13 +75,13 @@ $$E=|\Delta(\mathbf k)|.$$
 
 Which curve belongs to a nodal superconductor?
 
-- [ ] ![The energy in units of Delta zero against the angle from 0 to 2 pi, a flat line at one.](figures/web/session05/g2_quiz_fsgap_swave.svg)
-
-    This is false. The energy is $\Delta_0$ at every angle, so the whole Fermi surface is gapped. This is a uniform s-wave pairing, a full gap.
-
 - [x] ![The energy in units of Delta zero against the angle from 0 to 2 pi, a curve that touches zero four times.](figures/web/session05/g2_quiz_fsgap_dwave.svg)
 
     This is true. $E$ vanishes at four angles, $\theta=\pi/4$, $3\pi/4$, $5\pi/4$ and $7\pi/4$, where the Fermi surface crosses the diagonals. This is the $d$-wave gap $\Delta_0(\cos k_x-\cos k_y)$ on the square lattice at $\mu=-t$, which reaches $1.5\Delta_0$ on the axes.
+
+- [ ] ![The energy in units of Delta zero against the angle from 0 to 2 pi, a flat line at one.](figures/web/session05/g2_quiz_fsgap_swave.svg)
+
+    This is false. The energy is $\Delta_0$ at every angle, so the whole Fermi surface is gapped. This is a uniform s-wave pairing, a full gap.
 
 - [ ] ![The energy in units of Delta zero against the angle from 0 to 2 pi, a flat line at zero.](figures/web/session05/g2_quiz_fsgap_metal.svg)
 

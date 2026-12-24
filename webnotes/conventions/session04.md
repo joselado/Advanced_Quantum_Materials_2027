@@ -99,18 +99,15 @@ order, in about two minutes. A statement that is not on this sheet is checked be
   slope at the edge of positive $y$ too, at $k$ from 0.45 to 0.55. The numpy ribbon `_haldane.ribbon` of Session 6 takes
   minus the momentum, so there the positive slope of $C=+1$ is at the lower edge, as the sheet of Session 6 says.
 - `gauge="symmetric"` is for islands. On an island it gives the levels of the Landau gauge to $10^{-12}$, while on a
-  ribbon it is another field, and on the square ribbon of 20 it gives the levels of the Landau gauge with half the
-  field. A ribbon or a two-dimensional cell keeps the default gauge.
+  ribbon it raises a `ValueError`, since its phases are not periodic along the ribbon. A ribbon or a two-dimensional cell keeps the default gauge.
 - A two-dimensional cell with a field needs a whole number of flux quanta through the cell. The square supercell
-  `(1, q)` takes the field `p/q`, and with 0.013 in the supercell `(1, 10)` one plaquette of each cell carries
-  $-0.117$ in place of $0.013$, with no warning. A whole number is not enough, since $\mathbf A$ is along $x$ and
-  changes only along $y$. The supercell `(2, 1)` with 0.5 holds one flux quantum and leaves every hopping real, with the
-  bands from $-4$ to 4 of no field, as the sheet of Session 8 says, while `(1, 2)` has the bands of the $\pi$ flux,
-  from $-2\sqrt2$ to $2\sqrt2$. For the honeycomb lattice the cell
-  `honeycomb_lattice_square_cell().rotate(90).get_supercell((n, 1))` keeps every hexagon at the flux $\phi$ with any
-  whole number $F$ of flux quanta, $\phi=F/(3\sqrt3\,n)$, while `honeycomb_lattice_square_cell().get_supercell((1, n))`
-  needs an even $F$. This was checked by the loop phase of every hexagon of the cell, with $F=1$ and $1/2$ in the first
-  cell and $F=2$ and 1 in the second.
+  `(1, q)` takes the field `p/q`. A field that is not periodic on the cell raises a `ValueError`, as 0.013 in the
+  supercell `(1, 10)` does. A whole number is not enough for `add_orbital_magnetic_field`, since $\mathbf A$ is along $x$
+  and changes only along $y$. `h.add_periodic_peierls(F)` puts $F$ flux quanta through any cell. On the supercell
+  `(2, 1)` with $F=1$ it gives the bands of the $\pi$ flux, from $-2\sqrt2$ to $2\sqrt2$, and it keeps every hexagon at the
+  same flux in the honeycomb cells `honeycomb_lattice_square_cell().rotate(90).get_supercell((n, 1))` and
+  `honeycomb_lattice_square_cell().get_supercell((1, n))`. In the first one $\phi=F/(3\sqrt3\,n)$, and
+  `add_orbital_magnetic_field` takes $F=2$ there and $F=6$ in the second one.
 - `h.get_dos(energies=..., delta=..., nk=...)` is the number of states per unit of energy and per unit cell, with
   Lorentzians of half width `delta`. On the square ribbon of 20 with the field 0.02, with `delta=1e-2` and `nk=400` as
   in the notebook, its integral is 19.96, the 20 sites less the tails, for the spinless Hamiltonian of the notebook.

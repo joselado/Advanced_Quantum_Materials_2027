@@ -14,18 +14,14 @@ Which materials will the formalism of this session allow us to understand? Let u
 
 - **Fractional quantum matter.** Here the fundamental excitations are real fractions of an electron. The fractional quantum Hall state is the best established example, and it has been observed for decades in materials such as gallium arsenide. Fractional Chern insulators are a newer and more accessible way to obtain the same physics, and they are a promising building block for new quantum devices.
 
-The first two items of this list differ only in how the bands of a single electron are filled, and [](#sch:s01:filling_bands) shows this for an insulator and a doped semiconductor, next to a metal.
+The first two items of this list differ only in how the bands of a single electron are filled, and [](#sch:s01:filling_bands) shows this for an insulator and a doped semiconductor, next to a metal. The states are filled up to the Fermi level $E_F$. In a metal $E_F$ cuts a band, so there are empty states next to the occupied ones, and the electrons can move. In an insulator $E_F$ lies in the gap, with a full valence band below it and an empty conduction band above it. Doping leaves the bands as they are and moves $E_F$ toward one of them. For the strong doping of the figure $E_F$ is inside the band.
 
-![Four fillings of a band, computed with pyqula. In a metal the Fermi level $E_F$ cuts a band, so there are empty states next to the occupied ones. In an insulator the valence band is full and the conduction band is empty. Doping leaves the bands as they are and moves $E_F$. Then some electrons, in red, sit at the bottom of the conduction band, or some holes, in red, at the top of the valence band. The other filled states are blue and the empty ones grey. The metal is the band $-2t\cos k$ of a chain with one site per cell, with $E_F=0$. The other three are the bands $\pm\sqrt{m^2+4t^2\cos^2k}$ of a chain with two sites per cell, with the onsite energies $\pm m$ and $m=0.6\,t$, so the gap goes from $-0.6\,t$ to $0.6\,t$. Their Fermi levels are $E_F=0$ for the insulator, $0.95\,t$ for the n-doped chain and $-0.95\,t$ for the p-doped one. This doping is much larger than in a real semiconductor, so that the carriers can be seen. At $E_F=0.95\,t$ the spinless chain has $0.12$ electrons per site in the conduction band, which is $0.24$ of that band. The momentum $k$ is per site, in units of the inverse distance between sites, and the energy is in units of $t$. The dotted lines are the edges of the Brillouin zone of the chain with two sites per cell, and its bands repeat outside them. Look at where $E_F$ sits, inside a band for the metal, in the gap for the insulator, and inside the band above or below the gap for the two doped chains.](figures/web/session01/filling_bands.svg){#sch:s01:filling_bands alt="Four band structures in a square of two by two, of the energy over t against the momentum k from minus pi to pi, with the Fermi level as a red dashed line. A metal with a half-filled band from minus 2 to 2, an insulator with a gap, an n-doped semiconductor with some electrons at the bottom of the conduction band, and a p-doped semiconductor with some holes at the top of the valence band." script="g1_chain_bands.py"}
+![Four fillings of a band, computed with pyqula. The filled states are blue and the empty ones grey. The red states are the electrons that n-doping adds at the bottom of the conduction band, and the holes that p-doping leaves at the top of the valence band. The metal is the band $-2t\cos k$ of a chain with one site per cell. The other three are the bands $\pm\sqrt{m^2+4t^2\cos^2k}$ of a chain with two sites per cell, with the onsite energies $\pm m$ and $m=0.6\,t$. The dotted lines are the edges of its Brillouin zone. This doping is much larger than in a real semiconductor, so that the carriers can be seen. Look at where $E_F$ sits with respect to the gap.](figures/web/session01/filling_bands.svg){#sch:s01:filling_bands alt="Four band structures in a square of two by two, of the energy over t against the momentum k from minus pi to pi, with the Fermi level as a red dashed line. A metal with a half-filled band from minus 2 to 2, an insulator with a gap, an n-doped semiconductor with some electrons at the bottom of the conduction band, and a p-doped semiconductor with some holes at the top of the valence band." script="g1_chain_bands.py"}
 
 ![The Dirac cone of graphene. The two bands touch at one point and rise linearly around it, which is why the electrons behave as massless particles. We derive this cone in Section [2.11](#sec-2-11).](figures/s02f04_dirac.svg){panel="c" alt="A hexagonal Brillouin zone with a Dirac cone at two of its corners."}
 
 ::: quiz
 A topological insulator and an ordinary insulator both have a gap in the bulk. How do we tell them apart in an experiment?
-
-- [x] By the states at the edge, which conduct inside the gap in the topological case.
-
-    This is true. The bulk gap is present in both cases, so the bulk does not decide. Only the topological insulator has states inside the gap at its edge that carry current.
 
 - [ ] By the size of the bulk gap, which is always larger in the topological case.
 
@@ -37,15 +33,15 @@ A topological insulator and an ordinary insulator both have a gap in the bulk. H
 
     This is false. In the Kane-Mele model of graphene, any small spin-orbit coupling opens a topological gap, even though carbon is a light atom. At the same time, an ordinary insulator can be made of heavy atoms.
 
+- [x] By the states at the edge, which conduct inside the gap in the topological case.
+
+    This is true. The bulk gap is present in both cases, so the bulk does not decide. Only the topological insulator has states inside the gap at its edge that carry current.
+
 The difference appears at the edge, where the topological insulator has states inside the gap.
 :::
 
 ::: quiz
-A doped semiconductor conducts, while the undoped one with the same bands does not. What does the doping do?
-
-- [x] It puts a few carriers in the conduction band or removes a few from the valence band.
-
-    This is true. The bands stay the same and only the filling changes. A few electrons in the conduction band, or a few holes in the valence band, are enough to carry a current.
+A doped semiconductor conducts, while the undoped one does not. What does the doping do?
 
 - [ ] It closes the band gap, so the material becomes a metal.
 
@@ -55,19 +51,23 @@ A doped semiconductor conducts, while the undoped one with the same bands does n
 
     This is false. In doped silicon the carriers are so dilute that they are almost free, and the material is not magnetic. The conduction comes from the number of carriers and not from their interaction.
 
+- [x] It adds a few electrons or holes, and these carry the current.
+
+    This is true. The bands stay the same and only the filling changes. A few electrons in the conduction band, or a few holes in the valence band, are enough to carry a current.
+
 The bands stay the same, and only the filling changes.
 :::
 
 ::: quiz
 Each picture shows bands and their filling, with $E$ in units of the hopping $t$. The dashed line is the Fermi level $E_F$. The filled states are blue and the empty states grey. Which picture shows an n-doped semiconductor?
 
-- [ ] ![Two bands separated by a gap, with the dashed line in the middle of the gap. The lower band is blue and the upper band is grey.](figures/web/session01/g1_quiz_fill_insulator.svg)
-
-    This is false. Here $E_F=0$ lies in the middle of the gap, which goes from $-0.6\,t$ to $0.6\,t$. The lower band is full and the upper band is empty, so this is an insulator.
-
 - [x] ![Two bands separated by a gap, with the dashed line above the bottom of the upper band. The lower band and the bottom of the upper band are blue.](figures/web/session01/g1_quiz_fill_ndoped.svg)
 
     This is true. The gap goes from $-0.6\,t$ to $0.6\,t$, and $E_F=0.95\,t$ lies above the bottom of the upper band. The lower band is full, and some electrons sit at the bottom of the conduction band, where they carry a current.
+
+- [ ] ![Two bands separated by a gap, with the dashed line in the middle of the gap. The lower band is blue and the upper band is grey.](figures/web/session01/g1_quiz_fill_insulator.svg)
+
+    This is false. Here $E_F=0$ lies in the middle of the gap, which goes from $-0.6\,t$ to $0.6\,t$. The lower band is full and the upper band is empty, so this is an insulator.
 
 - [ ] ![One band with no gap, with the dashed line at zero energy. The lower half of the band is blue and the upper half is grey.](figures/web/session01/g1_quiz_fill_metal.svg)
 

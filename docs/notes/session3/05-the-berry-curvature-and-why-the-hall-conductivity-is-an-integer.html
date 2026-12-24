@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,23 +166,23 @@
   <article>
   <p class="crumb">Page 4 of 16 of this session</p>
 <h1 id="sec-3-5"><span class="num">3.5</span> The Berry curvature, and why the Hall conductivity is an integer</h1>
-<p>The Kubo formula <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a> has the band energies in its denominator. Does the Hall conductivity then depend on the details of the band structure? We will now see that it does not. The energies cancel, and what remains is an integral over the Brillouin zone that is built only from the wavefunctions, and that is an integer for a gapped system.</p>
+<p>Does the Hall conductivity of an insulator depend on the details of its band structure? We could expect it, since the Kubo formula <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a> has the band energies in its denominator. We will now see that the energies cancel. What remains is an integral over the Brillouin zone that is built only from the wavefunctions, and that is an integer for a gapped system.</p>
 <div class="recall">
 <div class="recall-label">
 From before
 </div>
 <div class="eq-again">
-<p><span class="math display">\[\sigma_{xy} \;\propto\; \sum_{n\ \text{filled}} \sum_{m\ \text{empty}} \int_{\text{BZ}}
-\frac{d^2k}{(2\pi)^2}\;
-\frac{\langle n|\partial_{k_x}H|m\rangle\langle m|\partial_{k_y}H|n\rangle - (x\leftrightarrow y)}
-{(\varepsilon_n - \varepsilon_m)^2}. \tag{3.2}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+\sigma_{xy} \;\propto\; &amp;\sum_{n\ \text{filled}} \sum_{m\ \text{empty}} \int_{\text{BZ}}\frac{d^2k}{(2\pi)^2}\;\\[4pt]
+&amp;\frac{\langle n|\partial_{k_x}H|m\rangle\langle m|\partial_{k_y}H|n\rangle - (x\leftrightarrow y)}{(\varepsilon_n - \varepsilon_m)^2}.
+\end{aligned} \tag{3.2}\]</span></p>
 </div>
 <p>This is the Kubo formula of Section <a href="03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> for the Hall conductivity. The states <span class="math inline">\(|n\rangle\)</span> are the Bloch states <span class="math inline">\(|u_n(k)\rangle\)</span> with energies <span class="math inline">\(\varepsilon_n(k)\)</span>. The bands <span class="math inline">\(n\)</span> are filled and the bands <span class="math inline">\(m\)</span> are empty, and <span class="math inline">\(\partial_{k_x}H\)</span> is the velocity operator along <span class="math inline">\(x\)</span>, up to a factor <span class="math inline">\(\hbar\)</span>.</p>
 </div>
-<p>We take the derivative of the Schrödinger equation <span class="math inline">\(H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle\)</span> with respect to <span class="math inline">\(k_\mu\)</span> and project it onto a different band <span class="math inline">\(\langle u_m(k)|\)</span>, with <span class="math inline">\(m \neq n\)</span>, which gives</p>
+<p>The way we do this is by writing the matrix elements of the velocity in terms of the wavefunctions and their derivatives. We take the derivative of the Schrödinger equation <span class="math inline">\(H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle\)</span> with respect to <span class="math inline">\(k_\mu\)</span> and project it onto a different band <span class="math inline">\(\langle u_m(k)|\)</span>, with <span class="math inline">\(m \neq n\)</span>, which gives</p>
 <p><span id="eq-3-3" class="eq"><span class="math display">\[\langle u_m|\partial_{k_\mu} H|u_n\rangle
 = \big(\varepsilon_n(k) - \varepsilon_m(k)\big)\,\langle u_m|\partial_{k_\mu} u_n\rangle. \tag{3.3}\]</span></span></p>
-<p>This identity is the piece that we need, since it replaces a matrix element of <span class="math inline">\(\partial_k H\)</span> by a matrix element of the <span class="math inline">\(k\)</span>-derivative of the wavefunction, divided by the energy difference. When we use <a href="#eq-3-3">(3.3)</a> to rewrite the numerator and the denominator of <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a> together, the explicit dependence on the energies cancels completely. What remains is an object built only from overlaps of wavefunctions, which is called the <strong>Berry curvature</strong> of band <span class="math inline">\(n\)</span>,</p>
+<p>This identity is the piece that we need, since it replaces a matrix element of <span class="math inline">\(\partial_k H\)</span> by a matrix element of the <span class="math inline">\(k\)</span>-derivative of the wavefunction, multiplied by the energy difference. When we use <a href="#eq-3-3">(3.3)</a> to rewrite the numerator and the denominator of <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a> together, the explicit dependence on the energies cancels completely. What remains is an object built only from overlaps of wavefunctions, which is called the <strong>Berry curvature</strong> of band <span class="math inline">\(n\)</span>,</p>
 <p><span class="math display">\[\Omega_n(k) = -2\,\mathrm{Im}\, \langle \partial_{k_x} u_n(k)|\partial_{k_y} u_n(k)\rangle.\]</span></p>
 <div class="keybox">
 <div class="keybox-label">
@@ -209,38 +211,38 @@ C = \sum_{n\ \text{filled}} \frac{1}{2\pi}\int_{\text{BZ}} \Omega_n(k)\, d^2k. \
 <p><span class="math display">\[\langle \partial_x n|\partial_y n\rangle - \langle \partial_y n|\partial_x n\rangle
 = 2i\,\mathrm{Im}\,\langle \partial_x n|\partial_y n\rangle = -i\,\Omega_n(k).\]</span></p>
 <p>With several filled bands the terms that we subtract are <span class="math inline">\(\sum_{n,n&#39;}\langle \partial_x n|n&#39;\rangle\langle n&#39;|\partial_y n\rangle\)</span> over the pairs of filled bands. This sum is also symmetric under the exchange of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, so it cancels in the same way, and each filled band gives its own <span class="math inline">\(-i\,\Omega_n(k)\)</span>.</p>
-<p>The last step is the constant in front of <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a>. For the voltage along <span class="math inline">\(y\)</span> and the current along <span class="math inline">\(x\)</span> of Section <a href="03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> it is <span class="math inline">\(-ie^2/\hbar\)</span>. For the voltage along <span class="math inline">\(x\)</span> and the current along <span class="math inline">\(y\)</span> it is <span class="math inline">\(+ie^2/\hbar\)</span>, since the exchange of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> changes the sign. Equation <a href="#eq-3-4">(3.4)</a> is written for this second case, so we get</p>
+<p>The last step is the constant in front of <a href="03-where-perturbation-theory-breaks-down.html#eq-3-2">(3.2)</a>. Equation <a href="#eq-3-4">(3.4)</a> is written for the voltage along <span class="math inline">\(x\)</span> and the current along <span class="math inline">\(y\)</span>. In Section <a href="03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> we had the opposite case, with the constant <span class="math inline">\(-ie^2/\hbar\)</span>, and the exchange of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> changes it to <span class="math inline">\(+ie^2/\hbar\)</span>. So we get</p>
 <p><span class="math display">\[\sigma_{xy} = \frac{ie^2}{\hbar}\sum_{n\ \text{filled}}\int_{\text{BZ}}\frac{d^2k}{(2\pi)^2}\,\big(-i\,\Omega_n(k)\big)
 = \frac{e^2}{2\pi\hbar}\sum_{n\ \text{filled}}\frac{1}{2\pi}\int_{\text{BZ}}\Omega_n(k)\,d^2k = \frac{e^2}{h}\,C,\]</span></p>
-<p>which is <a href="#eq-3-4">(3.4)</a>, since <span class="math inline">\(h=2\pi\hbar\)</span>. For the first case the result is <span class="math inline">\(-(e^2/h)\,C\)</span>. The sign also changes if <span class="math inline">\(\Omega_n\)</span> is defined with the opposite sign, and these are the only two choices that change it. What does not depend on them is that the result is an integer in units of <span class="math inline">\(e^2/h\)</span>, and this integer is what we use in the rest of the course.</p>
+<p>which is <a href="#eq-3-4">(3.4)</a>, since <span class="math inline">\(h=2\pi\hbar\)</span>. For the voltage along <span class="math inline">\(y\)</span> and the current along <span class="math inline">\(x\)</span> the result is <span class="math inline">\(-(e^2/h)\,C\)</span>, with the same integer.</p>
 </div>
 </details>
 </div>
-<p>This is the central result of the session, and there are two important points about <a href="#eq-3-4">(3.4)</a>. First, <span class="math inline">\(\sigma_{xy}\)</span> depends only on how the wavefunctions change across the Brillouin zone, and not on the energies. We can deform the band structure in any way, and as long as the wavefunctions do not change, the Hall conductivity stays the same.</p>
-<p>Second, and more surprising, for a gapped system, which is an insulator, <span class="math inline">\(C\)</span> is always an integer, regardless of the number of bands and of the shape of the dispersion. This is a topological statement. The Brillouin zone of a two-dimensional system is a compact manifold. It is a torus, since opposite edges of the zone are identified, and the integral of a curvature over a closed surface always gives an integer. The same happens for the Gaussian curvature of an ordinary closed surface in differential geometry.</p>
-<p>This integer <span class="math inline">\(C\)</span> is the <strong>Chern number</strong>, and <a href="#eq-3-4">(3.4)</a> is the first place in the course where a measurable quantity, the Hall conductivity, is fixed by a topological invariant. As an example, <a href="#sch:s03:berry_haldane">Schematic 3.5</a> shows the Berry curvature of two gapped honeycomb lattices, which we build in Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a>.</p>
+<p>This is the central result of the session, and there are two important points about <a href="#eq-3-4">(3.4)</a>. First, we can deform the band energies in any way, and as long as the wavefunctions do not change, the Hall conductivity stays the same.</p>
+<p>Second, and more surprising, for a gapped system, which is an insulator, <span class="math inline">\(C\)</span> is always an integer, regardless of the number of bands and of the shape of the dispersion. This is a topological statement. The Brillouin zone of a two-dimensional system is a torus, since opposite edges of the zone are identified, so it is a closed surface. You can think of the curvature in a small piece of this surface as the phase that the Bloch state accumulates when <span class="math inline">\(k\)</span> goes around the piece. When we add all the pieces, every border is shared by two of them and is used once in each direction, so the borders cancel. A phase is only defined up to <span class="math inline">\(2\pi\)</span>, so the total has to be a multiple of <span class="math inline">\(2\pi\)</span>, and this multiple is <span class="math inline">\(C\)</span>. The same happens for the Gaussian curvature of an ordinary closed surface in differential geometry.</p>
+<p>This integer <span class="math inline">\(C\)</span> is the <strong>Chern number</strong>, and <a href="#eq-3-4">(3.4)</a> is the first place in the course where a measurable quantity, the Hall conductivity, is fixed by a topological invariant. As an example, <a href="#sch:s03:berry_haldane">Schematic 3.5</a> shows the Berry curvature of two gapped honeycomb lattices, which we build in Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a>. The curvature is concentrated at the corners of the Brillouin zone, where the gap is smallest, and the integer comes from their sum.</p>
 <figure id="sch:s03:berry_haldane" class="schematic has-script">
 <img src="../figures/web/session03/berry_haldane.svg" loading="lazy" alt="Two color maps of reciprocal space with the first Brillouin zone as a dashed hexagon and the axes k x and k y. All six corners are red for the Haldane coupling, and the corners alternate between red and blue for the staggered potential." />
 <div class="script-row">
 <a href="../scripts/session03/berry_curvature_honeycomb.py" class="script-dl" download="berry_curvature_honeycomb.py">Download the pyqula script</a> <span class="script-name"><code>berry_curvature_honeycomb.py</code></span>
 </div>
-<figcaption><strong>Schematic 3.5.</strong> The Berry curvature of the filled band of the honeycomb lattice in reciprocal space, computed with pyqula. The dashed hexagon is the first Brillouin zone, and the map continues into the neighboring zones. The momenta are in units of the inverse bond length, and the curvature is in units where its average over the zone is the Chern number. In (a) the gap comes from the Haldane coupling <code>h.add_haldane(0.1)</code>, which opens a gap of <span class="math inline">\(0.9\)</span> in units of the first-neighbor hopping. In (b) it comes from a staggered sublattice potential of <span class="math inline">\(0.5\)</span>, with a gap of <span class="math inline">\(1.0\)</span>. The curvature is concentrated at the corners of the zone, which are the Dirac points <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span>, where the gap is smallest. In (a) it has the same sign at all the corners, and its average gives <span class="math inline">\(C=1\)</span>. In (b) the corners alternate in sign and the average vanishes. Look at the colors of the corners, since the integer comes from their sum.</figcaption>
+<figcaption><strong>Schematic 3.5.</strong> The Berry curvature of the filled band of the honeycomb lattice in reciprocal space, computed with pyqula. The dashed hexagon is the first Brillouin zone. The momenta are in units of the inverse bond length, and the curvature is in units where its average over the zone is the Chern number. In (a) the gap comes from the Haldane coupling <code>h.add_haldane(0.1)</code>, and in (b) from a staggered sublattice potential of <span class="math inline">\(0.5\)</span>, in units of the first-neighbor hopping. Look at the colors of the corners, which are the Dirac points <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span>. In (a) they all have the same sign and <span class="math inline">\(C=1\)</span>. In (b) they alternate in sign and the average vanishes.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
 <p>In a Hall bar we measure the Hall resistance. Inside the gap the longitudinal conductivity vanishes, so the Hall resistance is <span class="math inline">\(1/\sigma_{xy}\)</span>, and for <span class="math inline">\(C=1\)</span> equation <a href="#eq-3-4">(3.4)</a> gives <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span>, with no parameter of the material in it. In twisted bilayer graphene aligned to hBN this value is measured at zero magnetic field, within <span class="math inline">\(0.1\%\)</span>, and the quantization stays up to temperatures of several kelvin. The gap that transport gives is about <span class="math inline">\(27\)</span> K, which is <span class="math inline">\(2.3\)</span> meV. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aay5533">this article</a>, which is also the one given in the notebook <code>session3.ipynb</code>.</p>
-<p><a href="#sch:s03:hall_plateau">Schematic 3.6</a> shows the Hall conductivity of the model of panel (a) of <a href="#sch:s03:berry_haldane">Schematic 3.5</a>, when the chemical potential is moved through the gap. It is not the full experiment. There the axis is the electron density, and a plateau in the density needs localized states. The deviation from <span class="math inline">\(h/e^2\)</span> at higher temperature comes there from the longitudinal conductivity, which this calculation does not have.</p>
+<p><a href="#sch:s03:hall_plateau">Schematic 3.6</a> shows the Hall conductivity of the model of panel (a) of <a href="#sch:s03:berry_haldane">Schematic 3.5</a>, when the chemical potential is moved through the gap. The Berry curvature of each state is weighted with its occupation, which is the Fermi function. This calculation is not the full experiment. There the axis is the electron density, and a plateau in the density needs localized states, which this calculation does not have.</p>
 <figure id="sch:s03:hall_plateau" class="schematic has-script">
 <img src="../figures/web/session03/hall_plateau.svg" loading="lazy" alt="Three curves of the Hall conductivity against the chemical potential, with a flat plateau at one inside the gap that becomes rounder and lower as the temperature grows." />
 <div class="script-row">
 <a href="../scripts/session03/hall_conductivity_haldane.py" class="script-dl" download="hall_conductivity_haldane.py">Download the pyqula script</a> <span class="script-name"><code>hall_conductivity_haldane.py</code></span>
 </div>
-<figcaption><strong>Schematic 3.6.</strong> The Hall conductivity of the honeycomb lattice with the Haldane coupling <code>h.add_haldane(0.1)</code> against the chemical potential <span class="math inline">\(\mu\)</span>, for three temperatures, all in units of the first-neighbor hopping, computed with pyqula. We weight the Berry curvature of each state with its occupation, which is the Fermi function, and integrate over the Brillouin zone. The grey band is the gap, of width <span class="math inline">\(0.9\)</span>. While <span class="math inline">\(\mu\)</span> is in the gap and <span class="math inline">\(k_BT\)</span> is much smaller than the gap, the value is <span class="math inline">\(e^2/h\)</span>. For <span class="math inline">\(k_BT=0.2\)</span>, which is <span class="math inline">\(0.22\)</span> of the gap, the value in the middle of the gap is <span class="math inline">\(0.94\)</span>. Look at the plateau, since its width is the gap and the temperature rounds its edges. Only the part that comes from the Berry curvature is computed, and outside the gap the bands are partly filled and the value is not quantized.</figcaption>
+<figcaption><strong>Schematic 3.6.</strong> The Hall conductivity of the honeycomb lattice with the Haldane coupling <code>h.add_haldane(0.1)</code> against the chemical potential <span class="math inline">\(\mu\)</span>, for three temperatures, all in units of the first-neighbor hopping, computed with pyqula. The grey band is the gap, of width <span class="math inline">\(0.9\)</span>. Look at the plateau at <span class="math inline">\(e^2/h\)</span>, since its width is the gap and the temperature rounds its edges. For <span class="math inline">\(k_BT=0.2\)</span> the value in the middle of the gap is <span class="math inline">\(0.94\)</span>. Outside the gap the bands are partly filled and the value is not quantized.</figcaption>
 </figure>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -253,8 +255,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>It changes in proportion to the gap.</li>
-<li>It becomes zero, since the energies are different.</li>
 <li>It does not change.</li>
+<li>It becomes zero, since the energies are different.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -262,10 +264,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take two samples with <span class="math inline">\(C=1\)</span> and Landau level gaps of 10 meV and 20 meV. Both give <span class="math inline">\(\sigma_{xy}=e^2/h\)</span>, and not values that differ by a factor two.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Add the same term <span class="math inline">\(0.3\cos k_x\)</span> to both bands. The eigenvectors are the same, so the Berry curvature is the same and <span class="math inline">\(C=1\)</span> stays at <span class="math inline">\(1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The formula contains only the states <span class="math inline">\(|u_n\rangle\)</span>, through the Berry curvature. The energies canceled between the numerator and the denominator of the Kubo formula.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Add the same term <span class="math inline">\(0.3\cos k_x\)</span> to both bands. The eigenvectors are the same, so the Berry curvature is the same and <span class="math inline">\(C=1\)</span> stays at <span class="math inline">\(1\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -275,12 +277,12 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>We sum the Berry curvature of a gapped band on a coarse k-mesh. The result is <span class="math inline">\(C=0.37\)</span>. What is the most likely reason?</p>
+<p>We sum the Berry curvature of a gapped band over the points of a k-mesh. The result is <span class="math inline">\(C=0.37\)</span>. What is the most likely reason?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
 <li>The band has a fractional Chern number.</li>
-<li>The curvature is peaked and the k-mesh is too coarse to resolve it.</li>
+<li>The k-mesh is too coarse for the curvature.</li>
 <li>The Brillouin zone is not a torus.</li>
 </ol>
 </div>
@@ -290,7 +292,7 @@ Question
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. An isolated gapped band has an integer <span class="math inline">\(C\)</span>. For <span class="math inline">\(\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)\)</span> with <span class="math inline">\(m=-1.9\)</span> the sum of the curvature is <span class="math inline">\(5.4\)</span> on an 8 by 8 mesh and <span class="math inline">\(2.7\)</span> on a 12 by 12 mesh, and it converges to <span class="math inline">\(1\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. For this model the mass at <span class="math inline">\(\Gamma\)</span> is only <span class="math inline">\(0.1\)</span>, so the curvature is concentrated there. The sum is <span class="math inline">\(1.00\)</span> on a 100 by 100 mesh, and the integral is an integer.</p>
+<p>This is true. The curvature can have a narrow peak, and a coarse mesh does not resolve it. For the model of the figure the mass at <span class="math inline">\(\Gamma\)</span> is only <span class="math inline">\(0.1\)</span>, so the curvature is concentrated there. The sum is <span class="math inline">\(1.00\)</span> on a 100 by 100 mesh, and the integral is an integer.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session03/chern_mesh.svg" loading="lazy" alt="Left, a narrow peak of the Berry curvature at the center of the zone with the points of a coarse mesh. Right, the sum over the mesh falling to one as the mesh grows." />
 <figcaption>The model <span class="math inline">\(\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)\)</span> with <span class="math inline">\(m=-1.9\)</span> of the options. In (a) the curvature on the line <span class="math inline">\(k_y=0\)</span> has a narrow peak at <span class="math inline">\(\Gamma\)</span>, and the dots are the points of the mesh 8 by 8, where one point sits on the peak. In (b) the sum of the curvature divided by <span class="math inline">\(2\pi\)</span> against the number of points <span class="math inline">\(n_k\)</span> in each direction.</figcaption>
@@ -301,7 +303,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -312,18 +314,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session03/quiz_berrymap_staggered.svg" loading="lazy" alt="A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Its corners alternate between red spots and blue spots of the same size." /></li>
 <li><img src="../figures/web/session03/quiz_berrymap_haldane.svg" loading="lazy" alt="A map of reciprocal space with the first Brillouin zone as a dashed hexagon. All six corners have a blue spot of the same size." /></li>
+<li><img src="../figures/web/session03/quiz_berrymap_staggered.svg" loading="lazy" alt="A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Its corners alternate between red spots and blue spots of the same size." /></li>
 <li><img src="../figures/web/session03/quiz_berrymap_both.svg" loading="lazy" alt="A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Three corners have a small and strong blue spot, and the other three a wide and weak red spot." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The red spots and the blue spots have the same weight, about <span class="math inline">\(0.7\pi\)</span> for each color over one zone, so the integral is zero. This lattice has a staggered sublattice potential of <span class="math inline">\(0.5\)</span> and no Haldane coupling.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. All the spots are blue, so nothing cancels. The integral over one zone is <span class="math inline">\(-2\pi\)</span> and <span class="math inline">\(\sigma_{xy}=-e^2/h\)</span>, which is not zero. This lattice has the Haldane coupling <span class="math inline">\(-0.1\)</span>. The sign of the coupling sets the sign of the Hall conductivity.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The red spots and the blue spots have the same weight, about <span class="math inline">\(0.7\pi\)</span> for each color over one zone, so the integral is zero. This lattice has a staggered sublattice potential of <span class="math inline">\(0.5\)</span> and no Haldane coupling.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This lattice has the Haldane coupling <span class="math inline">\(0.1\)</span> and also a staggered potential of <span class="math inline">\(0.8\)</span>. The two kinds of spots do not look the same, but the integral over each kind has the same size, so they cancel. The potential is larger than <span class="math inline">\(0.45\)</span>, half of the gap <span class="math inline">\(0.9\)</span> that the Haldane coupling opens. At this value the gap closes at one Dirac point, and the integer changes from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span>.</p></li>
 </ul>

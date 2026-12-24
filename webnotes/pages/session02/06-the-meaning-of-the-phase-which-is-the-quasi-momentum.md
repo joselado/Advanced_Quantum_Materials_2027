@@ -1,6 +1,6 @@
 ## The meaning of the phase, which is the quasi-momentum {#sec-2-6 number="2.6"}
 
-What does the phase $\varphi$ in [(2.2)](#eq-2-2) mean physically, and not only formally? We will now see that it is the crystal momentum times the lattice constant, $\varphi=ka$, and that it is defined only up to $2\pi$, so that $k$ and $k+2\pi/a$ are one state on the lattice.
+What does the phase $\varphi$ of a translation, the Bloch phase, mean physically? We will now see that it is the crystal momentum times the lattice constant, $\varphi=ka$. It is defined only up to $2\pi$, so that $k$ and $k+2\pi/a$ are one state on the lattice.
 
 ::: {.recall eq="2.2"}
 This is the eigenvalue of a unitary symmetry operator $S$, which is a phase, as Section [2.3](#sec-2-3) shows. For the translation $T$ by one lattice constant the phase $\varphi$ is the Bloch phase of Section [2.4](#sec-2-4), and the eigenstates are the states $e^{in\varphi}$ of [(2.6)](#eq-2-6).
@@ -35,7 +35,7 @@ $$\psi(x+a) = \sum_{n=0}^{\infty} \frac{a^n}{n!}\,\partial_x^n\psi(x) = e^{a\par
 So the translation by $a$ is the operator $e^{iap/\hbar}$, and its eigenvalue $e^{i\varphi}$ gives [(2.10)](#eq-2-10). The plane waves with $ka=\varphi+2\pi m$, for any integer $m$, all have the same eigenvalue. An eigenstate of the translation in a crystal is in general a sum of such plane waves, so $\varphi$ fixes $k$ only up to a multiple of $2\pi/a$.
 :::
 
-This means that the symmetry eigenvalue is directly the crystal momentum $k=p/\hbar$ times the lattice constant. This is the reason why $\varphi$ is called the *quasi-momentum*. It is directly related to the momentum operator of the original Schrödinger equation, only measured in units where the lattice constant is absorbed, and it takes values in $\varphi\in(-\pi,\pi]$, which is the first Brillouin zone. From Session 3 on we take $a=1$, and we write the quasi-momentum as $k$.
+The relation $\varphi=ka$ is the reason why $\varphi$ is called the *quasi-momentum*. It is directly related to the momentum operator of the original Schrödinger equation, only measured in units where the lattice constant is absorbed. The word quasi says that it is fixed only up to a multiple of $2\pi$, while a plane wave in free space has one momentum. So we take its values in $\varphi\in(-\pi,\pi]$, which is the first Brillouin zone. From Session 3 on we take $a=1$, and we write the quasi-momentum as $k$.
 
 ![The allowed phases of the ring, shown again. The balls fill the circle as the ring grows, and the circle is the range $\varphi\in(-\pi,\pi]$ of the quasi-momentum.](figures/s02f01_ringmodes.svg){alt="Rings with three sites, and phase circles with balls at the allowed phases for three and five sites."}
 
@@ -46,7 +46,7 @@ The reason why $\varphi$ is defined only up to $2\pi$ can be seen directly on th
 ::: quiz
 A wave $e^{ikx}$ is sampled on the sites $x=na$. How do the eigenvalues of the translation $T$ compare for $k$ and for $k+2\pi/a$?
 
-- [x] They are equal, since $\varphi=ka$ changes by $2\pi$.
+- [x] They are the same number.
 
     This is true. The eigenvalue is $e^{i\varphi}$ with $\varphi=ka$. A shift of $k$ by $2\pi/a$ changes $\varphi$ by $2\pi$, which does not change the eigenvalue. This is why we keep only one Brillouin zone.
 
@@ -54,7 +54,7 @@ A wave $e^{ikx}$ is sampled on the sites $x=na$. How do the eigenvalues of the t
 
     This is false. Take $a=1$ and $k=0.5$. Then $e^{i0.5}$ and $e^{i(0.5+2\pi)}$ are the same number. A sign would come from a shift of $k$ by $\pi/a$.
 
-- [ ] They differ, and only one of the two values is allowed.
+- [ ] They differ, and only one is allowed.
 
     This is false. On the sites $x=na$ the two waves are the same vector, since $e^{2\pi i n}=1$. There are not two different states, so there is nothing to forbid.
 
@@ -64,13 +64,13 @@ Two values of $k$ that differ by $2\pi/a$ describe the same state on the lattice
 ::: quiz
 A chain has the sites $x=n$, with $a=1$. The dots are the values of the wave $\cos(0.5x)$ on the sites. Each picture shows these dots and one more wave. Which wave is the same state as the dots on the lattice?
 
-- [ ] ![The dots and a slow wave that passes through the first dot and misses most of the others, clearly at x equal to 2.](figures/web/session02/g2_quiz_wave_one.svg)
-
-    This is false. This wave is $\cos(1.0\,x)$. At $x=2$ it gives $\cos2=-0.42$, while the dot is $\cos1=0.54$. Neither $1.0-0.5$ nor $1.0+0.5$ is a multiple of $2\pi$, so the two waves differ on the sites.
-
 - [x] ![The dots and a fast wave that oscillates between the sites and passes through every dot.](figures/web/session02/g2_quiz_wave_2pi.svg)
 
     This is true. This wave is $\cos[(0.5+2\pi)x]$. On the sites $\cos[(0.5+2\pi)n]=\cos(0.5n)$, since the extra phase $2\pi n$ does not change a cosine, so the wave passes through every dot. Between the sites it oscillates, but there are no atoms there.
+
+- [ ] ![The dots and a slow wave that passes through the first dot and misses most of the others, clearly at x equal to 2.](figures/web/session02/g2_quiz_wave_one.svg)
+
+    This is false. This wave is $\cos(1.0\,x)$. At $x=2$ it gives $\cos2=-0.42$, while the dot is $\cos1=0.54$. Neither $1.0-0.5$ nor $1.0+0.5$ is a multiple of $2\pi$, so the two waves differ on the sites.
 
 - [ ] ![The dots and a fast wave that passes through the dots at even x and through the opposite values at odd x. At x equal to 3 the value is almost zero, so there the wave is close to the dot.](figures/web/session02/g2_quiz_wave_pi.svg)
 
@@ -79,9 +79,9 @@ A chain has the sites $x=n$, with $a=1$. The dots are the values of the wave $\c
 Only a shift of $k$ by a multiple of $2\pi/a$ leaves every site unchanged.
 :::
 
-This identification also tells us where the orthogonal basis with one orbital per site comes from, which we have used so far without saying it. The atomic orbitals of a real material, $s$, $p$, $d$, and so on, are not orthogonal between neighboring sites. Before we write a clean tight-binding Hamiltonian, we first go to an orthogonal local basis with one orbital per site, which we obtain in a systematic way with what is called **Löwdin orthogonalization**. Here we only assume this construction. A basis of this kind is also called a basis of Wannier states. In this basis, symmetry alone already tells us that the eigenstates have the form $e^{in\varphi}c_n^\dagger|0\rangle$, which is the ansatz [(2.6)](#eq-2-6).
+So far we have used a basis with one orthogonal orbital per site, without saying where it comes from. The atomic orbitals of a real material, $s$, $p$, $d$, and so on, are not orthogonal between neighboring sites. Before we write a clean tight-binding Hamiltonian, we first go to an orthogonal local basis with one orbital per site, which we obtain in a systematic way with what is called **Löwdin orthogonalization**. Here we only assume this construction. A basis of this kind is also called a basis of Wannier states. In this basis, symmetry alone already tells us that the eigenstates have the form $\sum_n e^{in\varphi}c_n^\dagger|0\rangle$, which is the ansatz [(2.6)](#eq-2-6).
 
-This is true for a finite ring of $7$ sites, for $11$ sites, and for the infinite chain that we want in order to describe a solid. We can build the same intuition by working with finite rings that become larger and larger, before we take the limit $L\to\infty$.
+This form holds for a ring of $7$ sites, for a ring of $11$ sites, and for the infinite chain that we want in order to describe a solid. So we can build our intuition on finite rings that become larger and larger, before we take the limit $L\to\infty$.
 
 ::: quiz
 We describe the same chain with a lattice constant $2a$ instead of $a$. What happens to the range of $k$ in the first Brillouin zone?

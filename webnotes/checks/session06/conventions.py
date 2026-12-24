@@ -332,10 +332,10 @@ def main():
     h2 = gb.get_hamiltonian().get_mean_field_hamiltonian(U=2.0, mf='antiferro', nk=200)
     v2 = abs(mz(h2, 200)[0])
     h1 = gb.get_hamiltonian().get_mean_field_hamiltonian(U=1.0, mf='antiferro', nk=1001)
-    v1, v1d = abs(mz(h1, 1001)[0]), abs(mz(h1)[0])
+    v1, v1d, v1c = abs(mz(h1, 1001)[0]), abs(mz(h1)[0]), abs(mz(h1, 30)[0])
     ok = all(near(sol[u][1], x, 5e-5) for u, x in ((1.0, 0.0299), (2.0, 0.3404), (4.0, 0.7690), (16.0, 0.9844)))
     ok = ok and near(sol[4.0][0], -0.46911, 1e-5) and near(sol[1.0][2], 8 * np.exp(-2 * np.pi), 1e-4) and near(sol[1.0][2], 0.0149, 5e-5)
-    ok = ok and near(v1, 0.0302, 5e-5) and near(1.0 * sol[1.0][1], 0.03, 5e-4) and near(v2, 0.3404, 5e-4) and near(gap4, U * m4, 1e-3) and near(1 - m4 ** 2, 0.409, 5e-4)
+    ok = ok and near(v1, sol[1.0][1], 1e-4) and near(1.0 * sol[1.0][1], 0.03, 5e-4) and near(v2, 0.3404, 5e-4) and near(gap4, U * m4, 1e-3) and near(1 - m4 ** 2, 0.409, 5e-4)
     check('the antiferromagnet of the half-filled chain', ok,
           'm = %.4f, %.4f, %.4f, %.4f at U = 1, 2, 4, 16, E = %.5f per site at 4, Delta = %.4f at 1 against 8 exp(-2 pi/U) = %.4f; '
           'pyqula %.4f at 1 with nk=1001 and %.4f at 2 with nk=200, gap %.4f = U m at 4, and 1 - m^2 = %.3f at 4'
@@ -351,7 +351,7 @@ def main():
         seed = h.copy(); seed.clean(); seed.add_zeeman([0.0, 0.0, u / 2])
         hs, Es = h.get_mean_field_hamiltonian(U=u, mf=seed, nk=40, mix=0.9, return_total_energy=True)
         seeded.append((np.linalg.norm(moments(hs, 40)[0]), Es))
-    # updated on 2026-11-22: at 3.9 the end depends on mix and on maxerror, and |m| is read from the three components
+    # updated on 2026-11-22: at 3.9 the end depends on mix and on tol, and |m| is read from the three components
     at39 = {}
     for nk in (40, 41):
         for mix, me in ((0.9, None), (0.5, None), (None, None), (0.9, 1e-9)):
@@ -359,7 +359,7 @@ def main():
             seed = h.copy(); seed.clean(); seed.add_zeeman([0.0, 0.0, 3.9 / 2])
             kw = dict(U=3.9, mf=seed, nk=nk, return_total_energy=True)
             if mix is not None: kw['mix'] = mix
-            if me is not None: kw['maxerror'] = me
+            if me is not None: kw['tol'] = me
             hs, Es = h.get_mean_field_hamiltonian(**kw)
             mm = moments(hs, nk)
             at39[(nk, mix, me)] = (np.linalg.norm(mm[0]), abs(mm[0][2]), Es)
@@ -372,7 +372,7 @@ def main():
           'the saturated state is self-consistent from U = %.0f, E_PM = -4/pi + U/4 crosses E_FM = 0 at U = %.3f = 16/pi, the paramagnet is unstable above 2 pi = %.2f, the '
           'antiferromagnet is below both at U = 1, 3, 4.5, 6, 10, 20, the seed of the saturated field keeps |m| = %.3f and %.3f '
           'with the energy %.0e at 4.1 and 4.5, and at 3.9 it stops at |m| = %.3f (nk=40) and %.3f (nk=41) with mix=0.9, and '
-          'reaches |m| = %.3f with m_z = %.0e and %.5f per cell with mix 0.5, the default 0.3 or maxerror=1e-9'
+          'reaches |m| = %.3f with m_z = %.0e and %.5f per cell with mix 0.5, the default mix or tol=1e-9'
           % (U_sat, cross, 2 * np.pi, seeded[1][0], seeded[2][0], seeded[1][1], at39[(40, 0.9, None)][0], at39[(41, 0.9, None)][0],
              at39[(40, 0.5, None)][0], at39[(40, 0.5, None)][1], at39[(40, 0.5, None)][2]))
 
@@ -422,13 +422,14 @@ def main():
     # ---------------- pyqula in mean field
     updn4 = np.array(h4.get_vev('up', nk=40)).real - np.array(h4.get_vev('dn', nk=40)).real
     hst = g1.get_hamiltonian().get_mean_field_hamiltonian(U=1.8, filling=0.1, mf='ferro', mix=0.9, nk=300)
-    m_loop, m_def = np.abs(mz(hst, 300)).mean(), np.abs(mz(hst)).mean()
-    same30 = np.array_equal(mz(h1), mz(h1, 30))
+    m_loop, m_def, m_30 = (np.abs(mz(hst, nk)).mean() for nk in (300, None, 30))
+    # with no nk the sum is on the mesh of the loop, and up to the release 0.0.98 it was on 30 k-points
+    same = near(v1d, v1, 2e-4) and near(m_def, m_loop, 1e-9)
     check('get_vev("mz") and its mesh', near(abs(v4[0]), 0.7690, 5e-5) and v4[0] * v4[1] < 0 and np.allclose(updn4, v4, atol=1e-6)
-          and same30 and near(v1d, 0.0503, 5e-4) and near(v1, 0.0302, 5e-5) and near(m_def, 0.13, 5e-3) and near(m_loop, 0.087, 5e-4),
-          'n_up - n_down = %+.4f %+.4f, the same as up minus dn; without nk it is the value with nk=30; at U=1 it reads %.4f '
-          'without nk for %.4f on the mesh of the '
-          'loop; the Stoner cell at U=1.8 reads %.3f without nk for %.3f with nk=300' % (v4[0], v4[1], v1d, v1, m_def, m_loop))
+          and same and near(v1c, 0.0502, 5e-4) and near(v1, 0.0299, 1e-4) and near(m_30, 0.13, 5e-3) and near(m_loop, 0.087, 5e-4),
+          'n_up - n_down = %+.4f %+.4f, the same as up minus dn; at U=1 a loop with nk=1001 gives %.4f with nk=1001 and %.4f '
+          'without nk, and nk=30 reads %.4f; the Stoner cell at U=1.8 has %.3f with nk=300, %.3f without nk and %.3f with nk=30'
+          % (v4[0], v4[1], v1, v1d, v1c, m_loop, m_def, m_30))
 
     ex4 = np.array(h4.extract('mz')).real
     check('extract("mz") is the field', np.allclose(ex4, -U * v4 / 2, atol=1e-4) and near(ex4[np.argmin(v4)], 1.538, 1e-3),
@@ -473,7 +474,11 @@ def main():
             kw = {} if nk is None else dict(nk=nk)
             hp, Ep = gb.get_hamiltonian().get_mean_field_hamiltonian(U=u, mf='ferro', mix=0.9, return_total_energy=True, **kw)
             stuck[(u, nk)] = (abs(mz(hp, nk or 8)[0]), Ep)
-    ok = all(near(stuck[(u, None)][0], 1 / 8, 1e-3) and near(stuck[(u, None)][1], x, 5e-3) for u, x in ((6.0, 0.44), (9.0, 1.92), (12.0, 3.39)))
+    ok = all(near(stuck[(u, None)][0], 1 / 8, 1e-3) and near(stuck[(u, None)][1], x, 5e-3) for u, x in ((6.0, 0.44), (9.0, 1.92)))
+    # at 12t the loop needs more steps, and rounding errors can take it from the same 1/8, where the release 0.0.98 stops, to
+    # the antiferromagnet in the plane, so m_z = 0
+    ok = ok and ((near(stuck[(12.0, None)][0], 1 / 8, 1e-3) and near(stuck[(12.0, None)][1], 3.39, 5e-3))
+                 or (stuck[(12.0, None)][0] < 1e-3 and near(stuck[(12.0, None)][1], 2 * chain_afm(12.0)[0], 5e-3)))
     ok = ok and all(near(stuck[(u, 51)][0], 2 / 51, 1e-3) for u in (6.0, 9.0)) and near(stuck[(12.0, 51)][0], 1, 1e-4)
     ok = ok and near(stuck[(20.0, None)][0], 1, 1e-4) and abs(stuck[(20.0, None)][1]) < 1e-6
     hp, Ep = gb.get_hamiltonian().get_mean_field_hamiltonian(U=10.0, mf='ferro', mix=0.9, nk=51, return_total_energy=True)
@@ -481,8 +486,8 @@ def main():
     hnb, Enb = gb.get_hamiltonian().get_mean_field_hamiltonian(U=6.0, mf='ferro', return_total_energy=True)     # the notebook call
     ok = ok and np.allclose(np.abs(mz(hnb, 8)), 1 / 8, atol=1e-3) and near(Enb, 0.44, 5e-3)
     check('the ferro guess stops at states of the mesh', ok,
-          'half filling, default nk=8: |m| = %.4f, %.4f, %.4f at U = 6, 9, 12 with energies %.2f, %.2f, %.2f per cell above '
-          'the saturated 0, and %.4f at U=20; nk=51: %.4f = 2/51 at 6 and 9, %.4f at 10; the call of the notebook at U=6 '
+          'half filling, default nk=8: |m_z| = %.4f, %.4f, %.4f at U = 6, 9, 12 with energies %.2f, %.2f, %.2f per cell, where '
+          'the saturated state has 0, and %.4f at U=20; nk=51: %.4f = 2/51 at 6 and 9, %.4f at 10; the call of the notebook at U=6 '
           'gives %.4f' %
           (stuck[(6.0, None)][0], stuck[(9.0, None)][0], stuck[(12.0, None)][0], stuck[(6.0, None)][1], stuck[(9.0, None)][1],
            stuck[(12.0, None)][1], stuck[(20.0, None)][0], stuck[(6.0, 51)][0], abs(mz(hp, 51)[0]), abs(mz(hnb, 8)[0])))
@@ -501,7 +506,8 @@ def main():
     ok = ok and near(4 * (ep - ea), 0.302, 1e-3) and near(ma, 0.566, 5e-4) and near(4 * ea, -3.7864, 2e-4)
     ok = ok and all(np.allclose(s[3], 0.566, atol=1e-3) and s[6] < 0.15 for s in sq)
     ok = ok and all(np.allclose(s[5][0], -s[5][1], atol=1e-4) and np.allclose(s[5][0], s[5][2], atol=1e-4) for s in sq)
-    ok = ok and near(abs(sq[0][4][0]), 0.21, 5e-3) and np.allclose(np.abs(sq[0][4]), abs(sq[0][4][0]), atol=1e-4)
+    # up to the release 0.0.98 the whole pattern ends turned away from z, with the same |m| and energy and m_z = +-0.21
+    ok = ok and all(np.allclose(np.abs(s[4]), s[3], atol=1e-4) for s in sq)
     check('the square lattice of the notebook', ok,
           'four sites, E_ferro - E_antiferro = %s for nk = 8, 12, 21, numpy E_PM - E_AFM = %.3f, |m| = %.3f and %.4f per '
           'cell; pyqula |m| = %.3f on every site with opposite directions on the two sublattices, m_z = %s with nk=8, and the '
@@ -520,11 +526,14 @@ def main():
     flat = np.abs(kl[:, 2:4]).max()
     m1 = lieb[(1.0, None)]
     ok = flat < 1e-12 and all(near(v.sum(), -1.0, 1e-3) for v in lieb.values())
-    ok = ok and near(np.sort(m1)[0], -0.551, 5e-4) and near(np.sort(m1)[1], -0.551, 5e-4) and near(np.sort(m1)[2], 0.102, 5e-4)
-    ok = ok and max(np.abs(lieb[(1.0, a)] - lieb[(1.0, b)]).max() for a in (None, 12) for b in (12, 24)) < 3e-3
+    # with no nk the loop and the sum are on 8 k-points along each direction, and up to the release 0.0.98 the sum was on 30
+    ok = ok and np.allclose(np.sort(m1), [-0.5543, -0.5543, 0.1086], atol=5e-4)
+    ok = ok and np.allclose(np.sort(lieb[(1.0, 24)]), [-0.5502, -0.5502, 0.1004], atol=5e-4)
+    ok = ok and np.abs(lieb[(1.0, 12)] - lieb[(1.0, 24)]).max() < 3e-3 and np.abs(m1 - lieb[(1.0, 24)]).max() < 9e-3
     check('the flat band of the Lieb lattice', ok,
-          'flat to %.0e, total moment %s per cell at U = 0.3, 1, 2, and at U=1 the sites have %s with the default nk'
-          % (flat, ' '.join('%+.3f' % lieb[(u, None)].sum() for u in (0.3, 1.0, 2.0)), ' '.join('%+.4f' % x for x in m1)))
+          'flat to %.0e, total moment %s per cell at U = 0.3, 1, 2, and at U=1 the sites have %s with the default nk and %s with nk=24'
+          % (flat, ' '.join('%+.3f' % lieb[(u, None)].sum() for u in (0.3, 1.0, 2.0)), ' '.join('%+.4f' % x for x in m1),
+             ' '.join('%+.4f' % x for x in lieb[(1.0, 24)])))
 
     # ---------------- the Stoner criterion
     kk = 2 * np.pi * (np.arange(200000) + 0.5) / 200000
@@ -732,7 +741,7 @@ def main():
     runs = []
     for seed in (0, 1, 2, 3):
         np.random.seed(seed)
-        hm, Em = hr.get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxite=4000, return_total_energy=True)
+        hm, Em = hr.get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxiter=4000, return_total_energy=True)
         M = moments(hm)
         ny2 = (M[:, 1] / np.linalg.norm(M, axis=1)) ** 2
         cos = np.cos(np.radians(angles(M)))
@@ -756,8 +765,8 @@ def main():
     check('the Rashba chain of the notebook', ok,
           'the bond is sqrt2 exp(i pi sigma_y/4), the rotation of 90 degrees per site gives the plain chain with hopping sqrt2 '
           'to %.0e, our Hartree-Fock gives %.6f for three seeds with %s degrees and for the plain chain with 180 degrees, '
-          'pyqula with maxite=4000 gives %s with %s degrees and cos = -n_y^2 to %.3f, the largest |m_z|/|m| %s, extract = -5 m '
-          'to %.3f, and the seeds %s of 0 to 7 raise with the default maxite'
+          'pyqula with maxiter=4000 gives %s with %s degrees and cos = -n_y^2 to %.3f, the largest |m_z|/|m| %s, extract = -5 m '
+          'to %.3f, and the seeds %s of 0 to 7 raise with the default maxiter'
           % (gauge, Eref, ' '.join('%.1f' % a for a in ang_ours), ' '.join('%.6f' % r[0] for r in runs),
              ' '.join('%.1f' % r[1] for r in runs), max(r[2] for r in runs), ' '.join('%.2f' % r[3] for r in runs),
              max(r[4] for r in runs), raised_seeds))
@@ -766,17 +775,17 @@ def main():
     tri = []
     for seed in (1, 2):
         np.random.seed(seed)
-        ht, Et = gt.get_hamiltonian().get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxite=4000, return_total_energy=True)
+        ht, Et = gt.get_hamiltonian().get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxiter=4000, return_total_energy=True)
         M = moments(ht)
         A = [np.array(gt.a1), np.array(gt.a2)]
         angs = [np.degrees(np.arccos(np.clip(M[i] @ M[j] / np.linalg.norm(M[i]) / np.linalg.norm(M[j]), -1, 1)))
                 for i in range(len(gt.r)) for j in range(i + 1, len(gt.r)) for n1 in (-1, 0, 1) for n2 in (-1, 0, 1)
                 if abs(np.linalg.norm(gt.r[j] + n1 * A[0] + n2 * A[1] - gt.r[i]) - 1) < 1e-6]
         tri.append((Et, min(angs), max(angs), np.linalg.norm(M, axis=1).mean(), len(angs)))
-    # updated on 2026-11-22: the spread of 0.2 degrees is set by the default maxerror=1e-5, and with maxerror=1e-8 it is
+    # updated on 2026-11-22: the spread of 0.2 degrees is set by the default tol=1e-5, and with tol=1e-8 it is
     # below 0.001 degrees, as the caption of page 09 says
     np.random.seed(1)
-    ht8 = gt.get_hamiltonian().get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxite=4000, maxerror=1e-8)
+    ht8 = gt.get_hamiltonian().get_mean_field_hamiltonian(U=10.0, mf='XY', mix=0.9, maxiter=4000, tol=1e-8)
     M8 = moments(ht8)
     A8 = [np.array(gt.a1), np.array(gt.a2)]
     angs8 = [np.degrees(np.arccos(np.clip(M8[i] @ M8[j] / np.linalg.norm(M8[i]) / np.linalg.norm(M8[j]), -1, 1)))
@@ -786,7 +795,7 @@ def main():
     ok = ok and all(near(t[0], -3.8085, 1e-4) for t in tri) and len(angs8) == 27 and max(abs(np.array(angs8) - 120)) < 1e-3
     check('the triangular lattice in mean field', ok,
           'supercell 3x3 at U=10, mf="XY", two seeds, the 27 bonds have %.2f to %.2f degrees, |m| = %.4f, energy %.4f per cell, '
-          'and with maxerror=1e-8 they are within %.0e degrees of 120'
+          'and with tol=1e-8 they are within %.0e degrees of 120'
           % (min(t[1] for t in tri), max(t[2] for t in tri), tri[0][3], tri[0][0], max(abs(np.array(angs8) - 120))))
 
     # ---------------- Holstein-Primakoff and the magnons
@@ -847,7 +856,7 @@ def main():
     eb = max(abs(bogo(np.cos(kq))[0] - abs(np.sin(kq))) for kq in ks)
     evv = max(abs(bogo(np.cos(kq))[1] - 0.5 * (1 / abs(np.sin(kq)) - 1)) for kq in ks)
     hmag = gb.get_hamiltonian().get_mean_field_hamiltonian(U=20.0, mf='antiferro', nk=20)
-    tdhf = [(Q, np.sort(np.real(hmag.get_magnon_energies(Q=[Q, 0, 0], nk=20)))) for Q in (0.0, 0.1, 0.25, 0.4)]
+    tdhf = [(Q, np.sort(np.real(hmag.get_magnon_energies(q=[Q, 0, 0], nk=20)))) for Q in (0.0, 0.1, 0.25, 0.4)]
     ok = eb < 1e-12 and evv < 1e-12 and near(bogo(0.3, 0.0)[0], 1, 1e-12) and bogo(0.0)[1] < 1e-12
     ok = ok and near(bogo(np.cos(0.3))[1], 1.192, 5e-4)
     ok = ok and all(near(e[0], 0.2 * abs(np.sin(np.pi * Q)), 2e-4) for Q, e in tdhf)
@@ -1003,9 +1012,9 @@ def main():
 
     # ---------------- statements of the pages that these numbers contradicted, settled on 2026-11-22 (see the sheet)
     check('Section 6.6, the rise of the moment', interior == 0 and near(U_x, 1.926, 5e-4) and ms[1] > 0 and ms[1] < ms[2]
-          and near(m_def, 0.13, 5e-3),
+          and near(m_def, 0.087, 5e-4) and near(m_30, 0.13, 5e-3),
           'the chain jumps from 0 to 0.2 at U = %.3f for n=0.2, with no interior minimum at any filling, while the semicircle '
-          'rises continuously, and the cell shows %.2f in its title at U=1.8' % (U_x, m_def))
+          'rises continuously, and the cell shows %.2f in its title at U=1.8, and %.2f with the release 0.0.98' % (U_x, m_def, m_30))
     gap_at4 = 0.0 - (-4 / np.pi + 1.0)
     e_low = lambda U: min(-4 / np.pi + U / 4, 0.0)       # the lowest uniform state, paramagnet or saturated ferromagnet
     mgrid = np.linspace(0, 1, 2001)                      # the uniform energy E(m) per site of the half-filled chain
@@ -1031,7 +1040,7 @@ def main():
           and 95 < min(r[1] for r in runs) and max(r[1] for r in runs) < 127 and len(raised_seeds) >= 5
           and min(r[3] for r in runs) > 0.5,
           'the coupling is removed by a rotation per site, the angle follows the seed, %.1f to %.1f degrees in four runs of pyqula, '
-          'the moments leave the plane xy, and %d of 8 seeds raise with the default maxite'
+          'the moments leave the plane xy, and %d of 8 seeds raise with the default maxiter'
           % (min(r[1] for r in runs), max(r[1] for r in runs), len(raised_seeds)))
     check('Section 6.16, the Chern number of the cell', all(abs(r[2]) < 1e-9 for r in nbk),
           'h.get_chern() of the cell gives %.1f and %.1f for add_haldane(0.1) and add_haldane(-0.1)' % (nbk[0][2], nbk[1][2]))

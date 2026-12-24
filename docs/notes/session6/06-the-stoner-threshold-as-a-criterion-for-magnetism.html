@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -177,7 +179,8 @@ From before
 </div>
 <p>This is the magnetization <span class="math inline">\(m\)</span> of one site of Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a>, and the density of states <span class="math inline">\(g(\omega)\)</span> of Section <a href="../session2/09-properties-of-an-electronic-dispersion.html#sec-2-9">2.9</a>. It counts the states per unit of energy and per unit length, area or volume, for one band and one spin. For a lattice with one site in a cell of unit size it is the density of states per site and per spin.</p>
 </div>
-<p>We write the mean-field bands as <span class="math inline">\(E_\sigma(\mathbf{k}) = E(\mathbf{k}) - \sigma\, \tfrac{U}{2}m\)</span> for <span class="math inline">\(\sigma=\pm1\)</span>, meaning spin up and down, where <span class="math inline">\(m\)</span> is the self-consistent magnetization of <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-2">(6.2)</a>. At zero temperature, the self-consistency condition is</p>
+<p>You can think of the self-consistency as a loop. A small magnetization <span class="math inline">\(m\)</span> splits the two spins by <span class="math inline">\(Um\)</span>, this splitting moves electrons from one spin to the other, and these electrons give a new magnetization. If the new one is larger than the one that we put in, the magnet grows by itself.</p>
+<p>Let us write this loop as an equation. The mean-field bands are <span class="math inline">\(E_\sigma(\mathbf{k}) = E(\mathbf{k}) - \sigma\, \tfrac{U}{2}m\)</span> for <span class="math inline">\(\sigma=\pm1\)</span>, meaning spin up and down, where <span class="math inline">\(m\)</span> is the self-consistent magnetization of <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#eq-6-2">(6.2)</a>. With the Fermi function <span class="math inline">\(n_F\)</span> at zero temperature, which is one for the filled states and zero for the empty ones, the self-consistency condition is</p>
 <p><span class="math display">\[m = \sum_{\mathbf k}\Big[n_F\big(E(\mathbf k)-\tfrac{U}{2}m\big) - n_F\big(E(\mathbf k)+\tfrac{U}{2}m\big)\Big].\]</span></p>
 <p>If we expand the right-hand side for small <span class="math inline">\(m\)</span> we obtain <span class="math inline">\(m \approx U\,m\,D(E_F)\)</span>, where <span class="math inline">\(D(E_F)\)</span> is the density of states at the Fermi level. The trivial solution <span class="math inline">\(m=0\)</span> always exists, but a <em>nontrivial</em> solution appears when the linear coefficient reaches one, which gives the condition <a href="#eq-6-3">(6.3)</a>.</p>
 <div class="keybox">
@@ -202,12 +205,12 @@ To remember
 </div>
 </details>
 </div>
-<p>This condition is called the Stoner criterion. Here <span class="math inline">\(D(E_F)\)</span> is the density of states <span class="math inline">\(g(\omega)\)</span> of <a href="../session2/09-properties-of-an-electronic-dispersion.html#eq-2-16">(2.16)</a> at <span class="math inline">\(\omega=E_F\)</span>. In <a href="../session9/index.html">Session 9</a> the same criterion comes back as the divergence of the spin response, <span class="math inline">\(U\chi_0(q,0)=1\)</span> in <a href="../session9/05b-the-stoner-instability.html#eq-9-8">(9.8)</a>, which at <span class="math inline">\(q=0\)</span> is the condition that we have here. Below the threshold a small magnetization dies away, so the state with <span class="math inline">\(m=0\)</span> is stable against it. Above the threshold the nonmagnetic solution becomes unstable, and a finite <span class="math inline">\(m\)</span> appears spontaneously.</p>
+<p>This condition is called the Stoner criterion. Here <span class="math inline">\(D(E_F)\)</span> is the density of states <span class="math inline">\(g(\omega)\)</span> of <a href="../session2/09-properties-of-an-electronic-dispersion.html#eq-2-16">(2.16)</a> at <span class="math inline">\(\omega=E_F\)</span>. Below the threshold a small magnetization dies away, so the state with <span class="math inline">\(m=0\)</span> is stable against it. Above the threshold the nonmagnetic solution becomes unstable, and a finite <span class="math inline">\(m\)</span> appears spontaneously.</p>
 <p>This is the reason why some metals with a sizable Coulomb repulsion, such as aluminum or lead, stay nonmagnetic. Their density of states at the Fermi level is too small for the product in <a href="#eq-6-3">(6.3)</a> to reach one. Iron and cobalt, on the other hand, have a large density of states from their narrow <span class="math inline">\(d\)</span> bands together with a sizable effective <span class="math inline">\(U\)</span>, so they are clearly above the threshold.</p>
-<p>In the numerics we see what <a href="#eq-6-3">(6.3)</a> predicts. The self-consistent magnetization of the chain stays at zero below a critical <span class="math inline">\(U\)</span>, and it is finite above it. In mean field it does not grow continuously, since the uniform chain jumps to the full moment. At <span class="math inline">\(n=0.2\)</span> it jumps from <span class="math inline">\(m=0\)</span> to <span class="math inline">\(m=0.2\)</span> at <span class="math inline">\(U=1.93t\)</span>, just below the value <span class="math inline">\(1.94t\)</span> of <a href="#eq-6-3">(6.3)</a>. The cell of the notebook can end at a moment between <span class="math inline">\(0\)</span> and <span class="math inline">\(0.2\)</span>. At <span class="math inline">\(U=1.8t\)</span> its title shows <span class="math inline">\(0.13\)</span>, for a state above <span class="math inline">\(m=0\)</span> in energy that the finite k-mesh keeps, while it shows <span class="math inline">\(0\)</span> at <span class="math inline">\(1.2t\)</span> and <span class="math inline">\(0.2\)</span> at <span class="math inline">\(2.4t\)</span>. Figure <a href="#fig:s06:stoner">6.1</a> shows why a nontrivial solution of the self-consistency condition only exists above the threshold, for a model of <span class="math inline">\(f(m)\)</span> where the magnetization grows continuously.</p>
+<p>Figure <a href="#fig:s06:stoner">6.1</a> shows why a nontrivial solution only exists above the threshold, for a model of <span class="math inline">\(f(m)\)</span> where the magnetization grows continuously. In the numerics of the chain we see the threshold too. The self-consistent magnetization stays at zero below a critical <span class="math inline">\(U\)</span>, and it is finite above it. In mean field it does not grow continuously, since the uniform chain jumps to the full moment. At <span class="math inline">\(n=0.2\)</span> it jumps from <span class="math inline">\(m=0\)</span> to <span class="math inline">\(m=0.2\)</span> at <span class="math inline">\(U=1.93t\)</span>, just below the value <span class="math inline">\(1.94t\)</span> of <a href="#eq-6-3">(6.3)</a>. Close to this value the cell of the notebook can end at a moment between <span class="math inline">\(0\)</span> and <span class="math inline">\(0.2\)</span>, for a state above <span class="math inline">\(m=0\)</span> in energy that the finite k-mesh keeps.</p>
 <figure id="fig:s06:stoner">
 <img src="../figures/s06f01_stoner.svg" loading="lazy" alt="A graphical reading of the Stoner criterion (6.3)." />
-<figcaption><strong>Figure 6.1.</strong> A graphical reading of the Stoner criterion <a href="#eq-6-3">(6.3)</a>. (a) The self-consistency condition <span class="math inline">\(m=f(m)\)</span>, where <span class="math inline">\(f\)</span> is the right-hand side of the zero-temperature gap equation, drawn here with the shape <span class="math inline">\(\tanh\)</span> for two values of the slope. It is an odd function that saturates once the bands are fully polarized, and its slope at the origin is <span class="math inline">\(U D(E_F)\)</span>. If this slope is below one, the only crossing with <span class="math inline">\(y=m\)</span> is the trivial solution <span class="math inline">\(m=0\)</span>. Once the slope is above one, a pair of nontrivial solutions <span class="math inline">\(\pm m_0\)</span> appears and the nonmagnetic state becomes unstable. (b) The resulting order parameter, which stays at zero until <span class="math inline">\(U D(E_F)\)</span> reaches one and then grows continuously. For this reason, whether a metal becomes magnetic is not decided by <span class="math inline">\(U\)</span> alone but by the <em>product</em> of <span class="math inline">\(U\)</span> with the density of states at the Fermi level. This is why aluminium and lead stay nonmagnetic even with a sizeable Coulomb repulsion, while the narrow <span class="math inline">\(d\)</span> bands of iron and cobalt are clearly above the threshold.</figcaption>
+<figcaption><strong>Figure 6.1.</strong> A graphical reading of the Stoner criterion <a href="#eq-6-3">(6.3)</a>. (a) The self-consistency condition <span class="math inline">\(m=f(m)\)</span>, where <span class="math inline">\(f\)</span> is the right-hand side of the condition above, drawn here with the shape <span class="math inline">\(\tanh\)</span> for two values of the slope. It saturates once the bands are fully polarized, and its slope at the origin is <span class="math inline">\(U D(E_F)\)</span>. If this slope is below one, the only crossing with <span class="math inline">\(y=m\)</span> is <span class="math inline">\(m=0\)</span>. If it is above one, a pair of solutions <span class="math inline">\(\pm m_0\)</span> appears. (b) The resulting order parameter, which stays at zero until <span class="math inline">\(U D(E_F)\)</span> reaches one and then grows continuously.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
@@ -215,7 +218,7 @@ In the lab
 </div>
 <p>In twisted bilayer graphene the two sheets are stacked at a small twist angle, and the resulting flat superlattice minibands are expected to enhance the interaction between the electrons strongly. The article presents evidence that near three-quarters filling of the conduction miniband the enhanced interaction drives the bilayer into a ferromagnetic state. The probe is the anomalous Hall resistance, which shows a ferromagnetic hysteresis and is as large as <span class="math inline">\(10.4\)</span> k<span class="math inline">\(\Omega\)</span>. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aaw3780">this article</a>. The abstract does not name the Stoner criterion, and our reading is that the flat minibands give a large <span class="math inline">\(D(E_F)\)</span>, so that <span class="math inline">\(UD(E_F)\)</span> reaches one.</p>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -226,25 +229,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><img src="../figures/web/session06/g2_quiz_stoner_high.svg" loading="lazy" alt="A curve f(m) that starts above the dashed diagonal for positive m and meets it again before m equal to one." /></li>
 <li><img src="../figures/web/session06/g2_quiz_stoner_low.svg" loading="lazy" alt="A curve f(m) through the origin with a small slope, which stays under the dashed diagonal for positive m." /></li>
 <li><img src="../figures/web/session06/g2_quiz_stoner_none.svg" loading="lazy" alt="A curve f(m) that starts along the dashed diagonal at the origin and then bends below it." /></li>
-<li><img src="../figures/web/session06/g2_quiz_stoner_high.svg" loading="lazy" alt="A curve f(m) that starts above the dashed diagonal for positive m and meets it again before m equal to one." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The slope at <span class="math inline">\(m=0\)</span> is <span class="math inline">\(UD(E_F)=0.5\)</span>, below one. The curve stays under the line <span class="math inline">\(y=m\)</span> for <span class="math inline">\(m&gt;0\)</span>, for instance <span class="math inline">\(f(0.5)=0.24\)</span>, so the only crossing is <span class="math inline">\(m=0\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The slope at <span class="math inline">\(m=0\)</span> is one, the threshold itself, where the linear term does not decide. For this <span class="math inline">\(f\)</span> the next term bends the curve down, with <span class="math inline">\(f(0.5)=0.46\)</span>, so it touches the line <span class="math inline">\(y=m\)</span> only at <span class="math inline">\(m=0\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The slope at <span class="math inline">\(m=0\)</span> is <span class="math inline">\(UD(E_F)=1.5\)</span>, above one, so the curve starts above the line <span class="math inline">\(y=m\)</span>. It saturates, so it has to come back under the line, and it crosses it at <span class="math inline">\(m_0=\pm0.86\)</span>, which are the magnetized solutions.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The slope at <span class="math inline">\(m=0\)</span> is <span class="math inline">\(UD(E_F)=0.5\)</span>, below one. The curve stays under the line <span class="math inline">\(y=m\)</span> for <span class="math inline">\(m&gt;0\)</span>, for instance <span class="math inline">\(f(0.5)=0.24\)</span>, so the only crossing is <span class="math inline">\(m=0\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The slope at <span class="math inline">\(m=0\)</span> is one, the threshold itself, where the linear term does not decide. For this <span class="math inline">\(f\)</span> the next term bends the curve down, with <span class="math inline">\(f(0.5)=0.46\)</span>, so it touches the line <span class="math inline">\(y=m\)</span> only at <span class="math inline">\(m=0\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -255,20 +258,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>Very small, since only the product counts.</li>
 <li>Larger than <span class="math inline">\(4t\)</span>, which is the bandwidth of the chain.</li>
 <li>Magnetism is impossible, since the bands do not disperse.</li>
-<li>Very small, since <span class="math inline">\(U D(E_F)\)</span> is already above one.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take a flat band of width <span class="math inline">\(W=0.1t\)</span>, with <span class="math inline">\(D(E_F)\approx10/t\)</span>. Then <span class="math inline">\(U=0.1t\)</span> already gives <span class="math inline">\(UD(E_F)=1\)</span>, which is far below <span class="math inline">\(4t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The criterion has no condition on the dispersion. When <span class="math inline">\(W\to0\)</span> we get <span class="math inline">\(D(E_F)\to\infty\)</span>, so any <span class="math inline">\(U&gt;0\)</span> gives <span class="math inline">\(UD(E_F)&gt;1\)</span> and magnetism appears.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. When <span class="math inline">\(D(E_F)\)</span> is large, a small <span class="math inline">\(U\)</span> reaches the threshold <span class="math inline">\(UD(E_F)=1\)</span>, and this is why flat bands are good places to look for magnetism.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Take a flat band of width <span class="math inline">\(W=0.1t\)</span>, with <span class="math inline">\(D(E_F)\approx10/t\)</span>. Then <span class="math inline">\(U=0.1t\)</span> already gives <span class="math inline">\(UD(E_F)=1\)</span>, which is far below <span class="math inline">\(4t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The criterion has no condition on the dispersion. When <span class="math inline">\(W\to0\)</span> we get <span class="math inline">\(D(E_F)\to\infty\)</span>, so any <span class="math inline">\(U&gt;0\)</span> gives <span class="math inline">\(UD(E_F)&gt;1\)</span> and magnetism appears.</p></li>
 </ul>
 </div>
 </details>
@@ -286,7 +289,7 @@ Question
 <img src="../figures/panel/s02f05_flatbands_b.svg" loading="lazy" alt="Two dispersive bands and a flat band at zero energy, along a path through the Brillouin zone of the Lieb lattice." />
 <figcaption><strong><a href="../session2/11b-flat-bands-from-the-geometry-of-the-lattice.html#fig:s02:flatbands">Figure 2.6</a>, one panel shown again.</strong> The bands of the Lieb lattice with the flat band at <span class="math inline">\(\epsilon=0\)</span>. When the Fermi level sits in a flat band, <span class="math inline">\(UD(E_F)\)</span> is above one for any <span class="math inline">\(U&gt;0\)</span>.</figcaption>
 </figure>
-<p>One important consequence ends this section and starts the next one. From <a href="#eq-6-3">(6.3)</a>, magnetism in general needs <span class="math inline">\(U D(E_F) \gtrsim 1\)</span>, and for a reasonable bandwidth this usually means that <span class="math inline">\(U\)</span> has to be comparable to <span class="math inline">\(t\)</span> or larger, and not smaller. However, mean-field theory itself is only reliable for <span class="math inline">\(U \ll t\)</span>, as we saw in Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a>. So the regime where magnetism appears is, in general, the same regime where the method that we have been using stops working. We need a different approach for <span class="math inline">\(U \gg t\)</span>, and we construct it in the rest of this session.</p>
+<p>One important consequence ends this section and starts the next one. From <a href="#eq-6-3">(6.3)</a>, a uniform magnetization needs <span class="math inline">\(U D(E_F) \gtrsim 1\)</span>, and for a reasonable bandwidth this usually means that <span class="math inline">\(U\)</span> has to be comparable to <span class="math inline">\(t\)</span> or larger. However, mean-field theory itself is only reliable for <span class="math inline">\(U \ll t\)</span>, as we saw in Section <a href="02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a>. So the regime where this magnetism appears is the same regime where the method that we have been using stops working. We need a different approach for <span class="math inline">\(U \gg t\)</span>, and we construct it in the rest of this session.</p>
 <div class="widget" data-widget="stoner">
 <div class="widget-label">
 Interactive
@@ -302,9 +305,9 @@ Interactive
 <div class="script-row">
 <a href="../scripts/session06/g2_chain_moment.py" class="script-dl" download="g2_chain_moment.py">Download the pyqula script</a> <span class="script-name"><code>g2_chain_moment.py</code></span>
 </div>
-<figcaption><strong>Schematic 6.5.</strong> The moment <span class="math inline">\(|m|\)</span> on a site of the half-filled chain and the weight of double occupancy <span class="math inline">\(4\langle n_\uparrow n_\downarrow\rangle=1-m^2\)</span>, from the mean-field antiferromagnet of the chain, computed with pyqula, with <span class="math inline">\(U\)</span> in units of <span class="math inline">\(t\)</span>. The moment is <span class="math inline">\(0.77\)</span> at <span class="math inline">\(U=4t\)</span> and <span class="math inline">\(0.98\)</span> at <span class="math inline">\(U=16t\)</span>. The curve starts at <span class="math inline">\(U=t\)</span>, where the moment is <span class="math inline">\(0.03\)</span>, since at smaller <span class="math inline">\(U\)</span> the gap is too small for the mesh of <span class="math inline">\(400\)</span> cells of the calculation. Look at the double occupancy, which goes to zero, meaning that the electrons stop moving as <span class="math inline">\(U\)</span> grows.</figcaption>
+<figcaption><strong>Schematic 6.5.</strong> The moment <span class="math inline">\(|m|\)</span> on a site of the half-filled chain and the weight of double occupancy <span class="math inline">\(4\langle n_\uparrow n_\downarrow\rangle=1-m^2\)</span>, from the mean-field antiferromagnet, with <span class="math inline">\(U\)</span> in units of <span class="math inline">\(t\)</span>. The moment is <span class="math inline">\(0.77\)</span> at <span class="math inline">\(U=4t\)</span> and <span class="math inline">\(0.98\)</span> at <span class="math inline">\(U=16t\)</span>. The curves start at <span class="math inline">\(U=t\)</span>, since below it the gap is too small for the k-mesh. Look at the double occupancy, which goes to zero, meaning that the electrons stop moving as <span class="math inline">\(U\)</span> grows.</figcaption>
 </figure>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -315,18 +318,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(0.03\)</span></li>
 <li><span class="math inline">\(0.97\)</span></li>
+<li><span class="math inline">\(0.03\)</span></li>
 <li><span class="math inline">\(0.016\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The product gives <span class="math inline">\(4\langle n_\uparrow n_\downarrow\rangle=(1+m)(1-m)=1-m^2\)</span>, and <span class="math inline">\(1-0.984^2=0.03\)</span>. This is <span class="math inline">\(3\)</span> percent of the value <span class="math inline">\(1\)</span> at <span class="math inline">\(U=0\)</span>, where the two spins are independent, so the electrons almost stop moving.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is <span class="math inline">\(m^2\)</span>, and not <span class="math inline">\(1-m^2\)</span>. At <span class="math inline">\(U=0\)</span> we have <span class="math inline">\(m=0\)</span>, the two spins are independent and <span class="math inline">\(4\langle n_\uparrow n_\downarrow\rangle=1\)</span>, while <span class="math inline">\(m^2\)</span> would give <span class="math inline">\(0\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The product gives <span class="math inline">\(4\langle n_\uparrow n_\downarrow\rangle=(1+m)(1-m)=1-m^2\)</span>, and <span class="math inline">\(1-0.984^2=0.03\)</span>. This is <span class="math inline">\(3\)</span> percent of the value <span class="math inline">\(1\)</span> at <span class="math inline">\(U=0\)</span>, where the two spins are independent, so the electrons almost stop moving.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This is <span class="math inline">\(1-|m|\)</span>, which leaves out the factor <span class="math inline">\(1+|m|\)</span>. At <span class="math inline">\(U=4t\)</span>, where <span class="math inline">\(|m|=0.77\)</span>, the product gives <span class="math inline">\(1-m^2=0.41\)</span>, while <span class="math inline">\(1-|m|\)</span> gives <span class="math inline">\(0.23\)</span>.</p></li>
 </ul>
@@ -345,7 +348,7 @@ Problem
 <p><span class="math display">\[m=U\,m\,D=\frac{U}{W}\,m,\]</span></p>
 <p>so the slope at <span class="math inline">\(m=0\)</span> is <span class="math inline">\(U/W\)</span>. By <a href="#eq-6-3">(6.3)</a> the paramagnet is unstable when <span class="math inline">\(UD(E_F)\geq1\)</span>, which gives</p>
 <p><span class="math display">\[U_c=W.\]</span></p>
-<p>For <span class="math inline">\(W=4t\)</span> this is <span class="math inline">\(U_c=4t\)</span>. The threshold depends on the band only through <span class="math inline">\(D(E_F)\)</span>, so a narrower band with the same number of states has a smaller threshold. The chain has the same width <span class="math inline">\(4t\)</span>, but its density of states is largest at the band edges and lowest at the center, where <span class="math inline">\(D(0)=1/(2\pi t)\)</span> is below <span class="math inline">\(1/W\)</span>. So the half-filled chain is unstable towards a uniform magnetization only above <span class="math inline">\(2\pi t\)</span>, about <span class="math inline">\(6.3t\)</span>, and not above <span class="math inline">\(4t\)</span>. The saturated ferromagnet, a solution from <span class="math inline">\(4t\)</span> on, is already lower than the paramagnet from <span class="math inline">\(16t/\pi\)</span>, about <span class="math inline">\(5.1t\)</span>, so in mean field the uniform chain jumps to the full moment before this instability. In a calculation we only need the density of states at the Fermi level to check the criterion. With pyqula it is what <code>h.get_dos(nk=2000, delta=0.02)</code> gives for the spinful Hamiltonian, divided by 2 for the two spins and by the number of sites of the cell. The k-mesh has to resolve the broadening <code>delta</code>. With the default <code>nk</code> and <code>delta</code> the value on the chain can be off by up to <span class="math inline">\(18\)</span> percent close to the center of the band, above or below, depending on the energy.</p>
+<p>For <span class="math inline">\(W=4t\)</span> this is <span class="math inline">\(U_c=4t\)</span>. The threshold depends on the band only through <span class="math inline">\(D(E_F)\)</span>, so a narrower band with the same number of states has a smaller threshold. The chain has the same width <span class="math inline">\(4t\)</span>, but its density of states is largest at the band edges and lowest at the center, where <span class="math inline">\(D(0)=1/(2\pi t)\)</span> is below <span class="math inline">\(1/W\)</span>. So the half-filled chain is unstable towards a uniform magnetization only above <span class="math inline">\(2\pi t\)</span>, about <span class="math inline">\(6.3t\)</span>, and not above <span class="math inline">\(4t\)</span>. The saturated ferromagnet, a solution from <span class="math inline">\(4t\)</span> on, is already lower than the paramagnet from <span class="math inline">\(16t/\pi\)</span>, about <span class="math inline">\(5.1t\)</span>, so in mean field the uniform chain jumps to the full moment before this instability. In a calculation we only need the density of states at the Fermi level to check the criterion. With pyqula it is what <code>h.get_dos(nk=2000, delta=0.02)</code> gives for the spinful Hamiltonian, divided by 2 for the two spins and by the number of sites of the cell. The k-mesh has to resolve the broadening <code>delta</code>. With the default <code>nk</code> and <code>delta</code> the value on the chain can be off by up to <span class="math inline">\(18\)</span> percent close to the center of the band.</p>
 </div>
 </details>
 </div>

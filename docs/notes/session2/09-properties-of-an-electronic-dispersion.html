@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -170,16 +172,17 @@
 From before
 </div>
 <div class="eq-again">
-<p><span class="math display">\[H = -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi
-= \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi, \qquad
-\boxed{\epsilon_\varphi = -2t\cos\varphi}. \tag{2.8}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H &amp;= -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi = \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi,\\[4pt]
+&amp;\boxed{\epsilon_\varphi = -2t\cos\varphi}.
+\end{aligned} \tag{2.8}\]</span></p>
 </div>
 <div class="eq-again">
 <p><span class="math display">\[\epsilon(\varphi_x,\varphi_y) = -2t\left(\cos\varphi_x + \cos\varphi_y\right). \tag{2.14}\]</span></p>
 </div>
 <p>These are the bands of the chain of Section <a href="05-blochs-theorem-and-the-first-band-structure.html#sec-2-5">2.5</a> and of the square lattice of Section <a href="08-higher-dimensional-band-structures.html#sec-2-8">2.8</a>, with the hopping <span class="math inline">\(-t\)</span> between first neighbors and <span class="math inline">\(t&gt;0\)</span>. The phases are <span class="math inline">\(\varphi=ka\)</span>, the crystal momentum times the lattice constant <span class="math inline">\(a\)</span>, one for each direction.</p>
 </div>
-<p>Once we have a dispersion <span class="math inline">\(E(\mathbf{k})\)</span>, from <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a>, <a href="07-multi-orbital-band-structures.html#eq-2-13">(2.13)</a>, <a href="08-higher-dimensional-band-structures.html#eq-2-14">(2.14)</a> or from a more complicated model, several quantities that we derive from it have a direct physical meaning. The first of them is the <strong>density of states</strong>, which counts how many states there are at the energy <span class="math inline">\(\omega\)</span>.</p>
+<p>The first quantity is the <strong>density of states</strong>, which counts how many states there are at the energy <span class="math inline">\(\omega\)</span>. You can think of a histogram. We take all the momenta of the Brillouin zone (BZ), and we count how many of them have an energy close to <span class="math inline">\(\omega\)</span>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -188,21 +191,21 @@ To remember
 <p><span id="eq-2-16" class="eq"><span class="math display">\[g(\omega) = \int_{\text{BZ}} \frac{d^dk}{(2\pi)^d}\; \delta\!\left(\omega-E(\mathbf{k})\right). \tag{2.16}\]</span></span></p>
 <p>It counts the states per unit of energy and per unit length, area or volume, for one band and one spin. The group velocity <a href="#eq-2-17">(2.17)</a> and the effective mass <a href="#eq-2-18">(2.18)</a> below are the slope and the curvature of the same band.</p>
 </div>
-<p>The density of states controls how strongly a material responds to interactions. A large or divergent density of states means that even a weak interaction can drive an instability toward magnetism, a charge density wave or superconductivity, which are the three cases of <a href="../session1/index.html">Session 1</a>. In <a href="../session6/index.html">Session 6</a> and in <a href="../session9/index.html">Session 9</a> its value at the Fermi level is written <span class="math inline">\(D(E_F)\)</span>, and in Section <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#sec-6-6">6.6</a> it gives the Stoner criterion for magnetism. A vanishing density of states means that a weak interaction can hardly have any effect, and only an interaction above a finite strength can drive such an instability.</p>
+<p>The density of states controls how strongly a material responds to interactions. A large or divergent density of states means that even a weak interaction can drive an instability toward magnetism, a charge density wave or superconductivity, which are the three cases of <a href="../session1/index.html">Session 1</a>. A vanishing density of states means that a weak interaction can hardly have any effect, and only an interaction above a finite strength can drive such an instability.</p>
 <p>The <strong>group velocity</strong>,</p>
 <p><span id="eq-2-17" class="eq"><span class="math display">\[v(\mathbf{k}) = \frac{1}{\hbar}\nabla_{\mathbf{k}} E(\mathbf{k}), \tag{2.17}\]</span></span></p>
 <p>is the local slope of the dispersion. Where <span class="math inline">\(v(\mathbf{k})=0\)</span>, electrons at that <span class="math inline">\(\mathbf{k}\)</span> do not move in practice. Where <span class="math inline">\(v(\mathbf{k})\)</span> is large, they propagate quickly through the lattice.</p>
 <p>The <strong>effective mass</strong>,</p>
 <p><span id="eq-2-18" class="eq"><span class="math display">\[\left(\frac{1}{m^\ast}\right)_{ij} = \frac{1}{\hbar^2}\,
 \frac{\partial^2 E(\mathbf{k})}{\partial k_i\,\partial k_j}, \tag{2.18}\]</span></span></p>
-<p>is the curvature of the dispersion. For an isotropic parabolic band it is also the mass that is measured in transport and cyclotron-resonance experiments, since the bare electron mass cannot be observed directly inside a solid. For an anisotropic parabolic band, with the masses <span class="math inline">\(m_1\)</span> and <span class="math inline">\(m_2\)</span> along its two main axes, transport along one axis measures the mass of that axis, and cyclotron resonance measures <span class="math inline">\(\sqrt{m_1m_2}\)</span>. Depending on the band, <span class="math inline">\(m^\ast\)</span> can go from nearly zero to very large values. For a Dirac dispersion, as we will see in Section <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>, it is formally not defined at the point where the bands touch.</p>
+<p>is the curvature of the dispersion. A band with a strong curvature gives a light electron, which is easy to accelerate, and an almost flat band gives a heavy one. For an isotropic parabolic band it is also the mass that is measured in transport and cyclotron-resonance experiments, since the bare electron mass cannot be observed directly inside a solid. For an anisotropic parabolic band, with the masses <span class="math inline">\(m_1\)</span> and <span class="math inline">\(m_2\)</span> along its two main axes, transport along one axis measures the mass of that axis, and cyclotron resonance measures <span class="math inline">\(\sqrt{m_1m_2}\)</span>. Depending on the band, <span class="math inline">\(m^\ast\)</span> can go from nearly zero to very large values. For a Dirac dispersion, as we will see in Section <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>, it is formally not defined at the point where the bands touch.</p>
 <p>For the chain band of <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a> we can draw the three quantities one next to the other, in <a href="#sch:s02:cos_velocity_mass">Schematic 2.10</a>. The size of the velocity is largest in the middle of the band, where the effective mass changes sign.</p>
 <figure id="sch:s02:cos_velocity_mass" class="schematic has-script">
 <img src="../figures/web/session02/cos_velocity_mass.svg" loading="lazy" alt="Three curves against the phase, with ticks at minus two, zero and two. The cosine band, its slope, which is largest in size at plus and minus pi over two, and its curvature, which is positive at the bottom and negative at the top." />
 <div class="script-row">
 <a href="../scripts/session02/g3_chain_velocity_mass.py" class="script-dl" download="g3_chain_velocity_mass.py">Download the pyqula script</a> <span class="script-name"><code>g3_chain_velocity_mass.py</code></span>
 </div>
-<figcaption><strong>Schematic 2.10.</strong> The chain band <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a>, its group velocity and its inverse effective mass, computed with pyqula for <span class="math inline">\(t=1\)</span> and in units of <span class="math inline">\(\hbar=a=1\)</span>. The velocity and the inverse mass are the first and the second derivative of the band. Each vertical axis names its quantity with its unit, <span class="math inline">\(t\)</span> for the energy, <span class="math inline">\(ta/\hbar\)</span> for the velocity and <span class="math inline">\(ta^2/\hbar^2\)</span> for the inverse mass. The velocity <span class="math inline">\(2t\sin\varphi\)</span> is zero at the band edges, and its size is largest at <span class="math inline">\(\varphi=\pm\pi/2\)</span>, the red dots. The inverse mass <span class="math inline">\(2t\cos\varphi\)</span> is positive at the bottom of the band, in light blue, negative at the top, in red, and it changes sign at <span class="math inline">\(\varphi=\pm\pi/2\)</span>, which is the inflection point of the band.</figcaption>
+<figcaption><strong>Schematic 2.10.</strong> The chain band <a href="05-blochs-theorem-and-the-first-band-structure.html#eq-2-8">(2.8)</a> in (a), its group velocity in (b) and its inverse effective mass in (c), in the units written on each axis. The velocity and the inverse mass are the first and the second derivative of the band. The velocity is zero at the band edges, and its size is largest at the red dots. The inverse mass is positive at the bottom of the band, in light blue, and negative at the top, in red. Look at the dashed lines, where it changes sign.</figcaption>
 </figure>
 <p>Finally, the <strong>Fermi surface</strong> is the set of <span class="math inline">\(\mathbf{k}\)</span>-points that have the same energy as the highest occupied state. Its shape controls which electronic instabilities are favoured and how a material responds to an external magnetic field, and it is one of the quantities that ARPES (Section <a href="12-measuring-band-structures-with-arpes.html#sec-2-12">2.12</a>) can map directly.</p>
 <p>For the square lattice of <a href="08-higher-dimensional-band-structures.html#eq-2-14">(2.14)</a> at half filling the Fermi surface is the square <span class="math inline">\(|\varphi_x|+|\varphi_y|=\pi\)</span>. Its flat pieces map onto each other when we shift them by <span class="math inline">\(Q=(\pi,\pi)\)</span>, which is called nesting, and the figure below shows it. In Section <a href="../session9/04b-nesting-and-the-divergence-of-the-lindhard-function.html#sec-9-4b">9.4b</a> we will see that nesting makes the response of the metal diverge. In the chain the same role is played by the two Fermi points, which are <span class="math inline">\(2k_F=\pi\)</span> apart at half filling.</p>
@@ -210,15 +213,15 @@ To remember
 <img src="../figures/panel/s09f01_nesting_c.svg" loading="lazy" alt="A square Fermi surface in the Brillouin zone with red arrows joining opposite flat pieces." />
 <figcaption><strong><a href="../session9/04b-nesting-and-the-divergence-of-the-lindhard-function.html#fig:s09:nesting">Figure 9.1</a>, one panel shown again.</strong> The Fermi surface of the square lattice at half filling, drawn in <a href="../session9/index.html">Session 9</a>. The surface is a square, and the red vectors of the shift <span class="math inline">\(Q=(\pi,\pi)\)</span> join each flat piece to the opposite one.</figcaption>
 </figure>
-<p>Half filling, at zero energy, is also where the density of states of the square lattice has its peak, as <a href="#sch:s02:g3_square_dos">Schematic 2.11</a> shows. The corners of the square Fermi surface are the points <span class="math inline">\(X=(\pi,0)\)</span> and <span class="math inline">\((0,\pi)\)</span>, which are saddle points of the band. There the velocity <a href="#eq-2-17">(2.17)</a> vanishes, as it also does at <span class="math inline">\(\Gamma\)</span> and <span class="math inline">\(M\)</span>. What makes <span class="math inline">\(X\)</span> different is that the band curves up along one direction and down along the other. So the energy stays close to zero along the two lines that cross at <span class="math inline">\(X\)</span>, and a whole region around <span class="math inline">\(X\)</span> has nearly the same energy.</p>
+<p>Half filling, at zero energy, is also where the density of states of the square lattice has its peak, as <a href="#sch:s02:g3_square_dos">Schematic 2.11</a> shows. The corners of the square Fermi surface are the points <span class="math inline">\(X=(\pi,0)\)</span> and <span class="math inline">\((0,\pi)\)</span>, which are saddle points of the band. There the velocity <a href="#eq-2-17">(2.17)</a> vanishes, as it also does at <span class="math inline">\(\Gamma\)</span> and <span class="math inline">\(M\)</span>. What makes <span class="math inline">\(X\)</span> different is that the band curves up along one direction and down along the other. So the energy stays close to zero along the two lines that cross at <span class="math inline">\(X\)</span>, and a whole region around <span class="math inline">\(X\)</span> has nearly the same energy. This gives a peak that diverges as a logarithm. At the two band edges the density of states jumps from zero to a finite value, since there the band is close to a parabola, as Section <a href="#sec-2-10">2.10</a> shows.</p>
 <figure id="sch:s02:g3_square_dos" class="schematic has-script">
 <img src="../figures/web/session02/g3_square_dos.svg" loading="lazy" alt="The density of states against the energy, from minus four to four, with a sharp peak at zero energy, rounded steps at the two band edges, and a thin grey line with no broadening." />
 <div class="script-row">
 <a href="../scripts/session02/g3_square_dos.py" class="script-dl" download="g3_square_dos.py">Download the pyqula script</a> <span class="script-name"><code>g3_square_dos.py</code></span>
 </div>
-<figcaption><strong>Schematic 2.11.</strong> The density of states <a href="#eq-2-16">(2.16)</a> of the square lattice <a href="08-higher-dimensional-band-structures.html#eq-2-14">(2.14)</a>, per site and for one spin, in units of <span class="math inline">\(1/t\)</span>, computed with pyqula for <span class="math inline">\(t=1\)</span>. Each state is a Lorentzian of half width <span class="math inline">\(0.05\,t\)</span>, on a mesh of 300 by 300 momenta, and the grey line is the same density of states with no broadening. Look at the peak at zero energy, the energy of the square Fermi surface at half filling. It comes from the saddle points <span class="math inline">\(X\)</span>, where the velocity vanishes, and with no broadening it diverges as a logarithm, while here it stops at <span class="math inline">\(0.29/t\)</span>. At the band edges <span class="math inline">\(\pm4t\)</span> the grey line jumps to <span class="math inline">\(1/4\pi t=0.08/t\)</span>, the constant density of states <span class="math inline">\(|m^\ast|/2\pi\hbar^2\)</span> of a parabolic band, and the broadening rounds this step. The mass of this parabolic band is <span class="math inline">\(\hbar^2/2ta^2\)</span> at the bottom and <span class="math inline">\(-\hbar^2/2ta^2\)</span> at the top.</figcaption>
+<figcaption><strong>Schematic 2.11.</strong> The density of states <a href="#eq-2-16">(2.16)</a> of the square lattice <a href="08-higher-dimensional-band-structures.html#eq-2-14">(2.14)</a>, per site and for one spin, in units of <span class="math inline">\(1/t\)</span>. The blue line has a small broadening of the levels, and the grey line has none. Look at the peak at zero energy, the energy of the square Fermi surface at half filling. The grey peak diverges, while the blue one stops at <span class="math inline">\(0.29/t\)</span>. At the band edges <span class="math inline">\(\pm4t\)</span> the grey line jumps to <span class="math inline">\(1/4\pi t=0.08/t\)</span>, the constant density of states of a parabolic band, and the broadening rounds this step.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -228,8 +231,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>At <span class="math inline">\(\varphi=0\)</span>.</li>
-<li>At <span class="math inline">\(\varphi=\pm\pi/2\)</span>.</li>
 <li>It is the same everywhere.</li>
+<li>At <span class="math inline">\(\varphi=\pm\pi/2\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -237,10 +240,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The velocity is proportional to <span class="math inline">\(2t\sin\varphi\)</span>, which is zero at <span class="math inline">\(\varphi=0\)</span>. The bottom of the band is flat, and the electron there is at rest.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The velocity is the slope of the band, which is proportional to <span class="math inline">\(2t\sin\varphi\)</span>. It vanishes at the band edges and its size is largest in the middle of the band.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. A constant velocity needs a linear band, such as a Dirac cone. For the cosine band the slope is <span class="math inline">\(0\)</span> at <span class="math inline">\(\varphi=0\)</span> and <span class="math inline">\(2t\)</span> at <span class="math inline">\(\varphi=\pi/2\)</span>, in units of the lattice constant over <span class="math inline">\(\hbar\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The velocity is the slope of the band, which is proportional to <span class="math inline">\(2t\sin\varphi\)</span>. It vanishes at the band edges and its size is largest in the middle of the band.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -248,7 +251,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -259,18 +262,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(m^\ast=\hbar^2/2ta^2\)</span></li>
 <li><span class="math inline">\(m^\ast=\hbar^2/ta^2\)</span></li>
+<li><span class="math inline">\(m^\ast=\hbar^2/2ta^2\)</span></li>
 <li><span class="math inline">\(m^\ast=-\hbar^2/2ta^2\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The curvature is <span class="math inline">\(\partial^2\epsilon/\partial k^2=2ta^2\)</span>, and the inverse mass is the curvature divided by <span class="math inline">\(\hbar^2\)</span>, so <span class="math inline">\(1/m^\ast=2ta^2/\hbar^2\)</span>. Close to the bottom it is the band of a free electron, <span class="math inline">\(\hbar^2k^2/2m^\ast\)</span>, shifted by <span class="math inline">\(-2t\)</span>, with <span class="math inline">\(\hbar^2/2m^\ast=ta^2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take <span class="math inline">\(t=a=\hbar=1\)</span>. The band is <span class="math inline">\(-2+k^2\)</span>, with the curvature <span class="math inline">\(2\)</span>, so <span class="math inline">\(1/m^\ast=2\)</span> and <span class="math inline">\(m^\ast=1/2\)</span>, and not <span class="math inline">\(1\)</span>. The factor <span class="math inline">\(2\)</span> comes from the second derivative of <span class="math inline">\(k^2\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The curvature is <span class="math inline">\(\partial^2\epsilon/\partial k^2=2ta^2\)</span>, and the inverse mass is the curvature divided by <span class="math inline">\(\hbar^2\)</span>, so <span class="math inline">\(1/m^\ast=2ta^2/\hbar^2\)</span>. Close to the bottom it is the band of a free electron, <span class="math inline">\(\hbar^2k^2/2m^\ast\)</span>, shifted by <span class="math inline">\(-2t\)</span>, with <span class="math inline">\(\hbar^2/2m^\ast=ta^2\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. A negative mass belongs to the top of the band, where it is <span class="math inline">\(2t-ta^2\delta^2\)</span> with <span class="math inline">\(\delta\)</span> the distance from <span class="math inline">\(k=\pi/a\)</span>. At the bottom the curvature <span class="math inline">\(2ta^2\)</span> is positive, so the mass is positive.</p></li>
 </ul>
@@ -280,7 +283,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -292,8 +295,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session02/g3_quiz_fermi_low.svg" loading="lazy" alt="A color map of reciprocal space with the first zone as a dashed square. A small dark circle around the center of the zone." /></li>
-<li><img src="../figures/web/session02/g3_quiz_fermi_mid.svg" loading="lazy" alt="A color map of reciprocal space with the first zone as a dashed square. A dark closed line around the center of the zone, between a circle and a square, and parts of the same line at the edges of the picture." /></li>
 <li><img src="../figures/web/session02/g3_quiz_fermi_half.svg" loading="lazy" alt="A color map of reciprocal space with the first zone as a dashed square. A dark square with its corners at the middles of the edges of the zone, lines that continue into the next zones, and wide dark spots at the corners of the square." /></li>
+<li><img src="../figures/web/session02/g3_quiz_fermi_mid.svg" loading="lazy" alt="A color map of reciprocal space with the first zone as a dashed square. A dark closed line around the center of the zone, between a circle and a square, and parts of the same line at the edges of the picture." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -301,10 +304,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the surface at <span class="math inline">\(\epsilon=-3t\)</span>, a small circle around <span class="math inline">\(\Gamma\)</span>. Since <span class="math inline">\(\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)\)</span>, the shift by <span class="math inline">\(\mathbf Q\)</span> takes it to the contour at <span class="math inline">\(+3t\)</span>, a circle around <span class="math inline">\(M=(\pi,\pi)\)</span>, which has no point in common with it.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the surface at <span class="math inline">\(\epsilon=-t\)</span>. The shift by <span class="math inline">\(\mathbf Q\)</span> takes it to the contour at <span class="math inline">\(+t\)</span>, since <span class="math inline">\(\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)\)</span>. For example, the point <span class="math inline">\((2\pi/3,0)\)</span> is on the surface, and the shifted point <span class="math inline">\((5\pi/3,\pi)\)</span> has the energy <span class="math inline">\(+t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. This is the surface at <span class="math inline">\(\epsilon=0\)</span>, which is half filling, the square <span class="math inline">\(|\varphi_x|+|\varphi_y|=\pi\)</span>. Since <span class="math inline">\(\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)\)</span>, the shift by <span class="math inline">\(\mathbf Q\)</span> maps the line <span class="math inline">\(\epsilon=0\)</span> onto itself, and each flat side lands on the opposite side.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is the surface at <span class="math inline">\(\epsilon=-t\)</span>. The shift by <span class="math inline">\(\mathbf Q\)</span> takes it to the contour at <span class="math inline">\(+t\)</span>, since <span class="math inline">\(\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)\)</span>. For example, the point <span class="math inline">\((2\pi/3,0)\)</span> is on the surface, and the shifted point <span class="math inline">\((5\pi/3,\pi)\)</span> has the energy <span class="math inline">\(+t\)</span>.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -386,7 +389,7 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>It is constant.</li>
-<li>It grows linearly with <span class="math inline">\(|E|\)</span>, so it vanishes at the tip.</li>
+<li>It grows linearly with <span class="math inline">\(|E|\)</span>.</li>
 <li>It diverges as <span class="math inline">\(1/\sqrt{|E|}\)</span>.</li>
 </ol>
 </div>

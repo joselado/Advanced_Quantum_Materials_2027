@@ -1,133 +1,142 @@
 \chapter{Electrons in a Magnetic Field, Quantum Hall Effect and Landau Levels}
 
 In the last session we built the general tools of topological band structure. These were the Kubo
-formula for the Hall conductivity, the way to write it as an integral of the Berry curvature, the
-Chern number as the topological invariant that comes out of it, and the bulk-boundary
-correspondence, which says that a nonzero Chern number gives a protected chiral edge state. We
-applied these tools to two concrete examples, the SSH chain and a gapped Dirac cone on the
-honeycomb lattice, which is the Haldane construction, and we did this on purpose without any
-magnetic field. This choice left one case open. In session 2 we saw that the dispersion of a Bloch
-Hamiltonian comes in three basic types, parabolic, Dirac and flat, and the flat-band case, which is
-the one where a real magnetic field gives its own topological story, was left for this session. So
-let us continue from the point where we stopped. In this session we apply the Chern-number tools of
-session 3 to the flat-band case in full. First we will see the integer quantum Hall effect and
-Landau levels as topological flat bands. Then we will let these flat bands become real many-body
-objects, and we will see the Laughlin wavefunction, fractional charge and anyonic statistics, which
-are the simplest example of fractionalization that we will meet in this course. At the end we will
-go back to the case without a field. The Haldane model gives a quantized Hall conductance with no
-magnetic field at all, and we will see explicitly that it and the ordinary quantum Hall state are
-two forms of the same topological phase.
+formula for the Hall conductivity, its form as an integral of the Berry curvature, and the Chern
+number, which is the topological invariant that comes out of it. We also saw the bulk-boundary
+correspondence, which says that a nonzero Chern number gives protected chiral edge states. We
+applied these tools to the SSH chain and to the Haldane model, which is a gapped Dirac cone on the
+honeycomb lattice. The Haldane model gave a quantized Hall conductivity without any magnetic field.
+In this session we ask what the electrons do when we switch on a real field.
+
+We will see that the field turns the bands into flat ones, which are the third type of dispersion of
+Session 2, next to the parabolic and the Dirac one. These flat bands are the Landau levels. First
+comes the integer quantum Hall effect, where each Landau level has a Chern number of magnitude one.
+We will derive the Landau levels of parabolic electrons and of Dirac electrons, and we will see why
+the quantum Hall effect of graphene survives to a higher temperature.
+
+Then we will fill only a part of one Landau level, where the electrons form a real many-body state.
+This gives the Laughlin wavefunction, with quasiholes that have fractional charge and anyonic
+statistics, which are the simplest example of fractionalization in this course. At the end we will
+go back to the Haldane model without a field. We will see that the Haldane model and a quantum Hall
+state with the same Chern number are the same topological phase.
 
 \section{Where the quantum Hall state shows up}
 
-The quantum Hall state is not the property of one specific material. It is a state of matter that a whole family of two-dimensional electron systems
-can realize, and each of these systems has its own energy scale and temperature scale.
+In a magnetic field the electrons of a two-dimensional system have only a set of discrete energies,
+which are called the Landau levels. We will derive them in Sections 4.9 and 4.10, and here we only
+need the distance between them. The quantum Hall state is not the property of one specific material.
+A whole family of two-dimensional electron systems can realize it, and each of these systems has its
+own energy scale and temperature scale.
 
 \begin{itemize}
 \item \textbf{Semiconductor quantum wells}, historically gallium arsenide (GaAs), were the first
   platform. In these systems the electrons are essentially parabolic electrons, with the ordinary
-  quadratic dispersion, and the relevant energy scale grows linearly with the magnetic field. For
-  the fields that we can reach in a laboratory this gives roughly one millielectronvolt, and this is
-  the reason why quantum Hall physics in GaAs needs temperatures of the order of one kelvin.
-\item \textbf{Two-dimensional materials}, and graphene above all, realize the same physics but
-  with Dirac electrons instead of parabolic ones. As we will derive explicitly below, the energy
-  scale then grows as the square root of the field and not linearly. The slides give the concrete
-  numbers, which are roughly two orders of magnitude larger, around 100 millielectronvolts. This is
-  high enough that the quantum Hall plateaus of graphene survive up to about 100 K, and in the best
-  samples up to almost room temperature.
+  quadratic dispersion, and the distance between their Landau levels grows linearly with the
+  magnetic field. This gives $1.7$ meV per tesla, so a few millielectronvolts at a few tesla and
+  $17$ meV at $10$ T. A plateau needs a thermal energy much smaller than this spacing, and disorder
+  broadens the levels, so quantum Hall physics in GaAs needs temperatures of the order of one
+  kelvin.
+\item \textbf{Two-dimensional materials}, and graphene above all, realize the same physics but with
+  the Dirac electrons of Section 2.11 instead of parabolic ones. As we derive in Section 4.10, the
+  levels then grow as the square root of the field and not linearly. The energy scale is roughly one
+  order of magnitude larger, around 100 millielectronvolts at 10 T. This is high enough that the
+  quantum Hall effect of graphene can be measured even at room temperature.
 \end{itemize}
 
-For all these platforms the common point is the one we already saw in the last session. An
-observable, the Hall conductance, is exactly quantized, and this quantization comes from topology
-and not from the chemistry of a specific material.
+For all these platforms the common point is the one of equation (3.4). An observable, the Hall
+conductance, is quantized to an integer times $e^2/h$, and this quantization comes from topology and
+not from the chemistry of a specific material.
 
 \section{Measuring the Hall conductance}
 
-The experiment itself is simple to describe. We take a two-dimensional system, apply a voltage
-along one in-plane direction, which we call $y$, and measure the current that flows along the
-perpendicular in-plane direction, $x$. The ratio of this transverse current to the applied voltage
-is the Hall conductance, and this is the quantity that becomes quantized in the quantum Hall
-regime.
+The experiment is simple to describe. We take a two-dimensional system, apply a voltage along one
+in-plane direction, which we call $y$, and measure the current that flows along the perpendicular
+in-plane direction, $x$. The ratio of this transverse current to the applied voltage is the Hall
+conductance, and this is the quantity that becomes quantized in the quantum Hall regime. The current
+flows in the chiral channels at the edge of the sample, one for each filled Landau level, as we will
+see in Section 4.5.
 
-A real device for this measurement is a two-dimensional electron gas (2DEG) with several finger
-gates in contact with it. A voltage is applied between a top gate and a bottom gate, and the
-current is measured between two gates placed along $x$, with all the connections made through
-metallic leads. The geometry of the device does not add new physics beyond what we need for the
-concepts, so we will not discuss it further. The device figures in the slides are useful to see
-how a real experiment looks, but from here on the notes work with the ideal two-dimensional
-system.
+A real device is a two-dimensional electron gas (2DEG) with metallic leads along $x$ and along $y$.
+Its geometry does not add new physics beyond what we need for the concepts, so from here on we work
+with the ideal two-dimensional system.
 
 \section{From the Kubo formula to the Chern number, briefly}
 
-We derived this result in full in the last session, so we will not repeat fifteen lines of algebra
-that would look almost the same. Instead, let us recall the logic and check that it applies here
-without changes. The Kubo formula is linear response, so it is first order in the applied field,
-and its sum over states has the form of a second-order perturbation expression. It writes the
-transverse conductivity as a sum over all pairs of occupied and empty bands, where each term has
-matrix elements of $\partial H/\partial k_x$ and $\partial H/\partial k_y$ divided by energy
-differences. There is an identity that relates $\partial H/\partial k$ to the derivative of the
-eigenstates, which we obtain when we differentiate the eigenvalue equation
-$H(\mathbf{k})|u_\mathbf{k}\rangle = \varepsilon(\mathbf{k})|u_\mathbf{k}\rangle$ with respect to
-$\mathbf{k}$. With this identity every explicit energy denominator cancels, and the result depends
-only on the wavefunctions, through the Berry connection $\mathbf{A}(\mathbf{k}) = i\langle
+We derived this result in full in the last session, so here we only recall the logic and check that
+it applies without changes. The Kubo formula writes the transverse conductivity as a sum over all
+pairs of occupied and empty bands, where each term has matrix elements of $\partial H/\partial k_x$
+and $\partial H/\partial k_y$ divided by energy differences.
+
+There is an identity that relates $\partial H/\partial k$ to the derivative of the eigenstates,
+which we obtain when we differentiate the eigenvalue equation $H(\mathbf{k})|u_\mathbf{k}\rangle =
+\varepsilon(\mathbf{k})|u_\mathbf{k}\rangle$ with respect to $\mathbf{k}$. With this identity every
+explicit energy denominator cancels, and the result depends only on the wavefunctions, through the
+Berry connection $\mathbf{A}(\mathbf{k}) = i\langle
 u_\mathbf{k}|\nabla_\mathbf{k}|u_\mathbf{k}\rangle$ and its curl, the Berry curvature
-$\Omega(\mathbf{k}) = \nabla_\mathbf{k}\times\mathbf{A}(\mathbf{k})$. The Brillouin zone is a
-closed, compact manifold, which is a torus, and when we sum over occupied bands and integrate over
-it we obtain an integer,
+$\Omega(\mathbf{k}) = \nabla_\mathbf{k}\times\mathbf{A}(\mathbf{k})$. The Brillouin zone is closed,
+since its opposite edges are the same, so it has the shape of a torus. When we sum over the occupied
+bands and integrate over it we obtain an integer,
 
 \begin{equation}
 \sigma_{xy} = \frac{e^2}{h}\, C, \qquad C = \frac{1}{2\pi}\sum_{n\,\text{occ.}}\int_{\text{BZ}} \Omega_n(\mathbf{k})\, d^2k \in \mathbb{Z},
 \end{equation}
 
-which is the Chern number of the occupied bands. This is the same statement as in session 3. The
-Hall conductance is not only quantized, it is also a topological invariant, so it does not change
-under any smooth deformation of the Hamiltonian that does not close the bulk gap. What is new in
-this session is not this derivation. It is the specific band structure that we will use in it,
-which is the set of Landau levels of a magnetic field, and everything that follows when we ask how
-the many-body ground state of a \emph{partially filled} Landau level looks.
+which is the Chern number of the occupied bands. This is the same statement as (3.4). The Hall
+conductance is a topological invariant, so it does not change under any smooth deformation of the
+Hamiltonian that does not close the bulk gap. What is new in this session is the band structure that
+we put into it, the Landau levels of a magnetic field. Later we will also ask how the many-body
+ground state of a \emph{partially filled} Landau level looks.
 
 \section{Landau levels as Chern-number-one flat bands}
 
 A two-dimensional electron gas in a perpendicular magnetic field develops a set of completely flat
-bands, the Landau levels, with index $n=0,1,2,\dots$. In this context ``flat'' means without
-dispersion, so the energy does not depend on momentum at all, and we will derive the reason for
-this in Section 4.9. Even if they have no dispersion, each Landau level has a finite Chern number,
-which is also the smallest nonzero value, $C=1$. If the chemical potential is between the $N$-th
-and the $(N+1)$-th Landau level, the total Chern number of the occupied bands is the sum of $N$
-contributions equal to $1$,
+bands, the Landau levels, with index $n=0,1,2,\dots$. Their energy does not depend on the momentum
+at all, and we will derive the reason for this in Section 4.9. Each of them still has a finite Chern
+number, with the smallest nonzero magnitude, $|C_n|=1$. The Brillouin zone of (4.1) is here the one
+of a cell with one flux quantum $h/e$ through it, which is called the magnetic unit cell. For the charge $+e$ of these notes in the
+field $B\hat z$, each level has $C_n=-1$ with the $\Omega$ of Session 3, and for an electron in the
+same field $C_n=+1$.
+
+If the chemical potential is between the $N$-th and the $(N+1)$-th Landau level, the total Chern
+number of the occupied bands is the sum of $N$ contributions of the same sign and of magnitude $1$,
 
 \begin{equation}
-C_{\text{tot}} = \sum_{n=0}^{N-1} C_n = N \quad\Longrightarrow\quad \sigma_{xy} = N\,\frac{e^2}{h},
+|C_{\text{tot}}| = \Big|\sum_{n=0}^{N-1} C_n\Big| = N \quad\Longrightarrow\quad |\sigma_{xy}| = N\,\frac{e^2}{h},
 \end{equation}
 
-which is an integer that counts the number of filled Landau levels. This is the integer quantum
-Hall effect. It is a state built only from flat bands without dispersion, and still its Hall
-conductance is an exact integer multiple of $e^2/h$, with a sharp quantization.
+which is an integer that counts the number of filled Landau levels. This is the integer quantum Hall
+effect. The occupied bands are all flat, so they have no group velocity, and still the Hall
+conductance is an exact integer multiple of $e^2/h$. The reason is that the Chern number depends
+only on the wavefunctions and not on the energies.
 
 \section{Edge states and why an insulating bulk still conducts}
 
-There is an obvious puzzle. If the chemical potential is in a gap between two Landau levels, the
-bulk of the sample is by definition an insulator, since there is no partially filled band and
-there are no bulk states at the Fermi energy. So how can such a system carry a finite, quantized
-current?
+How can a sample with an insulating bulk carry a quantized Hall current? If the chemical potential
+is in a gap between two Landau levels, there is no partially filled band and there are no bulk
+states at the Fermi energy.
 
-The answer is the same as in the general bulk-boundary argument of session 3. A nonzero Chern
-number cannot end without consequences. At any interface where the Chern number changes, which here
-is the boundary between a sample with Chern number $N$ and the vacuum, which has $C=0$, there must
-be $N$ protected, gapless and chiral edge modes. A chiral mode propagates in only one direction,
-and the number of edge modes at an interface is equal to the difference in Chern number across it.
-Every real sample is finite, so it always has an edge, and the edge states are always there, even
-when we do not think about them. When we apply a voltage between the top edge and the bottom edge
-of the sample, we create an imbalance between the edge electrons that move to the right and the
-ones that move to the left, and this imbalance is the quantized Hall current.
+The answer is the same as in the general bulk-boundary argument of Section 3.7. The Chern number
+cannot change while the bulk gap stays open. So at an interface where it changes the gap has to
+close, and there we find protected, gapless and chiral edge modes, which propagate in only one
+direction. The number of edge modes at an interface is equal to the magnitude of the difference in
+Chern number across it. Here the interface is the boundary between a sample with a Chern number of
+magnitude $N$ and the vacuum, which has $C=0$, so there are $N$ such modes.
+
+Every real sample is finite, so it always has an edge, and the edge states are always there. A
+voltage between the top edge and the bottom edge of the sample creates an imbalance between the edge
+electrons that move to the right and the ones that move to the left. This imbalance is the quantized
+Hall current. Each chiral mode adds $e^2/h$ to the Hall conductance, so $N$ modes give the $Ne^2/h$
+of (4.2).
 
 The band structure of a ribbon, which is a sample that is infinite in $y$ and finite in $x$, shows
-this picture in a completely explicit way. Next to the flat bulk Landau levels without dispersion,
-we find a set of dispersive states localized at the left edge, which all propagate in one
-direction, and a mirror set localized at the right edge, which propagate in the opposite direction.
-Each propagation direction is tied to a \emph{location}, the left edge or the right edge, so an
-impurity on the left edge cannot scatter a left-moving electron into a right-moving one, because
-the right edge is at a macroscopic distance. There is no available final state, so there is no
+this picture directly. Each momentum $k_y$ gives a state at its own position along $x$. When this
+position comes close to a wall, the state is squeezed and its energy grows, so the flat level bends
+up. The branches that bend up are the edge states. At the left edge they all propagate in one
+direction, and at the right edge in the opposite direction.
+
+Each propagation direction is then tied to a \emph{location}. So an impurity on the left edge cannot
+scatter an electron into a state that moves the other way along $y$, because these states are on the
+right edge, at a macroscopic distance. There is no available final state, so there is no
 backscattering, and the edge transport has no dissipation. Figure~\ref{fig:s04:ribbon} shows the
 ribbon spectrum next to its real-space picture, together with the chiral modes that cross the
 chemical potential.
@@ -143,61 +152,70 @@ absence of backscattering.
 
 \section{Quantized Hall plateaus in experiment}
 
-When we sweep the magnetic field on a real 2DEG, we see this transition directly. At low field,
-before the quantum regime starts, the Hall resistance grows linearly with $B$, which is the
-classical Hall effect of ordinary electromagnetism. When the field reaches the tesla range, a
-staircase of sharp plateaus appears in the Hall resistance instead. The precise field scale
-depends on the material and follows the spacing of the Landau levels that we derive below. When
-the field increases further, the cyclotron energy $\hbar\omega_c$ grows, so fewer Landau levels
-stay below a fixed chemical potential. Each time the chemical potential goes past a Landau level,
-the number of filled levels $N$ in (4.2) decreases by one, and the Hall resistance jumps to the
-next quantized plateau.
+When we sweep the magnetic field on a real 2DEG, we see the transition from the classical Hall
+effect to the quantized one directly. At low field, before the quantum regime starts, the Hall
+resistance grows linearly with $B$, which is the classical Hall effect of ordinary electromagnetism.
+When the field reaches the tesla range, a staircase of sharp plateaus appears in the Hall resistance
+instead. On the plateau with $N$ filled Landau levels the Hall resistance is $h/(Ne^2)$, which is
+$25.8$ k$\Omega$ divided by $N$, with no parameter of the material in it. The field where the
+plateaus appear does depend on the material, and it follows the spacing of the Landau levels that we
+derive below.
+
+When the field increases further, the spacing of the levels, which is the cyclotron energy
+$\hbar\omega_c$ of Section 4.9, grows. Each Landau level also holds more states, $eB/h$ per unit
+area, so at fixed density fewer Landau levels are filled. Each time the chemical potential goes past
+a Landau level, the number of filled levels $N$ in (4.2) decreases by one, and the Hall resistance
+jumps to the next quantized plateau. At fixed density a plateau has a finite width only because a
+real sample has disorder. The disorder gives localized states between the levels, and they hold the
+chemical potential there while the field changes.
 
 \section{Coupling electrons to a magnetic field with minimal coupling and the Peierls substitution}
 
-To go beyond this phenomenology and derive the spectrum of the Landau levels, we first need to
-know how to include a magnetic field in a Hamiltonian. In classical physics, a magnetic field
-$\mathbf{B} = \nabla\times\mathbf{A}$ enters the equations of motion through the canonical
-momentum,
+To go beyond this phenomenology and derive the spectrum of the Landau levels, we first need to know
+how to include a magnetic field in a Hamiltonian. In classical physics, a magnetic field $\mathbf{B}
+= \nabla\times\mathbf{A}$ enters the equations of motion through the kinetic momentum, also called
+the mechanical momentum,
 
 \begin{equation}
 \boldsymbol{\pi} = \mathbf{p} - e\mathbf{A},
 \end{equation}
 
-which replaces the ordinary momentum $\mathbf{p}$ everywhere it appears, and when we compute the
-equations of motion that follow from it we recover the Lorentz force law. In this session we set
-the magnitude of the electron charge and the speed of light to one, as the slides do without
-saying it, and we keep only $\hbar$ explicit where the spacing of the Landau levels needs it. The
-same replacement (4.3) works without changes in quantum mechanics, with
-$\mathbf{p}\to-i\hbar\nabla$. Minimal coupling turns the free Hamiltonian $p^2/2m$ into
-$\pi^2/2m$, and in the same way it changes the Dirac Hamiltonian below.
+which replaces the ordinary momentum $\mathbf{p}$ everywhere it appears. When we compute the
+equations of motion that follow from it we recover the Lorentz force law. In this session we set the
+magnitude of the electron charge and the speed of light to one, and we keep only $\hbar$ explicit.
+The same replacement (4.3) works without changes in quantum mechanics, with
+$\mathbf{p}\to-i\hbar\nabla$. Minimal coupling turns the free Hamiltonian $p^2/2m$ into $\pi^2/2m$,
+and in the same way it changes the Dirac Hamiltonian below.
 
-There is one subtle point that we cannot avoid, which is that $\mathbf{A}$ is never unique. Any
-change $\mathbf{A}\to\mathbf{A}+\nabla\chi$ with a scalar function $\chi$ gives the same physical
-field $\mathbf{B}$, so we always have to choose a gauge. We will need two gauges, the Landau gauge
-and the symmetric gauge, and we will see both in Section 4.8. A related point is a bit against
-intuition. A uniform out-of-plane field does not break the in-plane translational symmetry of the
-physical system, but \emph{every} choice of $\mathbf{A}$ for this field breaks translational
-symmetry in a formal way, in one direction or in both. Which symmetry survives, and how much of it,
-is a choice of gauge and not a physical choice.
+Note that $\mathbf{A}$ is never unique. Any change $\mathbf{A}\to\mathbf{A}+\nabla\chi$ with a
+scalar function $\chi$ gives the same physical field $\mathbf{B}$, so we always have to choose a
+gauge. We will need two gauges, the Landau gauge and the symmetric gauge, and we will see both in
+Section 4.8. A uniform out-of-plane field does not break the in-plane translational symmetry of the
+physical system. However, \emph{every} choice of $\mathbf{A}$ for this field breaks it in a formal
+way, in one direction or in both. Which symmetry survives is a choice of gauge and not a physical
+choice.
 
 The minimal-coupling replacement (4.3) is the natural method for continuum models, which are
 Schrödinger or Dirac electrons, where we write and solve a differential equation directly. For a
 tight-binding model, which is written in real-space orbitals, the more natural method puts the
 dependence on the field into the wavefunctions and not into the Hamiltonian, with a local gauge
-transformation. In concrete terms, the hopping amplitude $t_{ij}$ is by definition an overlap
-between the orbital wavefunctions at sites $i$ and $j$. When we include the vector potential in
-these wavefunctions, every hopping gets multiplied by a complex phase, which is equal to the line
-integral of $\mathbf{A}$ between the two sites,
+transformation. In concrete terms, the hopping amplitude $t_{ij}$ is the matrix element of the
+Hamiltonian between the orbital wavefunctions at sites $i$ and $j$. When we include the vector
+potential in these wavefunctions, every hopping gets multiplied by a complex phase. This phase is
+equal to the line integral of $\mathbf{A}$ between the two sites, divided by $\hbar$,
 
 \begin{equation}
 t_{ij} \;\longrightarrow\; t_{ij}\, \exp\!\left(i\int_{\mathbf{R}_j}^{\mathbf{R}_i} \mathbf{A}\cdot d\boldsymbol{\ell}\right),
 \end{equation}
 
-and this is what is called the \textbf{Peierls substitution}. It is the tight-binding version of
-minimal coupling, and the two give the same physics, since at low energies the expansion of a
-tight-binding model with the Peierls substitution gives directly the continuum Hamiltonian with
-minimal coupling.
+and this is what is called the \textbf{Peierls substitution}. This form is written with $\hbar=1$.
+In the units of this session, with $e=1$ and $\hbar$ kept, the phase is
+$(1/\hbar)\int\mathbf{A}\cdot d\boldsymbol{\ell}$. The two methods give the same physics, since at
+low energies the expansion of a tight-binding model with these phases gives the continuum
+Hamiltonian with minimal coupling. The simplest case is a chain with the lattice constant $a$, the
+hopping $-t$ and the same phase $\theta$ on every bond. Its band is $-2t\cos(ka-\theta)$, meaning
+that the momentum is shifted by a constant, which is what (4.3) does for a uniform $\mathbf{A}$
+along the chain.
 
 \section{The Landau gauge and the symmetric gauge}
 
@@ -216,71 +234,73 @@ For a uniform field $\mathbf{B} = B\hat{z}$, there are two gauges that will be i
   need when we arrive at the fractional quantum Hall state, from Section 4.13 on.
 \end{itemize}
 
-Figure~\ref{fig:s04:gauge} shows the difference in a concrete way, by writing both gauges as
-Peierls phases (4.4) on a square lattice. The phases of the single bonds are completely different
-in the two gauges, but the sum around any plaquette is the same flux in both. This sum is the only
-gauge-invariant combination, and it is the only thing that the electrons respond to.
+Figure~\ref{fig:s04:gauge} shows both gauges as Peierls phases (4.4) on a square lattice. The phases
+of the single bonds are different in the two gauges, but the sum around any plaquette is the same in
+both, and it is fixed by the flux through the plaquette. The electrons respond only to this sum.
 
 \input{figures/s04f02_gauge}
 
 \section{Landau levels of Schrödinger electrons}
 
-Let us now solve for the spectrum, and let us start with the simplest case. These are free
-electrons with no lattice and no potential apart from the field itself, and with dispersion
-$p^2/2m$ before we switch on the field. With minimal coupling and the Landau gauge
-$\mathbf{A}=(0,Bx,0)$ we have
+Let us now solve for the spectrum, and let us start with the simplest case. These are free electrons
+with the dispersion $p^2/2m$ before we switch on the field, with no lattice and no other potential.
+With minimal coupling and the Landau gauge $\mathbf{A}=(0,Bx,0)$ we have
 
 \begin{equation}
 H = \frac{\pi_x^2+\pi_y^2}{2m} = \frac{p_x^2}{2m} + \frac{(p_y-Bx)^2}{2m}.
 \end{equation}
 
-We take the charge of the carriers to be $+e$ in (4.3) and we set $e=1$ in all this session, while we keep $\hbar$ explicit.
-This is a choice of convention, but it has consequences, since it fixes
-$[\pi_x,\pi_y]=+i\hbar^2/\ell_B^2$. The ladder operators of Section 4.10 and the holomorphic
-wavefunctions of Section 4.13 are built on this convention. For an electron, which has charge
-$-e$, every cyclotron orbit and every edge current below goes around in the other direction, and
-nothing else changes.
-
-Since $\mathbf{A}$ does not depend on $y$, we have $[H,p_y]=0$, so we can look for eigenstates of
-the form $\psi(x,y) = e^{ik_y y}\phi(x)$. With the replacement $p_y\to\hbar k_y$, the Hamiltonian
-(4.5) becomes a one-dimensional problem in $x$,
+The carriers have the charge $+e$, and we set $e=1$ in all this session, while we keep $\hbar$
+explicit. Since $\mathbf{A}$ does not depend on $y$, we have $[H,p_y]=0$, so we can look for
+eigenstates of the form $\psi(x,y) = e^{ik_y y}\phi(x)$. With the replacement $p_y\to\hbar k_y$, the
+Hamiltonian (4.5) becomes a one-dimensional problem in $x$,
 
 \begin{equation*}
 H\phi(x) = \left[\frac{p_x^2}{2m} + \frac{B^2}{2m}\Big(x-\frac{\hbar k_y}{B}\Big)^2\right]\phi(x),
 \end{equation*}
 
-which is exactly the Hamiltonian of a quantum harmonic oscillator centered at $x_0 = \hbar
-k_y/B$, with frequency $\omega_c = B/m$, the cyclotron frequency. The shift of the center is
-removed with a change of variable, as it is described in the lecture. When we solve it with the
-same ladder operators as the ordinary harmonic oscillator we obtain
+which is exactly the Hamiltonian of a quantum harmonic oscillator centered at $x_0 = \hbar k_y/B$,
+with frequency $\omega_c = B/m$, the cyclotron frequency. We can think of it as the frequency of a
+classical electron that goes around its circle in the field. The momentum $k_y$ only sets the center
+$x_0$ of the well, which is called the guiding center. The shift of the center is removed with the
+change of variable $x\to x-x_0$. So for every $k_y$ we obtain the levels of the ordinary harmonic
+oscillator,
 
 \begin{equation}
 E_n = \hbar\omega_c\left(n+\frac{1}{2}\right), \qquad n=0,1,2,\dots,
 \end{equation}
 
-which does not depend on $k_y$ at all. Every value of $k_y$, or in other words every choice of the
-guiding center $x_0$, gives the same energy. This is the reason why the Landau levels are flat
-bands, and why each of them has a macroscopic degeneracy that is proportional to the area of the
-sample. Figure~\ref{fig:s04:guidingcenter} shows this mechanism directly, with the same well placed
-at different positions, and with the degeneracy counted as one orbital for each flux quantum
-through the sample. When we put in the real physical constants for a field typical of GaAs, we
-obtain the millielectronvolt scale that we gave in Section 4.1.
+which are the Landau levels. The energy does not depend on $k_y$, so each level is a flat band. In a
+sample of area $A$ each level holds $BA/(h/e)$ states, one for each flux quantum $h/e$ through the
+sample. The reason for this macroscopic degeneracy is that the energy of an electron does not depend
+on where it sits in the sample, and a larger sample has more positions.
+Figure~\ref{fig:s04:guidingcenter} shows this mechanism, with the same well placed at different
+positions. When we put in the real physical constants for a field typical of GaAs, we obtain the
+millielectronvolt scale that we gave in Section 4.1.
 
 \input{figures/s04f03_guidingcenter}
+
+The sign of the charge is a choice, and here we take $+e$. It fixes
+$[\pi_x,\pi_y]=+i\hbar^2/\ell_B^2$, with the magnetic length $\ell_B=\sqrt{\hbar/B}$. The operators
+of Section 4.10 and the wavefunctions of Section 4.13 are built on this commutator. An electron has
+the charge $-e$. Its Landau levels are the same, but every cyclotron orbit and every edge channel
+goes around in the other direction. Its states in Section 4.13 are functions of $\bar z$ and not of
+$z$, and its zero mode in Section 4.10 is in the lower component of the spinor and not in the upper
+one.
 
 \section{Landau levels of Dirac electrons}
 
 Now we repeat the same calculation for a Dirac Hamiltonian, $H_0 = v_F(p_x\sigma_x+p_y\sigma_y)$,
-which is the low-energy effective description of graphene near the $K$ point. With the same
-minimal coupling and the same Landau gauge, $\pi_x=p_x$, $\pi_y=p_y-Bx$, the Hamiltonian is now an
-\emph{off-diagonal} $2\times2$ matrix,
+which is the low-energy effective description of graphene near the $K$ point, from Section 2.11.
+With the same minimal coupling and the same Landau gauge, $\pi_x=p_x$, $\pi_y=p_y-Bx$, the
+Hamiltonian is now an \emph{off-diagonal} $2\times2$ matrix,
 
 \begin{equation*}
 H = v_F\begin{pmatrix}0 & \pi_x-i\pi_y\\ \pi_x+i\pi_y & 0\end{pmatrix}.
 \end{equation*}
 
-The matrix $H$ is not diagonal and we cannot solve it by inspection, but its square is. We
-introduce the magnetic length $\ell_B=\sqrt{\hbar/B}$ and the ladder operators $a =
+This matrix is not diagonal, but its square is, so we solve $H^2$ first. With the magnetic length
+$\ell_B=\sqrt{\hbar/B}$ we introduce the ladder operators $a =
 \frac{\ell_B}{\sqrt{2}\hbar}(\pi_x+i\pi_y)$ and
 $a^\dagger=\frac{\ell_B}{\sqrt{2}\hbar}(\pi_x-i\pi_y)$. Since $[\pi_x,\pi_y]=i\hbar^2/\ell_B^2$,
 these operators satisfy the ordinary bosonic commutation relation $[a,a^\dagger]=1$. In terms of
@@ -293,80 +313,86 @@ H^2 = \frac{2\hbar^2v_F^2}{\ell_B^2}\begin{pmatrix}a^\dagger a & 0\\ 0 & aa^\dag
 = \frac{2\hbar^2v_F^2}{\ell_B^2}\begin{pmatrix}N & 0\\ 0 & N+1\end{pmatrix},
 \end{equation*}
 
-where $N=a^\dagger a$ is the number operator of the harmonic oscillator. This is the statement in
-the transcript that $H^2$ has the form ``$p^2+B^2x^2+\text{const}$, which looks like a harmonic
-oscillator''. Since $H^2$ is diagonal and has the form of a harmonic oscillator, its eigenvalues
-are $2\hbar^2v_F^2 n/\ell_B^2$ for $n=0,1,2,\dots$, and the energy itself is the square root,
+where $N=a^\dagger a$ is the number operator of the harmonic oscillator. So $H^2$ is a harmonic
+oscillator, with the eigenvalues $2\hbar^2v_F^2 n/\ell_B^2$ for $n=0,1,2,\dots$, and the energy
+itself is the square root, with both signs,
 
 \begin{equation}
 E_n = \text{sgn}(n)\, v_F\sqrt{2\hbar B|n|}, \qquad n = 0,\pm1,\pm2,\dots,
 \end{equation}
 
-with a real mode at exactly zero energy for $n=0$. For this mode the lower spinor component
-vanishes identically, so there is no partner state to pair it with. This is the origin of the
-$\sqrt{B}$ scaling in graphene. The spectrum is the \emph{square root} of a harmonic-oscillator
-spectrum and not the spectrum itself, so both the dependence on the field and the level spacing
-change their behavior. For Schrödinger electrons the levels are equally spaced and grow linearly,
-while for Dirac electrons the levels are spaced as $\sqrt{n}$ and grow as $\sqrt{B}$, and this is
-the reason why, at the same field, the Landau levels of graphene are roughly two orders of
-magnitude higher in energy than the ones of a GaAs 2DEG. Figure~\ref{fig:s04:ladders} shows how the
-two ladders move with the field, linearly in one case and as a square root in the other, with the
-ladder at one field as a cut through each fan, including the zero mode, which has no counterpart at
-all in the Schrödinger case.
+so $E_n=\mathrm{sgn}(n)\sqrt{|n|}\,E_1$ with the first level $E_1=\sqrt2\,\hbar v_F/\ell_B$. The
+levels with $n\neq0$ come in pairs at $\pm E$. The level $n=0$ has no partner, and it stays at
+exactly zero energy for every field. For this mode the lower spinor component vanishes identically.
+The reason is that $H\psi=0$ needs an $a^\dagger$ that gives zero on the lower component, while
+$a^\dagger$ raises every state of the oscillator.
+
+The spectrum is the \emph{square root} of a harmonic-oscillator spectrum, and this is the origin of
+the $\sqrt{B}$ scaling in graphene. For Schrödinger electrons the levels are equally spaced and grow
+linearly. For Dirac electrons the levels are spaced as $\sqrt{n}$ and grow as $\sqrt{B}$. With
+$v_F=10^6$ m/s for graphene and $m^*=0.067\,m_e$ for GaAs, at the same field the Landau levels of
+graphene are roughly one order of magnitude higher in energy than the ones of a GaAs 2DEG. The first
+level $E_1$ of graphene is $21$ times the spacing $\hbar\omega_c$ of GaAs at $1$ T and $6.6$ times
+at $10$ T, and this ratio falls as $1/\sqrt{B}$.
+
+Figure~\ref{fig:s04:ladders} shows how the two ladders move with the field, linearly in one case and
+as a square root in the other. The ladder at one field is a cut through each fan.
 
 \input{figures/s04f04_ladders}
 
 \begin{notebookbox}{\texttt{session4.ipynb}, ``The dispersion of the square lattice'' (Reminder), ``Bands in the conventional quantum Hall state'' (Reminder), ``Landau levels of conventional electrons'' (Core), ``Magnetic field dependence of Landau levels'' (Core), and ``Imaging the magnetic field dependence in the Landau levels'' (Core), together with ``The dispersion of the honeycomb lattice'' (Reminder), ``Bands in the Dirac quantum Hall state'' (Reminder), ``Landau levels of the Dirac equation'' (Core), ``Magnetic field dependence of Dirac Landau levels'' (Core), and ``Imaging the magnetic field dependence in the Dirac Landau levels'' (Core)}
 Build a ribbon of the square lattice, which has a parabolic band bottom, and an armchair ribbon of
-the honeycomb lattice, which has a Dirac cone, with the Peierls substitution (4.4) switched on, and
-check both spectra directly. For the square lattice you should find equally spaced flat Landau
-levels that grow linearly in $B$, as in (4.6), and for the honeycomb lattice levels with unequal
-spacing that grow as $\sqrt{B}$, as in (4.7). The ``imaging'' sections let you follow the energy
-of each level as a function of the field strength, which is the most direct numerical check of the
-linear and square-root scaling that we derived above.
+the honeycomb lattice, which has a Dirac cone. Switch on the Peierls substitution (4.4) and check
+both spectra. For the square lattice you should find equally spaced flat Landau levels that grow
+linearly in $B$, as in (4.6). For the honeycomb lattice you should find levels with unequal spacing
+that grow as $\sqrt{B}$, as in (4.7). The ``imaging'' sections let you follow the energy of each
+level as a function of the field strength, which is the most direct numerical check of the linear
+and square-root scaling that we derived above.
 \end{notebookbox}
 
 \section{Numerical check of the Landau levels and edge states on the lattice}
 
-Let us say explicitly how the continuum results of Sections 4.9 and 4.10 are connected to
-tight-binding lattices, since this is where the edge states of Section 4.5 first appear together
-with the bulk Landau levels in a single calculation. We take a ribbon of a square lattice with a
-finite width. The band bottom of this lattice is parabolic, so it plays the role of the
-Schrödinger 2DEG. We add a uniform orbital field with the Peierls substitution (4.4), and we put
-the chemical potential near the bottom of the band, so that the lattice model effectively describes
-a dilute electron gas that is almost free. The band structure that we obtain shows what the
-continuum calculation predicted. There is a set of flat bulk bands, the Landau levels, together with
-dispersive edge bands, with one branch localized at each edge of the ribbon and propagating in
-opposite directions, which is the chiral pair described in Section 4.5. When we repeat the same
-construction on an armchair ribbon of the honeycomb lattice, where the low-energy physics is a real
-Dirac equation at the $K$ and $K'$ points, we obtain the $\sqrt{B}$ Landau levels of Section 4.10
-together with their own chiral edge states. The band structures of both ribbons, shown for a width
-of 30 in the slides, are figures that exist only in the slides, in the sense that the transcript
-describes them only in a qualitative way. The plots are the visual evidence, and the notebook box above asks you
-to build the same ribbons yourself.
+We now check the continuum results of Sections 4.9 and 4.10 on tight-binding lattices. The bulk
+Landau levels and the edge states of Section 4.5 then appear together in a single calculation. We
+take a ribbon of a square lattice with a finite width. The band bottom of this lattice is parabolic,
+so it plays the role of the Schrödinger 2DEG. We add a uniform orbital field with the Peierls
+substitution (4.4). We put the chemical potential near the bottom of the band, so that the lattice
+model describes a dilute electron gas that is almost free.
 
-\section{Ladder operators and the many-body Landau Hamiltonian}
+The band structure that we obtain shows what the continuum calculation predicted. There is a set of
+flat bulk bands, the Landau levels, together with dispersive edge bands. One branch is localized at
+each edge of the ribbon, and the two propagate in opposite directions, which is the chiral pair of
+Section 4.5.
+
+Then we repeat the same construction on an armchair ribbon of the honeycomb lattice, where the
+low-energy physics is a real Dirac equation at the $K$ and $K'$ points. We obtain the $\sqrt{B}$
+Landau levels of Section 4.10, together with their own chiral edge states. The level at zero energy
+is the one that only Dirac electrons have. The notebook box of Section 4.10 asks you to build both
+ribbons yourself, for example with the width \texttt{N = 30} of its Core cells.
+
+\section{Ladder operators and the Landau Hamiltonian}
 
 In Sections 4.9 and 4.10 we found the structure of a harmonic oscillator by working in a specific
 gauge. We can show this structure in a way that does not depend on the gauge, if we define the
-ladder operators directly from the canonical momentum,
+ladder operators directly from the kinetic momentum,
 
 \begin{equation*}
 a = \frac{\ell_B}{\sqrt{2}\hbar}(\pi_x + i\pi_y), \qquad a^\dagger = \frac{\ell_B}{\sqrt{2}\hbar}(\pi_x-i\pi_y),
 \end{equation*}
 
 which satisfy the canonical bosonic commutation relation $[a,a^\dagger]=1$. For this we only use
-$[\pi_x,\pi_y]=i\hbar^2/\ell_B^2$, which depends on the field and not on the gauge. In terms of these operators the \emph{full} quantum Hall Hamiltonian for a
-Schrödinger electron becomes
+$[\pi_x,\pi_y]=i\hbar^2/\ell_B^2$, which depends on the field and not on the gauge. In terms of
+these operators the \emph{full} quantum Hall Hamiltonian for a Schrödinger electron becomes
 
 \begin{equation}
 H = \hbar\omega_c\left(a^\dagger a + \frac{1}{2}\right),
 \end{equation}
 
-which is clearly a harmonic oscillator, with eigenvalues that give (4.6) directly, without any
-reference to a gauge. This is the clearest way to see that the statement ``Landau levels behave
-like a harmonic oscillator'' is not an artifact of the Landau gauge. It is a structural property
-of any electron in a uniform field.
+which is a harmonic oscillator, with eigenvalues that give (4.6) directly, without any reference to
+a gauge. So the oscillator is a property of any electron in a uniform field, and it is not an
+artifact of the Landau gauge. The operator $a^\dagger$ takes the electron one Landau level up and
+$a$ takes it one level down. As a result, the states of the lowest Landau level are the ones with
+$a\psi=0$, and in Section 4.13 we solve this equation.
 
 \section{The symmetric gauge and the lowest-Landau-level wavefunctions}
 
@@ -383,26 +409,28 @@ $a\psi=0$, is therefore the first-order differential equation
 \psi(z,\bar z) = f(z)\, e^{-|z|^2/4\ell_B^2},
 \end{equation}
 
-where $f(z)$ is an \emph{arbitrary holomorphic function}, meaning any function built only from
-powers of $z$ and never from $\bar z$. This is the precise form of the statement ``any power $z^m$
-times a Gaussian is a zeroth-Landau-level wavefunction''. Holomorphicity is not an extra
-assumption, since it follows directly when we solve the LLL condition in the symmetric gauge. The
-single-particle LLL orbitals are then
+where $f(z)$ is an \emph{arbitrary holomorphic function}, which is a function built only from powers
+of $z$ and never from $\bar z$. The Gaussian alone is a solution, since $\partial_{\bar z}$ acting
+on it gives $-z/4\ell_B^2$ times the Gaussian, and this cancels the second term. A factor $f(z)$
+does not change this, since it does not depend on $\bar z$. This holds for the charge $+e$ of these
+notes in the field $B\hat z$. The simplest choice of $f(z)$ is a single power $z^m$, which gives the
+single-particle LLL orbitals
 
 \begin{equation}
 \psi_m(z) = z^m\, e^{-|z|^2/4\ell_B^2}, \qquad m=0,1,2,\dots,
 \end{equation}
 
-and each of them has an angular momentum $m$, which is the eigenvalue of $L_z$ in this gauge. All
-of them have the same Gaussian envelope, but the polynomial prefactor $z^m$ moves the probability
-density of the orbital further from the origin when $m$ grows. The reason is that $|\psi_m|^2$ has
-its maximum where $\tfrac{d}{d|z|}\big(|z|^{2m}e^{-|z|^2/2\ell_B^2}\big)=0$, which is at the radius
-$r_m = \sqrt{2m}\,\ell_B$.
+and each of them has an angular momentum $m$, which is the eigenvalue of $L_z$ in units of $\hbar$.
+All of them have the same Gaussian envelope, but the polynomial prefactor $z^m$ moves the
+probability density of the orbital further from the origin when $m$ grows. The reason is that
+$|\psi_m|^2$ has its maximum where $\tfrac{d}{d|z|}\big(|z|^{2m}e^{-|z|^2/2\ell_B^2}\big)=0$, which
+is at the radius $r_m = \sqrt{2m}\,\ell_B$.
 
 \section{The many-body wavefunction of the filled lowest Landau level}
 
-Now we look for the many-body ground state of $N$ electrons in which \emph{every} LLL orbital is
-occupied. Two conditions fix this state completely. It must be built only from LLL orbitals (4.10),
+Now we look for the many-body ground state of $N$ electrons in which \emph{every} LLL orbital from
+$m=0$ to $m=N-1$ is occupied. Two conditions fix this state completely. It must be built only from
+these $N$ orbitals (4.10),
 and it must be antisymmetric under the exchange of any two electrons, as fermion statistics
 requires. Both conditions are satisfied by
 
@@ -410,115 +438,127 @@ requires. Both conditions are satisfied by
 \Psi_1(z_1,\dots,z_N) = \prod_{i<j}(z_i-z_j)\; \exp\!\left(-\sum_i \frac{|z_i|^2}{4\ell_B^2}\right).
 \end{equation}
 
-The Vandermonde product $\prod_{i<j}(z_i-z_j)$ does two things at the same time. First, it is
-antisymmetric by construction, since the exchange of two coordinates $z_i\leftrightarrow z_j$
-changes the sign of exactly one factor $(z_i-z_j)$, and this gives the overall minus sign that the
-Pauli principle requires. Second, it is exactly the Slater determinant of the single-particle
-orbitals $1,z,z^2,\dots,z^{N-1}$, because of the standard identity for the Vandermonde determinant,
-$\det\!\big(z_i^{\,j-1}\big) = \prod_{i<j}(z_j-z_i)$. So (4.11) is the Slater determinant of the
-$N$ lowest LLL orbitals, times their common Gaussian envelope, where the Gaussians of the single
-electrons combine into the collective exponential shown above. This is the exact many-body ground
-state of $N$ electrons that fill the lowest Landau level completely, which is the integer quantum
-Hall state at filling $\nu=1$.
+The product $\prod_{i<j}(z_i-z_j)$, which is called the Vandermonde product, does two things at the
+same time. First, it is antisymmetric by construction, since the exchange of two coordinates
+$z_i\leftrightarrow z_j$ gives the overall minus sign that the Pauli principle requires. Second, it
+is exactly the Slater determinant of the single-particle orbitals $1,z,z^2,\dots,z^{N-1}$. For two
+electrons we see this directly, since the determinant of the orbitals $1$ and $z$ is $z_2-z_1$. For
+any $N$ we use the standard identity for the Vandermonde determinant, $\det\!\big(z_i^{\,j-1}\big) =
+\prod_{i<j}(z_j-z_i)$.
+
+So (4.11) is the Slater determinant of the $N$ lowest LLL orbitals, times their common Gaussian
+envelope. It is the many-body state of $N$ electrons that fill the lowest Landau level completely,
+which is the integer quantum Hall state at filling $\nu=1$. The filling factor $\nu$ is the number
+of electrons per flux quantum. When several Landau levels are filled it equals the magnitude of the
+total Chern number of (4.2), so that $|\sigma_{xy}|=\nu\,e^2/h$.
 
 \section{Angular momentum, enclosed flux, and the uniform electron gas}
 
 In Section 4.13 we saw that a larger angular momentum $m$ moves the maximum of an orbital further
 from the origin, to the radius $r_m=\sqrt{2m}\,\ell_B$. In other words, this orbital encloses a
-larger area, and so a larger magnetic flux. We will use this link between angular momentum and
-enclosed flux in Section 4.17 to find how much charge a quasiparticle has. For now, the important
-consequence is about (4.11) itself. When we sum over the full Slater determinant, we find a density
-profile that is essentially uniform, or flat, up to a radius set by the highest occupied angular
-momentum $m=N-1$, and that drops sharply to zero beyond this radius. In other words, the filled
-lowest Landau level is a uniform two-dimensional electron gas without any structure, and this is the
-property that we will now ask also from a Landau level with \emph{fractional} filling.
-Figure~\ref{fig:s04:droplet} shows both parts of this statement, with the single orbitals as
-nested rings of growing radius, and the flat droplet that they give when we add them.
+larger area, and so a larger magnetic flux, which is $m$ flux quanta. We will use this link between
+angular momentum and enclosed flux in Section 4.17 to find how much charge a quasiparticle has.
+
+For now, the important consequence is about (4.11) itself. When we sum over the full Slater
+determinant, we find a density profile that is essentially uniform, or flat, up to a radius set by
+the highest occupied angular momentum $m=N-1$. Beyond this radius it drops sharply to zero. In other
+words, the filled lowest Landau level is a uniform two-dimensional electron gas without any
+structure. This is the property that we will now ask also from a Landau level with \emph{fractional}
+filling. Figure~\ref{fig:s04:droplet} shows the single orbitals as nested rings, and the flat
+droplet that they give when we add them.
 
 \input{figures/s04f05_droplet}
 
 \section{Fractional filling and the Laughlin wavefunction}
 
-Let us now say that we want to occupy only a fraction of the available LLL orbitals, for example
-two out of every three, but in a way that keeps the electron gas uniform. If we only leave some
-orbitals empty, we obtain a density that is clearly not uniform and has lumps, since each empty
-orbital is at its own fixed radius. We look for a many-body wavefunction with three properties.
-First, it still lives only in the LLL, so it is built only from the coordinates $z_i$ and never
-from $\bar z_i$. Second, it is still antisymmetric, since the particles are still electrons.
-Third, in a heuristic sense, it keeps the electrons as far from each other as possible, since this
-is what a repulsive Coulomb interaction favors when we minimize its energy.
+Let us say that we want to occupy only a fraction of the orbitals of the LLL, for example one out of
+every three. We want to do it in a way that keeps the electron gas uniform. If we leave the orbitals
+empty in an irregular way, we obtain a density that is clearly not uniform and has lumps, since each
+empty orbital is at its own fixed radius.
+
+We look for a many-body wavefunction with three properties. First, it still lives only in the LLL,
+so it is built only from the coordinates $z_i$ and never from $\bar z_i$. Second, it is still
+antisymmetric, since the particles are still electrons. Third, it keeps the electrons far from each
+other, since this is what the Coulomb repulsion favors.
 
 The construction that satisfies the three conditions at the same time is very simple. We take the
-wavefunction of the filled LLL (4.11) and we raise the Vandermonde factor to a power,
+wavefunction of the filled LLL (4.11) and we raise the Vandermonde factor to a power $m$,
 
 \begin{equation}
 \Psi_m(z_1,\dots,z_N) = \prod_{i<j}(z_i-z_j)^m\; \exp\!\left(-\sum_i \frac{|z_i|^2}{4\ell_B^2}\right),
 \end{equation}
 
 which is called the \textbf{Laughlin wavefunction}. The exponent $m$ must be an odd integer, since
-an even power would make the wavefunction \emph{symmetric} and not antisymmetric under exchange,
-and this is not allowed for fermions. A larger exponent makes the electrons avoid each other more,
-since the wavefunction now vanishes to $m$-th order, and not only linearly, when two electrons are
-at the same point, and this is the correlation effect that we wanted. When we compute the electron
+an even power would make the wavefunction \emph{symmetric} and not antisymmetric under exchange, and
+this is not allowed for fermions. A larger exponent makes the electrons avoid each other more, since
+the wavefunction now vanishes as the power $m$ of their distance, and not only linearly, when two
+electrons come together. This is the correlation effect that we wanted. When we compute the electron
 density that follows from it, we obtain the filling factor
 
 \begin{equation}
 \nu = \frac{1}{m},
 \end{equation}
 
-which we can also see directly by counting. The maximum power of any single coordinate in the
-fully expanded polynomial (4.12) is $m(N-1)$, so the wavefunction uses the angular-momentum
-orbitals up to $m(N-1)$. This means that $N$ electrons are spread over $\approx m(N-1)+1 \approx
-mN$ available LLL orbitals, which gives a filling fraction of $N/(mN)=1/m$, in agreement with
-(4.13). So we start only from the single-particle LLL
-orbitals, the Pauli exclusion principle and a heuristic argument about correlations, and we arrive
-at the exact ground state of a strongly interacting many-body problem, which will give us
-fractional charge in the next section.
+which we can also see directly by counting. The maximum power of any single coordinate in the fully
+expanded polynomial (4.12) is $m(N-1)$, so the wavefunction uses the angular-momentum orbitals up to
+$m(N-1)$. This means that $N$ electrons are spread over $\approx m(N-1)+1 \approx mN$ available LLL
+orbitals, which gives a filling fraction of $N/(mN)=1/m$, in agreement with (4.13). We can think of
+each electron as taking the room of $m$ flux quanta, while in the filled level it takes only one.
+
+We started only from the single-particle LLL orbitals, the Pauli exclusion principle and a heuristic
+argument about correlations. The state that we found is an exact ground state of a repulsion of very
+short range, and it is the densest of its states of zero energy. For the Coulomb repulsion and $m=3$
+it is very close to the ground state but not equal to it. At the same total angular momentum the
+overlap of the two is $0.99$ for three electrons and $0.98$ for four on a disc.
 
 \section{Quasiholes and quasielectrons}
 
-\emph{From this point to the end of Section 4.18, the material has no counterpart in
-\texttt{session4.ipynb}. The part of the notebook for this session stops at the integer quantum
-Hall state, its Landau levels, and its edge and Chern-insulator physics, which are Sections 4.10,
-4.11 and 4.19 below. The Laughlin wavefunction, the quasiholes and quasielectrons, and the
-Berry-phase argument for fractional charge and anyonic statistics come from the transcript and the
-slides, and there is no numerical exercise built around them.}
+\emph{The notebook \texttt{session4.ipynb} has no exercise on the quasiholes, the fractional charge
+and the anyonic statistics, which we study from here to the end of Section 4.18.}
 
 The excitations above the Laughlin ground state (4.12) also have a simple construction in these
 coordinates. A \textbf{quasihole} at the origin is obtained when we multiply the wavefunction by an
-extra overall factor $z_i$ for every electron. A quasihole at an arbitrary position $w$ is obtained
-instead when we insert a factor $(z_i-w)$ for each electron,
+extra overall factor $z_i$ for every electron. For a quasihole at an arbitrary position $w$ we
+insert instead a factor $(z_i-w)$ for each electron,
 
 \begin{equation}
 \Psi_{\text{qh}}(w) = \prod_i (z_i-w) \; \Psi_m(z_1,\dots,z_N).
 \end{equation}
 
-This extra factor raises by one the effective power of every orbital. With the relation between
-angular momentum and radius of Section 4.15, this moves the charge density outward, away from $w$,
-and leaves a region with less charge there, which is the quasihole. When we repeat this
-construction $m$ times, at $m$ different positions, we remove in total exactly the charge of one
-electron, which is consistent with each quasihole having only a fraction $1/m$ of the electron
-charge. We will confirm this fraction directly with the Berry phase in Section 4.18. In the same
-language, a \textbf{quasielectron} is the inverse operation. Instead of raising the power, which
-we do when we multiply by $z_i-w$, we lower it, and we do this with the derivative $\partial/\partial z_i$
-acting on the polynomial part instead of a multiplication. This moves charge inward instead of outward, and it gives an
-excitation with the opposite, negative, fractional charge.
+This factor vanishes when an electron is at $w$, so all the electrons avoid this point. It also
+raises by one the effective power of every orbital. With the relation between angular momentum and
+radius of Section 4.15, this moves the charge density outward, away from $w$, and leaves a region
+with less charge there, which is the quasihole.
+
+How much charge is missing? When we insert $m$ quasiholes at the same position $w$, we get the
+factor that one more electron at $w$ would give in (4.12), but there is no electron there. So $m$
+quasiholes remove in total the charge of one electron, and each of them removes a fraction $1/m$ of
+it. We will confirm this fraction directly with the Berry phase in Section 4.18.
+
+In the same language, a \textbf{quasielectron} is the inverse operation. Instead of raising the
+power with the factor $z_i-w$, we lower it with the derivative $\partial/\partial z_i$, which acts
+on the polynomial part. This moves charge inward instead of outward, and it gives an excitation with
+the opposite fractional charge, which has the sign of the charge of the electrons.
 
 \section{Berry phase, fractional charge, and anyonic statistics}
 
-We now use the Berry phase, which is the same object that we used in session 3 to build the Chern
-number, to show directly two things. First, the quasihole excitation of Section 4.17 has a fraction
-of the electron charge. Second, a pair of them follow neither fermionic nor bosonic exchange
-statistics.
+We now use the Berry phase, which is the same object that we used in Session 3 for the Zak phase
+(3.6) and, as a curvature, for the Chern number (3.4), to show two things. First, the quasihole
+excitation of Section 4.17 has a fraction of the electron charge. Second, a pair of quasiholes
+follows neither fermionic nor bosonic exchange statistics.
 
 \textbf{Fractional charge.} We take the wavefunction with one quasihole (4.14) and move $w$
-adiabatically around a closed loop. We write $w=|w|e^{i\theta}$ and compute the Berry phase that
-we obtain when $\theta$ goes from $0$ to $2\pi$. The result is an Aharonov-Bohm phase,
-proportional to the flux enclosed by the loop, but with an extra prefactor $1/m$ with respect to
-the phase that an ordinary particle with charge $e$ would get around the same loop. The
-Aharonov-Bohm phase for a particle with charge $q$ around an enclosed flux $\Phi$ is $2\pi
-q\Phi/\Phi_0$, where $\Phi_0$ is the flux quantum, so the extra factor $1/m$ that we find is a
-direct and clear statement about the \emph{charge} of the excitation,
+adiabatically around a closed loop. We write $w=|w|e^{i\theta}$ and compute the Berry phase that we
+obtain when $\theta$ goes from $0$ to $2\pi$. We can think of the loop as counting the electrons
+inside it. Each factor $(z_i-w)$ turns once when $w$ goes around the electron $i$, so each electron
+inside the loop adds a phase of size $2\pi$, and an electron outside adds nothing.
+
+At the filling $1/m$ there is $1/m$ of an electron per flux quantum. So the phase is proportional to
+the flux enclosed by the loop, with an extra prefactor $1/m$ with respect to the phase of an
+ordinary particle with charge $e$. The Aharonov-Bohm phase for a particle with charge $q$, in units
+of $e$, around an enclosed flux $\Phi$ is $2\pi q\Phi/\Phi_0$, where $\Phi_0$ is the flux quantum.
+So the extra factor $1/m$ is the \emph{charge} of the excitation, and a quasihole has a charge of
+magnitude
 
 \begin{equation}
 q_{\text{qh}} = \frac{e}{m}.
@@ -527,129 +567,126 @@ q_{\text{qh}} = \frac{e}{m}.
 For these excitations the electron is no longer the basic unit of charge, and the unit is a real
 fraction of it.
 
-\textbf{Anyonic statistics.} Now we take a wavefunction with \emph{two} quasiholes, one fixed at
-the origin and one at $w$, and we move the second one in a loop around the first, again with
+\textbf{Anyonic statistics.} Now we take a wavefunction with \emph{two} quasiholes, one fixed at the
+origin and one at $w$, and we move the second one in a loop around the first, again with
 $w=|w|e^{i\theta}$. The Berry phase that we obtain has two parts. The first part is the same
 Aharonov-Bohm contribution as before, given by the charge times the enclosed flux. The second part
 is an additional \textbf{statistical phase}, which comes only from the fact that one quasiparticle
-goes around the other,
+goes around the other. The same count of the electrons gives its size. When the loop
+is large enough to enclose all the charge that the quasihole at the origin removes, there is $1/m$ of
+an electron less inside it, so the phase changes by
 
 \begin{equation}
 \theta_{\text{stat}} = \frac{2\pi}{m}.
 \end{equation}
 
-To compare with the familiar cases, note that to move one
-quasiparticle all the way around another is \emph{two} exchanges, one after the other, so the
-exchange phase is half of (4.16), which is $\pi/m$. For ordinary fermions the exchange of two
-particles gives a phase $\pi$, and for bosons it gives a phase $0$. The exchange phase $\pi/m$ is
-neither of the two, and it goes from one familiar case to the other as $m$ grows, as shown in
-figure~\ref{fig:s04:quasihole}. These quasiparticles are what are called \textbf{anyons}, which
-are excitations with exchange statistics that go continuously from the fermionic to the bosonic
-case, and they are labeled by the same integer $m$ that fixed the filling fraction. We started from
-a many-body wavefunction built only from ordinary electrons, which are real fermions, and from the
-correlations of this wavefunction we obtained excitations that are neither fermions nor bosons.
-This is the simplest example of fractionalization in a quantum many-body system that we will meet
-in this course.
+To move one quasiparticle all the way around another is \emph{two} exchanges, one after the other,
+so the exchange phase is half of (4.16), which is $\pi/m$. For ordinary fermions the exchange of two
+particles gives a phase $\pi$, and for bosons it gives a phase $0$. For $m>1$ the exchange phase
+$\pi/m$ is neither of the two, as shown for $m=3$ in Figure~\ref{fig:s04:quasihole}.
+
+These quasiparticles are what are called \textbf{anyons}, which are excitations whose exchange phase
+is neither the one of fermions nor the one of bosons. We started from a many-body wavefunction built
+only from ordinary electrons, which are real fermions, and from the correlations of this
+wavefunction we obtained excitations that are neither fermions nor bosons. This is the simplest
+example of fractionalization in a quantum many-body system that we will meet in this course.
 
 \input{figures/s04f06_quasihole}
 
 \section{The Haldane model and the quantum Hall effect without Landau levels}
 
-This last section goes back on purpose to a model that we already know, and it is not new
-material. In session 3 we already built the Haldane model, as an example of a Chern insulator
-obtained by opening a gap in a Dirac cone without any external field. We come back to it here
-because it closes the argument that we started in this session. Everything above needed a real
-magnetic field to give Landau levels, so we want to confirm explicitly that the quantized Hall
-conductance itself never needed one.
+Does a quantized Hall conductance need a magnetic field? Everything above used one, to give the
+Landau levels. To answer this we come back to the Haldane model, which we built in Section 3.10 as a
+Chern insulator without any external field.
 
-Let us recall the construction. We start from the honeycomb lattice with first-neighbor hopping
-only, which has a Dirac cone without a gap at $K$ and $K'$, and we add a second-neighbor hopping
-that is purely imaginary, which breaks time-reversal symmetry. In the Bloch Hamiltonian this term
-appears as a mass at $K$ and $K'$. An ordinary staggered onsite potential also gives a mass at
-both valleys, but the two masses enter with opposite relative sign between the valleys. For the
-staggered potential the Berry curvatures of the two valleys have opposite sign and cancel, which
-gives $C=0$. For the Haldane term, the imaginary second-neighbor hopping, the Berry curvatures of
-the two valleys have the \emph{same} sign, so when we integrate over the Brillouin zone the two
-valley contributions add and do not cancel, which gives $C=\pm1$. The result is a net nonzero
-Chern number, an insulating bulk gap and a chiral edge state, all with $B=0$.
+Let us recall the construction. We start from the honeycomb lattice with first-neighbor hopping,
+which has two Dirac cones at $K$ and $K'$. When a cone gets a mass, it gives half of a Chern number,
+with the sign of the mass times the chirality of the cone, equation (3.8). The chirality is opposite
+at $K$ and $K'$. A staggered onsite potential gives the same mass at both valleys, and then the two
+halves cancel and $C=0$. A purely imaginary second-neighbor hopping breaks time-reversal symmetry
+and gives masses of opposite sign at the two valleys. The two halves then add, which gives $C=\pm1$,
+an insulating bulk and a chiral edge state, all with $B=0$.
 
-What is really new in our version of this story is the explicit \textbf{adiabatic connection}
-between the Haldane model and the ordinary quantum Hall state of this session, which is driven by
-the field. We start in the Haldane model, with imaginary second-neighbor hopping and no field.
-Then we switch on a real magnetic field while we keep the Haldane coupling, and Landau levels
-develop from the bands that were dispersive before. Finally we switch off the Haldane coupling,
-and the system is left in the ordinary quantum Hall state built only from Landau levels. At every
-step of this path the bulk gap stays open and the chiral edge state never disappears. Since we can
-connect the two end points without closing the gap, the Chern insulator of the Haldane model and
-the quantum Hall state of the Landau levels are \emph{topologically equivalent}. They are the same
-phase of matter, reached by two completely different physical routes, one that needs a magnetic
-field and one that does not.
+What this session adds is the \textbf{adiabatic connection} between the Haldane model and the
+quantum Hall state driven by the field. We start in the Haldane model at zero field. Then we switch
+on a real magnetic field while we keep the Haldane coupling, and Landau levels develop from the
+bands that were dispersive before. Finally we switch off the Haldane coupling, and only the Landau
+levels are left. For the parameters of the notebook, where the field and the Haldane coupling give
+the same Chern number, the bulk gap stays open at every step of this path and the chiral edge state
+survives.
+
+Since we can connect the two end points without closing the gap, the Chern insulator of the Haldane
+model and the quantum Hall state of the Landau levels are \emph{topologically equivalent}. They are
+the same phase of matter, reached once with a magnetic field and once without it.
 
 \begin{notebookbox}{\texttt{session4.ipynb}, ``Topological equivalence between the Quantum Hall state and a Chern insulator'' (Challenge), and ``Topological domains in the quantum Hall state'' (Challenge)}
-Build the Haldane model, switch a magnetic field on and off numerically together with the Haldane
-coupling, and follow the bulk gap and the Chern number along the adiabatic path described above.
-The ``topological domains'' exercise lets you study spatial regions where the two couplings
-compete directly, which is a practical version of the equivalence argument that we just gave.
+Build the Haldane model and a quantum Hall ribbon, follow the straight line between the two
+Hamiltonians, and watch the bulk gap and the edge branches of the ribbon. The ``topological
+domains'' exercise puts the two halves of a ribbon in a field at onsite energies of opposite sign.
+The two halves then have Chern numbers of opposite sign, and the wall between them carries the
+chiral modes that the count of Section 4.5 gives.
 \end{notebookbox}
 
+\setlength{\emergencystretch}{2em}
 \section{Real materials realizing Chern and fractional Chern physics}
+\setlength{\emergencystretch}{0pt}
 
-\emph{This survey, like Sections 4.17-4.18, comes from the transcript and the slides and has no
-counterpart in the notebook. There is no numerical exercise in \texttt{session4.ipynb} built around
-any of the specific compounds below.}
+\emph{There is no numerical exercise in \texttt{session4.ipynb} on the specific compounds of this
+survey.}
 
-The Chern insulator at zero field is not only a theoretical idea. Chromium-doped
-$(\text{Bi,Sb})_2\text{Te}_3$, which is a magnetically doped topological insulator, breaks
-time-reversal symmetry through real magnetism and realizes an integer quantized Hall conductance
-with no applied field. Twisted graphene bilayers aligned with a boron nitride substrate realize the
-same physics with a different mechanism, which is based on orbital currents and not on magnetic
-moments. On the fractional side, twisted two-dimensional materials can host topological flat bands
-with a mathematical structure similar to the one of an artificial pseudo-magnetic field, which
-comes from the elastic reconstruction of the lattice and not from a real field. Twisted bilayers of
-molybdenum ditelluride (MoTe$_2$) are a recent and striking example, and they show real fractional
-quantum Hall physics at zero magnetic field.
+The Chern insulator at zero field is not only a theoretical idea, since it is measured in real
+materials. Chromium-doped $(\text{Bi,Sb})_2\text{Te}_3$, which is a magnetically doped topological
+insulator, breaks time-reversal symmetry through real magnetism and realizes an integer quantized
+Hall conductance with no applied field. This is the route with magnetism and spin-orbit coupling of
+Section 3.10. Twisted graphene bilayers aligned with a boron nitride substrate realize the same
+physics with a different mechanism, which is based on orbital currents and not on magnetic moments.
+
+On the fractional side, twisted two-dimensional materials can host topological flat bands. When such
+a band is partially filled, the interactions decide the ground state, as in a partially filled
+Landau level. The mathematical structure of these bands is similar to the one of an artificial
+pseudo-magnetic field, which comes from the elastic reconstruction of the lattice and not from a
+real field. Twisted bilayers of molybdenum ditelluride (MoTe$_2$) are a recent example, and they
+show real fractional quantum Hall physics at zero magnetic field.
 
 \section{Closing summary}
 
 \begin{itemize}
-\item The Hall conductivity is a topological invariant, the Chern number of the occupied bands, as
-  we derived in more detail in session 3. Equation (4.1) is the same result, which we confirm here
-  and do not derive again from the beginning.
+\item The Hall conductivity is the Chern number of the occupied bands, equation (4.1). This is the
+  result (3.4) of Section 3.5, which we did not derive again.
 \item A magnetic field turns a two-dimensional electron gas into a set of flat Landau levels, each
-  with Chern number one, so the Hall conductivity is quantized to $N e^2/h$ for $N$ filled Landau
-  levels, equation (4.2).
+  with a Chern number of magnitude one, $|C_n|=1$. So the Hall conductivity is quantized to
+  $|\sigma_{xy}|=Ne^2/h$ for $N$ filled Landau levels, equation (4.2).
 \item An insulating bulk still conducts because a nonzero Chern number gives chiral edge states
-  without backscattering at the boundary of the sample (Section 4.5), which we can see directly in
-  the band structures of ribbons.
-\item Landau levels come from minimal coupling (4.3) or, on a lattice, from the Peierls
-  substitution (4.4). Schrödinger electrons give equally spaced levels
-  $E_n=\hbar\omega_c(n+\tfrac12)$, equation (4.6), while Dirac electrons give $E_n\propto\sqrt{nB}$,
-  equation (4.7), and this explains the much higher temperature scale of the quantum Hall effect in
-  graphene.
+  without backscattering at the boundary of the sample, as we saw in Section 4.5. We can see them
+  directly in the band structures of ribbons.
+\item Landau levels come from minimal coupling (4.3) or, on a lattice, from the Peierls substitution
+  (4.4). Schrödinger electrons give equally spaced levels $E_n=\hbar\omega_c(n+\tfrac12)$, equation
+  (4.6), while Dirac electrons give $E_n\propto\sqrt{nB}$, equation (4.7). With the large velocity of the electrons in graphene the first
+  level is roughly one order of magnitude higher than the spacing in GaAs at the same field of a few
+  tesla. This explains the higher temperature scale of its quantum Hall effect.
 \item In the symmetric gauge, the wavefunctions of the lowest Landau level are holomorphic,
   $\psi_m(z)\propto z^m e^{-|z|^2/4\ell_B^2}$, equation (4.10). The many-body state of the filled
   LLL is the Vandermonde determinant times a collective Gaussian, equation (4.11).
 \item When we raise the Vandermonde factor to an odd power $m$ we obtain the Laughlin wavefunction,
   equation (4.12), with filling factor $\nu=1/m$, equation (4.13). Its quasihole excitations,
-  equation (4.14), have fractional charge $e/m$, equation (4.15), and follow anyonic statistics.
-  They get a phase $2\pi/m$ for a full braid, equation (4.16), which is an exchange phase $\pi/m$
-  strictly between the bosonic $0$ and the fermionic $\pi$, and this is the simplest case of
-  fractionalization that we will meet.
-\item The Haldane model shows that the quantized Hall conductance never strictly needed a magnetic
-  field, and that it is adiabatically and topologically equivalent to the quantum Hall state driven
-  by the field. This is a return to session 3 and not new theory.
+  equation (4.14), have a fractional charge of magnitude $e/m$, equation (4.15), and follow anyonic
+  statistics. They get a phase $2\pi/m$ for a full braid, equation (4.16), which is an exchange
+  phase $\pi/m$ strictly between the bosonic $0$ and the fermionic $\pi$. This is the simplest case
+  of fractionalization that we will meet.
+\item The Haldane model of Section 3.10 shows that the quantized Hall conductance does not need a
+  magnetic field. It is adiabatically connected to the quantum Hall state driven by the field with
+  the same Chern number, so the two are the same topological phase, as we saw in Section 4.19.
 \end{itemize}
 
-In this session the order was driven only by a magnetic field, which is an external
-symmetry-breaking parameter that we switched on by hand. In the next session we will see a
-completely different route to order, which is the attractive interaction between the electrons
-themselves. This interaction drives the system to become a superconductor without any external
-field, and we will see that the same classification into trivial and chiral topological states,
-which we built here and in session 3, comes back to sort superconducting order parameters into
-conventional and topological classes. It is also useful to keep in mind the form of
-fractionalization that we just built, since we will soon meet a second example of it, which looks
-quite different. Here, the correlations inside a partially filled topological flat band split the
-charge of the electron and made its exchange statistics anyonic. In the next session, pairing
-correlations in a superconductor will split the electron into two Majorana halves instead. The
-underlying idea is the same, which is a correlated topological state with excitations that are not
-the electron itself, but it is reached by two really different mechanisms.
+In this session the order was driven by a magnetic field, which is an external parameter that breaks
+time-reversal symmetry and that we switched on by hand. In the next session we will see a different
+route, which is the attractive interaction between the electrons themselves. It makes a
+superconductor without any external field. The classification into trivial and chiral topological
+states, which we built here and in Session 3, comes back there to sort the superconducting order
+parameters.
+
+Fractionalization also comes back, in a form that looks quite different. Here the correlations
+inside a partially filled topological flat band split the charge of the electron and made its
+exchange statistics anyonic. In a superconductor, pairing correlations split the electron into two
+Majorana halves instead. The idea is the same, a correlated topological state with excitations that
+are not the electron itself, but the two mechanisms are different.

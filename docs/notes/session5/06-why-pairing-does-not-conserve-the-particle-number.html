@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,21 +166,24 @@
   <article>
   <p class="crumb">Page 4 of 16 of this session</p>
 <h1 id="sec-5-6"><span class="num">5.6</span> Why pairing does not conserve the particle number</h1>
-<p>A superconductor is said to have a fixed parity of the electron number, while the number itself is not fixed. What does this mean for the ground state of the pairing Hamiltonian, and why does the pairing term get the gauge phase twice? We will now see that the Hamiltonian changes <span class="math inline">\(N\)</span> only by <span class="math inline">\(0\)</span> or <span class="math inline">\(\pm2\)</span>, so the parity is conserved, and that a gauge transformation multiplies the pairing term by <span class="math inline">\(e^{-2i\varphi}\)</span>.</p>
+<p>How can the number of electrons in a superconductor fluctuate, while it is always even or always odd? We will now see that the pairing Hamiltonian changes the number <span class="math inline">\(N\)</span> only by <span class="math inline">\(0\)</span> or <span class="math inline">\(\pm2\)</span>, so the parity of <span class="math inline">\(N\)</span>, even or odd, is conserved. In the second part of the page we see that a gauge transformation multiplies the pairing term by <span class="math inline">\(e^{-2i\varphi}\)</span>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
 </div>
 <div class="eq-again">
-<p><span class="math display">\[H_{\text{MF}} = -t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}. \tag{5.4}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H_{\text{MF}} = &amp;-t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma}\\[4pt]
+&amp;+ \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}.
+\end{aligned} \tag{5.4}\]</span></p>
 </div>
 <div class="eq-again">
 <p><span class="math display">\[c \to c\, e^{i\varphi}, \qquad c^\dagger \to c^\dagger e^{-i\varphi}, \tag{1.10}\]</span></p>
 </div>
 <p>The first equation is the mean-field Hamiltonian of Section <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#sec-5-5">5.5</a> for a chain, with the hopping <span class="math inline">\(t\)</span>, the chemical potential <span class="math inline">\(\mu\)</span> and the pair amplitude <span class="math inline">\(\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle\)</span> of each site <span class="math inline">\(n\)</span>, for an attractive <span class="math inline">\(U&lt;0\)</span>. The second one is the gauge transformation of Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-15">1.15</a>, which changes the phase of every annihilation operator by the same angle <span class="math inline">\(\varphi\)</span>.</p>
 </div>
-<p>Let us now show in an exact way the statement of Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-15">1.15</a> that the electron number fluctuates, instead of only stating it. We take the eigenvalue equation <span class="math inline">\(H_{\text{MF}}|G\rangle = E|G\rangle\)</span> for the Hamiltonian in <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a>, and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number <span class="math inline">\(N\)</span>, as <span class="math inline">\(|G\rangle = \sum_N a_N |N\rangle\)</span>. The hopping and chemical-potential terms in <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a> conserve <span class="math inline">\(N\)</span>, since each of them has one <span class="math inline">\(c^\dagger\)</span> and one <span class="math inline">\(c\)</span>. The pairing terms <span class="math inline">\(\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span> and <span class="math inline">\(\Delta_n^* c_{n\downarrow}c_{n\uparrow}\)</span> change <span class="math inline">\(N\)</span> by <span class="math inline">\(+2\)</span> and <span class="math inline">\(-2\)</span> respectively. The key point is that <em>no term in <span class="math inline">\(H_{\text{MF}}\)</span> ever changes <span class="math inline">\(N\)</span> by <span class="math inline">\(\pm 1\)</span></em>. So <span class="math inline">\(H_{\text{MF}}\)</span> only connects Fock states whose particle numbers differ by an even integer. For <span class="math inline">\(|G\rangle\)</span> to be an eigenstate, <span class="math inline">\(a_N\)</span> can then be nonzero only inside one fixed parity class of <span class="math inline">\(N\)</span>, either all even or all odd.</p>
-<p>However, this says nothing about which even or odd values of <span class="math inline">\(N\)</span> appear, and in general <span class="math inline">\(a_N \ne 0\)</span> for several values of <span class="math inline">\(N\)</span> in that class, for example <span class="math inline">\(N=0,2,4,\dots\)</span> at the same time. The mean-field ground state is therefore <em>not</em> an eigenstate of the total number operator <span class="math inline">\(\hat N\)</span>, even though it has a well-defined fermion parity. This is the exact meaning of the statement that a superconductor has a fluctuating electron number but a fixed parity. <a href="../session1/index.html">Session 1</a> pointed this out in its discussion of the superposition puzzle of the quantum dot, in Section <a href="../session1/05-a-warm-up-in-first-quantization-and-the-puzzle-that-breaks-it.html#sec-1-5">1.5</a>.</p>
+<p>Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-15">1.15</a> stated that the electron number of a superconductor fluctuates, and now we show it. We take the eigenvalue equation <span class="math inline">\(H_{\text{MF}}|G\rangle = E|G\rangle\)</span> for the Hamiltonian in <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a>, and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number <span class="math inline">\(N\)</span>, as <span class="math inline">\(|G\rangle = \sum_N a_N |N\rangle\)</span>. The hopping and chemical-potential terms in <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a> conserve <span class="math inline">\(N\)</span>, since each of them has one <span class="math inline">\(c^\dagger\)</span> and one <span class="math inline">\(c\)</span>. The pairing terms <span class="math inline">\(\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span> and <span class="math inline">\(\Delta_n^* c_{n\downarrow}c_{n\uparrow}\)</span> change <span class="math inline">\(N\)</span> by <span class="math inline">\(+2\)</span> and <span class="math inline">\(-2\)</span> respectively. The key point is that <em>no term in <span class="math inline">\(H_{\text{MF}}\)</span> ever changes <span class="math inline">\(N\)</span> by <span class="math inline">\(\pm 1\)</span></em>. So <span class="math inline">\(H_{\text{MF}}\)</span> only connects Fock states whose particle numbers differ by an even integer. For <span class="math inline">\(|G\rangle\)</span> to be an eigenstate, <span class="math inline">\(a_N\)</span> can then be nonzero only inside one fixed parity class of <span class="math inline">\(N\)</span>, either all even or all odd.</p>
+<p>However, this says nothing about which even or odd values of <span class="math inline">\(N\)</span> appear, and in general <span class="math inline">\(a_N \ne 0\)</span> for several values of <span class="math inline">\(N\)</span> in that class, for example <span class="math inline">\(N=0,2,4,\dots\)</span> at the same time. The mean-field ground state is therefore <em>not</em> an eigenstate of the total number operator <span class="math inline">\(\hat N\)</span>, even though it has a well-defined fermion parity. We met this already in Section <a href="../session1/05-a-warm-up-in-first-quantization-and-the-puzzle-that-breaks-it.html#sec-1-5">1.5</a>, in the superposition puzzle of the quantum dot.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -211,34 +216,37 @@ In the lab
 </div>
 <p>The parity of a superconducting island can be read in transport. In an Al-Al<span class="math inline">\(_2\)</span>O<span class="math inline">\(_3\)</span>-Al single-electron tunneling transistor in the superconducting state, the current-voltage curve at low bias voltages and low temperatures is <span class="math inline">\(2e\)</span> periodic in the charge that the gate induces on the island. This periodicity persists up to <span class="math inline">\(300\)</span> mK, and the authors interpret it as evidence of a free energy that depends on whether the number of electrons on the island is even or odd. The measurement is in <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.69.1997">this article</a>. Our reading is that an odd number costs an extra energy, as the odd states of one site do in the steps above. So the island prefers an even number of electrons, and the period in the gate charge is <span class="math inline">\(2e\)</span> instead of <span class="math inline">\(e\)</span>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
 <p>We prepare the ground state of <span class="math inline">\(H_{\text{MF}}\)</span> of <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a> many times. Each time we measure the total electron number <span class="math inline">\(N\)</span>. What do we find?</p>
 <div class="eq-again">
-<p><span class="math display">\[H_{\text{MF}} = -t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma} + \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}. \tag{5.4}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+H_{\text{MF}} = &amp;-t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\text{h.c.}\right) - \mu\sum_{n\sigma}c_{n\sigma}^\dagger c_{n\sigma}\\[4pt]
+&amp;+ \sum_n\left(\Delta_n\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger + \Delta_n^*\, c_{n\downarrow}c_{n\uparrow}\right) - \sum_n\frac{|\Delta_n|^2}{U}.
+\end{aligned} \tag{5.4}\]</span></p>
 </div>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The same <span class="math inline">\(N\)</span> every time, since <span class="math inline">\(\hat N\)</span> commutes with the hopping.</li>
-<li>Different even values from run to run, or different odd values, but never a mix of both.</li>
-<li>Even and odd values mixed at random.</li>
+<li>Different values of <span class="math inline">\(N\)</span>, all of the same parity.</li>
+<li>The same value of <span class="math inline">\(N\)</span> every time.</li>
+<li>Different values of <span class="math inline">\(N\)</span>, both even and odd.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. For one site at <span class="math inline">\(\mu=0\)</span> and <span class="math inline">\(\Delta=0.5\)</span>, the ground state is <span class="math inline">\((|0\rangle-|2\rangle)/\sqrt2\)</span>. We find <span class="math inline">\(N=0\)</span> in half of the runs and <span class="math inline">\(N=2\)</span> in the other half, because the pairing term does not commute with <span class="math inline">\(\hat N\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The pairing terms of <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-4">(5.4)</a> change <span class="math inline">\(N\)</span> by two, so the parity of <span class="math inline">\(N\)</span> is fixed and several values of one parity appear. In the one-site example only <span class="math inline">\(N=0\)</span> and <span class="math inline">\(N=2\)</span> occur.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session05/particle_number_weights.svg" loading="lazy" alt="Bars for the probability of zero, one and two electrons at two chemical potentials. The bars for one electron are empty." />
 <figcaption>The probability of <span class="math inline">\(N\)</span> electrons in the ground state of one site with <span class="math inline">\(\Delta=0.5\)</span>, at <span class="math inline">\(\mu=0\)</span> in blue and at <span class="math inline">\(\mu=0.5\)</span> in red. The weights of <span class="math inline">\(N=0\)</span> and <span class="math inline">\(N=2\)</span> are <span class="math inline">\(0.5\)</span> and <span class="math inline">\(0.5\)</span> at <span class="math inline">\(\mu=0\)</span>, and <span class="math inline">\(0.15\)</span> and <span class="math inline">\(0.85\)</span> at <span class="math inline">\(\mu=0.5\)</span>, and <span class="math inline">\(N=1\)</span> never appears.</figcaption>
 </figure></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. For one site at <span class="math inline">\(\mu=0\)</span> and <span class="math inline">\(\Delta=0.5\)</span>, the ground state is <span class="math inline">\((|0\rangle-|2\rangle)/\sqrt2\)</span>. We find <span class="math inline">\(N=0\)</span> in half of the runs and <span class="math inline">\(N=2\)</span> in the other half, because the hopping commutes with <span class="math inline">\(\hat N\)</span> and the pairing term does not.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. In the one-site example the state <span class="math inline">\((|0\rangle-|2\rangle)/\sqrt2\)</span> never gives <span class="math inline">\(N=1\)</span>. Every term of <span class="math inline">\(H_\text{MF}\)</span> changes <span class="math inline">\(N\)</span> by <span class="math inline">\(0\)</span> or <span class="math inline">\(\pm2\)</span>, so the parity is conserved.</p></li>
 </ul>
@@ -256,39 +264,12 @@ To remember
 <p><span id="eq-5-5" class="eq"><span class="math display">\[\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger \;\longrightarrow\; \Delta\, e^{-2i\varphi}\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger. \tag{5.5}\]</span></span></p>
 <p>Both operators are creation operators, so the phase comes twice. The interacting Hamiltonian <a href="04-the-interacting-hamiltonian-and-the-origin-of-attractive-interactions.html#eq-5-2">(5.2)</a> does not change under this transformation, so a fixed phase of <span class="math inline">\(\Delta\)</span> is a choice that the ground state makes.</p>
 </div>
-<p>It gets the phase <em>twice</em>, because both operators are creation operators and not one creation and one annihilation operator. No choice of <span class="math inline">\(\varphi \ne 0 \pmod \pi\)</span> leaves this term invariant, so a Hamiltonian with a nonzero <span class="math inline">\(\Delta\)</span> is not gauge invariant term by term. In an equivalent way, we can write the transformation as acting on the order parameter itself, <span class="math inline">\(\Delta \to \Delta\, e^{2i\varphi}\)</span>. Then any fixed phase of <span class="math inline">\(\Delta\)</span> is a choice that the ground state makes spontaneously, which is the signature of continuous symmetry breaking. This is the same logic that <a href="../session1/index.html">Session 1</a> used to show the gauge symmetry breaking of equation <a href="../session1/14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a>, now applied in full detail. We have now seen why the factor is <span class="math inline">\(2\varphi\)</span> and not <span class="math inline">\(\varphi\)</span>.</p>
+<p>No choice of <span class="math inline">\(\varphi \ne 0 \pmod \pi\)</span> leaves this term invariant, so a Hamiltonian with a nonzero <span class="math inline">\(\Delta\)</span> is not gauge invariant term by term. In an equivalent way, we can write the transformation as acting on the order parameter itself, <span class="math inline">\(\Delta \to \Delta\, e^{2i\varphi}\)</span>. The sign of the phase is now the opposite one, since <span class="math inline">\(\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle\)</span> is an average of two annihilation operators, and each of them gives <span class="math inline">\(e^{i\varphi}\)</span>. Then any fixed phase of <span class="math inline">\(\Delta\)</span> is a choice that the ground state makes spontaneously, which is the signature of continuous symmetry breaking, as <a href="../session1/index.html">Session 1</a> found for equation <a href="../session1/14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a>.</p>
 <figure class="again panel">
 <img src="../figures/panel/s05f01_flux_b.svg" loading="lazy" alt="Arrows around a closed contour that show the phase of the condensate at several points." />
 <figcaption><strong><a href="02-superconductivity-as-a-macroscopic-quantum-phenomenon.html#fig:s05:flux">Figure 5.1</a>, one panel shown again.</strong> The condensate phase at points around the ring. The phase of the pair amplitude <span class="math inline">\(\Delta\)</span> is the same kind of variable, and the superconducting ground state chooses one value of it.</figcaption>
 </figure>
 <div class="quiz" data-correct="B" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>Under the gauge transformation <span class="math inline">\(c\to c\,e^{i\varphi}\)</span> the pairing term gets the phase <span class="math inline">\(e^{-2i\varphi}\)</span>. For which angle does <span class="math inline">\(\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span> stay unchanged?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li><span class="math inline">\(\varphi=\pi/2\)</span></li>
-<li><span class="math inline">\(\varphi=\pi\)</span></li>
-<li><span class="math inline">\(\varphi=\pi/4\)</span></li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. For <span class="math inline">\(\varphi=\pi/2\)</span> the factor is <span class="math inline">\(e^{-i\pi}=-1\)</span>. Then <span class="math inline">\(\Delta\to-\Delta\)</span>, which is a different mean-field state, and we only recover the same term after <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The factor <span class="math inline">\(e^{-2i\varphi}\)</span> is <span class="math inline">\(e^{-2\pi i}=1\)</span>, so the pairing term does not change. The same holds for <span class="math inline">\(\varphi=0\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. For <span class="math inline">\(\varphi=\pi/4\)</span> the factor is <span class="math inline">\(e^{-i\pi/2}=-i\)</span>. Then <span class="math inline">\(\Delta\to-i\Delta\)</span>, which has the phase shifted by a quarter turn. Here <span class="math inline">\(\Delta\)</span> is the coefficient of <span class="math inline">\(c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span> in the Hamiltonian. If we put <span class="math inline">\(c\to c\,e^{i\varphi}\)</span> into <span class="math inline">\(\langle c_{n\downarrow}c_{n\uparrow}\rangle\)</span> and keep the state, the factor is <span class="math inline">\(e^{i\pi/2}=i\)</span> instead.</p></li>
-</ul>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -300,8 +281,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(c_i^\dagger c_j\)</span></li>
-<li><span class="math inline">\(c_i^\dagger c_i\, c_j^\dagger c_j\)</span></li>
 <li><span class="math inline">\(c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span></li>
+<li><span class="math inline">\(c_i^\dagger c_i\, c_j^\dagger c_j\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -309,14 +290,41 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The two phases cancel, <span class="math inline">\(e^{-i\varphi}c_i^\dagger\, e^{i\varphi}c_j=c_i^\dagger c_j\)</span>. For <span class="math inline">\(\varphi=\pi/4\)</span> the factor is <span class="math inline">\(e^{-i\pi/4}e^{i\pi/4}=1\)</span>, so a hopping keeps its value.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Each density <span class="math inline">\(c_i^\dagger c_i\)</span> has one creation and one annihilation operator, so it gets <span class="math inline">\(e^{-i\varphi}e^{i\varphi}=1\)</span>. For <span class="math inline">\(\varphi=\pi/4\)</span> the product of the four factors is <span class="math inline">\(1\)</span>, so the interaction does not change.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. Both operators are creation operators, so the term gets <span class="math inline">\(e^{-2i\varphi}\)</span>. For <span class="math inline">\(\varphi=\pi/4\)</span> this is <span class="math inline">\(-i\)</span>, and the term changes.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Each density <span class="math inline">\(c_i^\dagger c_i\)</span> has one creation and one annihilation operator, so it gets <span class="math inline">\(e^{-i\varphi}e^{i\varphi}=1\)</span>. For <span class="math inline">\(\varphi=\pi/4\)</span> the product of the four factors is <span class="math inline">\(1\)</span>, so the interaction does not change.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
 <p>The term that changes is the one with two creation operators, which is why the pair amplitude <span class="math inline">\(\Delta\)</span> is the order parameter of the broken gauge symmetry.</p>
+</div>
+</details>
+</div>
+<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>Under the gauge transformation <span class="math inline">\(c\to c\,e^{i\varphi}\)</span> the pairing term gets the phase <span class="math inline">\(e^{-2i\varphi}\)</span>. For which angle does <span class="math inline">\(\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger\)</span> stay unchanged?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li><span class="math inline">\(\varphi=\pi\)</span></li>
+<li><span class="math inline">\(\varphi=\pi/2\)</span></li>
+<li><span class="math inline">\(\varphi=\pi/4\)</span></li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. The factor <span class="math inline">\(e^{-2i\varphi}\)</span> is <span class="math inline">\(e^{-2\pi i}=1\)</span>, so the pairing term does not change. The same holds for <span class="math inline">\(\varphi=0\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. For <span class="math inline">\(\varphi=\pi/2\)</span> the factor is <span class="math inline">\(e^{-i\pi}=-1\)</span>. Then <span class="math inline">\(\Delta\to-\Delta\)</span>, which is a different mean-field state, and we only recover the same term after <span class="math inline">\(\varphi=\pi\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. For <span class="math inline">\(\varphi=\pi/4\)</span> the factor is <span class="math inline">\(e^{-i\pi/2}=-i\)</span>, which is a quarter turn of the phase, so the term changes.</p></li>
+</ul>
 </div>
 </details>
 </div>

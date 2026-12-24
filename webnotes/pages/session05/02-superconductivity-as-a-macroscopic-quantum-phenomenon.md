@@ -9,7 +9,7 @@ This is the pair amplitude of Section [1.15](#sec-1-15), the expectation value o
 Before we write the Hamiltonian, let us see why superconductivity is one of the clearest ways that we have to observe quantum mechanics at the macroscopic scale. A superconductor is made of trillions of atoms, and still a measurement on the bulk sample can give, with a very high precision, the microscopic constants $\hbar$ and $e$. This works because gauge symmetry breaking gives the many-body wave function a single well-defined phase $\theta(\mathbf{r})$, and the condition that this phase is single-valued around a closed loop is a very strong constraint.
 
 Let us take a superconducting ring threaded by magnetic flux, or in the same way a hole in a bulk superconductor. We take the loop deep enough inside the superconductor that the supercurrent density vanishes there because of Meissner screening. The supercurrent of Cooper pairs, which have charge $2e$ since a pair is made of two electrons, is proportional to the gauge-invariant combination $\hbar\nabla\theta -
-2e\mathbf{A}$. If we set the current to zero on our loop, we obtain
+2e\mathbf{A}$, as for any particle of charge $2e$ in a magnetic field. If we set the current to zero on our loop, we obtain
 
 $$\oint \nabla\theta \cdot d\boldsymbol\ell = \frac{2e}{\hbar}\oint \mathbf{A}\cdot d\boldsymbol\ell = \frac{2e}{\hbar}\Phi.$$
 
@@ -42,7 +42,7 @@ Figure [5.1](#fig:s05:flux) shows the geometry and the argument based on the win
 
 Note the parallel with the quantum Hall state of Session 4. There, a macroscopic measurement also gives a ratio of the same two constants, which is the Hall conductance, quantized in units of $e^2/h$ by the Chern number of equation [(3.4)](#eq-3-4). However, the mechanism is completely different, since it is the quantization of a single-particle topological invariant and not the breaking of a continuous symmetry. In fact, if we combine the two measurements, the flux quantum and the conductance quantum of the Hall effect, we have one of the most precise ways to obtain $h$ and $e$ separately. This is a concrete example of the emergence that we keep coming back to in this course, where macroscopic measurements on billions of atoms give us exact microscopic constants.
 
-![A drawing of flux quantization. On the left there is a superconducting ring. Deep in the bulk the Meissner effect has already removed the supercurrent, so on the dashed contour the gauge-invariant combination $\hbar\nabla\theta-2e\mathbf A$ vanishes and the phase gradient is locked to the vector potential. On the right, the arrows are the condensate phase $\theta$ at points of this contour. When we move once around it, the phase must come back to itself, so it can only wind by an integer number of turns. Together, the two statements give $\Phi=n\,h/2e$, which means that the flux through the hole is quantized, and the $2$ in the denominator is the charge $2e$ of a Cooper pair. None of this is a property of a single electron. It is a macroscopic sample that gives back a ratio of microscopic constants, only because gauge symmetry is broken.](figures/s05f01_flux.svg){#fig:s05:flux number="5.1"}
+![A drawing of flux quantization. On the left there is a superconducting ring. On the dashed contour, deep in the bulk, the supercurrent vanishes, so the phase gradient is locked to the vector potential $\mathbf A$. On the right, the arrows are the condensate phase $\theta$ at points of this contour. Look at the arrows as we move once around it. The phase must come back to itself, so it can only wind by an integer number of turns.](figures/s05f01_flux.svg){#fig:s05:flux number="5.1"}
 
 ::: {.lab ours="2.068"}
 In the ac Josephson effect a dc voltage $V$ across a junction between two superconductors gives a current that oscillates at a frequency $f$ proportional to $V$, with $f/V=2e/h$. A measurement of a frequency and of a voltage then gives the ratio $2e/h$, which is the inverse of the flux quantum of [(5.1)](#eq-5-1). With this method [this article](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.18.287) determined $2e/h=483.5912\pm0.0030$ MHz/μV. The abstract names no material. In our reading, no parameter of a material enters this ratio. Our own conversion of this value is $h/2e=2.068\times10^{-15}$ Wb.
@@ -71,10 +71,6 @@ Here $\Phi$ is the flux through the ring and $n$ is an integer. Experiments find
 ::: quiz
 A dc voltage $V$ across a Josephson junction gives a current that oscillates in time. At which frequency $f$ does it oscillate?
 
-- [x] $f=2eV/h$
-
-    This is true. A pair that crosses the junction gains the energy $2eV$, so the phase difference across the junction grows at the rate $2eV/\hbar$, and the frequency is $2eV/h$. For $V=1$ μV this is $483.6$ MHz, so a frequency and a voltage give the ratio $2e/h$.
-
 - [ ] $f=eV/h$
 
     This is false. This is the frequency of carriers of charge $e$. For $V=1$ μV it gives $241.8$ MHz, which is half of the $483.6$ MHz that pairs give.
@@ -82,6 +78,10 @@ A dc voltage $V$ across a Josephson junction gives a current that oscillates in 
 - [ ] $f=eV/2h$
 
     This is false. This frequency would need carriers of charge $e/2$. For $V=1$ μV it gives $120.9$ MHz, which is a quarter of the $483.6$ MHz that pairs give.
+
+- [x] $f=2eV/h$
+
+    This is true. A pair that crosses the junction gains the energy $2eV$, so the phase difference across the junction grows at the rate $2eV/\hbar$, and the frequency is $2eV/h$. For $V=1$ μV this is $483.6$ MHz, so a frequency and a voltage give the ratio $2e/h$.
 :::
 
 :::: problem
@@ -98,9 +98,9 @@ A SQUID is a superconducting ring of this kind with two Josephson junctions, and
 
 ## Zero resistance and the Meissner effect in a superconductor {#sec-5-3 number="5.3"}
 
-In the history of the field, superconductivity was discovered through its transport signature. When we cool an ordinary metal, the resistivity goes down smoothly, because there are fewer phonons from which the electrons can scatter. A superconductor instead shows a *sudden* drop of the resistance to exactly zero at a critical temperature $T_c$. Below $T_c$ the resistance stays zero, and not only small. $T_c$ is the temperature at which gauge symmetry breaking starts. There is no notebook cell for these signatures, since the companion notebook starts from the Hamiltonian and not from transport measurements.
+In the history of the field, superconductivity was discovered through its transport signature. When we cool an ordinary metal, the resistivity goes down smoothly, because there are fewer phonons from which the electrons can scatter. A superconductor instead shows a *sudden* drop of the resistance to exactly zero at a critical temperature $T_c$. Below $T_c$ the resistance stays zero, and not only small. $T_c$ is the temperature at which gauge symmetry breaking starts.
 
-The second signature is the **Meissner effect**. Above $T_c$ a metal allows an external magnetic field inside without any problem, but below $T_c$ the superconductor actively expels the field from its bulk. In type-II superconductors, the only field that remains inside the material is confined to quantized vortices, which are dynamical topological defects of the order parameter of the broken gauge symmetry. Both signatures, zero resistance and the expulsion of the flux, come from the same event. This is the condensation of Cooper pairs into a single macroscopic quantum state, with a rigid phase that is chosen spontaneously. [](#sch:s05:tc_meissner) shows both signatures. The resistance drops to zero at $T_c$, and below $T_c$ the field lines bend around the sample and do not cross it.
+The second signature is the **Meissner effect**. Above $T_c$ a metal allows an external magnetic field inside without any problem, but below $T_c$ the superconductor actively expels the field from its bulk. In type-II superconductors, the only field that remains inside the material is confined to quantized vortices, which are dynamical topological defects of the order parameter of the broken gauge symmetry. Both signatures, zero resistance and the expulsion of the flux, come from the same event. This is the condensation of Cooper pairs into a single macroscopic quantum state, with a rigid phase that is chosen spontaneously. [](#sch:s05:tc_meissner) shows both signatures.
 
 ![The two signatures of the superconducting state. (a) The resistance of a normal metal stays finite, and that of a superconductor is zero below $T_c$. (b) Above $T_c$ the field lines cross the sample. (c) Below $T_c$ the field is zero inside and the lines go around, here for a sphere that is a perfect diamagnet.](figures/web/session05/tc_meissner.svg){#sch:s05:tc_meissner alt="Three panels. The resistance against temperature drops to zero at the critical temperature. The field lines of a field cross a sample above the critical temperature and bend around it below."}
 

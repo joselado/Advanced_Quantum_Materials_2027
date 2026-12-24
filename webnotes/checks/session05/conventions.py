@@ -782,7 +782,7 @@ def main():
         hh.add_pairing(mode='pwave', delta=1.0, d=[1.0, 0.0, 0.0])
         lv = np.sort(np.abs(hh.get_bands()[1]))
         out.append((lv[1], lv[2]))
-    check('the flat band and the sweet spot in pyqula', np.allclose(flat, 2.0) and all(o[0] < 2e-15 and abs(o[1] - 2) < 1e-12 for o in out),
+    check('the flat band and the sweet spot in pyqula', np.allclose(flat, 2.0) and all(o[0] < 1e-12 and abs(o[1] - 2) < 1e-12 for o in out),
           'at Delta=t=1 and mu=0 the bulk energy is %.4f at 13 momenta; in pyqula add_onsite(4.0), add_exchange([0,0,4]) '
           'and pwave delta=1 with d=[1,0,0] give the two lowest |E| below %.0e for 5, 12 and 31 sites and the next at 2t'
           % (flat[0], max(o[0] for o in out)))

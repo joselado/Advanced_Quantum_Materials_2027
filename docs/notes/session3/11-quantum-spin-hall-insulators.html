@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 13 of 16 of this session</p>
 <h1 id="sec-3-11"><span class="num">3.11a</span> Quantum spin Hall insulators</h1>
-<p>The quantum Hall state and the Haldane model both break time-reversal symmetry. Can a gapped state in two dimensions be topological when this symmetry holds? We will now see that it can, with two copies of a Chern insulator, one for each spin, that have opposite Chern numbers. The charge Hall conductivity then vanishes, and each edge has a pair of states that move in opposite directions with opposite spin.</p>
+<p>Can a gapped state in two dimensions be topological when time-reversal symmetry holds? The quantum Hall state and the Haldane model both break this symmetry. We will now see that it can, with two copies of a Chern insulator, one for each spin, that have opposite Chern numbers. The charge Hall conductivity then vanishes, and each edge has a pair of states that move in opposite directions with opposite spin.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,16 +179,16 @@ From before
 </div>
 <p>These are the gapped Dirac cone of Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a> and its Chern number. The Pauli matrices <span class="math inline">\(\sigma\)</span> act on the two sublattices, and <span class="math inline">\(m\)</span> is the mass that opens the gap. The sign <span class="math inline">\(\lambda=\pm1\)</span> is the chirality of the Dirac point, which is opposite at the two Dirac points <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> of the honeycomb lattice.</p>
 </div>
-<p>A Chern insulator needs broken time-reversal symmetry. The quantum spin Hall insulator is what we obtain if we keep time-reversal symmetry and still want a topological gapped state. We take two copies of the massive Dirac construction <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-7">(3.7)</a>, one for each spin, with <strong>opposite</strong> mass for opposite spins, <span class="math inline">\(m_\uparrow = -m_\downarrow\)</span>.</p>
+<p>A Chern insulator needs broken time-reversal symmetry. The quantum spin Hall insulator is what we obtain if we keep time-reversal symmetry and still want a topological gapped state. We take two copies of the Haldane model of Section <a href="10b-the-haldane-coupling-and-a-real-chern-insulator.html#sec-3-10b">3.10b</a>, one for each spin. In each copy the two Dirac points <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-7">(3.7)</a> add their halves, so each spin has a Chern number of size one. We give the two copies <strong>opposite</strong> mass, <span class="math inline">\(m_\uparrow = -m_\downarrow\)</span>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>From <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a>, the two spin sectors then have opposite Chern numbers,</p>
-<p><span id="eq-3-9" class="eq"><span class="math display">\[C_\uparrow = \pm 1, \qquad
-C_\downarrow = -C_\uparrow, \qquad
-C = C_\uparrow + C_\downarrow = 0, \qquad
-C_s \equiv C_\uparrow - C_\downarrow = \pm 2. \tag{3.9}\]</span></span></p>
+<p><span id="eq-3-9" class="eq"><span class="math display">\[\begin{aligned}
+C_\uparrow &amp;= \pm 1, &amp;\qquad C_\downarrow &amp;= -C_\uparrow,\\[4pt]
+C &amp;= C_\uparrow + C_\downarrow = 0, &amp;\qquad C_s &amp;\equiv C_\uparrow - C_\downarrow = \pm 2.
+\end{aligned} \tag{3.9}\]</span></span></p>
 <p>The total Chern number <span class="math inline">\(C\)</span> vanishes, so the charge Hall conductivity is zero, as time-reversal symmetry requires. The spin Chern number <span class="math inline">\(C_s\)</span> does not vanish, and it gives each edge one state of each spin, which move in opposite directions.</p>
 </div>
 <div class="fold steps">
@@ -204,8 +206,7 @@ C_s \equiv C_\uparrow - C_\downarrow = \pm 2. \tag{3.9}\]</span></span></p>
 </div>
 </details>
 </div>
-<p>Here <span class="math inline">\(C_\uparrow\)</span> is the Chern number of the whole spin-up sector of the lattice. Each Dirac point gives <span class="math inline">\(\tfrac12\)</span> by <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a>, and the two Dirac points add for each spin, as in the Haldane case of Section <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a>, so one spin sector has <span class="math inline">\(C_\uparrow=\pm1\)</span>.</p>
-<p>The total Chern number <span class="math inline">\(C\)</span> vanishes, in agreement with the unbroken time-reversal symmetry, but the <strong>spin</strong> Chern number <span class="math inline">\(C_s\)</span> does not vanish, and it is <span class="math inline">\(C_s\)</span> that controls the edge physics. At each edge, spin-up propagates in one direction and spin-down propagates in the other direction, which is a <strong>helical</strong> edge state and not a chiral one.</p>
+<p>It is the <strong>spin</strong> Chern number <span class="math inline">\(C_s\)</span> that controls the edge physics. At each edge, spin-up propagates in one direction and spin-down propagates in the other direction. This is called a <strong>helical</strong> edge state, while the edge of a Chern insulator is chiral.</p>
 <figure class="again">
 <img src="../figures/s05f06_qsh.svg" loading="lazy" alt="The edge of a quantum spin Hall insulator with spin-up and spin-down channels moving in opposite directions." />
 <figcaption><strong><a href="../session5/18-engineering-a-topological-superconductor-from-a-quantum-spin-hall-insulator.html#fig:s05:qsh">Figure 5.6</a>, shown again.</strong> A helical edge, which comes back in Section <a href="../session5/18-engineering-a-topological-superconductor-from-a-quantum-spin-hall-insulator.html#sec-5-18">5.18</a>. On the same edge the spin-up electrons move in one direction. The spin-down electrons move in the other, and the two are drawn in a warm and a cold color. This is the pair of branches that follows from <a href="#eq-3-9">(3.9)</a>.</figcaption>
@@ -220,16 +221,16 @@ C_s \equiv C_\uparrow - C_\downarrow = \pm 2. \tag{3.9}\]</span></span></p>
 In the lab
 </div>
 <p>In a transport measurement we do not see this state in the Hall conductivity, which is zero. We see it in the conductance of the edge. Each edge has one state that moves in each direction, so an edge that connects two contacts gives the conductance <span class="math inline">\(e^2/h\)</span>, which is a resistance <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span>, with no parameter of the material in it. In monolayer WTe<span class="math inline">\(_2\)</span> the measured conductance is about <span class="math inline">\(e^2/h\)</span> per edge when the edge is short, and the effect is observed up to <span class="math inline">\(100\)</span> K. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aan6003">this article</a>, which is also the one given in the notebook <code>session3.ipynb</code>.</p>
-<p><a href="#sch:s03:qsh_conductance">Schematic 3.15</a> shows the conductance of a clean ribbon when the chemical potential is moved through the gap. It is not the full experiment. The calculation has no disorder, no contacts and no temperature, so it gives the same value for any length of the edge, while the article gives the value <span class="math inline">\(e^2/h\)</span> for a short edge.</p>
+<p><a href="#sch:s03:qsh_conductance">Schematic 3.15</a> shows the conductance of a clean ribbon when the chemical potential is moved through the gap. The ribbon is connected to two leads made of the same ribbon, so the conductance counts the states that move to the right. It is not the full experiment. The calculation has no disorder, no contacts and no temperature, so it gives the same value for any length of the edge, while the article gives the value <span class="math inline">\(e^2/h\)</span> for a short edge.</p>
 <figure id="sch:s03:qsh_conductance" class="schematic has-script">
 <img src="../figures/web/session03/g4_edge_conductance.svg" loading="lazy" alt="Two curves of the conductance against the chemical potential. Inside the gap one curve is flat at two and the other is at zero, and both rise in steps outside the gap." />
 <div class="script-row">
 <a href="../scripts/session03/g4_edge_conductance.py" class="script-dl" download="g4_edge_conductance.py">Download the pyqula script</a> <span class="script-name"><code>g4_edge_conductance.py</code></span>
 </div>
-<figcaption><strong>Schematic 3.15.</strong> The conductance <span class="math inline">\(G\)</span> of a clean honeycomb ribbon against the chemical potential <span class="math inline">\(\mu\)</span>, in units of <span class="math inline">\(e^2/h\)</span> and of the first-neighbor hopping <span class="math inline">\(t\)</span>. The ribbon has zigzag edges and <span class="math inline">\(40\)</span> sites across. The conductance is the transmission between two leads that are made of the same ribbon, so it counts the states that move to the right at the energy <span class="math inline">\(\mu\)</span>. The blue line is the quantum spin Hall insulator, with the intrinsic spin-orbit coupling <span class="math inline">\(0.1\)</span> of the script, which gives the gap <span class="math inline">\(0.9\,t\)</span>, drawn as the grey band. In the convention of the steps above, where the gap is <span class="math inline">\(6\sqrt3\,t_2\)</span>, this is <span class="math inline">\(t_2=0.087\,t\)</span>. The red dashed line is an ordinary insulator with the same gap, from a staggered sublattice potential <span class="math inline">\(0.45\,t\)</span>. Inside the gap the first one gives <span class="math inline">\(2\)</span>, which is <span class="math inline">\(e^2/h\)</span> for each of the two edges of the ribbon, and the second one gives <span class="math inline">\(0\)</span>. Look at the grey band, since the two bulk gaps are the same and only the edge states make the difference.</figcaption>
+<figcaption><strong>Schematic 3.15.</strong> The conductance <span class="math inline">\(G\)</span> of a clean honeycomb ribbon against the chemical potential <span class="math inline">\(\mu\)</span>, in units of <span class="math inline">\(e^2/h\)</span> and of the first-neighbor hopping <span class="math inline">\(t\)</span>. The blue line is the quantum spin Hall insulator, with the intrinsic spin-orbit coupling <span class="math inline">\(0.1\)</span> of the script, which is <span class="math inline">\(t_2=0.087\,t\)</span> in the convention of this page. The red dashed line is an ordinary insulator, with a staggered sublattice potential <span class="math inline">\(0.45\,t\)</span>. Both have the same bulk gap <span class="math inline">\(0.9\,t\)</span>, which is the grey band. Look at the values inside the gap. The first one gives <span class="math inline">\(2\)</span>, which is <span class="math inline">\(e^2/h\)</span> for each of the two edges of the ribbon, and the second one gives <span class="math inline">\(0\)</span>.</figcaption>
 </figure>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -240,25 +241,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\sigma_{xy}=e^2/h\)</span>, and one chiral mode at each edge.</li>
 <li><span class="math inline">\(\sigma_{xy}=0\)</span>, and a helical pair of modes at each edge.</li>
+<li><span class="math inline">\(\sigma_{xy}=e^2/h\)</span>, and one chiral mode at each edge.</li>
 <li><span class="math inline">\(\sigma_{xy}=0\)</span>, and no edge states, since the two spins cancel.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The formula gives <span class="math inline">\((e^2/h)(1-1)=0\)</span>. A value <span class="math inline">\(e^2/h\)</span> needs for example <span class="math inline">\(C_\uparrow=1\)</span> and <span class="math inline">\(C_\downarrow=0\)</span>, and two sectors with <span class="math inline">\(C=+1\)</span> give <span class="math inline">\(2e^2/h\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The charge Hall conductivity is proportional to <span class="math inline">\(C_\uparrow+C_\downarrow=0\)</span>. Each spin sector still has its own edge mode, and the two propagate in opposite directions on the same edge, which is a helical pair.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The formula gives <span class="math inline">\((e^2/h)(1-1)=0\)</span>. A value <span class="math inline">\(e^2/h\)</span> needs for example <span class="math inline">\(C_\uparrow=1\)</span> and <span class="math inline">\(C_\downarrow=0\)</span>, and two sectors with <span class="math inline">\(C=+1\)</span> give <span class="math inline">\(2e^2/h\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The cancellation is only in the Hall conductivity. Each spin sector alone is a Chern insulator with <span class="math inline">\(|C|=1\)</span> and has one edge mode. A clean ribbon of this insulator has the conductance <span class="math inline">\(2e^2/h\)</span> inside the gap, one <span class="math inline">\(e^2/h\)</span> for each edge, and not zero.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -270,8 +271,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(m_{\tau s} = m\)</span></li>
-<li><span class="math inline">\(m_{\tau s} = m\,\tau\)</span></li>
 <li><span class="math inline">\(m_{\tau s} = m\,\tau\,s\)</span></li>
+<li><span class="math inline">\(m_{\tau s} = m\,\tau\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -279,15 +280,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. For each spin the two valleys give <span class="math inline">\(+\tfrac12\)</span> and <span class="math inline">\(-\tfrac12\)</span>, so <span class="math inline">\(C_\uparrow=C_\downarrow=0\)</span>. This mass is a staggered sublattice potential, which gives an ordinary insulator.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Every cone gives <span class="math inline">\(+\tfrac12\)</span>, so <span class="math inline">\(C_\uparrow=C_\downarrow=1\)</span> and <span class="math inline">\(\sigma_{xy}=2e^2/h\)</span>. This mass is the Haldane coupling for both spins, a Chern insulator that breaks time-reversal symmetry.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The two cones of spin up give <span class="math inline">\(\tfrac12+\tfrac12=1\)</span>, and those of spin down give <span class="math inline">\(-\tfrac12-\tfrac12=-1\)</span>. The total is <span class="math inline">\(C=0\)</span> and the difference is <span class="math inline">\(C_s=2\)</span>, which is the quantum spin Hall insulator.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. Every cone gives <span class="math inline">\(+\tfrac12\)</span>, so <span class="math inline">\(C_\uparrow=C_\downarrow=1\)</span> and <span class="math inline">\(\sigma_{xy}=2e^2/h\)</span>. This mass is the Haldane coupling for both spins, a Chern insulator that breaks time-reversal symmetry.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -296,20 +297,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><img src="../figures/web/session03/g4_quiz_ribbon_qsh.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle." /></li>
 <li><img src="../figures/web/session03/g4_quiz_ribbon_chern.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right." /></li>
 <li><img src="../figures/web/session03/g4_quiz_ribbon_trivial.svg" loading="lazy" alt="The bands of a ribbon with an empty gap. A short flat red line and a short flat blue line sit at the top of the lower bands." /></li>
-<li><img src="../figures/web/session03/g4_quiz_ribbon_qsh.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The red and the blue branch have the same sign of the slope, so both spins move in the same direction on this edge. This edge is chiral, with two channels. The ribbon has the Haldane coupling with the same sign for both spins, so <span class="math inline">\(C_\uparrow=C_\downarrow\)</span> and <span class="math inline">\(|\sigma_{xy}|=2e^2/h\)</span>. A Zeeman field <span class="math inline">\(0.08\,t\)</span> separates the two branches by <span class="math inline">\(0.16\,t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. No state crosses the gap. The edge has a flat band of each spin, but it stays at the top of the valence band. The ribbon has a staggered sublattice potential <span class="math inline">\(0.45\,t\)</span>, which gives an ordinary insulator with <span class="math inline">\(C_\uparrow=C_\downarrow=0\)</span>. A small Zeeman field separates the two flat bands.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Inside the gap the lower edge has one red and one blue branch with opposite slopes. At the energy <span class="math inline">\(0.2\,t\)</span> they are <span class="math inline">\(+0.44\)</span> and <span class="math inline">\(-0.44\)</span>, in units of <span class="math inline">\(t\)</span> times the lattice constant. So the two spins move in opposite directions on the same edge, which is a helical pair. The two branches cross at <span class="math inline">\(k=\pi\)</span>. The ribbon has the intrinsic spin-orbit coupling of the notebook, with <span class="math inline">\(C_\uparrow=-C_\downarrow\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The red and the blue branch have the same sign of the slope, so both spins move in the same direction on this edge. This edge is chiral, with two channels. The ribbon has the Haldane coupling with the same sign for both spins, so <span class="math inline">\(C_\uparrow=C_\downarrow\)</span> and <span class="math inline">\(|\sigma_{xy}|=2e^2/h\)</span>. A Zeeman field <span class="math inline">\(0.08\,t\)</span> separates the two branches by <span class="math inline">\(0.16\,t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. No state crosses the gap. The edge has a flat band of each spin, but it stays at the top of the valence band. The ribbon has a staggered sublattice potential <span class="math inline">\(0.45\,t\)</span>, which gives an ordinary insulator with <span class="math inline">\(C_\uparrow=C_\downarrow=0\)</span>. A small Zeeman field separates the two flat bands.</p></li>
 </ul>
 </div>
 </details>

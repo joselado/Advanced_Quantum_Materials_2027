@@ -1,13 +1,13 @@
 """Session 6, Section 6.10, the moments of the mean-field ground state of the Hubbard model on the triangular lattice.
 
 The data come from the downloadable script webnotes/scripts/session06/g3_triangular_meanfield.py, which solves the
-half-filled triangular lattice at U = 10t on a cell of 3 x 3 sites with the random guess mf="XY" and maxite=4000, for
+half-filled triangular lattice at U = 10t on a cell of 3 x 3 sites with the random guess mf="XY" and maxiter=4000, for
 the four seeds 0 to 3, as the recipe "A noncollinear mean field on the triangular lattice" does, with nk=8 for the loop
 and for get_vev. The moment of a site is read from its three components with get_vev, which is n_up - n_dn along each
 axis and saturates at 1, and not with extract, which is the field with the opposite sign. The asserts hold the numbers
 of the caption: 27 bonds, the angle between neighbors within 0.2 degrees of 120 degrees for every guess at the default
-maxerror=1e-5 of the loop, the length 0.922 of every moment, no component along z, and the energy -3.8085 per cell of
-nine sites for every guess. The check of the page asserts the caption's value below 0.001 degrees at maxerror=1e-8.
+tol=1e-5 of the loop, the length 0.922 of every moment, no component along z, and the energy -3.8085 per cell of
+nine sites for every guess. The check of the page asserts the caption's value below 0.001 degrees at tol=1e-8.
 The picture is the guess of seed 0,
 with the sites of the neighboring cells, and the arrows are colored by their direction, three directions at 120
 degrees. The axes are x and y in units of the lattice constant a."""

@@ -1,6 +1,6 @@
 ## Measuring band structures with ARPES {#sec-2-12 number="2.12"}
 
-Can any of this formalism be observed? The energy eigenvalue $E(\mathbf{k})$ is clearly physical, but the quasi-momentum $\mathbf{k}$ itself was introduced as a symmetry eigenvalue in Section [2.6](#sec-2-6). So we ask whether we can measure it directly, and whether we can measure the *relation* between the two. We will now see that one experiment measures both, since the total energy and the momentum along the surface are kept when a photon removes an electron from the material.
+Can we measure a band structure directly? The energy $E(\mathbf{k})$ is clearly physical, but we introduced the quasi-momentum $\mathbf{k}$ as a symmetry eigenvalue in Section [2.6](#sec-2-6), and we need the *relation* between the two. We will now see that one experiment measures both, since the total energy and the momentum along the surface are kept when a photon removes an electron from the material.
 
 ::: {.recall eq="2.10"}
 This is the relation of Section [2.6](#sec-2-6) between the phase $\varphi$ of the translation eigenvalue $e^{i\varphi}$ and the momentum. Here $p$ is the momentum, $a$ the lattice constant and $k$ the quasi-momentum, which is defined up to a multiple of $2\pi/a$.
@@ -10,14 +10,14 @@ The answer is yes, with **angle-resolved photoemission spectroscopy (ARPES)**. T
 
 This is how the band structure and the Fermi surface of graphene are measured in practice. The measured bands show the Dirac cone of Section [2.11](#sec-2-11), distorted by the coupling of the electrons to each other, to phonons and to plasmons, in [this article](https://arxiv.org/abs/cond-mat/0609660).
 
-The component of the momentum along the surface does not change when the electron leaves the material, and this gives the main result of this section.
+Why do we know the momentum inside, if we only measure outside? The surface keeps the translations along itself. So by the symmetry argument of this session the momentum along the surface does not change when the electron leaves the material, and this gives the main result of this section.
 
 ::: key
 An electron that leaves the surface with the kinetic energy $E_\text{kin}$, at the angle $\theta$ from the normal, has the momentum along the surface
 
 $$\hbar k_\parallel=\sqrt{2mE_\text{kin}}\,\sin\theta,$$
 
-and this is also the quasi-momentum along the surface of the state that it left, up to a vector of the reciprocal lattice. This neglects the momentum of the photon, which is about $0.1$ nm$^{-1}$ for photons of $20$ to $25$ eV. The kinetic energy, together with the photon energy $h\nu$ and the work function $\phi$, gives the energy of the occupied state, $E-E_F=E_\text{kin}+\phi-h\nu$, and the angle gives its momentum. So a scan of both maps $E(\mathbf k)$ below the Fermi level.
+and this is also the quasi-momentum along the surface of the state that it left, up to a vector of the reciprocal lattice. This neglects the momentum of the photon, which is about $0.1$ nm$^{-1}$ for photons of $20$ to $25$ eV. The kinetic energy gives the energy of the occupied state, $E-E_F=E_\text{kin}+\phi-h\nu$. Here $h\nu$ is the photon energy, and the work function $\phi$ is the energy that an electron at the Fermi level needs to leave the material. So a scan of the angle and of the energy maps $E(\mathbf k)$ below the Fermi level.
 :::
 
 ::: {.steps title="From the emission angle to the momentum"}
@@ -36,7 +36,7 @@ The photon also has a momentum, with the wave vector $h\nu/\hbar c$. With $\hbar
 
 [](#sch:s02:arpes_geometry) shows the geometry and this relation.
 
-![The geometry of ARPES. On the left, a photon removes an electron, which leaves at the angle $\theta$ from the normal with the kinetic energy $E_\text{kin}$, and the momentum $k_\parallel$ along the surface is kept. On the right, $k_\parallel$ against $\theta$ for $E_\text{kin}=20$ eV, with $\hbar^2/2m=3.81$ eV Å$^2$. The angles $10^\circ$ and $20^\circ$ give $4.0$ and $7.8$ nm$^{-1}$.](figures/web/session02/arpes_geometry.svg){#sch:s02:arpes_geometry alt="A photon hitting a material and an electron leaving at an angle theta from the normal, and a curve of the parallel momentum against the angle."}
+![The geometry of ARPES. On the left, a photon of energy $\hbar\omega=h\nu$ removes an electron, which leaves at the angle $\theta$ from the normal with the kinetic energy $E_\text{kin}$, and the momentum $k_\parallel$ along the surface is kept. On the right, $k_\parallel$ against $\theta$ for $E_\text{kin}=20$ eV, with $\hbar^2/2m=3.81$ eV Å$^2$. The angles $10^\circ$ and $20^\circ$ give $4.0$ and $7.8$ nm$^{-1}$.](figures/web/session02/arpes_geometry.svg){#sch:s02:arpes_geometry alt="A photon hitting a material and an electron leaving at an angle theta from the normal, and a curve of the parallel momentum against the angle."}
 
 ![The Dirac cone of graphene. This cone is the band structure that ARPES maps, since the experiment gives the energy and the momentum of the electrons inside the material.](figures/s02f04_dirac.svg){panel="c" alt="A hexagonal Brillouin zone with a Dirac cone at two of its corners."}
 
@@ -47,17 +47,17 @@ The armchair graphene ribbons of this measurement are nine carbon atoms wide and
 ::: quiz
 ARPES measures the kinetic energy and the emission angle of each emitted electron. What do we obtain from these two numbers?
 
-- [x] The energy and the quasi-momentum of the electron inside the material, which gives $E(\mathbf k)$.
+- [ ] Only the density of states of the material.
 
-    This is true. Conservation of energy and of the momentum along the surface relates the measured values to the ones inside. Scanning the angle and the energy then maps the band structure directly.
+    This is false. The density of states counts the states of all the momenta together. Here the angle separates them, since electrons with the same kinetic energy and a larger angle have a larger momentum along the surface.
 
-- [ ] Only the density of states, since the angle is averaged out.
-
-    This is false. The angle is not averaged out. For electrons of $20$ eV, an angle of $10^\circ$ gives $k_\parallel\approx 4.0\ \text{nm}^{-1}$ and $20^\circ$ gives $7.8\ \text{nm}^{-1}$, so each angle is a different momentum.
-
-- [ ] The hopping $t$ only, with no information on the momentum.
+- [ ] Only the hopping $t$ between the atoms.
 
     This is false. For the chain $\epsilon=-2t\cos(ka)$ the electrons seen at $k=0$ have energy $-2t$, and at $ka=\pi/2$ they have $0$. The energy depends on the angle, so we get the momentum too.
+
+- [x] The energy and the momentum along the surface.
+
+    This is true. Conservation of energy and of the momentum along the surface relates the measured values to the ones inside. Scanning the angle and the energy then maps the band structure directly.
 
 The angle gives the momentum along the surface, and the energy gives the band.
 :::
@@ -69,19 +69,19 @@ $$\hbar k_\parallel=\sqrt{2mE_\text{kin}}\,\sin\theta.$$
 
 Use $\hbar^2/2m=3.81$ eV Å$^2$. What is $k_\parallel$?
 
-- [x] $4.0$ nm$^{-1}$
-
-    This is true. The square root gives $\sqrt{20/3.81}$ Å$^{-1}=2.29$ Å$^{-1}$, which is $22.9$ nm$^{-1}$. With $\sin10^\circ=0.174$ this is $k_\parallel=3.98$ nm$^{-1}$.
-
 - [ ] $7.8$ nm$^{-1}$
 
     This is false. This is the value at $\theta=20^\circ$, where $\sin20^\circ=0.342$. At $10^\circ$ the sine is $0.174$, about half of it, and so is $k_\parallel$.
+
+- [x] $4.0$ nm$^{-1}$
+
+    This is true. The square root gives $\sqrt{20/3.81}$ Å$^{-1}=2.29$ Å$^{-1}$, which is $22.9$ nm$^{-1}$. With $\sin10^\circ=0.174$ this is $k_\parallel=3.98$ nm$^{-1}$.
 
 - [ ] $0.40$ nm$^{-1}$
 
     This is false. The square root is $2.29$ in units of Å$^{-1}$, so $k_\parallel=0.398$ Å$^{-1}$. One Å$^{-1}$ is $10$ nm$^{-1}$, so this is $3.98$ nm$^{-1}$, and $0.40$ is the number in Å$^{-1}$ with the wrong unit.
 
-The edge of the Brillouin zone, $\pi/a$, is $7.85$ nm$^{-1}$ for $a=0.4$ nm, so at $20$ eV ARPES reaches it at an angle of about $20^\circ$.
+The momentum along the surface grows with the angle and with the kinetic energy.
 :::
 
 :::: problem
@@ -92,9 +92,9 @@ The edge of the zone is at $\pi/a=\pi/0.4$ nm$^{-1}=7.85$ nm$^{-1}$. For $20$ eV
 
 $$\sin\theta=\frac{7.85}{22.9}=0.343,\qquad \theta\approx20^\circ.$$
 
-For $80$ eV the momentum is twice as large, $45.8$ nm$^{-1}$, since it grows as $\sqrt{E_\text{kin}}$. Then $\sin\theta=0.171$ and $\theta\approx9.9^\circ$. At $80$ eV the photon has about $0.4$ nm$^{-1}$, five percent of $\pi/a$, so this angle holds to about half a degree.
+For $80$ eV the momentum is twice as large, $45.8$ nm$^{-1}$, since it grows as $\sqrt{E_\text{kin}}$. Then $\sin\theta=0.171$ and $\theta\approx9.9^\circ$.
 
-So a higher kinetic energy covers more of the Brillouin zone for the same range of angles. In an experiment the photon energy sets the kinetic energy, and it decides which part of the zone a given range of angles maps.
+So a higher kinetic energy covers more of the Brillouin zone for the same range of angles. In an experiment the photon energy sets the kinetic energy, and it decides which part of the zone a given range of angles maps. At $80$ eV the photon has about $0.4$ nm$^{-1}$, five percent of $\pi/a$, so the second angle holds to about half a degree.
 :::
 ::::
 
@@ -115,7 +115,7 @@ From Session 1 this session used the single-particle part of the Hamiltonian [(1
 
 - All of this band-structure method generalizes directly to phonons, magnons and Bogoliubov-de Gennes quasiparticles, and not only to electrons. It is tested against real materials in experiments with ARPES.
 
-The spectra of periodic systems are computed with band-structure theory, by choosing the common eigenbasis of the symmetry operator and the Hamiltonian. The dispersion relation $E(\mathbf{k})$ alone then determines many of the electronic properties of a material, before interactions are included again.
+You can read this session as one path. A symmetry gives a phase, each phase has its energies, which are the bands, and the bands give what we measure. The dispersion relation $E(\mathbf{k})$ alone determines many of the electronic properties of a material, before interactions are included again. In Session 3 we will see what the eigenstates add to the energies.
 
 After this session we can do the following.
 
@@ -151,13 +151,13 @@ The size of the Bloch Hamiltonian is the number of orbitals in the cell.
 ::: quiz
 Each picture shows a density of states $g(E)$ per unit cell. The energy $E$ is in units of the hopping $t$. Which one belongs to graphene?
 
-- [ ] ![A density of states with a flat bottom in the middle and two sharp peaks at minus two and two.](figures/web/session02/g4_quiz_dos_chain.svg)
-
-    This is false. This is the chain, with $g(E)=1/(\pi\sqrt{4t^2-E^2})$ per site. It is $1/(2\pi t)\approx0.16/t$ at zero energy, it does not vanish there, and it diverges at the band edges $\pm2t$, as a band in one dimension does. In the picture the broadening of $0.04\,t$ cuts the two peaks to about $0.64/t$.
-
 - [x] ![A density of states with a V that dips to about 0.04 at zero energy, two sharp peaks at minus one and one, and edges at minus three and three.](figures/web/session02/g4_quiz_dos_honeycomb.svg)
 
     This is true. It vanishes in proportion to $|E|$ at zero energy, where the two Dirac cones are, and the broadening of the calculation rounds the tip of the V. It has two peaks at $\pm t$ from the saddle points at $M$, and it ends at $\pm3t$.
+
+- [ ] ![A density of states with a flat bottom in the middle and two sharp peaks at minus two and two.](figures/web/session02/g4_quiz_dos_chain.svg)
+
+    This is false. This is the chain, with $g(E)=1/(\pi\sqrt{4t^2-E^2})$ per site. It is $1/(2\pi t)\approx0.16/t$ at zero energy, it does not vanish there, and it diverges at the band edges $\pm2t$, as a band in one dimension does. In the picture the broadening of $0.04\,t$ cuts the two peaks to about $0.64/t$.
 
 - [ ] ![A density of states with a V at minus one, two peaks at minus two and zero, and a very high narrow peak at two.](figures/web/session02/g4_quiz_dos_kagome.svg)
 

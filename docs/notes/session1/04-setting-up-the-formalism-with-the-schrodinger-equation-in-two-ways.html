@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -165,7 +167,7 @@
   <p class="crumb">Page 4 of 12 of this session</p>
 <h1 id="sec-1-4"><span class="num">1.4</span> Setting up the formalism with the Schrödinger equation in two ways</h1>
 <p>Why is the Schrödinger equation of one electron easy to solve, and the one of many electrons hard? We will now see that the many-electron problem can be written in two languages, first and second quantization. The one property that separates them is whether the number of particles is fixed.</p>
-<p>Every quantum mechanical system is described by the Schrödinger equation, which is built from a Hamiltonian acting on a wave function, where for our purposes we can think of the Hamiltonian as a matrix. If we know the wave function at time zero and the Hamiltonian, in principle we can integrate this equation forward in time and know the state at any later time. This statement is completely general, and it holds both when the wave function describes one particle and when it describes a whole many-body system. In practice, however, the difference is very large. Single-particle problems can always be solved exactly, in every case that is relevant for us. Many-body problems in general cannot, and the difficulty grows very fast with the size of the system, as we will see in a concrete way below.</p>
+<p>Every quantum mechanical system is described by the Schrödinger equation, which is built from a Hamiltonian acting on a wave function, where for our purposes we can think of the Hamiltonian as a matrix. If we know the wave function at time zero and the Hamiltonian, in principle we can integrate this equation forward in time and know the state at any later time. This statement is completely general, and it holds both when the wave function describes one particle and when it describes a whole many-body system. In practice, however, the difference is very large. Single-particle problems can always be solved exactly, in every case that is relevant for us. Many-body problems in general cannot, because the motion of each particle depends on where all the others are. The difficulty grows very fast with the size of the system, as we will see in a concrete way below.</p>
 <p>Most of the quantum matter that we are interested in is truly many-body. So we need a systematic way to deal with this difficulty, even if this way is often approximate, and this is what we build in this session.</p>
 <h2 id="sec-1-4-1"><span class="num">1.4.1</span> First quantization</h2>
 <p>We can describe the system with a wave function with a fixed number of particles, which for independent electrons is a single-particle wave function that lives in an ordinary Hilbert space. This is what is called <em>first quantization</em>, which is the language that you already know from a standard course on quantum mechanics. It is a very capable tool, and it is enough to describe metals, semiconductors, insulators and even topological insulators.</p>
@@ -179,7 +181,7 @@ To remember
 </div>
 <figure id="sch:s01:fixed_vs_free_number" class="schematic">
 <img src="../figures/web/session01/fixed_vs_free_number.svg" loading="lazy" alt="States of a dot with two levels, with zero, one and two electrons, and an arrow that links the empty and the full dot." />
-<figcaption><strong>Schematic 1.5.</strong> A dot with two levels and its Fock states sorted by the number of electrons. First quantization stays inside one column, here the one with a single electron. Second quantization also allows states that mix columns, such as an equal superposition of zero and two electrons.</figcaption>
+<figcaption><strong>Schematic 1.5.</strong> A dot with two levels and its Fock states, one for each way to occupy the levels, sorted by the number of electrons. First quantization stays inside one column, here the one with a single electron. Second quantization also allows states that mix columns, such as an equal superposition of zero and two electrons.</figcaption>
 </figure>
 <div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
@@ -190,7 +192,7 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>One electron in a superposition of the lower and the upper level.</li>
+<li>One electron in a superposition of the two levels.</li>
 <li>An equal superposition of zero electrons and two electrons.</li>
 <li>An equal superposition of one electron and two electrons.</li>
 </ol>
@@ -203,7 +205,7 @@ Question
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The mean number of electrons is <span class="math inline">\(1\)</span>, but one term has no coordinate and the other has two, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>. No single function <span class="math inline">\(\psi(x_1,x_2)\)</span> describes both terms.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. One term has the coordinate <span class="math inline">\(x\)</span> and the other has <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, so no single function describes both terms. The mean of <span class="math inline">\(1.5\)</span> electrons is not the reason, since the mean <span class="math inline">\(1\)</span> of zero and two electrons fails in the same way. Second quantization can write this state as a vector of the Fock space, but for electrons it is not a physical state, since it mixes an odd and an even number of fermions.</p></li>
+<p>This is false. One term has the coordinate <span class="math inline">\(x\)</span> and the other has <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, so no single function describes both terms. For electrons this is also not a physical state, since it mixes an odd and an even number of fermions.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">

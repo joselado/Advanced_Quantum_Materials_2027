@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -186,7 +188,7 @@ To remember
 <p><span id="eq-5-17" class="eq"><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></span></p>
 <p>are Majorana operators. Each one is Hermitian and squares to one, <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span>, and the two anticommute, <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>. The inverse relation <a href="#eq-5-18">(5.18)</a> writes every electron mode as two Majoranas.</p>
 </div>
-<p>So we have <span class="math inline">\(\gamma_A^\dagger = \gamma_A\)</span>, <span class="math inline">\(\gamma_B^\dagger = \gamma_B\)</span>, <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span> and <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span>, where we used <span class="math inline">\(\{c,c^\dagger\}=1\)</span>. If we invert <a href="#eq-5-17">(5.17)</a>, we obtain</p>
+<p>You can think of <span class="math inline">\(\gamma_A\)</span> and <span class="math inline">\(\gamma_B\)</span> as the real and the imaginary part of <span class="math inline">\(c\)</span>, up to a factor of two. If we invert <a href="#eq-5-17">(5.17)</a>, we obtain</p>
 <p><span id="eq-5-18" class="eq"><span class="math display">\[c = \frac{1}{2}\left(\gamma_A + i\gamma_B\right), \qquad c^\dagger = \frac{1}{2}\left(\gamma_A - i\gamma_B\right). \tag{5.18}\]</span></span></p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the anticommutator of c to the Majorana algebra (5.17) and (5.18)</span></summary>
@@ -201,71 +203,11 @@ To remember
 </div>
 </details>
 </div>
-<p>At first this is only a change of variables, a mathematical trick without new physics. Every electron is <em>always</em> made of two Majorana operators that are tightly bound together into an ordinary fermion, and normally there is no way to observe <span class="math inline">\(\gamma_A\)</span> or <span class="math inline">\(\gamma_B\)</span> separately, only their fixed combination <span class="math inline">\(c\)</span>. Superconductors are special because BdG eigenstates are already mixtures of electrons and holes by construction, since the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a> explicitly combines <span class="math inline">\(c_{\mathbf k\sigma}\)</span> with <span class="math inline">\(c_{-\mathbf k\sigma&#39;}^\dagger\)</span>. So in a superconductor, with the right pairing symmetry and the right geometry, the two Majorana components of an electron can become spatially <em>separated</em>, or deconfined. Then they no longer stay together at one site. This deconfinement is the topic of the rest of this section.</p>
+<p>At first this is only a change of variables, a mathematical trick without new physics. Every electron is <em>always</em> made of two Majorana operators that are tightly bound together into an ordinary fermion, and normally there is no way to observe <span class="math inline">\(\gamma_A\)</span> or <span class="math inline">\(\gamma_B\)</span> separately, only their fixed combination <span class="math inline">\(c\)</span>. Superconductors are special because BdG eigenstates are already mixtures of electrons and holes by construction, since the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a> explicitly combines <span class="math inline">\(c_{\mathbf k\sigma}\)</span> with <span class="math inline">\(c_{-\mathbf k\sigma&#39;}^\dagger\)</span>. So in a superconductor, with the right pairing symmetry and the right geometry, the two Majorana components of an electron can become spatially <em>separated</em>, or deconfined. Then they no longer stay together at one site, and the next page builds a chain where this happens.</p>
 <figure id="sch:s05:majorana_halves" class="schematic">
 <img src="../figures/web/session05/majorana_halves.svg" loading="lazy" alt="At the top, one electron drawn as a single circle and then as two bound circles. At the bottom, four sites with halves bound across neighboring sites and one free half at each end." />
 <figcaption><strong>Schematic 5.14.</strong> One electron mode and its two Majorana halves. At the top the mode is <span class="math inline">\(\tfrac12(\gamma_A+i\gamma_B)\)</span>, and the halves are bound at one site. At the bottom the halves are bound between neighboring sites, and then one half at each end of the chain stays free, which the stars mark.</figcaption>
 </figure>
-<div class="quiz" data-correct="A" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>Which statement about the operators <span class="math inline">\(\gamma_A=c+c^\dagger\)</span> and <span class="math inline">\(\gamma_B=-i(c-c^\dagger)\)</span> of <a href="#eq-5-17">(5.17)</a> is correct?</p>
-<div class="eq-again">
-<p><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></p>
-</div>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li>Each one squares to one, and the two anticommute.</li>
-<li>Each one squares to zero, as the fermion <span class="math inline">\(c\)</span> does.</li>
-<li>They commute, since both are built from the same <span class="math inline">\(c\)</span>.</li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. Using <span class="math inline">\(\{c,c^\dagger\}=1\)</span> we get <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span> from <a href="#eq-5-17">(5.17)</a>. On the empty mode <span class="math inline">\(\gamma_A\gamma_B\)</span> gives <span class="math inline">\(i\)</span> and <span class="math inline">\(\gamma_B\gamma_A\)</span> gives <span class="math inline">\(-i\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. We have <span class="math inline">\(\gamma_A^2=c^2+c^{\dagger2}+cc^\dagger+c^\dagger c=0+0+1=1\)</span>. Applied twice on the empty mode, <span class="math inline">\(\gamma_A|0\rangle=|1\rangle\)</span> and <span class="math inline">\(\gamma_A|1\rangle=|0\rangle\)</span>, which is not zero.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. On the empty mode we get <span class="math inline">\(\gamma_A\gamma_B|0\rangle=i|0\rangle\)</span> and <span class="math inline">\(\gamma_B\gamma_A|0\rangle=-i|0\rangle\)</span>. They differ by a sign, so the two operators anticommute.</p></li>
-</ul>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="A" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>The electron mode is empty. What is the value of <span class="math inline">\(i\gamma_A\gamma_B\)</span>?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li><span class="math inline">\(-1\)</span></li>
-<li><span class="math inline">\(+1\)</span></li>
-<li><span class="math inline">\(0\)</span></li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. Inserting <a href="#eq-5-17">(5.17)</a> gives <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span>, so the value is <span class="math inline">\(-1\)</span>.</p>
-<div class="eq-again">
-<p><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></p>
-</div></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The value <span class="math inline">\(+1\)</span> belongs to the filled mode, where <span class="math inline">\(c^\dagger c=1\)</span> gives <span class="math inline">\(2-1=+1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span> and gives <span class="math inline">\(-1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The operator <span class="math inline">\(i\gamma_A\gamma_B\)</span> squares to one, since <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and they anticommute. Its eigenvalues are therefore <span class="math inline">\(\pm1\)</span>, and zero is never found.</p></li>
-</ul>
-</div>
-</details>
-</div>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
@@ -289,6 +231,66 @@ Question
 <p>This is true. Its conjugate is <span class="math inline">\(c^\dagger+c\)</span>, which is itself, and its square is <span class="math inline">\(cc^\dagger+c^\dagger c=1\)</span>, since <span class="math inline">\(c^2=0\)</span>. It is the Majorana operator <span class="math inline">\(\gamma_A\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Its conjugate is <span class="math inline">\(c^\dagger-c\)</span>, which is minus itself, and its square is <span class="math inline">\(-cc^\dagger-c^\dagger c=-1\)</span>. Multiplied by <span class="math inline">\(i\)</span> or by <span class="math inline">\(-i\)</span> it becomes Hermitian, and <span class="math inline">\(-i(c-c^\dagger)\)</span> is <span class="math inline">\(\gamma_B\)</span>.</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>Which statement about the operators <span class="math inline">\(\gamma_A=c+c^\dagger\)</span> and <span class="math inline">\(\gamma_B=-i(c-c^\dagger)\)</span> of <a href="#eq-5-17">(5.17)</a> is correct?</p>
+<div class="eq-again">
+<p><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></p>
+</div>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li>Each one squares to one, and the two anticommute.</li>
+<li>Each one squares to zero, as the fermion <span class="math inline">\(c\)</span> does.</li>
+<li>They commute, since both are built from the same <span class="math inline">\(c\)</span>.</li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. Using <span class="math inline">\(\{c,c^\dagger\}=1\)</span> we get <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span> from <a href="#eq-5-17">(5.17)</a>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. We have <span class="math inline">\(\gamma_A^2=c^2+c^{\dagger2}+cc^\dagger+c^\dagger c=0+0+1=1\)</span>. Applied twice on the empty mode, <span class="math inline">\(\gamma_A|0\rangle=|1\rangle\)</span> and <span class="math inline">\(\gamma_A|1\rangle=|0\rangle\)</span>, which is not zero.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The product <span class="math inline">\(\gamma_A\gamma_B\)</span> is <span class="math inline">\(-i\left(c^\dagger c-cc^\dagger\right)\)</span>, and in the other order it is <span class="math inline">\(-i\left(cc^\dagger-c^\dagger c\right)\)</span>. They differ by a sign, so the two operators anticommute.</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>One electron mode <span class="math inline">\(c\)</span> is written with <span class="math inline">\(\gamma_A=c+c^\dagger\)</span> and <span class="math inline">\(\gamma_B=-i(c-c^\dagger)\)</span>. The mode is empty. What is the value of <span class="math inline">\(i\gamma_A\gamma_B\)</span>?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li><span class="math inline">\(+1\)</span></li>
+<li><span class="math inline">\(-1\)</span></li>
+<li><span class="math inline">\(0\)</span></li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. The value <span class="math inline">\(+1\)</span> belongs to the filled mode, where <span class="math inline">\(c^\dagger c=1\)</span> gives <span class="math inline">\(2-1=+1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span> and gives <span class="math inline">\(-1\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. Inserting <a href="#eq-5-17">(5.17)</a> gives <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span>, so the value is <span class="math inline">\(-1\)</span>.</p>
+<div class="eq-again">
+<p><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></p>
+</div></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The operator <span class="math inline">\(i\gamma_A\gamma_B\)</span> squares to one, since <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and they anticommute. Its eigenvalues are therefore <span class="math inline">\(\pm1\)</span>, and zero is never found.</p></li>
 </ul>
 </div>
 </details>

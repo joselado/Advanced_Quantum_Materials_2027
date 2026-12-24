@@ -20,7 +20,7 @@ A hopping term between two sites, which describes an electron that can jump betw
 
 $$H_\text{hop} = t\left(c_0^\dagger c_1 + c_1^\dagger c_0\right), \tag{1.2}$$
 
-and we read it as "destroy an electron at 1 and create one at 0" plus the reverse process. If we start from the vacuum and apply creation operators, we obtain all the states of the two-site system. These are $|0\rangle$, then $c_0^\dagger|0\rangle$ with one electron at site 0, then $c_1^\dagger|0\rangle$ with one electron at site 1, and finally $c_0^\dagger c_1^\dagger|0\rangle$ with both sites occupied. [](#sch:s01:dimer_fock) lists these four states with their energies. We write $+t$ here, and from Section [1.10](#sec-1-10) on the hopping is $-t$, so the two combinations exchange their levels.
+and we read it as "destroy an electron at 1 and create one at 0" plus the reverse process. If we start from the vacuum and apply creation operators, we obtain all the states of the two-site system. These are $|0\rangle$, then $c_0^\dagger|0\rangle$ with one electron at site 0, then $c_1^\dagger|0\rangle$ with one electron at site 1, and finally $c_0^\dagger c_1^\dagger|0\rangle$ with both sites occupied. [](#sch:s01:dimer_fock) lists the states with their energies. One electron has two levels, which are the symmetric and the antisymmetric combination of the two sites. We write $+t$ here, and from Section [1.10](#sec-1-10) on the hopping is $-t$, so the two combinations exchange their levels.
 
 ![The four states of the two-site problem sorted by electron number, with the energies of [(1.2)](#eq-1-2). One electron gives the levels $-t$ and $+t$, which are the antisymmetric and the symmetric combination of the two sites. With two electrons the hopping cannot move anything, and the energy is $(-t)+(+t)=0$.](figures/web/session01/dimer_fock.svg){#sch:s01:dimer_fock alt="Energy levels of the two-site problem grouped by the number of electrons, with the occupied sites drawn as discs."}
 
@@ -41,9 +41,9 @@ Both sites are occupied, in the state $c_0^\dagger c_1^\dagger|0\rangle$. What i
 
 - [ ] $2t$
 
-    This is false. It would need both electrons in the level $+t$. The Pauli principle forbids this, since $(c_+^\dagger)^2=0$ for the operator $c_+^\dagger$ that creates an electron in this level, so the largest energy of two electrons here is still $0$.
+    This is false. It would need both electrons in the level $+t$, and the Pauli principle forbids this.
 
-Hopping an electron onto an occupied site gives zero, because $(c_0^\dagger)^2=0$.
+Without spin, an electron cannot hop onto a site that is already occupied, by the Pauli principle.
 :::
 
 :::: problem
@@ -74,7 +74,7 @@ Run the cell and count the eigenvalues of the dimer with spin. Set `has_spin=Fal
 
 ## Enforcing fermionic statistics {#sec-1-7 number="1.7"}
 
-Up to now nothing distinguishes fermions from bosons, and everything above applies to both in the same way. The difference is introduced through the algebra of the operators. Fermi statistics requires that the many-body wave function changes sign when we exchange two particles, and a direct consequence is that a given single-particle level can have zero fermions or one fermion, but never two. We impose this with anticommutation relations.
+The vacuum [(1.1)](#eq-1-1) and the hopping [(1.2)](#eq-1-2) are the same for fermions and for bosons. The list of the four states above already used that the particles are fermions. The difference is introduced through the algebra of the operators. Fermi statistics requires that the many-body wave function changes sign when we exchange two particles, and a direct consequence is that a given single-particle level can have zero fermions or one fermion, but never two. We impose this with anticommutation relations, where the curly bracket of two operators is their product in one order plus their product in the other order.
 
 ::: key
 The fermionic creation and annihilation operators obey the anticommutation relations
@@ -84,7 +84,7 @@ $$\{c_i, c_j^\dagger\} = \delta_{ij}, \qquad \{c_i, c_j\} = \{c_i^\dagger, c_j^\
 For $i=j$ the last relation gives $(c_i^\dagger)^2=0$, so a level holds zero fermions or one fermion, and the antisymmetry of the wave function under the exchange of two fermions comes from the same algebra.
 :::
 
-The second relation is the important one. If we take $i=j$ it gives $(c_i^\dagger)^2 = 0$, which means that we cannot create two electrons in the same level. At the same time it imposes the antisymmetry of the wave function, so the Pauli exclusion principle is part of the algebra itself and we do not need to add it by hand.
+The second relation is the important one. With it the Pauli exclusion principle is part of the algebra itself, and we do not need to add it by hand. [](#sch:s01:boson_fermion_pair) shows what this changes for two particles on two sites.
 
 ::: {.steps title="From the anticommutation relations (1.3) to the Pauli principle"}
 We start with the simplest case, one level $i$. The relation $\{c_i^\dagger,c_i^\dagger\}=0$ of [(1.3)](#eq-1-3) reads $2(c_i^\dagger)^2=0$, so
@@ -113,9 +113,31 @@ and the second term gives $(c_1^\dagger)^2=0$ in the same way, together with a t
 ![Two particles on the two sites of [(1.2)](#eq-1-2), from exact diagonalization in the Fock space. For fermions $(c_i^\dagger)^2=0$, so the only state has one particle on each site, and its energy is $0$. Bosons commute, so two of them can also share a site. This gives three states, with the energies $-2t$, $0$ and $+2t$. The Hamiltonian is the same in both cases, and only the algebra of the operators is different.](figures/web/session01/boson_fermion_pair.svg){#sch:s01:boson_fermion_pair alt="Two level diagrams. Two fermions have one level at zero. Two bosons have three levels at minus 2t, zero and plus 2t. Below each diagram are the ways to put two particles on two sites, one way for fermions and three for bosons."}
 
 ::: quiz
+Fermionic operators obey the anticommutation relations
+
+$$\{c_i,c_j^\dagger\}=\delta_{ij},\qquad \{c_i,c_j\}=\{c_i^\dagger,c_j^\dagger\}=0.$$
+
+Which identity follows from them?
+
+- [x] $(c_i^\dagger)^2=0$
+
+    This is true. The last relation with $j=i$ reads $2(c_i^\dagger)^2=0$. So a second fermion cannot be created in the same level, which is the Pauli principle.
+
+- [ ] $c_ic_i^\dagger=1$
+
+    This is false. The first relation with $j=i$ gives $c_ic_i^\dagger=1-c_i^\dagger c_i$. On an occupied site, in the state $c_i^\dagger|0\rangle$, this operator gives $0$ and not $1$.
+
+- [ ] $c_i^\dagger c_j=c_jc_i^\dagger$ for $i\neq j$
+
+    This is false. The first relation with $i\neq j$ gives $c_jc_i^\dagger=-c_i^\dagger c_j$, with a minus sign. On the state $c_j^\dagger|0\rangle$ the left side gives $c_i^\dagger|0\rangle$ and the right side gives $-c_i^\dagger|0\rangle$.
+
+The anticommutation relations fix how every product of two operators changes when we swap its order.
+:::
+
+::: quiz
 Suppose $c_i^\dagger$ and $c_j^\dagger$ commuted instead of anticommuting. What would change?
 
-- [x] The operator $(c_i^\dagger)^2$ would not vanish, so two particles could sit in the same level.
+- [x] Two particles could sit in the same level.
 
     This is true. The statement $(c_i^\dagger)^2=0$ follows only from the anticommutation relation. Without it, nothing stops a second particle from entering the same level, and we describe bosons.
 
@@ -128,28 +150,6 @@ Suppose $c_i^\dagger$ and $c_j^\dagger$ commuted instead of anticommuting. What 
     This is false. The term $t(b_0^\dagger b_1+b_1^\dagger b_0)$ of bosons is Hermitian, because it is written with its own Hermitian conjugate. Its levels are $\pm t$ in the one-particle sector, as for fermions.
 
 Bosons and fermions differ in the algebra of the operators, and not in the vacuum or in the Hermiticity.
-:::
-
-::: quiz
-Fermionic operators obey the anticommutation relations
-
-$$\{c_i,c_j^\dagger\}=\delta_{ij},\qquad \{c_i,c_j\}=\{c_i^\dagger,c_j^\dagger\}=0.$$
-
-Which identity follows from them?
-
-- [ ] $c_ic_i^\dagger=1$
-
-    This is false. The first relation with $j=i$ gives $c_ic_i^\dagger=1-c_i^\dagger c_i$. On an occupied site, in the state $c_i^\dagger|0\rangle$, this operator gives $0$ and not $1$.
-
-- [x] $(c_i^\dagger)^2=0$
-
-    This is true. The last relation with $j=i$ reads $2(c_i^\dagger)^2=0$. So a second fermion cannot be created in the same level, which is the Pauli principle.
-
-- [ ] $c_i^\dagger c_j=c_jc_i^\dagger$ for $i\neq j$
-
-    This is false. The first relation with $i\neq j$ gives $c_jc_i^\dagger=-c_i^\dagger c_j$, with a minus sign. On the state $c_j^\dagger|0\rangle$ the left side gives $c_i^\dagger|0\rangle$ and the right side gives $-c_i^\dagger|0\rangle$.
-
-The anticommutation relations fix how every product of two operators changes when we swap its order.
 :::
 
 ::: comesback

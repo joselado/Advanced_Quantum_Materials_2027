@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -182,7 +184,7 @@ From before
 <p>Both are eigenstates with the same energy, but each one of them <em>alone</em> breaks time-reversal symmetry, since time reversal flips every spin and so it turns <span class="math inline">\(|GS_1\rangle\)</span> into <span class="math inline">\(|GS_2\rangle\)</span> and the other way around. Only the degenerate pair of the two states together respects the symmetry. A macroscopic symmetry-broken antiferromagnet, of the same kind as the one of Section <a href="../session6/04-exchange-splitting-and-antiferromagnetic-order-in-numerical-mean-field-theory.html#sec-6-4">6.4</a>, is the version of this same problem with an infinite number of sites. The same argument also works for ferromagnets and spin spirals.</p>
 <p>Let us now replace the Ising coupling by the full <strong>quantum Heisenberg dimer</strong>, which has rotational symmetry,</p>
 <p><span id="eq-8-2" class="eq"><span class="math display">\[\mathcal H_\text{Heis} = \mathbf S_0 \cdot \mathbf S_1. \tag{8.2}\]</span></span></p>
-<p>This is the model that we obtain from a half-filled Hubbard model with strong interactions in the large-<span class="math inline">\(U\)</span> limit, as we derived in Section <a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#sec-6-8">6.8</a>. When we solve it with <span class="math inline">\(\mathbf S_0, \mathbf S_1\)</span> as real spin-<span class="math inline">\(1/2\)</span> operators, the two spin-<span class="math inline">\(1/2\)</span>’s combine into a singlet (<span class="math inline">\(S=0\)</span>) and a triplet (<span class="math inline">\(S=1\)</span>).</p>
+<p>This is the model that we obtain from a half-filled Hubbard model with strong interactions in the large-<span class="math inline">\(U\)</span> limit, as we derived in Section <a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#sec-6-8">6.8</a>. What is new are the terms with the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> components, which flip both spins and turn <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> into <span class="math inline">\(|{\downarrow\uparrow}\rangle\)</span>. So the ground state cannot be only one of the two, and it is a superposition of both. The two spin-<span class="math inline">\(1/2\)</span>’s combine into a singlet (<span class="math inline">\(S=0\)</span>) and a triplet (<span class="math inline">\(S=1\)</span>).</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -207,16 +209,16 @@ To remember
 </div>
 </details>
 </div>
-<p>This ground state is different from the Ising case in three ways, and these three points are important for the rest of the session. First, it is the <em>unique</em> ground state, so there is no degeneracy and no spontaneous choice between states. Second, it is <em>time-reversal symmetric</em>, since time reversal maps <span class="math inline">\(|GS\rangle\)</span> to itself, and so <span class="math inline">\(\langle\mathbf S_i\rangle=0\)</span> on each site. Third, it is <em>maximally entangled</em>, since the two terms in <a href="#eq-8-3">(8.3)</a> have the same weight, which is the largest entanglement that two qubits can have. It is the singlet <a href="../session7/03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-3">(7.3)</a> of <a href="../session7/index.html">Session 7</a>, with the entanglement entropy <span class="math inline">\(\log 2\)</span> of <a href="../session7/04-the-matrix-product-state-ansatz.html#eq-7-7">(7.7)</a>. Can we have a macroscopic version of this ground state? This question is the origin of quantum spin liquids. Before we go on, <a href="#sch:s08:dimer_levels">Schematic 8.2</a> puts the levels of the two dimers side by side.</p>
+<p>This ground state is different from the Ising case in three ways, and these three points are important for the rest of the session. First, it is the <em>unique</em> ground state, so there is no degeneracy and no spontaneous choice between states. Second, it is <em>time-reversal symmetric</em>, since time reversal maps <span class="math inline">\(|GS\rangle\)</span> to itself, and so <span class="math inline">\(\langle\mathbf S_i\rangle=0\)</span> on each site. Third, it is <em>maximally entangled</em>, since the two terms in <a href="#eq-8-3">(8.3)</a> have the same weight, which is the largest entanglement that two qubits can have. It is the singlet <a href="../session7/03-storing-the-wave-function-as-the-main-bottleneck.html#eq-7-3">(7.3)</a> of <a href="../session7/index.html">Session 7</a>, with the entanglement entropy <span class="math inline">\(\log 2\)</span> of <a href="../session7/04-the-matrix-product-state-ansatz.html#eq-7-7">(7.7)</a>. <a href="#sch:s08:dimer_levels">Schematic 8.2</a> puts the levels of the two dimers side by side. Can we have a macroscopic version of this ground state? This question is the origin of quantum spin liquids, and the next pages answer it.</p>
 <figure id="sch:s08:dimer_levels" class="schematic">
 <img src="../figures/web/session08/dimer_levels.svg" loading="lazy" alt="Two columns of short bars on an energy axis with ticks from minus three quarters to three quarters, the Ising dimer with two levels of two states each and the Heisenberg dimer with one singlet below three triplet states." />
-<figcaption><strong>Schematic 8.2.</strong> The levels of the Ising dimer <a href="#eq-8-1">(8.1)</a> and of the Heisenberg dimer <a href="#eq-8-2">(8.2)</a>, from the <span class="math inline">\(4\times4\)</span> matrices with the coupling <span class="math inline">\(J=1\)</span>, so the energy is in units of <span class="math inline">\(J\)</span>. Each short bar is one state. The Ising dimer has two levels, at <span class="math inline">\(-1/4\)</span> and <span class="math inline">\(+1/4\)</span>, with two states each. The two product states of its ground level, <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> and <span class="math inline">\(|{\downarrow\uparrow}\rangle\)</span>, each break time reversal. Look at the Heisenberg dimer, where the ground state is a single singlet at <span class="math inline">\(-3/4\)</span> and the three states of the triplet lie one unit above it, at <span class="math inline">\(+1/4\)</span>.</figcaption>
+<figcaption><strong>Schematic 8.2.</strong> The levels of the Ising dimer <a href="#eq-8-1">(8.1)</a> and of the Heisenberg dimer <a href="#eq-8-2">(8.2)</a>, from the <span class="math inline">\(4\times4\)</span> matrices with the coupling <span class="math inline">\(J=1\)</span>, so the energy is in units of <span class="math inline">\(J\)</span>. Each short bar is one state. The Ising dimer has two levels, at <span class="math inline">\(-1/4\)</span> and <span class="math inline">\(+1/4\)</span>, with two states each. Look at the Heisenberg dimer, where the ground state is a single singlet at <span class="math inline">\(-3/4\)</span> and the three states of the triplet lie one unit above it, at <span class="math inline">\(+1/4\)</span>.</figcaption>
 </figure>
 <figure class="again panel">
 <img src="../figures/panel/s06f02_dimer_a.svg" loading="lazy" alt="Two sites with parallel spins, where the hop is forbidden, and with antiparallel spins, where the hop is allowed." />
 <figcaption><strong><a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#fig:s06:dimer">Figure 6.2</a>, one panel shown again.</strong> Where the Heisenberg dimer comes from. With parallel spins the hop of an electron is blocked by the Pauli principle, which the cross shows. With antiparallel spins the electron can hop to the neighbor and come back, and this virtual process lowers the energy of the singlet. Look at the lower part of the figure, since this process is the origin of the antiferromagnetic coupling <span class="math inline">\(J\)</span> of <a href="#eq-8-2">(8.2)</a>.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -227,51 +229,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(-3/4\)</span>, which is the energy of the singlet.</li>
-<li><span class="math inline">\(-1/4\)</span>, since <span class="math inline">\(S^z_0S^z_1=(\tfrac12)(-\tfrac12)\)</span>.</li>
-<li><span class="math inline">\(+1/4\)</span>, since the spins are antiparallel.</li>
+<li><span class="math inline">\(-1/4\)</span></li>
+<li><span class="math inline">\(-3/4\)</span></li>
+<li><span class="math inline">\(+1/4\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The Ising dimer only has <span class="math inline">\(S^z_0S^z_1=\pm\tfrac14\)</span>, so its energies are <span class="math inline">\(\pm1/4\)</span>. The value <span class="math inline">\(-3/4\)</span> needs the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> terms of the Heisenberg dimer.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The product of the two <span class="math inline">\(z\)</span> components is <span class="math inline">\(-1/4\)</span> for antiparallel spins and <span class="math inline">\(+1/4\)</span> for parallel ones. The two antiparallel states are degenerate, and each symmetry-broken state chooses one of them.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. For antiparallel spins <span class="math inline">\(S^z_0S^z_1=(\tfrac12)(-\tfrac12)=-\tfrac14\)</span>, and for parallel ones it is <span class="math inline">\(+1/4\)</span>. The two antiparallel states are degenerate, and each symmetry-broken state chooses one of them.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The Ising dimer only has <span class="math inline">\(S^z_0S^z_1=\pm\tfrac14\)</span>, so its energies are <span class="math inline">\(\pm1/4\)</span>. The value <span class="math inline">\(-3/4\)</span> is the energy of the singlet, and it needs the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> terms of the Heisenberg dimer.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The states <span class="math inline">\(|{\uparrow\uparrow}\rangle\)</span> and <span class="math inline">\(|{\downarrow\downarrow}\rangle\)</span> have <span class="math inline">\(S^z_0S^z_1=+\tfrac14\)</span>, and they are the ones with energy <span class="math inline">\(+1/4\)</span>. For antiparallel spins the product is <span class="math inline">\((\tfrac12)(-\tfrac12)=-\tfrac14\)</span>.</p></li>
-</ul>
-</div>
-</details>
-</div>
-<div class="quiz" data-correct="C" data-fb="1">
-<div class="quiz-label">
-Question
-</div>
-<div class="quiz-q">
-<p>We change the sign of the coupling, <span class="math inline">\(H=J\,\mathbf S_0\cdot\mathbf S_1\)</span> with <span class="math inline">\(J&lt;0\)</span>. What is the ground state of the dimer?</p>
-</div>
-<div class="quiz-options">
-<ol type="A">
-<li>The singlet, as for <span class="math inline">\(J&gt;0\)</span>.</li>
-<li>A single state <span class="math inline">\(|{\uparrow\uparrow}\rangle\)</span> that breaks time-reversal symmetry.</li>
-<li>The triplet, which is threefold degenerate.</li>
-</ol>
-</div>
-<details class="quiz-answer"><summary>Show the answers</summary>
-<div class="quiz-fbs">
-<ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take <span class="math inline">\(J=-1\)</span>. The singlet has energy <span class="math inline">\(-3J/4=+3/4\)</span> and the triplet has <span class="math inline">\(J/4=-1/4\)</span>, so the triplet is lower.</p>
-<figure class="quiz-fig schematic">
-<img src="../figures/web/session08/dimer_levels_signs.svg" loading="lazy" alt="Two columns of short bars on an energy axis, for J equal to 1 with the singlet at minus three quarters below the triplet, and for J equal to minus 1 with the triplet at minus one quarter below the singlet." />
-<figcaption>The levels of <span class="math inline">\(H=J\,\mathbf S_0\cdot\mathbf S_1\)</span> for <span class="math inline">\(J=1\)</span> and <span class="math inline">\(J=-1\)</span>, with the energy in units of <span class="math inline">\(|J|\)</span>. The sign of <span class="math inline">\(J\)</span> turns the levels upside down, and the triplet at <span class="math inline">\(-1/4\)</span> becomes the ground level.</figcaption>
-</figure></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The Hamiltonian commutes with the total spin, so <span class="math inline">\(|{\downarrow\downarrow}\rangle\)</span> and <span class="math inline">\((|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)/\sqrt2\)</span> have the same energy <span class="math inline">\(J/4\)</span>. The ground state is threefold degenerate and not a single state.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. The value of <span class="math inline">\(\mathbf S_0\cdot\mathbf S_1\)</span> is <span class="math inline">\(-3/4\)</span> for the singlet and <span class="math inline">\(+1/4\)</span> for the triplet. For <span class="math inline">\(J&lt;0\)</span> the energy <span class="math inline">\(J/4\)</span> of the triplet is below <span class="math inline">\(-3J/4\)</span> of the singlet, and the three triplet states are degenerate.</p></li>
 </ul>
 </div>
 </details>
@@ -301,6 +272,37 @@ Question
 <p>This is false. This is the triplet state with <span class="math inline">\(S^z=0\)</span>. It has <span class="math inline">\(S=1\)</span> and the energy <span class="math inline">\(+1/4\)</span>, one unit above the singlet.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The exchange term turns it partly into <span class="math inline">\(|{\downarrow\uparrow}\rangle\)</span>, since <span class="math inline">\(H|{\uparrow\downarrow}\rangle=-\tfrac14|{\uparrow\downarrow}\rangle+\tfrac12|{\downarrow\uparrow}\rangle\)</span>, so it is not an eigenstate. Its mean energy is <span class="math inline">\(-1/4\)</span>, the value of the Ising dimer, which is above <span class="math inline">\(-3/4\)</span>.</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz-label">
+Question
+</div>
+<div class="quiz-q">
+<p>We change the sign of the coupling, <span class="math inline">\(H=J\,\mathbf S_0\cdot\mathbf S_1\)</span> with <span class="math inline">\(J&lt;0\)</span>. What is the ground state of the dimer?</p>
+</div>
+<div class="quiz-options">
+<ol type="A">
+<li>The singlet, as for <span class="math inline">\(J&gt;0\)</span>.</li>
+<li>The triplet, which is threefold degenerate.</li>
+<li>A single state <span class="math inline">\(|{\uparrow\uparrow}\rangle\)</span> that breaks time-reversal symmetry.</li>
+</ol>
+</div>
+<details class="quiz-answer"><summary>Show the answers</summary>
+<div class="quiz-fbs">
+<ul>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. Take <span class="math inline">\(J=-1\)</span>. The singlet has energy <span class="math inline">\(-3J/4=+3/4\)</span> and the triplet has <span class="math inline">\(J/4=-1/4\)</span>, so the triplet is lower.</p>
+<figure class="quiz-fig schematic">
+<img src="../figures/web/session08/dimer_levels_signs.svg" loading="lazy" alt="Two columns of short bars on an energy axis, for J equal to 1 with the singlet at minus three quarters below the triplet, and for J equal to minus 1 with the triplet at minus one quarter below the singlet." />
+<figcaption>The levels of <span class="math inline">\(H=J\,\mathbf S_0\cdot\mathbf S_1\)</span> for <span class="math inline">\(J=1\)</span> and <span class="math inline">\(J=-1\)</span>, with the energy in units of <span class="math inline">\(|J|\)</span>. The sign of <span class="math inline">\(J\)</span> turns the levels upside down, and the triplet at <span class="math inline">\(-1/4\)</span> becomes the ground level.</figcaption>
+</figure></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The value of <span class="math inline">\(\mathbf S_0\cdot\mathbf S_1\)</span> is <span class="math inline">\(-3/4\)</span> for the singlet and <span class="math inline">\(+1/4\)</span> for the triplet. For <span class="math inline">\(J&lt;0\)</span> the energy <span class="math inline">\(J/4\)</span> of the triplet is below <span class="math inline">\(-3J/4\)</span> of the singlet, and the three triplet states are degenerate.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The Hamiltonian commutes with the total spin, so <span class="math inline">\(|{\downarrow\downarrow}\rangle\)</span> and <span class="math inline">\((|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)/\sqrt2\)</span> have the same energy <span class="math inline">\(J/4\)</span>. The ground state is threefold degenerate and not a single state.</p></li>
 </ul>
 </div>
 </details>

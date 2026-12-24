@@ -526,12 +526,28 @@ def render(n, p, url, labels_path, kind):
 title_html = T.title_html
 
 
-def toc(pages, prefix=''):
-    """The list of the pages of a session. A merged page lists its other sections, with the anchor of each."""
+def opening_question(n, p):
+    """The question that opens a page, as HTML, or None when the first paragraph does not start with one. The math
+    stays TeX for MathJax, and a question with a link or another markup is left out."""
+    text = open(os.path.join(HERE, 'pages', f'session{n:02d}', p['file']), encoding='utf-8').read()
+    m = re.search(r'^#+ .*\{#' + re.escape(p['id']) + r'\b[^\n]*\n+([^\n]+)', text, re.M)
+    q = re.search(r'(?:^|(?<=[.?] ))([A-Z][^.?]*\?)(\s|$)', m.group(1)) if m else None
+    if not q or re.search(r'[\[\]`<]', q.group(1)):
+        return None
+    q = html.escape(q.group(1), quote=False)
+    q = re.sub(r'\*\*?([^*$]+)\*\*?', r'<em>\1</em>', q)
+    return re.sub(r'\$([^$]+)\$', r'<span class="math inline">\\(\1\\)</span>', q)
+
+
+def toc(pages, prefix='', questions=None):
+    """The list of the pages of a session. A merged page lists its other sections, with the anchor of each. With
+    questions=N, the number of the session, each page shows under its title the question that it opens with."""
     rows = []
     for p in pages[1:]:
         href = f'{prefix}{p["file"][:-3]}.html'
-        rows.append(f'<li><span class="n">{p["number"]}</span><a href="{href}">{title_html(p["title"])}</a></li>')
+        q = opening_question(questions, p) if questions else None
+        q = f'<span class="q">{q}</span>' if q else ''
+        rows.append(f'<li><span class="n">{p["number"]}</span><span><a href="{href}">{title_html(p["title"])}</a>{q}</span></li>')
         for x in p.get('also', []):
             rows.append(f'<li class="also"><span class="n">{x["number"]}</span>'
                         f'<a href="{href}#{x["id"]}">{title_html(x["title"])}</a></li>')
@@ -554,7 +570,7 @@ def build_session(n, m, sessions, built, labels_path, page=None):
         body = T.top(sessions, built, n, 2) + T.session_head(n, titles[n], 2) + links
         body += '  <div class="withside">\n' + T.secnav(n, pages, 0) + '  <article>\n'
         body += render(n, intro, page_url(n, intro), labels_path, 'index')
-        body += '\n  <h2>Contents</h2>\n  ' + toc(pages) + '\n'
+        body += '\n  <h2>Contents, with the question of each page</h2>\n  ' + toc(pages, questions=n) + '\n'
         body += T.site.pager(('../index.html', 'Contents of the notes'), pager_link(pages[1]))
         body += '  </article>\n  </div>\n'
         out[os.path.join(sdir, 'index.html')] = T.shell(f'Session {n}, lecture notes', body, 2)

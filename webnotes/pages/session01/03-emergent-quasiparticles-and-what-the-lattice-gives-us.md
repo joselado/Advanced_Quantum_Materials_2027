@@ -2,11 +2,11 @@
 
 How can a lattice of identical atoms give rise to so many different kinds of collective behavior? This is the puzzle that motivates everything that follows. In this section we arrive at a list of the emergent quasiparticles that we will look for, with the vortex of a superconductor drawn as a winding of its phase.
 
-The phenomenology of the materials of Section [1.2](#sec-1-2) is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. Some of the emergent quasiparticles that we will meet are the following.
+The phenomenology of the materials of Section [1.2](#sec-1-2) is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. You can think of a quasiparticle as a collective motion of many atoms or electrons that behaves as a single particle, with its own energy, spin and charge. Some of the emergent quasiparticles that we will meet are the following.
 
 - **Phonons.** These are lattice vibrations, and they are the simplest quasiparticle of all, since they exist also in classical physics.
 
-- **Magnons.** These are spin-1 excitations of a magnetically ordered state, which are small precessions of the local moment that carry energy and spin through the material. Note that magnons can propagate also in a Mott insulator, where charge cannot propagate, so a magnetic insulator can still carry spin and heat.
+- **Magnons.** These are spin-1 excitations of a magnetically ordered state, which are small precessions of the local moment that carry energy and spin through the material. Note that magnons can propagate also in a Mott insulator, which is insulating because its electrons repel each other. Charge cannot propagate there, but a magnetic insulator can still carry spin and heat.
 
 - **Spinons.** These are spin-1/2 excitations without charge that live in quantum magnets, where time-reversal symmetry is *not* broken. In some sense a spinon is only the spin part of an electron, without its charge part, and this is an example of electron fractionalization that is called spin-charge separation.
 
@@ -14,7 +14,7 @@ The phenomenology of the materials of Section [1.2](#sec-1-2) is built from the 
 
 - **Vortices.** These are topological defects in the phase of a superconductor, and they are dynamical quasiparticles themselves. The same superconducting phase gives rise to flux quantization and to the Josephson effect. These two effects were the basis of some of our most precise measurements of the ratio between Planck's constant and the electron charge, and now both constants have exact values in SI units.
 
-![The phase of the superconducting order parameter $\Delta=|\Delta|e^{i\theta}$, drawn at each point as an arrow in the complex plane, with the length $|\Delta|$ and the angle $\theta$. The positions $x$ and $y$ are in units of the coherence length $\xi$. On the left the phase is the same everywhere. On the right there is one vortex, where $\theta$ is the polar angle around the core and the amplitude is drawn as $\tanh(r/\xi)$, with $r$ the distance from the core. The amplitude goes to zero at the core, and along the red loop, of radius $2.2\,\xi$, the phase winds by $2\pi$. No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.](figures/web/session01/vortex_phase.svg){#sch:s01:vortex_phase alt="Two square grids of arrows with the axes x over xi and y over xi. In the first all arrows point to the right. In the second the arrows point away from a central point, which is marked by a small circle inside a larger red loop, so they turn once around it, and they shrink close to it."}
+![The phase of the superconducting order parameter $\Delta=|\Delta|e^{i\theta}$, drawn at each point as an arrow with the length $|\Delta|$ and the angle $\theta$. The positions are in units of the coherence length $\xi$. On the left the phase is the same everywhere. On the right there is one vortex. The amplitude goes to zero at its core, and along the red loop the phase winds by $2\pi$. No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.](figures/web/session01/vortex_phase.svg){#sch:s01:vortex_phase alt="Two square grids of arrows with the axes x over xi and y over xi. In the first all arrows point to the right. In the second the arrows point away from a central point, which is marked by a small circle inside a larger red loop, so they turn once around it, and they shrink close to it."}
 
 Two more emergent particles belong to this list. The first are Majorana fermions, which we meet in Session 5 in connection with chiral superconductors. The second are anyons, which belong to the fractional quantum Hall effect of Session 4, and we mention them here only so that the name is familiar.
 
@@ -27,13 +27,13 @@ Magnons carry spin through yttrium iron garnet, YIG, which is a magnetic insulat
 ::: quiz
 Breaking one singlet pair of a quantum magnet leaves two unpaired sites. What is the spin of each one?
 
-- [ ] Zero, since the two spins of the singlet cancel.
-
-    This is false. Breaking a singlet creates a triplet excitation with total spin $1$. Two sites with spin zero would give a total spin of zero, so they cannot account for it.
-
 - [x] One half, which is half of the spin of a magnon.
 
     This is true. Each unpaired site holds one electron, so its spin is $1/2$. The two of them together give the spin $1$ of the magnon, which is why a spinon is a fraction of a magnon.
+
+- [ ] Zero, since the two spins of the singlet cancel.
+
+    This is false. Breaking a singlet creates a triplet excitation with total spin $1$. Two sites with spin zero would give a total spin of zero, so they cannot account for it.
 
 - [ ] One, the same as a magnon.
 

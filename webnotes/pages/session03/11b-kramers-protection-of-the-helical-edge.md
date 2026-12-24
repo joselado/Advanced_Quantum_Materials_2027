@@ -1,6 +1,6 @@
 ## Kramers protection of the helical edge {#sec-3-11b number="3.11b"}
 
-The helical pair of Section [3.11](#sec-3-11) was built from two spin sectors that are not coupled. What protects it when a term of the Hamiltonian mixes the two spins? We will now see that the protection comes from time-reversal symmetry, through Kramers' theorem. The crossing of the two edge states stays closed for any perturbation that keeps this symmetry, and only a magnetic perturbation opens a gap.
+What protects the edge states of a quantum spin Hall insulator when a term of the Hamiltonian mixes the two spins? In Section [3.11](#sec-3-11) we built them from two spin sectors that are not coupled. We will now see that the protection comes from time-reversal symmetry, through Kramers' theorem. The crossing of the two edge states stays closed for any perturbation that keeps this symmetry, and only a magnetic perturbation opens a gap.
 
 ::: {.recall eq="3.9"}
 These are the Chern numbers of the quantum spin Hall insulator of Section [3.11](#sec-3-11). The two spin sectors have opposite Chern numbers $C_\uparrow$ and $C_\downarrow$, so the total $C$ vanishes. The spin Chern number $C_s$ does not, and it gives each edge a helical pair, which is one state of each spin with opposite directions.
@@ -8,7 +8,7 @@ These are the Chern numbers of the quantum spin Hall insulator of Section [3.11]
 
 So far we have treated the two spin sectors as independent, and here there is a subtle point. If spin were perfectly conserved, we could speak separately of the Chern number for spin-up and the Chern number for spin-down. Real materials have terms that mix spin, and spin-orbit coupling itself mixes spin to some degree, so one may worry that these terms could smoothly remove the protection of the helical edge states.
 
-They cannot, as long as time-reversal symmetry survives, and the reason is Kramers' theorem. For spin-1/2 electrons the time-reversal operator squares to $-1$, which forces an exact twofold degeneracy at every momentum that is its own time-reversal partner. These are the time-reversal-invariant momenta, which are $\Gamma$ and $X$ in this setup. This degeneracy exists with or without spin-mixing terms, so the crossing of the edge states at these momenta cannot be gapped by any perturbation that respects time-reversal symmetry, but only by one that breaks it.
+They cannot, as long as time-reversal symmetry survives, and the reason is Kramers' theorem. For spin-1/2 electrons the time-reversal operator squares to $-1$, which forces an exact twofold degeneracy at every momentum that is its own time-reversal partner. These are the time-reversal-invariant momenta, which are $\Gamma$ and $X$ in this setup. This degeneracy exists with or without spin-mixing terms. The two edge states cross at such a momentum, and a gap there would need two different energies. So no perturbation that respects time-reversal symmetry can open a gap, and only one that breaks it can.
 
 ::: key
 With time-reversal symmetry, the time-reversal operator $T$ of a spin-$1/2$ electron obeys
@@ -40,7 +40,7 @@ The last step is the perturbation. The two branches of the helical edge are such
 
 This protection mechanism is different from, and stronger than, what the picture of two independent Chern insulators would suggest by itself. Figure [3.6](#fig:s03:helical) compares the chiral and helical edge dispersions and shows what a term that breaks time-reversal symmetry does to the protected crossing.
 
-![Schematic edge dispersions for the two topological classes of Section [3.8](#sec-3-8). The grey slabs are the bulk bands, and the branches that cross the bulk gap are the edge states, plotted as a function of the momentum along the edge. (a) A Chern insulator has a single branch per edge. At any energy in the gap there is one state and it moves in one direction, so a scatterer has no state to send it back into. (b) A quantum spin Hall insulator has two branches, one for each spin, drawn in a warm and a cold color. They propagate in opposite directions on the *same* edge, and this is what **helical** means. The total Chern number vanishes, but the spin Chern number does not [(3.9)](#eq-3-9). (c) The crossing is not protected because the two spin sectors are separately conserved. It is protected by Kramers' theorem, since the crossing is at a time-reversal-invariant momentum, where a twofold degeneracy is guaranteed for spin-$1/2$ electrons for any perturbation that respects time reversal. Disorder that preserves time reversal can therefore deform the branches but cannot gap them. Only a perturbation that breaks time reversal opens the gap $\Delta$ in (c), and then the protection is lost.](figures/s03f06_helical.svg){#fig:s03:helical number="3.6"}
+![Schematic edge dispersions for the two topological classes of Section [3.8](#sec-3-8). The grey slabs are the bulk bands, and the branches that cross the bulk gap are the edge states, plotted against the momentum along the edge. In (a) a Chern insulator has a single branch per edge. In (b) a quantum spin Hall insulator has two branches, one for each spin, which propagate in opposite directions on the *same* edge. In (c) a perturbation that breaks time reversal opens a gap. Look at the crossing in (b), which is at a time-reversal-invariant momentum. Kramers' theorem keeps it closed for any perturbation that respects time reversal.](figures/s03f06_helical.svg){#fig:s03:helical number="3.6"}
 
 Disorder makes this difference concrete. Helical edge states survive disorder that preserves time-reversal symmetry, since the band structure changes but the gapless crossing at the edge remains. On the other hand, disorder that breaks time-reversal symmetry opens a real gap in the edge spectrum and removes the protection completely.
 
@@ -68,28 +68,14 @@ Here $k$ is the momentum from the crossing and $v$ is the velocity. The matrix $
 - [ ] $V_0$, a potential that is the same for both spins.
 
     This is false. The energies are $V_0\pm vk$. For $V_0=0.3$ the crossing moves to the energy $0.3$ and stays closed. A potential keeps time reversal.
-
-:::
-
-::: quiz
-Each picture shows the bands of a ribbon close to $k=\pi$. The states of the lower edge are in color. Red is spin up along $z$ and blue is spin down. The dashed line marks $k=\pi$, where $k$ and $-k$ are the same momentum. Which ribbon keeps time-reversal symmetry?
-
-- [ ] ![A red and a blue branch that do not touch. A gap separates them at the dashed line.](figures/web/session03/g4_quiz_edge_exchange_x.svg)
-
-    This is false. The two branches have a gap of $0.19\,t$ at $k=\pi$, and Kramers' theorem does not allow it when time reversal holds. This ribbon has an exchange field $0.1\,t$ along $x$ and no Rashba coupling. The field breaks time reversal.
-
-- [x] ![A red and a blue branch that cross on the dashed line, with the same shape on both sides of it.](figures/web/session03/g4_quiz_edge_rashba.svg)
-
-    This is true. The two branches are degenerate at $k=\pi$, and the picture is the same on both sides of the line with the two colors exchanged. This ribbon has a Rashba coupling $0.1\,t$, which mixes the spins and keeps time reversal.
-
-- [ ] ![A red and a blue branch that cross to the left of the dashed line.](figures/web/session03/g4_quiz_edge_exchange_z.svg)
-
-    This is false. The branches cross at $k=\pi-0.2$, in units of the inverse lattice constant, and not at $k=\pi$. Time reversal maps $k$ to $-k$, so it needs the same spectrum on both sides of the line. This ribbon has an exchange field $0.1\,t$ along $z$, which breaks time reversal. The crossing stays only because this field conserves $s_z$.
-
 :::
 
 ::: quiz
 Time reversal maps a state at $k$ to a state at $-k$. The two have the same energy. On an edge of period $a$, the momenta $k$ and $k+2\pi/a$ are the same. At which momenta is the twofold degeneracy guaranteed?
+
+- [x] At $k=0$ and at $k=\pi/a$.
+
+    This is true. These are the two momenta with $-k$ equal to $k$. There a state and its partner are at the same momentum, and they are different states since $T^2=-1$.
 
 - [ ] At every $k$.
 
@@ -98,11 +84,22 @@ Time reversal maps a state at $k$ to a state at $-k$. The two have the same ener
 - [ ] Only at $k=0$.
 
     This is false. The momentum $-\pi/a$ is $\pi/a$ minus $2\pi/a$, so $k=\pi/a$ is also its own partner. In a zigzag ribbon of the honeycomb lattice the helical edge states cross at $ka=\pi$, and not at $k=0$.
+:::
 
-- [x] At $k=0$ and at $k=\pi/a$.
+::: quiz
+Each picture shows the bands of a ribbon close to $k=\pi$. The states of the lower edge are in color. Red is spin up along $z$ and blue is spin down. The dashed line marks $k=\pi$, where $k$ and $-k$ are the same momentum. Which ribbon keeps time-reversal symmetry?
 
-    This is true. These are the two momenta with $-k$ equal to $k$. There a state and its partner are at the same momentum, and they are different states since $T^2=-1$.
+- [x] ![A red and a blue branch that cross on the dashed line, with the same shape on both sides of it.](figures/web/session03/g4_quiz_edge_rashba.svg)
 
+    This is true. The two branches are degenerate at $k=\pi$, and the picture is the same on both sides of the line with the two colors exchanged. This ribbon has a Rashba coupling $0.1\,t$, which mixes the spins and keeps time reversal.
+
+- [ ] ![A red and a blue branch that do not touch. A gap separates them at the dashed line.](figures/web/session03/g4_quiz_edge_exchange_x.svg)
+
+    This is false. The two branches have a gap of $0.19\,t$ at $k=\pi$, and Kramers' theorem does not allow it when time reversal holds. This ribbon has an exchange field $0.1\,t$ along $x$ and no Rashba coupling. The field breaks time reversal.
+
+- [ ] ![A red and a blue branch that cross to the left of the dashed line.](figures/web/session03/g4_quiz_edge_exchange_z.svg)
+
+    This is false. The branches cross at $k=\pi-0.2$, in units of the inverse lattice constant, and not at $k=\pi$. Time reversal maps $k$ to $-k$, so it needs the same spectrum on both sides of the line. This ribbon has an exchange field $0.1\,t$ along $z$, which breaks time reversal. The crossing stays only because this field conserves $s_z$.
 :::
 
 :::: problem
@@ -124,7 +121,7 @@ This matrix element is the amplitude to scatter an electron of the helical edge 
 ::::
 
 ::: notebookbox
-**Notebook check-in:** [`session3.ipynb`](https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session3.ipynb), "The quantum spin Hall state" (Core), "The robustness of the quantum spin Hall state" (Core) and "Topological invariant of the quantum spin Hall state". The challenge is "Finite size effects in topological systems" (Challenge), which uses exchange coupling plus Rashba spin-orbit coupling.
+**Notebook check-in:** [`session3.ipynb`](https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session3.ipynb), "The quantum spin Hall state" (Core), "The robustness of the quantum spin Hall state" (Core) and "Topological invariant of the quantum spin Hall state" (Challenge). The second challenge is "Finite size effects in topological systems" (Challenge), which uses exchange coupling plus Rashba spin-orbit coupling.
 
 Build the model with two copies of a Chern insulator and identify the helical pair of edge states by their spin projection and their propagation direction, which is the pattern in [(3.9)](#eq-3-9). Then add disorder that preserves or breaks time-reversal symmetry, and check that the gap only opens in the second case. The note "in the lab" in this notebook section points to the measurement in 1T$'$-WTe$_2$ that we mentioned above.
 :::

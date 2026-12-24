@@ -6,15 +6,15 @@ How does the density around one impurity in a metal decay, and what does this de
 This is the static Lindhard function of Section [9.4a](#sec-9-4). The sum runs over the $N$ momenta $k$ of the Brillouin zone, $\varepsilon(k)$ is the band and $n_F$ is the Fermi-Dirac function. Only pairs of states on the two sides of the Fermi surface contribute, $\chi_0(q)$ is positive, and at $q\to0$ it is the density of states $D(E_F)$.
 :::
 
-A real local impurity is the most physical realization of a perturbation. Four case studies follow, one for each broad class of ground state that we have built in the course. These are metals, superconductors, topological matter and quantum magnets. In each case the diagnostic logic is the same. We perturb the system locally, and we obtain the nature of the ground state from how the effect of the perturbation decays in space.
+A real local impurity is the most physical realization of a perturbation. Four case studies follow, one for each broad class of ground state that we have built in the course, which are metals, superconductors, topological matter and quantum magnets. The logic is the same in all of them. We perturb the system locally, and we obtain the nature of the ground state from how the effect of the perturbation decays in space.
 
-Let us start with a metal. An impurity is a local shift of the onsite energy. If we add one to a Hamiltonian with translational symmetry, this symmetry is necessarily broken. Note, however, that perturbation theory itself never needed translational symmetry, since equations [(9.2)](#eq-9-2) and [(9.3)](#eq-9-3) are valid for any $H_0$ and any $V$. If we apply them directly to the local density of states, we obtain a response that is proportional to matrix elements between states at the Fermi surface. For a generic band, close to a parabolic one, the oscillation that results is set only by the Fermi wavevector.
+Let us start with a metal, where an impurity is a shift of the onsite energy of one site. You can think of an electron at the Fermi level that is scattered back by the impurity. The incident wave with $k_F$ and the reflected wave with $-k_F$ interfere, and the density of their sum oscillates with the difference of the two wavevectors, which is $2k_F$.
 
 To see this in an exact way, note that the static Lindhard function of a one-dimensional free-electron gas has the closed form
 
 $$\chi_0(q) = \frac{m}{\pi\hbar^2 q}\ln\left|\frac{2k_F + q}{2k_F - q}\right|,$$
 
-which is smooth everywhere except for a logarithmic non-analyticity at $q = 2k_F$. This is the same nesting singularity that we found in Section [9.4b](#sec-9-4b). A standard result of Fourier analysis is that a non-analyticity of a function $\chi_0(q)$ at a wavevector $q^\star$ gives an oscillating tail with an algebraic decay in its real-space Fourier transform. The period of this tail is fixed by $q^\star$, and its envelope is set by the *type* of the singularity. We apply this to the change of density induced by the impurity, $\delta n(x) = -\int \frac{dq}{2\pi}\, e^{iqx}\, \chi_0(q)\, v_0$, in the Born approximation with impurity strength $v_0$, and we obtain the **Friedel oscillation**.
+which is smooth everywhere except for a logarithmic non-analyticity at $q = 2k_F$. This is the same nesting singularity that we found in Section [9.4b](#sec-9-4b). A non-analyticity of a function $\chi_0(q)$ at a wavevector $q^\star$ gives an oscillating tail in its Fourier transform, which decays as a power law. The period of this tail is fixed by $q^\star$, and its envelope is set by the *type* of the singularity. We apply this to the change of density induced by the impurity, $\delta n(x) = -\int \frac{dq}{2\pi}\, e^{iqx}\, \chi_0(q)\, v_0$, in the Born approximation with impurity strength $v_0$, and we obtain the **Friedel oscillation**.
 
 ::: key
 One impurity in a metal of dimension $d$ changes the density far from it as
@@ -48,13 +48,13 @@ $$F(x)=\frac{m}{\pi\hbar^2}\left[\frac{\pi}{2}-\mathrm{Si}(2k_F|x|)\right],\qqua
 For large $z$ we have $\mathrm{Si}(z)\approx\pi/2-\cos z/z$, which gives the same tail, and on the impurity the value is finite, $F(0)=m/(2\hbar^2)$. In the free-electron gas of $d=2$ and $d=3$ the singularity sits on the whole circle or sphere $|q|=2k_F$, which is made of the vectors that join opposite points of the Fermi surface. The same Fourier transform gives the envelopes $1/|x|^2$ and $1/|x|^3$, which we state here without the derivation. These powers hold when the Fermi surface has no flat parts. The half-filled square lattice with first-neighbor hopping has a flat, nested Fermi surface, and along the diagonal of the lattice its envelope falls more slowly than $1/|x|^2$.
 :::
 
-The oscillation has a universal wavevector that is fixed only by the Fermi surface, which is $2k_F$ in 1D, or more generally the diameter of the Fermi surface. It has an algebraic envelope, whose power depends on the dimensionality $d$, and it has an amplitude and a phase that are not universal and are set by the impurity strength and by microscopic details. This closes the argument that we started in Section [9.4b](#sec-9-4b). The same singularity at $q=2k_F$ in $\chi_0(q)$, which we found there as an instability channel, gives here a long-ranged real-space oscillation with a power-law decay, and not a real instability. The reason is that a single local impurity is a perturbation that is much too weak to reorganize the whole Fermi sea. The divergence in $\chi_0(q)$ only makes its Fourier partner decay slowly instead of exponentially. The two-dimensional case is drawn in [](#sch:s09:friedel2d).
+The singularity at $q=2k_F$ is the one that we found in Section [9.4b](#sec-9-4b) as an instability. Here it gives only a slow power-law tail, since a single local impurity is much too weak to reorganize the whole Fermi sea. The two-dimensional case is drawn in [](#sch:s09:friedel2d), as the local density of states (LDOS) at one energy, which is what an STM measures. Note that in two dimensions the LDOS at one energy falls as $1/r$ with the distance $r$ from the impurity, one power slower than the density of [(9.9)](#eq-9-9).
 
-![The change of the local density of states at the energy $E=-3.4t$ around one impurity of onsite energy $v_0=3t$, in the infinite square lattice with the hopping $-t$. It is computed with the embedding of pyqula, with a broadening of $0.05t$ on a $150\times150$ k-mesh. In (a) the Fermi contour at this energy is a circle around $k=0$, with $k_F=0.80$ along the axes in units of the inverse lattice constant, and the dashed square is the first Brillouin zone. In (b) the change is drawn in units of $10^{-3}/t$, with $x$ and $y$ in sites. The ripples are rings that repeat with the period $\pi/k_F\approx4$ sites. In two dimensions the LDOS at one energy falls as $1/r$ with the distance $r$ from the impurity, one power slower than the density of [(9.9)](#eq-9-9). The broadening damps it over about $14$ sites, so the map shows the period and not the power. The impurity site is left out, and the colors saturate close to it. Look at the distance between two red rings, since it is set by the diameter $2k_F$ of the contour.](figures/web/session09/friedel2d.svg){#sch:s09:friedel2d alt="On the left, a small circle in the middle of a dashed square, with an arrow across the circle, on the axes k x and k y. On the right, a map of red and blue rings around the impurity, on the axes x and y in sites, with a colorbar." script="g4_friedel_square.py"}
+![The change of the LDOS at the energy $E=-3.4t$ around one impurity of onsite energy $v_0=3t$, in the infinite square lattice with the hopping $-t$, computed with pyqula. (a) The Fermi contour at this energy is a circle with $k_F=0.80$, inside the first Brillouin zone (dashed). (b) The change in units of $10^{-3}/t$, with $x$ and $y$ in sites. The ripples are rings that repeat with the period $\pi/k_F\approx4$ sites. The broadening of the calculation damps them, so the map shows only the period. Look at the distance between two red rings, which is set by the diameter $2k_F$ of the contour.](figures/web/session09/friedel2d.svg){#sch:s09:friedel2d alt="On the left, a small circle in the middle of a dashed square, with an arrow across the circle, on the axes k x and k y. On the right, a map of red and blue rings around the impurity, on the axes x and y in sites, with a colorbar." script="g4_friedel_square.py"}
 
 ![The singularity that gives the Friedel oscillation. In panel (a) the vector $2k_F$ connects the two Fermi points of the chain, and in panel (b) the static Lindhard function has its logarithmic peak at that vector.](figures/s09f01_nesting.svg){panel="ab" alt="A one-dimensional band with its two Fermi points and the static Lindhard function with a logarithmic peak at twice the Fermi wavevector."}
 
-To see this in a concrete case, we have drawn the plane above. The widget below takes a ring, and Section [9.6b](#sec-9-6b) takes a chain and an insulator.
+The widget below takes a ring, and Section [9.6b](#sec-9-6b) takes a chain and an insulator.
 
 ::: {.widget name="friedel"}
 Move the number of electrons $N_e$ of a ring with 201 sites and one impurity of strength $1.5t$ at site 0. The density oscillates around the impurity with the period $\pi/k_F$, as in [(9.9)](#eq-9-9), and the dashed envelope decays as $1/x$. An STM map at low bias around a single impurity shows the same period. Note that the period changes with the filling, and that it is the same $2k_F$ that gave the singularity of $\chi_0(q)$.
@@ -73,15 +73,15 @@ $$\delta n(x)\propto\cos(2k_Fx).$$
 
 What is the period, in units of the lattice constant?
 
-- [ ] $8$, which is the Fermi wavelength $2\pi/k_F$.
-
-    This is false. The Fermi wavelength is $2\pi/k_F=8$, but the density oscillates as $\cos(2k_Fx)$. The period of this function is $4$, so $8$ is the period of the wavefunction.
-
-- [x] $4$, since the wavevector of the oscillation is $2k_F=\pi/2$.
+- [x] $4$, since the wavevector is $2k_F=\pi/2$.
 
     This is true. The singularity of $\chi_0$ is at $q=2k_F=\pi/2$, so the density goes as $\cos(\pi x/2)$. This repeats every $4$ lattice constants.
 
     ![The function $\cos(2k_Fx)$ for $k_F=\pi/4$ on the sites of the chain. The pattern $1,0,-1,0$ repeats after $4$ sites.](figures/web/session09/period.svg){alt="Values of a cosine on integer sites, one, zero, minus one, zero, repeating every four sites."}
+
+- [ ] $8$, which is the Fermi wavelength $2\pi/k_F$.
+
+    This is false. The Fermi wavelength is $2\pi/k_F=8$, but the density oscillates as $\cos(2k_Fx)$. The period of this function is $4$, so $8$ is the period of the wavefunction.
 
 - [ ] $2$, since the oscillation follows the lattice.
 
@@ -95,13 +95,13 @@ $$\delta n(x) \;\xrightarrow{|x|\to\infty}\; A(v_0)\, \frac{\cos\!\big(2k_F |x| 
 
 We compare the envelope at the distances $x$ and $2x$ for $d=2$. By which factor does it decrease?
 
-- [ ] A factor $2$.
-
-    This is false. A factor $2$ is the decay $1/|x|$ of $d=1$. In $d=2$ the envelope falls as $1/|x|^2$, so doubling $x$ gives $1/4$.
-
 - [x] A factor $4$.
 
     This is true. With $d=2$ the envelope is $1/|x|^2$. At $x$ and $2x$ the ratio is $2^2=4$, and it is a power law because the Fermi surface makes $\chi_0$ non-analytic.
+
+- [ ] A factor $2$.
+
+    This is false. A factor $2$ is the decay $1/|x|$ of $d=1$. In $d=2$ the envelope falls as $1/|x|^2$, so doubling $x$ gives $1/4$.
 
 - [ ] A factor $8$.
 
@@ -115,13 +115,13 @@ Each map shows the change of the LDOS at the Fermi level around one impurity. Th
 
     This is false. The rings repeat about every $7$ sites, the longest period of the three. This metal has the Fermi level $-3.8t$, where $k_F=0.45$ and $\pi/k_F=7.0$, so its circle is the smallest.
 
-- [x] ![A map of red and blue rings around the impurity on the axes x and y, from minus 12 to 12 sites, with rings about 3 sites apart.](figures/web/session09/g4_quiz_ripples_e30.svg)
-
-    This is true. The rings repeat every $3$ sites, the shortest period of the three. The change of the LDOS oscillates as $\cos(2k_Fr)$, so the period is $\pi/k_F$, and $\pi/k_F=3$ gives $k_F=\pi/3=1.05$, at the Fermi level $-3t$. In this way an STM map gives the size of the Fermi surface.
-
 - [ ] ![A map of red and blue rings around the impurity on the axes x and y, from minus 12 to 12 sites, with rings about 4 sites apart.](figures/web/session09/g4_quiz_ripples_e34.svg)
 
     This is false. The rings repeat about every $4$ sites. This metal has the Fermi level $-3.4t$, where $k_F=0.80$ and $\pi/k_F=3.95$, so its circle is smaller than the one of the rings that repeat every $3$ sites.
+
+- [x] ![A map of red and blue rings around the impurity on the axes x and y, from minus 12 to 12 sites, with rings about 3 sites apart.](figures/web/session09/g4_quiz_ripples_e30.svg)
+
+    This is true. The rings repeat every $3$ sites, the shortest period of the three. The change of the LDOS oscillates as $\cos(2k_Fr)$, so the period is $\pi/k_F$, and $\pi/k_F=3$ gives $k_F=\pi/3=1.05$, at the Fermi level $-3t$. In this way an STM map gives the size of the Fermi surface.
 :::
 
 :::: problem

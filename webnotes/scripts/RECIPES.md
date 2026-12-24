@@ -10,13 +10,14 @@ a script runs.
 
 The recipes were checked with the development tree of pyqula, the version on GitHub. The lecturer said on 2026-11-21
 that the release of PyPI will be updated to that version ("i will update the pypi pyqula to the latest version, work
-as if pypi will have the one on github"), so a script to download may use every call of the GitHub version. Until that
-release exists, the students who install from PyPI get 0.0.96. Every recipe was also run with a copy of 0.0.96, and a
-recipe whose call fails there or gives other numbers at the digits of its sentences says so in one sentence. Two differences of that release concern many scripts. Its label
-"M" is $(1/2,0)$ on every lattice, so on the square and Lieb lattices `kpath=["G","X","M","G"]` never reaches
-$(\pi,\pi)$, and its `get_dos` raises a `TypeError` with `integration="triangle"`. A script to download gives such a
-path as a list of reduced momenta and avoids that keyword. The recipes of Session 2, from "Bands with the sign of the
-notes" on, use `tij=[-1.]` for the sign of the notes, as `webnotes/conventions/session02.md` says.
+as if pypi will have the one on github"), so a script to download may use every call of the GitHub version. The students
+who install from PyPI get 0.0.98 on 2026-12-24. Every recipe was also run with that release, and a recipe that gives
+other numbers there at the digits of its sentences says so in one sentence. One difference concerns many scripts. After a
+mean-field loop `hmf.get_vev(...)` with no `nk` sums on the mesh of the loop in the GitHub version, and on 30 k-points
+along each direction in the release, so a script gives the same `nk` to the loop and to `get_vev`. An older release has
+other names for some keywords, and `pip install --upgrade pyqula` brings the present ones. The recipes of Session 2, from
+"Bands with the sign of the notes" on, use `tij=[-1.]` for the sign of the notes, as `webnotes/conventions/session02.md`
+says.
 
 The other sessions follow in their order, each with the conventions of its sheet in `webnotes/conventions/`. The
 recipes of Session 1, from "The levels of an open chain" on, take the Hubbard term
@@ -157,9 +158,7 @@ average = np.mean(b)/(2*np.pi)  # the Chern number, it gives 1
 that is a period of the map and holds two zones. `b` is
 $\Omega=-2\,\mathrm{Im}\langle\partial_{k_x}u|\partial_{k_y}u\rangle$ of the filled band times the area of the zone,
 so its average over the map divided by $2\pi$ is the Chern number with its sign, and with the coupling $+0.1$ it is
-positive at $K$ and at $K'$. In the release 0.0.96 `kx` and `ky` run from $-1$ to 1 without the end, on another
-window, and the average of `b` divided by $2\pi$ is 0.926 and not the Chern number, so a script there takes the Chern
-number from `h.get_chern()`.
+positive at $K$ and at $K'$.
 
 ## The Chern number
 
@@ -195,9 +194,7 @@ sigma_xy = h.get_anomalous_hall_conductivity(fermi=mu, T=0.02, nk=60)  # Hall co
 
 The result is $\frac{1}{2\pi}\sum_n\int f(\varepsilon_n-\mu)\,\Omega_n\,d^2k$ in units of $e^2/h$, with `T` the
 thermal energy in units of the hopping. Inside the gap it is the Chern number of `h.get_chern()` with the same sign,
-$+1$ here, and it goes to zero when the two bands are empty or full. The release 0.0.96 has no
-`get_anomalous_hall_conductivity` and raises an `AttributeError`, so there a value inside a gap is `h.get_chern()`,
-and the curve against the chemical potential needs the development tree.
+$+1$ here, and it goes to zero when the two bands are empty or full.
 
 ## The SSH chain and its open chain
 
@@ -310,8 +307,8 @@ h3 = g3.get_hamiltonian(has_spin=False, tij=[-1.])  # the sign of (2.15)
 
 With `tij=[-1.]` the square band is $-2t(\cos\varphi_x+\cos\varphi_y)$ of (2.14) for $t=1$, so `e` is $-4$, $0$, $4$
 and $-4$ at the steps 0, 100, 200 and 300, which are $\Gamma$, $X$, $M$ and $\Gamma$. The path is a list of reduced
-momenta, and not `["G","X","M","G"]`, since the release 0.0.96 of PyPI takes "M" as $(1/2,0)$ on every lattice, so on
-the square lattice its "M" is $X$. pyqula takes such a list as it is, with no point added. The cubic band goes from
+momenta, so the step of each point is known, and `["G","X","M","G"]` names the same points. pyqula takes such a list as
+it is, with no point added. The cubic band goes from
 $-6$ at $\Gamma$ to $6$ at $R$ on 201 steps, the width $12t$ of (2.15). Without `tij` both bands are upside down,
 $4$, $0$, $-4$ at $\Gamma$, $X$, $M$. pyqula writes `BANDS.OUT`, and the default path also writes `BANDLINES.OUT`.
 
@@ -568,10 +565,11 @@ of Session 6 makes, draws the moments reversed. The onsite energies of `hmf.intr
 $U=2$, as the gap equation $1=U\frac1N\sum_k 1/(2\sqrt{\varepsilon_k^2+(Um/2)^2})$ gives, and at $U=4$, the value of
 Session 6, `m` is $\mp0.769$, the gap 3.076 and `energy` $-0.938$. The guess `mf="XY"` gives the same $|m|$, gap and
 energy with the moment in the plane. The chain of `bichain()` is not dimerized, and its cell of two sites only holds
-the antiferromagnet. The loop runs on a mesh of `nk` cells, 8 when it gets none, and `get_vev` sums on a mesh of its
-own, 30 cells when it gets none, so a script passes the same `nk` to both. At small $U$ the gap $Um$ is smaller than
-the spacing of a coarse mesh, and with the default `nk=8` the loop gives $m=0.192$ at $U=1$, where the converged value
-is $0.0299$, and after a loop with `nk=1001`, which gives 0.030, `get_vev("mz")` with no `nk` reads 0.050.
+the antiferromagnet. The loop runs on a mesh of `nk` cells, 8 when it gets none, and `get_vev` with no `nk` sums on
+the mesh of the loop, while the release 0.0.98 sums on 30 cells there, so a script passes the same `nk` to both. At
+small $U$ the gap $Um$ is smaller than the spacing of a coarse mesh, and with the default `nk=8` the loop gives
+$m=0.192$ at $U=1$, where the converged value is $0.0299$, and after a loop with `nk=1001`, which gives 0.030,
+`get_vev("mz", nk=30)` reads 0.050.
 
 ## The antiferromagnet of the honeycomb lattice
 
@@ -617,8 +615,8 @@ both bonds, and the imbalance is 0.704. With `compute_cross=False` it is Hartree
 and of Figures 1.4 and 1.5, and the imbalance is 0.892, the moment of the Hubbard chain at $U=2V$. In both the gap is
 $2V\delta n$. The guess `mf="CDW"` adds the onsite energies $\pm1$, a strong seed. `compute_cross` is accepted only
 by the spinless mean field, and the spinful one raises a `TypeError`. The spinless mean field writes the file
-`MF.pkl` unless it gets `write=False`, and with `mf=None` it reads that file back as its first guess, so a script
-always gives `mf`.
+`MF.pkl` unless it gets `write=False`. With `mf=None` the first guess is random, or that file with `load_mf=True`, and the
+release 0.0.98 reads the file with `mf=None` alone, so a script always gives `mf`.
 
 ## A seed field that stays in the Hamiltonian
 
@@ -666,8 +664,7 @@ filling this is the gap of the antiferromagnet at $U=+3$, since the attractive a
 other, and a guess `mf="CDW"` at $U=-3$ gives a charge density wave with the charges 0.379 and 1.621 and the same gap.
 `filling` is the fraction of the two states of a site that is filled, and with `filling=0.1`, which is 0.2 electrons
 per site, the loop gives $\Delta=0.103$ at $U=-1$, the solution of the BCS gap equation at the same density, 0.223 at
-$U=-1.5$ and 0.361 at $U=-2$, the same on every run. With the release 0.0.96 the half-filled numbers are the same,
-while at `filling=0.1` the loop gives 0.103, 0.222 and 0.372, and at $U=-1$ it keeps 0.188 electrons per site.
+$U=-1.5$ and 0.361 at $U=-2$, the same on every run.
 
 ## The Chern number of a Landau level
 
@@ -691,9 +688,9 @@ conventions sheet. `h.get_chern()` counts the states below zero energy, and `add
 onsite energy, so it sets the Fermi energy, and `chern` is the Chern number of the lowest level. It is $+1$ with this
 sign of the field and $-1$ with `add_orbital_magnetic_field(-1/q)`. `sigma_xy` is in units of $e^2/h$ and counts the
 filled levels. The flux through the cell, `q` times the argument, has to be an integer. With the field $0.013$ in the
-cell of 10 sites, one plaquette of each cell carries $0.117$ of the opposite sign in place of $0.013$, and pyqula
-gives no warning. The release 0.0.96 has no `get_anomalous_hall_conductivity` and raises an `AttributeError`, and
-there the same 0, 1 and 2 come from `h.get_chern()` after a further `h.add_onsite(-fermi)` for each Fermi energy.
+cell of 10 sites one plaquette of each cell would carry $0.117$ of the opposite sign in place of $0.013$, so the call
+raises a `ValueError`. The call `h.add_periodic_peierls(1)` in place of the field puts one flux quantum through the
+cell, with the same levels and the same sign, and it works for a two-dimensional cell of any shape.
 
 ## The density of states of the bulk of a ribbon
 
@@ -775,8 +772,8 @@ levels2 = np.sort(h2.get_bands()[1])  # the same levels
 ```
 
 The two gauges give the same levels to $10^{-12}$, since an island has no translation that the gauge has to keep.
-`gauge="symmetric"` is only for an island, and on the square ribbon it gives the levels of the Landau gauge with half
-the field. Between the zero level and the first bulk level, at 0.51, the flake has a ladder of edge levels about 0.06
+`gauge="symmetric"` is only for an island, and on a ribbon it raises a `ValueError`, since this gauge changes along
+the ribbon. Between the zero level and the first bulk level, at 0.51, the flake has a ladder of edge levels about 0.06
 apart, and at the energy 0.25 the sites within two bond lengths of the edge, 19 percent of them, hold 37 percent of
 the weight, twice their share, where at zero energy, in the zero level, they hold 9 percent. The edge states of a
 field are about $\ell_B=4$ bond lengths wide, so they reach further in than those of the Haldane flake of the recipe
@@ -791,16 +788,19 @@ from pyqula import geometry
 n = 20  # cells of the magnetic supercell
 g = geometry.honeycomb_lattice_square_cell().rotate(90)  # rectangular cell of 4 sites with a bond along y
 g = g.get_supercell((n, 1))  # magnetic supercell of 80 sites, stretched along y
-phi = 1/(3*np.sqrt(3)*n)  # one flux quantum through the cell of area 3 sqrt(3) n
+phi = 1/(3*np.sqrt(3)*n)  # flux per unit area, one flux quantum through the cell of area 3 sqrt(3) n
 h = g.get_hamiltonian(has_spin=False)  # spinless Hamiltonian with first-neighbor hopping 1
-h.add_orbital_magnetic_field(phi)  # flux per unit area, in flux quanta
+h.add_periodic_peierls(1)  # one flux quantum through the cell, in a gauge that is periodic on it
 h.add_onsite(-0.25)  # zero of energy in the gap between the zero level and the first level at 0.51
 chern = h.get_chern(nk=8)  # Chern number of the states below the gap, it gives 1
 ```
 
-The cell of this orientation keeps every hexagon at the flux $\phi$ for any whole number of flux quanta through the
-cell, and the cell `honeycomb_lattice_square_cell().get_supercell((1, n))` of the other orientation needs an even
-number of them. Here $\phi=0.0096$, the first level is at $0.509$, and the gap above the zero level has $C=+1$, the
+`h.add_periodic_peierls(m)` puts `m` flux quanta through the cell, with the direction of the field of
+`h.add_orbital_magnetic_field`, and every hexagon has the flux of $\phi$ for any whole number `m`, also in the cell
+`honeycomb_lattice_square_cell().get_supercell((1, n))` of the other orientation. The Landau gauge of
+`h.add_orbital_magnetic_field(phi)` is not periodic on these cells with one flux quantum, so this call raises a
+`ValueError`, and with two quanta it works. Here $\phi=0.0096$, the first level is at $0.509$, and the gap above the
+zero level has $C=+1$, the
 gap below it $-1$, with `h.add_onsite(0.25)` in place of $-0.25$, and the gap above the first level $+3$, since every
 level of the honeycomb lattice holds the two valleys. This is the sign of `h.add_haldane(0.07)`, which gives $+1$ in
 the same cell.
@@ -938,8 +938,7 @@ interaction between first neighbors, and `mf="random"` starts from a random gues
 solution pairs only up with up, a triplet, and it has $|C|=1$ on every seed, while the sign of $C$ is chosen by the
 start. A page gives $|C|=1$ and says that the chirality is chosen spontaneously. The mesh of 60 gives the gap 0.375
 between the branches, and a mesh bounds a gap from above. A minimization from the best point of the mesh gives 0.373,
-so the smallest energy is 0.186. With the release 0.0.96 the same seed ends at a slightly different solution, with
-$|C|=1$, the gap 0.375 from the minimization and the smallest energy 0.188.
+so the smallest energy is 0.186.
 
 ## The density of states of a superconductor
 
@@ -1154,10 +1153,10 @@ hopping, and at $U=4.5t$ the loop then ends close to the paramagnet, at $|m|=0.0
 seed is only the starting point of the loop and not a field that stays, unlike the field of the recipe "A seed field
 that stays in the Hamiltonian", so at $U=2$ with `filling=0.5` the seeds `seed.add_antiferromagnetism(0.5)` and
 `seed.add_antiferromagnetism(0.2)` in place of the Zeeman field give the same antiferromagnet, with the splitting
-0.681. On `square_lattice_bipartite()` the call `add_antiferromagnetism(0.3)` puts the same sign on the neighbors
-at $(0.5,-0.5)$ and $(0.5,0.5)$, a stripe and not the checkerboard, so on that lattice the seed is written site by
-site with `seed.add_exchange()`, and the vectors $(0,0,\pm0.3)$ alternating on the four sites give the splitting 1.20
-at $U=2.5$, the gap equation of the checkerboard.
+0.681. On `square_lattice_bipartite()` the seed `add_antiferromagnetism(0.3)` is the checkerboard, and it gives the
+splitting 1.20 at $U=2.5$, the gap equation of that order. In the release 0.0.98 this call puts the same sign on the
+neighbors at $(0.5,-0.5)$ and $(0.5,0.5)$, a stripe, so a script that has to run there writes the seed site by site
+with `seed.add_exchange()` and the vectors $(0,0,\pm0.3)$ alternating on the four sites.
 
 ## The ferromagnet of the chain away from half filling
 
@@ -1183,7 +1182,8 @@ continuum the uniform moment jumps from 0 to 0.2 at $U=1.926t$, just below the S
 between $1.8t$ and $2t$ the loop stops at moments that change with `nk`, so a page quotes the two sides of the jump. At
 $U=3t$ the splitting is $Um=0.6$, `sz` is $-1$ on the filled band, since the ferro guess puts the majority on spin
 down, and the filled band runs from $-0.382$ to 0. The cell of the notebook reads the moment with `get_vev("mz")` and
-no `nk`, which gives 0.13 at $U=1.8t$ where the mesh of the loop gives 0.087.
+no `nk`, which is the mesh of the loop and gives 0.087 at $U=1.8t$, while the release 0.0.98 sums on 30 cells there
+and gives 0.13.
 
 ## A noncollinear mean field on the triangular lattice
 
@@ -1194,7 +1194,7 @@ from pyqula import geometry
 g = geometry.triangular_lattice().get_supercell((3, 3))  # cell of nine sites, which holds the 120 degree order
 h = g.get_hamiltonian()  # spinful Hamiltonian with first-neighbor hopping 1
 np.random.seed(1)  # the guess mf="XY" is random, this fixes it
-hmf = h.get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxite=4000)  # random guess in the plane
+hmf = h.get_mean_field_hamiltonian(U=10., mf="XY", mix=0.9, maxiter=4000)  # random guess in the plane
 m = np.array([np.real(hmf.get_vev(o)) for o in ("mx", "my", "mz")]).T  # moment of each site
 size = np.linalg.norm(m, axis=1)  # length of each moment
 a1, a2 = np.array(g.a1), np.array(g.a2)  # lattice vectors of the cell
@@ -1207,10 +1207,10 @@ angles = np.degrees(np.arccos(np.clip(cosines, -1., 1.)))  # angles in degrees
 The 27 bonds of the cell have $120^\circ$ within a quarter of a degree, and every moment has the length 0.922. The
 guess is random, so the common direction of the moments changes from seed to seed and only the angles are fixed. A
 moment is read from its three components, since a mean-field state can turn away from the axis of its guess, as the
-antiferromagnet of `square_lattice_bipartite()` does at $U=3t$. A loop that does not reach `maxerror` within `maxite`
-steps raises `MeanFieldConvergenceError`, and the default `maxite=1000` is short for the random guess of the Rashba
-chain of the notebook, so this recipe passes 4000. With the release 0.0.96 such a loop prints "No convergence has been
-reached" and returns `None`, as the recipe "A Hartree loop on an open chain" says.
+Rashba chain of the notebook does. A loop that does not reach `tol` within `maxiter` steps raises
+`MeanFieldConvergenceError`, and the default `maxiter=1000` is short for the random guess of that chain, so this recipe
+passes 4000. These two keywords were called `maxerror` and `maxite` before the release 0.0.98, and the old names raise a
+`TypeError`.
 
 ## A flat band in mean field
 
@@ -1220,14 +1220,15 @@ from pyqula import geometry
 
 g = geometry.lieb_lattice()  # Lieb lattice, three sites per cell and a flat band at zero energy
 h = g.get_hamiltonian()  # spinful Hamiltonian with first-neighbor hopping 1
-hmf = h.get_mean_field_hamiltonian(U=1., mf="ferro", mix=0.9)  # ferro guess at half filling
-m = np.real(hmf.get_vev("mz"))  # n_up - n_down on each site
+nk = 30  # k-points along each direction, for the loop and for the moment
+hmf = h.get_mean_field_hamiltonian(U=1., mf="ferro", mix=0.9, nk=nk)  # ferro guess at half filling
+m = np.real(hmf.get_vev("mz", nk=nk))  # n_up - n_down on each site
 total = np.sum(m)  # the moment per cell
 ```
 
 `total` is $-1.000$, with the sign of the guess, also at $U=0.3t$ and $U=2t$, which is the flat band fully
-polarized. The two sites with two neighbors, where the flat band lives, carry $-0.551$ each and the site with four
-neighbors $+0.102$, so the state is a ferrimagnet with one unit of moment per cell. The flat band is exactly at zero
+polarized. The two sites with two neighbors, where the flat band lives, carry $-0.550$ each and the site with four
+neighbors $+0.100$, so the state is a ferrimagnet with one unit of moment per cell. The flat band is exactly at zero
 energy, so a small $U$ already polarizes it, as the Stoner criterion (6.3) says for a divergent density of states.
 
 ## Magnon energies of the Hubbard antiferromagnet
@@ -1241,7 +1242,7 @@ h = g.get_hamiltonian()  # spinful Hamiltonian
 U = 20.  # strong interaction, the Heisenberg limit
 hmf = h.get_mean_field_hamiltonian(U=U, mf="antiferro", nk=20)  # the Neel state
 Qs = [0., 0.1, 0.25, 0.4]  # momenta in units of the reciprocal vector of the cell of two sites
-spectra = [np.sort(np.real(hmf.get_magnon_energies(Q=[Q, 0., 0.], nk=20))) for Q in Qs]  # spin-flip energies at each Q
+spectra = [np.sort(np.real(hmf.get_magnon_energies(q=[Q, 0., 0.], nk=20))) for Q in Qs]  # spin-flip energies at each Q
 magnons = [s[0] for s in spectra]  # the lowest one, the magnon
 ```
 
@@ -1472,8 +1473,9 @@ indirect = e[:, 2].min() - e[:, 1].max()  # lowest upper state minus highest low
 ```
 
 `J` is the first-neighbor hopping of the Kondo sites, which a page calls a spinon hopping and not an exchange. The
-Kondo sites then have the band of the triangular lattice with the hopping $J$, of width $9J$, and `H2HFH` moves it
-with `set_filling(0.5)` on its default mesh of 10, so that zero sits at its filling 0.529. The direct gap stays
+Kondo sites then have the band of the triangular lattice with the hopping $J$, of width $9J$, and `H2HFH` moves it so
+that it is half filled below zero. The release 0.0.98 does this on a mesh of 10, and there zero sits at its filling
+0.529. The direct gap stays
 $2\gamma_K=1.00$, while `indirect` is $-0.062$, so the two bands overlap and the gap at zero energy is gone. It is
 0.154 at `J=0` and $-0.276$ at `J=0.05`.
 
@@ -1495,8 +1497,8 @@ Every plaquette has the flux $\Phi=-1$, and in this gauge the bands are $\pm2\sq
 from $-2\sqrt2$ to $2\sqrt2$. `gap` vanishes at two Dirac points of the zone of the cell, $(k_1,k_2)=(0,1/2)$ and
 $(1/2,1/2)$, which is $(k_x,k_y)=(0,\pi/2)$ and $(\pi,\pi/2)$, and half filling puts the Fermi level there. The gauge
 of the figure `spinon_bands` of Section 8.9 has the same bands moved in momentum, with the Dirac points at
-$(\pi/2,\pm\pi/2)$. The cell must be doubled along $y$. With `get_supercell([2, 1])` the same call leaves every
-hopping real, which is no flux, with the bands from $-4$ to 4.
+$(\pi/2,\pm\pi/2)$. This call needs the cell doubled along $y$. With `get_supercell([2, 1])` it raises a `ValueError`,
+and there `h.add_periodic_peierls(1)`, one flux quantum through the cell of two plaquettes, gives the same bands.
 
 ## The spinon mean field of a Heisenberg chain
 
@@ -1525,9 +1527,6 @@ comes out different in each run, since on a chain a uniform phase of the hopping
 $|t|$. With two sites per cell the loop is free to dimerize and it does, from any random start, with the hopping $J/2$
 inside the cells and 0 between them, so `e2` has two flat bands at $-0.5$ and 0.5, each with the two spins. The
 default decoupling `"hartree-fock"` has a magnetic channel too, so it can leave the spin liquid for an ordered state.
-The release 0.0.96 takes neither `decoupling` nor `integration` and raises a `TypeError` with them, and without them
-its loop gives $|t|=0.239$ or does not converge, depending on the random start, so this recipe needs the development
-tree.
 
 ## The self-consistent Kondo lattice
 
@@ -1603,7 +1602,7 @@ from pyqula import geometry
 
 g = geometry.chain()  # chain with one site per cell
 h = g.get_hamiltonian()  # with the two spins, half filled
-hmf = h.get_mean_field_hamiltonian(U=1., nk=200, filling=0.5, mf=h.copy())  # paramagnetic mean field with U=1
+hmf = h.get_mean_field_hamiltonian(U=1., nk=400, filling=0.5, mf=h.copy(), T=1e-2)  # paramagnetic mean field with U=1
 q = [0.5, 0., 0.]  # q = pi, the nesting vector 2 k_F
 (e, bare) = hmf.get_spinchi_ladder(energies=np.array([0.]), q=q, nk=400, imode="mesh", RPA=False, delta=1e-2)
 (e, rpa) = hmf.get_spinchi_ladder(energies=np.array([0.]), q=q, nk=400, imode="mesh", RPA=True, delta=1e-2)
@@ -1611,8 +1610,11 @@ enhancement = np.trace(rpa[0]).real/np.trace(bare[0]).real  # it is 1/(1 - U chi
 ```
 
 The transverse response $\chi^{+-}$ without RPA is minus the $\chi_0$ of (9.4) per spin, 0.970 here at the
-temperature `delta`, and the RPA multiplies it by $1/(1-U\chi_0)$, which is 33.7, close to the Stoner instability of
-(9.8) at $q=\pi$. The interaction is read from the mean-field Hamiltonian, so the call needs `hmf` and not `h`.
+temperature 0.01, and the RPA multiplies it by $1/(1-U\chi_0)$, which is 33.7, close to the Stoner instability of
+(9.8) at $q=\pi$. The interaction is read from the mean-field Hamiltonian, so the call needs `hmf` and not `h`. The
+response takes its temperature from the loop. Without `T=1e-2` in the loop it is at $T=0$, where $U\chi_0$ is above 1 at
+this momentum, so the paramagnet is unstable and `enhancement` is negative. The response is summed on the mesh of the
+loop, and another `nk` in `get_spinchi_ladder` raises a `ValueError` in the GitHub version.
 
 ## The spin response of the mean-field antiferromagnet
 
@@ -1634,9 +1636,10 @@ weight_rpa = np.array([np.trace(c) for c in rpa]).imag  # spectral weight with t
 
 This is the transverse spin response $\chi^{+-}$ of the mean-field state, one matrix per frequency over the sites of
 the cell, and the imaginary part of its trace is positive for $\omega>0$. Without RPA it has its largest weight at
-$\omega=4.0$, at the pairs across the antiferromagnetic gap, and with the RPA the weight moves to $\omega=0.14$, the
-magnon close to zero energy at $q=0$, 18 times higher. This is the second cell of "The charge-charge response function"
-in the notebook.
+$\omega=4.0$, at the pairs across the antiferromagnetic gap, and with the RPA the largest weight is at the first
+frequency above zero of the grid, $\omega=0.045$, 32 times higher. This is the magnon, whose energy is zero at $q=0$,
+since a uniform rotation of all the spins costs no energy, and the width `delta`, 0.1 by default, broadens it. This is
+the second cell of "The charge-charge response function" in the notebook.
 
 ## The density response with RPA
 
@@ -1715,12 +1718,13 @@ h.add_onsite(3.0)  # the Fermi level is 1 above the band bottom at (pi, pi)
 hv = h.copy()  # the same lattice with an impurity
 hv.add_onsite(potentials.impurity(g.r[0], v=10.))  # potential 10 on the site at the origin
 eb = embedding.Embedding(h, m=hv)  # one impurity in the infinite plane
-(x, y, ldos) = eb.get_ldos(nsuper=31, energy=0., delta=1e-2, nk=100)  # LDOS on 31 x 31 sites
+(x, y, ldos) = eb.get_ldos(nsuper=31, energy=0., delta=1e-2)  # LDOS on 31 x 31 sites
 ```
 
 The three arrays have one entry per site of the $31\times31$ window around the impurity. Along the line $y=0$ the
 maxima of `ldos` repeat every $\pi/\arccos(1/2)=3$ sites, the $\pi/k_F$ of the pocket around $(\pi,\pi)$. The call
-takes a few seconds, and a larger `nsuper` or `nk` grows it fast.
+takes a few seconds, and a larger `nsuper` grows it fast. In two dimensions the embedding integrates over the momentum
+with an adaptive rule, so it does not read `nk`.
 
 ## A vacancy in a Chern insulator
 
@@ -1780,7 +1784,7 @@ from pyqula import geometry
 g = geometry.chain(400)  # a cell of 400 sites
 g.dimensionality = 0  # a finite chain with two ends
 h = g.get_hamiltonian(has_spin=False)  # spinless, first-neighbor hopping 1
-h.add_onsite(3.0*np.cos(np.sqrt(2)*np.pi*g.r[:, 0]))  # quasiperiodic potential of strength 3
+h.add_onsite(3.0*np.cos(np.sqrt(2)*np.pi*g.r[:, 0] + 1.0))  # quasiperiodic potential of strength 3 with a phase
 (energies, rates) = h.get_tails()  # one decay rate per eigenstate
 xi = 2/np.mean(rates)  # mean localization length of the amplitude, |psi| ~ exp(-x/xi)
 
@@ -1795,13 +1799,16 @@ xi_all = 2/np.mean(rates_r)  # the same from all the states
 
 `h.get_tails()` needs a finite system, and it fits $\ln|\psi_n|^2$ around the largest weight of each eigenstate and
 returns minus the slope, so a state with $|\psi_n|\propto e^{-|n|/\xi}$ gives $2/\xi$. The axis $1/\lambda$ of the
-notebook is then for $|\psi|^2$ and not for $|\psi|$. For the quasiperiodic chain the mean rate is 0.76, near the exact
-$2\ln(V_0/2t)=0.81$ of the Aubry-André model. The notebook takes `v*(np.random.random()-0.5)`, which is uniform in
-$[-v/2,v/2]$, so its `v` is $2W$ for the $w_n\in[-W,W]$ of Section 9.10b. For this seed `xi_r` is 23 sites, and the
-seeds 2 and 3 give 20 and 28, near the $\xi\approx26\,(t/W)^2$ of the transfer matrix at $E=0$ on the conventions
-sheet of Session 9. The mean over all the states,
-`xi_all`, is 7.5, since the states at the band edges are much more localized, so a number that a page quotes says at
-which energy it is taken, and a quantity of one realization is quoted as a range over several seeds.
+notebook is then for $|\psi|^2$ and not for $|\psi|$. For the quasiperiodic chain the mean rate is 0.87, and 0.88 with
+the release 0.0.98, near the exact $2\ln(V_0/2t)=0.81$ of the Aubry-André model. The phase 1 of the potential breaks the
+mirror symmetry of the chain. Without it, as in the notebook, a state and its mirror image have nearly the same energy,
+so more than a third of the eigenstates have two peaks, one at each side of the center. The fit then gives a smaller
+mean, 0.60, and 0.76 with the release 0.0.98. The notebook takes
+`v*(np.random.random()-0.5)`, which is uniform in $[-v/2,v/2]$, so its `v` is $2W$ for the $w_n\in[-W,W]$ of Section
+9.10b. For this seed `xi_r` is 23 sites, and the seeds 2 and 3 give 21 and 28, near the $\xi\approx26\,(t/W)^2$ of the
+transfer matrix at $E=0$ on the conventions sheet of Session 9. The mean over all the states, `xi_all`, is 7.6, since
+the states at the band edges are much more localized, so a number that a page quotes says at which energy it is taken,
+and a quantity of one realization is quoted as a range over several seeds.
 
 ## A disordered ring
 
@@ -1873,8 +1880,8 @@ g = geometry.chain()  # chain with one site per cell
 h = g.get_hamiltonian(tij=[-1.]).set_finite_system(n=60)  # open chain of 60 sites, with the two spins
 x = np.arange(60)  # site index, the sites of h are in the order of their position
 h.add_onsite(-2.*np.exp(-((x - 29.5)/7.)**2))  # the well v_ext(i) of the figure ks_loop
-mf = h.get_mean_field_hamiltonian(U=4., filling=40/120, mix=0.3, maxerror=1e-8,
-                                  constrains=["no_magnetism"])  # Hubbard U=4, 40 electrons, the two spins equal
+mf = h.get_mean_field_hamiltonian(U=4., filling=40/120, mix=0.3, tol=1e-8,
+                                 constraints=["no_magnetism"])  # Hubbard U=4, 40 electrons, the two spins equal
 (e, w) = np.linalg.eigh(algebra.todense(mf.intra))  # the orbitals of the converged Hamiltonian
 occupied = np.sum(np.abs(w[:, :40])**2, axis=1)  # weight of the 40 filled states on each spin orbital
 density = occupied[0::2] + occupied[1::2]  # electrons per site, the two spins together
@@ -1885,13 +1892,15 @@ orbitals $2i$ and $2i+1$ are the spin up and the spin down of the site $i$. `mix
 at each step, the 30 percent of the toy. With equal spins each spin feels $U\langle n_{-\sigma}\rangle=Un/2$, so the
 Hubbard `U=4` of pyqula is the term $U\,n(i)$ of the toy with $U=2$, and `density` is the one of the figure to
 $2\cdot10^{-11}$, 0.9895 at the center against 1.2143 with no interaction. The constraint keeps the two spins equal
-at every step. The guess `mf="potential"` in its place starts with equal spins and gives the same density, but a
-moment of $5\cdot10^{-7}$ appears in it, since the state with equal spins is unstable. With neither of
-the two, the random first guess with `np.random.seed(0)` just before the call ends at a magnetic state, with the
-total energy $-61.79$ below the $-58.01$ of equal spins and a local moment of 0.77 along an axis of its own, which is
-not the toy. The seed goes after the chain is built, since building it draws random numbers. A loop
-that does not converge in `maxite` iterations, 1000 by default, raises `MeanFieldConvergenceError` in the
-development tree, while the release 0.0.96 prints "No convergence has been reached" and returns `None`.
+at every step. The guess `mf="potential"` in its place starts with equal spins, but the state with equal spins is
+unstable, so a small moment appears by rounding errors and grows with the steps of the loop. With `tol=1e-6` it is still
+below $10^{-6}$ and the density is the same, while with `tol=1e-8` the loop of the GitHub version does not converge. With
+neither of the two, the random first guess goes to a magnetic state, with a total energy of about $-61.80$, below the
+$-58.01$ of equal spins, and a local moment of 0.77 along an axis of its own, which is not the toy. This loop is slow,
+since the direction of the moment turns a little at every step, so its error falls as one over the number of steps. The
+release 0.0.98 stops it at $-61.79$ with `np.random.seed(0)` just before the call, while the GitHub version needs
+`tol=5e-3` to stop there. The seed goes after the chain is built, since building it draws random numbers. A loop
+that does not converge in `maxiter` iterations, 1000 by default, raises `MeanFieldConvergenceError`.
 
 ## Monte Carlo of the Ising model
 

@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,8 +166,8 @@
   <article>
   <p class="crumb">Page 2 of 15 of this session</p>
 <h1 id="sec-9-2"><span class="num">9.2</span> The response of a classical magnet as a first example</h1>
-<p>Before we use any quantum many-body method, let us see how the response predicts the ground state in a setting that we can solve in closed form. We take a temperature well above any ordering transition, where the system is disordered. Is there a measurement that we can do <em>at that temperature</em> which tells us what kind of order the system will develop when we cool it down? We will now see that the answer is yes. The inverse susceptibility <span class="math inline">\(1/\chi(T)\)</span> is a straight line, and the temperature where it extrapolates to zero tells a ferromagnet from an antiferromagnet, long before any order appears.</p>
-<p>This setting is a classical Ising magnet at finite temperature, treated in mean-field theory, and Section <a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#sec-1-12">1.12</a> gives the mean-field method itself. The relevant response is the <strong>magnetic susceptibility</strong>, <span class="math inline">\(\chi = \partial M/\partial H\)</span>, which is the linear-response coefficient that relates an applied field <span class="math inline">\(H\)</span> to the magnetization <span class="math inline">\(M\)</span> that it induces. If we solve the mean-field Ising model at high temperature, we find three different behaviors, which depend on the sign and the strength of the exchange coupling.</p>
+<p>Can a measurement far above any ordering temperature tell us which order a magnet will develop when we cool it down? We will now see that the answer is yes. The inverse susceptibility <span class="math inline">\(1/\chi(T)\)</span> is a straight line, and the temperature where it extrapolates to zero tells a ferromagnet from an antiferromagnet, long before any order appears.</p>
+<p>Before we use any quantum many-body method, we see this in a model that we can solve in closed form. It is a classical Ising magnet at finite temperature, treated with the mean-field method of Section <a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#sec-1-12">1.12</a>. The relevant response is the <strong>magnetic susceptibility</strong>, <span class="math inline">\(\chi = \partial M/\partial H\)</span>, the linear-response coefficient that relates an applied field <span class="math inline">\(H\)</span> to the magnetization <span class="math inline">\(M\)</span> that it induces. At high temperature we find three different behaviors, which depend on the sign and the strength of the exchange coupling.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -200,16 +202,16 @@ To remember
 </div>
 <figure id="sch:s09:curie_weiss" class="schematic">
 <img src="../figures/web/session09/curie_weiss.svg" loading="lazy" alt="Three straight lines of the inverse susceptibility against temperature, with open dots on them, crossing the temperature axis at zero, at a positive temperature and at a negative temperature." />
-<figcaption><strong>Schematic 9.3.</strong> The inverse susceptibility of <a href="#eq-9-1">(9.1)</a> is a straight line in each case. The line of the paramagnet goes through the origin, the ferromagnet extrapolates to zero at the positive temperature <span class="math inline">\(T_c\)</span>, and the antiferromagnet at the negative temperature <span class="math inline">\(-T_c\)</span>. The dashed parts are extrapolations, since the disordered phase does not reach them, which for both magnets means below <span class="math inline">\(T_c\)</span>. The temperature and <span class="math inline">\(1/\chi\)</span> are in units of <span class="math inline">\(T_c\)</span>, with the field and <span class="math inline">\(T\)</span> in the same unit as in the steps above, so that a free spin has <span class="math inline">\(\chi=1/T\)</span>. The open dots are the self-consistent mean field of the steps in a small field, at <span class="math inline">\(T=1.5T_c\)</span>, <span class="math inline">\(2T_c\)</span>, <span class="math inline">\(2.5T_c\)</span> and <span class="math inline">\(3T_c\)</span>, and they fall on the lines. Look at where each line meets zero.</figcaption>
+<figcaption><strong>Schematic 9.3.</strong> The inverse susceptibility of <a href="#eq-9-1">(9.1)</a> is a straight line in each case. The line of the paramagnet goes through the origin, the ferromagnet extrapolates to zero at the positive temperature <span class="math inline">\(T_c\)</span>, and the antiferromagnet at the negative temperature <span class="math inline">\(-T_c\)</span>. The dashed parts are extrapolations to temperatures that the disordered phase does not reach. The open dots are the self-consistent mean field of the steps in a small field. The temperature and <span class="math inline">\(1/\chi\)</span> are in units of <span class="math inline">\(T_c\)</span>. Look at where each line meets zero.</figcaption>
 </figure>
 <p>The physical picture behind <a href="#eq-9-1">(9.1)</a> is important, because we will find it again in a fully quantum form in Section <a href="05-interactions-as-a-perturbation-with-rpa-plasmons-and-the-stoner-instability.html#sec-9-5">9.5</a>. In the paramagnetic regime the thermal fluctuations dominate, and the susceptibility stays finite at any <span class="math inline">\(T&gt;0\)</span>, since nothing in the system tends to order. In the ferromagnetic case the exchange field of the neighbors <em>reinforces</em> the applied field, so as <span class="math inline">\(T\to T_c^+\)</span> the system becomes polarized more and more easily, and <span class="math inline">\(\chi\)</span> really diverges at the transition.</p>
-<p>In the antiferromagnetic case the exchange field of the neighbors <em>opposes</em> the applied field, since the exchange favors staggered order and not uniform order, and this appears as the opposite sign in the denominator. The susceptibility then seems to go towards a divergence at a temperature below absolute zero. Of course it never reaches it, but the sign alone already tells us that the system tends to antiferromagnetic order and not to ferromagnetic order.</p>
-<p>In experiments this is a practical diagnostic. We plot <span class="math inline">\(\chi^{-1}(T)\)</span>, and if the straight line extrapolates to a positive intercept, the system is close to a ferromagnet, while a negative intercept means that the system is close to an antiferromagnet. All of this is measured in the disordered phase at high temperature. This is the model for the whole session. <strong>The response of the disordered and uniform state, computed without ever solving for the ordered state itself, already contains the information about which ordered state is coming.</strong></p>
+<p>In the antiferromagnetic case the exchange field of the neighbors <em>opposes</em> the applied field, since the exchange favors staggered order and not uniform order, and this appears as the opposite sign in the denominator. The susceptibility then seems to go towards a divergence at a temperature below absolute zero. It never reaches it, but the sign alone already tells us that the system tends to antiferromagnetic order.</p>
+<p>In experiments this is a practical diagnostic, since we only have to plot <span class="math inline">\(\chi^{-1}(T)\)</span> in the disordered phase and read the sign of the intercept. This is the model for the whole session. <strong>The response of the disordered and uniform state, computed without ever solving for the ordered state itself, already contains the information about which ordered state is coming.</strong></p>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>The susceptibility is a thermodynamic measurement, and the temperature <span class="math inline">\(\theta\)</span> where its line <span class="math inline">\(1/\chi(T)\)</span> extrapolates to zero is what is called the Curie-Weiss temperature. In ZnCu<span class="math inline">\(_3\)</span>(OH)<span class="math inline">\(_6\)</span>Cl<span class="math inline">\(_2\)</span>, a kagome lattice antiferromagnet with spin <span class="math inline">\(S=1/2\)</span>, the susceptibility gives a Curie-Weiss temperature of about <span class="math inline">\(-300\)</span> K, and no magnetic order is observed down to <span class="math inline">\(50\)</span> mK. The measurement is in <a href="https://arxiv.org/abs/cond-mat/0610539">this article</a>. In our reading the negative sign is the antiferromagnetic line of <a href="#eq-9-1">(9.1)</a>, and on a bipartite lattice mean field would then give order at <span class="math inline">\(T_c=|\theta|\)</span>. In our reading the kagome lattice, which is built from triangles and is not bipartite, is frustrated as in Section <a href="../session8/04-frustration-as-the-route-to-a-quantum-spin-liquid.html#sec-8-4">8.4</a>, and this is what keeps the compound from ordering. Mean field and <a href="#eq-9-1">(9.1)</a> cannot tell us this.</p>
+<p>The susceptibility is a thermodynamic measurement, and the temperature <span class="math inline">\(\theta\)</span> where its line <span class="math inline">\(1/\chi(T)\)</span> extrapolates to zero is what is called the Curie-Weiss temperature. In ZnCu<span class="math inline">\(_3\)</span>(OH)<span class="math inline">\(_6\)</span>Cl<span class="math inline">\(_2\)</span>, a kagome lattice antiferromagnet with spin <span class="math inline">\(S=1/2\)</span>, the susceptibility gives a Curie-Weiss temperature of about <span class="math inline">\(-300\)</span> K, and no magnetic order is observed down to <span class="math inline">\(50\)</span> mK. The measurement is in <a href="https://arxiv.org/abs/cond-mat/0610539">this article</a>. In our reading the negative sign is the antiferromagnetic line of <a href="#eq-9-1">(9.1)</a>, and on a bipartite lattice mean field would then give order at <span class="math inline">\(T_c=|\theta|\)</span>. The kagome lattice is built from triangles and is frustrated as in Section <a href="../session8/04-frustration-as-the-route-to-a-quantum-spin-liquid.html#sec-8-4">8.4</a>. In our reading this is what keeps the compound from ordering, and mean field cannot tell us this.</p>
 </div>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
@@ -284,7 +286,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -293,20 +295,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><span class="math inline">\(\chi=\dfrac{1}{T+T_c}\)</span></li>
 <li><span class="math inline">\(\chi=\dfrac{1}{T-T_c}\)</span></li>
 <li><span class="math inline">\(\chi=\dfrac{1}{T}\)</span></li>
-<li><span class="math inline">\(\chi=\dfrac{1}{T+T_c}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This is the ferromagnet, which diverges at <span class="math inline">\(T_c\)</span>. For the antiferromagnet at <span class="math inline">\(T=1.5\,T_c\)</span> the self-consistent mean field gives <span class="math inline">\(1/\chi=2.5\,T_c\)</span>, and not <span class="math inline">\(0.5\,T_c\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is a free spin with no exchange. At <span class="math inline">\(T=3T_c\)</span> it gives <span class="math inline">\(1/\chi=3T_c\)</span>, while the antiferromagnet gives <span class="math inline">\(4T_c\)</span>, so the exchange makes <span class="math inline">\(\chi\)</span> smaller.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. A uniform field gives the same moment <span class="math inline">\(m\)</span> to both sublattices, and the exchange with the neighbors opposes the field, so a site feels <span class="math inline">\(h-T_cm\)</span>. Then <span class="math inline">\(m=h/(T+T_c)\)</span>, and at <span class="math inline">\(T=3T_c\)</span> the self-consistent mean field gives <span class="math inline">\(1/\chi=4T_c\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. This is the ferromagnet, which diverges at <span class="math inline">\(T_c\)</span>. For the antiferromagnet at <span class="math inline">\(T=1.5\,T_c\)</span> the self-consistent mean field gives <span class="math inline">\(1/\chi=2.5\,T_c\)</span>, and not <span class="math inline">\(0.5\,T_c\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is a free spin with no exchange. At <span class="math inline">\(T=3T_c\)</span> it gives <span class="math inline">\(1/\chi=3T_c\)</span>, while the antiferromagnet gives <span class="math inline">\(4T_c\)</span>, so the exchange makes <span class="math inline">\(\chi\)</span> smaller.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">

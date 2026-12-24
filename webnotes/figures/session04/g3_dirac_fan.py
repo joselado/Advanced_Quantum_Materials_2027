@@ -2,7 +2,7 @@
 
 The data come from the downloadable script scripts/session04/g3_landau_fan_honeycomb.py: the magnetic supercell of 4n sites
 of honeycomb_lattice_square_cell().rotate(90), with one flux quantum through the cell of area 3 sqrt(3) n, for n = 10 to
-60. The argument of add_orbital_magnetic_field is the flux per unit area in units of h/e, with the bond length 1, so a
+60, by add_periodic_peierls(1). The axis is the flux per unit area in units of h/e, with the bond length 1, so a
 hexagon holds 3 sqrt(3)/2 = 2.60 times it. The dots are the 14 states closest to zero energy at k = 0, two per level, which
 at the strongest fluxes are one point of a band and not a flat level (the widths are asserted in g3_10), and
 the curves are 0 and +-sqrt(|n|) E_1 of (4.7), with E_1 = 3 sqrt(pi phi) t for hbar v = 3t/2. The unit of the field is
@@ -41,13 +41,14 @@ low = np.array(low)
 print('relative shift below (4.7) at the weakest and the strongest flux', np.round(low[:, -1], 3), np.round(low[:, 0], 3))
 assert np.all(low > 0) and np.all(np.diff(low, axis=0) > 0)
 # the caption: below the curves more for a stronger flux, for every dot, and at phi = 0.0192, the strongest flux, the
-# two dots of n = 3 are 13 and 18 percent below. The widths of the bands there are asserted on a k-mesh in g3_10.
+# two dots of n = 3 are 12 and 19 percent below. The level is a band there, so this depends on the gauge of the field, which
+# sets the momentum of the band that sits at k = 0. The widths of the bands are asserted on a k-mesh in g3_10.
 for m, j in ((1, 8), (2, 10), (3, 12)):
     for jj in (j, j + 1):
         assert np.all(np.diff(1 - lev[:, jj] / (np.sqrt(m) * E1)) < 0)   # phi decreases along the columns
 three = 1 - lev[0, 12:14] / (np.sqrt(3) * E1[0])
 print('phi', round(phi[0], 4), 'the dots of n = 3 below their curve by', np.round(three, 4))
-assert round(phi[0], 4) == 0.0192 and [round(100 * s) for s in sorted(three)] == [13, 18]
+assert round(phi[0], 4) == 0.0192 and [round(100 * s) for s in sorted(three)] == [12, 19]
 # the caption: the cell has 4N sites, here the last one of the script, N = 60
 assert len(d['g'].r) == 4 * ns[-1] == 240
 

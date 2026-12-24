@@ -1,17 +1,17 @@
 ## Linear response and perturbation theory in detail {#sec-9-3 number="9.3"}
 
-What is the first change of an eigenstate of $H_0$ when we add a small perturbation $V$? We will now see that each state mixes with all the others, with the matrix element of $V$ divided by the energy difference, so that close levels mix the most. We will also see three cases where this expansion fails.
+How does a quantum state change, to first order, when we add a small perturbation? We will now see that it mixes with all the other states, and that the states close in energy mix the most. We will also see three cases where this expansion fails.
 
-In Section [9.2](#sec-9-2) the response was the derivative $\chi=\partial M/\partial H$ of a classical magnet. Let us now build the quantum version of this idea, since everything that follows is based on it. We split the full Hamiltonian into an unperturbed part $H_0$, which can be a metal, a superconductor, a quantum magnet or any system that we study, and a perturbation $V$. We also add a coupling constant $\lambda$ that helps us keep track of the orders, and at the end we will set it to one.
+In Section [9.2](#sec-9-2) the response was the derivative $\chi=\partial M/\partial H$ of a classical magnet. Let us now build the quantum version of this idea. We split the full Hamiltonian into an unperturbed part $H_0$, which can be a metal, a superconductor, a quantum magnet or any system that we study, and a perturbation $V$. We also add a coupling constant $\lambda$ that helps us keep track of the orders, and at the end we will set it to one.
 
 $$H(\lambda) = H_0 + \lambda V, \qquad \lambda = 0 \;\text{(pristine)}, \quad \lambda = 1\;\text{(full perturbation)}. \tag{9.2}$$
 
-Every observable of the system, such as energies, densities, magnetizations and the wavefunctions themselves, becomes a function of $\lambda$ once we fix $H(\lambda)$. If this function is smooth enough to make a Taylor expansion around $\lambda=0$, and later we will see when this assumption fails, then for any observable $A$ we have
+Every observable of the system, such as an energy, a density or a magnetization, becomes a function of $\lambda$. If this function has a Taylor expansion around $\lambda=0$, and later we will see when this fails, then for any observable $A$ we have
 
 $$A(\lambda) = A^{(0)} + \lambda\, \chi_A + O(\lambda^2), \qquad
 \chi_A \equiv \left.\frac{\partial A}{\partial \lambda}\right|_{\lambda=0},$$
 
-and by definition $\chi_A$, the first-order coefficient, *is* the response function that we have been talking about in this session. To compute $\chi_A$ for a generic observable, we first need the perturbed wavefunctions. We expand an unperturbed eigenstate $|n\rangle$ of $H_0$, with energy $E_n^{(0)}$, in the full basis $\{|m\rangle\}$ of $H_0$. Standard Rayleigh-Schrödinger perturbation theory then gives the perturbed state to first order in $\lambda$, away from any degeneracy.
+and by definition $\chi_A$, the first-order coefficient, *is* the response function of this session. To compute $\chi_A$ we first need the perturbed wavefunctions. We take an unperturbed eigenstate $|n\rangle$ of $H_0$, with energy $E_n^{(0)}$, and we expand the perturbed state in the full basis $\{|m\rangle\}$ of $H_0$. Rayleigh-Schrödinger perturbation theory then gives the coefficients to first order in $\lambda$, away from any degeneracy.
 
 ::: key
 To first order in $\lambda$, and when no other level has the energy $E_n^{(0)}$, the eigenstate $|n\rangle$ of $H_0$ becomes
@@ -45,11 +45,11 @@ $$\chi_A=2\,\mathrm{Re}\sum_{m\neq n}\frac{\langle n|A|m\rangle\langle m|V|n\ran
 For the two levels and $A=\sigma_x$ this gives $\chi_A=-2v/\Delta$, which is the slope at $\lambda=0$ of $\langle\sigma_x\rangle$ in the exact ground state.
 :::
 
-The structure of [(9.3)](#eq-9-3) is the basis of every derivation in the rest of this session. A perturbation mixes a state $|n\rangle$ with every other state $|m\rangle$. The weight of the mixing is the matrix element of $V$ between the two states, and it is suppressed by the inverse of the energy gap between them. States that are close in energy mix strongly, and states that are far apart in energy almost do not mix. Once we have [(9.3)](#eq-9-3), we can write any observable, in particular any density or magnetization, to first order in $\lambda$ by using the perturbed states.
+We will use [(9.3)](#eq-9-3) for the response of the Fermi sea and of a weak impurity in the rest of this session. Once we have the perturbed states, we can write any observable, in particular a density or a magnetization, to first order in $\lambda$.
 
-![The mixing of [(9.3)](#eq-9-3) for one fixed matrix element $\langle m|V|n\rangle=0.1t$, with $\lambda=1$. On the left are the levels of $H_0$ around $|n\rangle$, with their energies in units of $t$, and on the right the coefficient of each level in the perturbed state. The closest level, $|m_1\rangle$ at $0.35t$, mixes the most, with $-0.286$. The sign of the coefficient follows the sign of $E_n^{(0)}-E_m^{(0)}$, so that a level above $|n\rangle$ enters with a negative sign. Look at the length of the bars, which falls as one over the distance in energy.](figures/web/session09/mixing.svg){#sch:s09:mixing alt="Five energy levels on an axis in units of t, and horizontal bars with the mixing coefficient of each level, negative for the levels above and largest for the closest one."}
+![The mixing of [(9.3)](#eq-9-3) for one fixed matrix element $\langle m|V|n\rangle=0.1t$, with $\lambda=1$. On the left are the levels of $H_0$ around $|n\rangle$, and on the right the coefficient of each level in the perturbed state. The closest level, $|m_1\rangle$ at $0.35t$, mixes the most, with $-0.286$. A level above $|n\rangle$ enters with a negative sign, since $E_n^{(0)}-E_m^{(0)}$ is negative. Look at the length of the bars, which falls as one over the distance in energy.](figures/web/session09/mixing.svg){#sch:s09:mixing alt="Five energy levels on an axis in units of t, and horizontal bars with the mixing coefficient of each level, negative for the levels above and largest for the closest one."}
 
-**When does this break down?** The construction in [(9.3)](#eq-9-3) assumes that $A(\lambda)$ is an analytic function of $\lambda$ close to $\lambda=0$, and this assumption is not always true. There are three paradigmatic quantum states that are known to be intrinsically non-perturbative in this sense, and we mention them explicitly since they mark the limit of everything that we derive below. We met the same three cases in Section [3.3](#sec-3-3).
+**When does this break down?** The construction in [(9.3)](#eq-9-3) assumes that $A(\lambda)$ is an analytic function of $\lambda$ close to $\lambda=0$, and this assumption is not always true. Three quantum states are known to be non-perturbative in this sense, and they mark the limit of everything that we derive below. We met the same three cases in Section [3.3](#sec-3-3).
 
 - **An impurity in a metal, the orthogonality catastrophe.** In the thermodynamic limit, the many-body wavefunction of a metal with the impurity becomes exactly orthogonal to the one without it. This happens for any strength of the impurity potential, even a very weak one.
 
@@ -57,7 +57,7 @@ The structure of [(9.3)](#eq-9-3) is the basis of every derivation in the rest o
 
 - **Superconductivity in the BCS limit.** In the same way, the superconducting gap of Session 5 is non-perturbative in the attractive coupling constant.
 
-In the rest of this session we stay in the regime where perturbation theory *does* work, which is the regime where [(9.2)](#eq-9-2) and [(9.3)](#eq-9-3) give a controlled and systematic way to compute responses.
+For the response of the Fermi sea in the next section we stay in the regime where perturbation theory *does* work.
 
 ::: quiz
 At first order a state $|n\rangle$ of $H_0$ becomes
@@ -66,10 +66,6 @@ $$|n(\lambda)\rangle=|n\rangle+\lambda\sum_{m\neq n}c_m|m\rangle,\qquad c_m=\fra
 
 Two states have the same matrix element with $|n\rangle$. One is $0.1t$ away in energy, the other $1.0t$. How do their coefficients compare?
 
-- [x] The closer state has a coefficient ten times larger in size.
-
-    This is true. The size of the coefficient is $|\langle m|V|n\rangle|/|E_n^{(0)}-E_m^{(0)}|$. For a matrix element $0.01t$ it is $0.1$ for the state at $0.1t$ and $0.01$ for the state at $1.0t$, which is a factor ten.
-
 - [ ] They are equal, since the matrix element is the same.
 
     This is false. The matrix element is the same, but the denominator is not. For a matrix element $0.01t$ the two coefficients have the sizes $0.1$ and $0.01$, so they differ by a factor ten.
@@ -77,6 +73,10 @@ Two states have the same matrix element with $|n\rangle$. One is $0.1t$ away in 
 - [ ] The farther state has the larger coefficient, since it carries more energy.
 
     This is false. The energy of the far state enters only through the denominator. With a matrix element $0.01t$ the state at $1.0t$ gives $0.01$ in size, which is smaller than the $0.1$ of the state at $0.1t$.
+
+- [x] The closer state has a coefficient ten times larger in size.
+
+    This is true. The size of the coefficient is $|\langle m|V|n\rangle|/|E_n^{(0)}-E_m^{(0)}|$. For a matrix element $0.01t$ it is $0.1$ for the state at $0.1t$ and $0.01$ for the state at $1.0t$, which is a factor ten.
 :::
 
 ::: quiz
@@ -92,9 +92,9 @@ The levels $|n\rangle$ and $|m\rangle$ are degenerate, and $V$ couples them. Wha
 
     ![Two degenerate levels coupled by $v$ split into $\pm v$, and the new states are the equal mixtures of the two.](figures/web/session09/degenerate.svg){alt="Two levels at the same energy, and after the coupling a level at plus v and one at minus v with their mixed states."}
 
-- [x] It diverges, so we must diagonalize $V$ inside the degenerate subspace first.
+- [x] It diverges, so the expansion fails for these two levels.
 
-    This is true. If the levels are split by $\delta$, the coefficient is $v/\delta$. For $v=0.01t$ and $\delta=10^{-4}t$ it is $100$, which is meaningless for a small correction, and it grows without bound as $\delta\to0$.
+    This is true. If the levels are split by $\delta$, the coefficient is $v/\delta$. For $v=0.01t$ and $\delta=10^{-4}t$ it is $100$, which is meaningless for a small correction, and it grows without bound as $\delta\to0$. We must first diagonalize $V$ inside the degenerate subspace.
 
 - [ ] It stays finite, because the matrix element is finite.
 
@@ -108,13 +108,13 @@ $$c_m=\frac{\langle m|V|n\rangle}{E_n^{(0)}-E_m^{(0)}}.$$
 
 What is the coefficient of $|2\rangle$ in the ground state?
 
-- [x] $-v/\Delta$
-
-    This is true. The matrix element is $\langle 2|V|1\rangle=v$, and the ground state $|1\rangle$ lies below $|2\rangle$, so the denominator is $0-\Delta$. For $v=0.1\Delta$ the exact ground state gives $-0.0990$, close to $-0.1$.
-
 - [ ] $+v/\Delta$
 
     This is false. This is the coefficient of $|1\rangle$ in the excited state, where the denominator is $\Delta-0$. For $v=0.1\Delta$ the exact ground state gives $-0.0990$, with a minus sign.
+
+- [x] $-v/\Delta$
+
+    This is true. The matrix element is $\langle 2|V|1\rangle=v$, and the ground state $|1\rangle$ lies below $|2\rangle$, so the denominator is $0-\Delta$. For $v=0.1\Delta$ the exact ground state gives $-0.0990$, close to $-0.1$.
 
 - [ ] $-v^2/\Delta$
 

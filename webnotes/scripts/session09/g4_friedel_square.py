@@ -9,12 +9,11 @@ hv.add_onsite(potentials.impurity(g.r[0], v=3.))  # onsite energy 3 on the site 
 
 energies = [-3.8, -3.4, -3.0]  # three energies near the bottom of the band
 delta = 0.05  # broadening of the levels
-nk = 150  # k-mesh of the clean lattice, 150 x 150
 nsuper = 25  # the map has 25 x 25 sites around the impurity
 maps = []  # the change of the LDOS, one map per energy
 for e in energies:
-    (x, y, ldos) = embedding.Embedding(h, m=hv).get_ldos(nsuper=nsuper, energy=e, delta=delta, nk=nk)  # with the impurity
-    (x0, y0, ldos0) = embedding.Embedding(h, m=h).get_ldos(nsuper=2, energy=e, delta=delta, nk=nk)  # clean, same k-mesh
+    (x, y, ldos) = embedding.Embedding(h, m=hv).get_ldos(nsuper=nsuper, energy=e, delta=delta)  # with the impurity
+    (x0, y0, ldos0) = embedding.Embedding(h, m=h).get_ldos(nsuper=2, energy=e, delta=delta)  # clean lattice
     maps.append(ldos - ldos0[0])  # the change caused by the impurity
 maps = np.array(maps)
 

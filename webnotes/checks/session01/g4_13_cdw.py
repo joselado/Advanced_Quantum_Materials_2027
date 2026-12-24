@@ -183,7 +183,8 @@ with tempfile.TemporaryDirectory() as tmp:
             dn_c = abs(np.diff(hc.get_vev(nk=nk))[0]); m_a = abs(ha.get_vev("mz", nk=nk)[0])
             # the try-it box: the cell with cdw = 0.1 at V = 0 and the default call at V = 10t
             h0 = g.get_hamiltonian(has_spin=False); h0.add_sublattice_imbalance(0.1)
-            n0 = h0.get_mean_field_hamiltonian(V1=0., mf="CDW", mix=0.5, filling=0.5, write=False).get_vev(operator=None)
+            h0 = h0.get_mean_field_hamiltonian(V1=0., mf="CDW", mix=0.5, filling=0.5, write=False)
+            n0, n0_30, n0_400 = h0.get_vev(operator=None), h0.get_vev(operator=None, nk=30), h0.get_vev(operator=None, nk=400)
             n10 = g.get_hamiltonian(has_spin=False).get_mean_field_hamiltonian(V1=10., mf="CDW", mix=0.5, filling=0.5,
                                                                               write=False).get_vev(operator=None)
         left = os.listdir(tmp)
@@ -195,7 +196,12 @@ check('pyqula: the default call keeps the Fock term and gives the smaller imbala
       abs(dn_f - 0.704) < 2e-3, dn_f)
 check('pyqula: the Fock term changes the hopping, 1.725 on both bonds at V = 3t, while Hartree keeps 1',
       np.allclose(hop_f, 1.725, atol=1e-3) and np.allclose(hop_c, 1.0), (hop_f, hop_c))
-check('try-it box: with cdw = 0.1 the imbalance at V = 0 is finite, 0.14', abs(abs(n0[0] - n0[1]) - 0.1417) < 1e-3, n0)
+# with no nk the cell reads the imbalance on the 8 cells of its loop, and with the release 0.0.98 on 30 cells. By numpy the
+# sum over N cells of 0.1/sqrt(0.1^2 + 4 cos^2(pi k)) is 0.1948, 0.1417 and 0.1394 for N = 8, 30 and 400
+cdw_sum = [np.mean(0.1 / np.sqrt(0.01 + 4 * np.cos(np.pi * np.arange(N) / N) ** 2)) for N in (8, 30, 400)]
+check('try-it box: with cdw = 0.1 the imbalance at V = 0 is finite, 0.19 on the mesh of the loop, 0.14 on 30 cells and on 400',
+      np.allclose([abs(x[0] - x[1]) for x in (n0, n0_30, n0_400)], cdw_sum, atol=1e-4) and np.allclose(cdw_sum, [0.1948, 0.1417, 0.1394], atol=1e-4),
+      np.round(cdw_sum, 4))
 check('try-it box: the cell saturates close to 1 at V = 10t, 0.96 with its default Fock term',
       abs(abs(n10[0] - n10[1]) - 0.962) < 2e-3, n10)
 check('the calls with write=False leave no file', left == [], left)

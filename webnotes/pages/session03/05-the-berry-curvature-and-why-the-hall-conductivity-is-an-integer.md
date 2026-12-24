@@ -1,17 +1,17 @@
 ## The Berry curvature, and why the Hall conductivity is an integer {#sec-3-5 number="3.5"}
 
-The Kubo formula [(3.2)](#eq-3-2) has the band energies in its denominator. Does the Hall conductivity then depend on the details of the band structure? We will now see that it does not. The energies cancel, and what remains is an integral over the Brillouin zone that is built only from the wavefunctions, and that is an integer for a gapped system.
+Does the Hall conductivity of an insulator depend on the details of its band structure? We could expect it, since the Kubo formula [(3.2)](#eq-3-2) has the band energies in its denominator. We will now see that the energies cancel. What remains is an integral over the Brillouin zone that is built only from the wavefunctions, and that is an integer for a gapped system.
 
 ::: {.recall eq="3.2"}
 This is the Kubo formula of Section [3.4](#sec-3-4) for the Hall conductivity. The states $|n\rangle$ are the Bloch states $|u_n(k)\rangle$ with energies $\varepsilon_n(k)$. The bands $n$ are filled and the bands $m$ are empty, and $\partial_{k_x}H$ is the velocity operator along $x$, up to a factor $\hbar$.
 :::
 
-We take the derivative of the Schrödinger equation $H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle$ with respect to $k_\mu$ and project it onto a different band $\langle u_m(k)|$, with $m \neq n$, which gives
+The way we do this is by writing the matrix elements of the velocity in terms of the wavefunctions and their derivatives. We take the derivative of the Schrödinger equation $H(k)|u_n(k)\rangle = \varepsilon_n(k)|u_n(k)\rangle$ with respect to $k_\mu$ and project it onto a different band $\langle u_m(k)|$, with $m \neq n$, which gives
 
 $$\langle u_m|\partial_{k_\mu} H|u_n\rangle
 = \big(\varepsilon_n(k) - \varepsilon_m(k)\big)\,\langle u_m|\partial_{k_\mu} u_n\rangle. \tag{3.3}$$
 
-This identity is the piece that we need, since it replaces a matrix element of $\partial_k H$ by a matrix element of the $k$-derivative of the wavefunction, divided by the energy difference. When we use [(3.3)](#eq-3-3) to rewrite the numerator and the denominator of [(3.2)](#eq-3-2) together, the explicit dependence on the energies cancels completely. What remains is an object built only from overlaps of wavefunctions, which is called the **Berry curvature** of band $n$,
+This identity is the piece that we need, since it replaces a matrix element of $\partial_k H$ by a matrix element of the $k$-derivative of the wavefunction, multiplied by the energy difference. When we use [(3.3)](#eq-3-3) to rewrite the numerator and the denominator of [(3.2)](#eq-3-2) together, the explicit dependence on the energies cancels completely. What remains is an object built only from overlaps of wavefunctions, which is called the **Berry curvature** of band $n$,
 
 $$\Omega_n(k) = -2\,\mathrm{Im}\, \langle \partial_{k_x} u_n(k)|\partial_{k_y} u_n(k)\rangle.$$
 
@@ -52,28 +52,28 @@ $$\langle \partial_x n|\partial_y n\rangle - \langle \partial_y n|\partial_x n\r
 
 With several filled bands the terms that we subtract are $\sum_{n,n'}\langle \partial_x n|n'\rangle\langle n'|\partial_y n\rangle$ over the pairs of filled bands. This sum is also symmetric under the exchange of $x$ and $y$, so it cancels in the same way, and each filled band gives its own $-i\,\Omega_n(k)$.
 
-The last step is the constant in front of [(3.2)](#eq-3-2). For the voltage along $y$ and the current along $x$ of Section [3.4](#sec-3-4) it is $-ie^2/\hbar$. For the voltage along $x$ and the current along $y$ it is $+ie^2/\hbar$, since the exchange of $x$ and $y$ changes the sign. Equation [(3.4)](#eq-3-4) is written for this second case, so we get
+The last step is the constant in front of [(3.2)](#eq-3-2). Equation [(3.4)](#eq-3-4) is written for the voltage along $x$ and the current along $y$. In Section [3.4](#sec-3-4) we had the opposite case, with the constant $-ie^2/\hbar$, and the exchange of $x$ and $y$ changes it to $+ie^2/\hbar$. So we get
 
 $$\sigma_{xy} = \frac{ie^2}{\hbar}\sum_{n\ \text{filled}}\int_{\text{BZ}}\frac{d^2k}{(2\pi)^2}\,\big(-i\,\Omega_n(k)\big)
 = \frac{e^2}{2\pi\hbar}\sum_{n\ \text{filled}}\frac{1}{2\pi}\int_{\text{BZ}}\Omega_n(k)\,d^2k = \frac{e^2}{h}\,C,$$
 
-which is [(3.4)](#eq-3-4), since $h=2\pi\hbar$. For the first case the result is $-(e^2/h)\,C$. The sign also changes if $\Omega_n$ is defined with the opposite sign, and these are the only two choices that change it. What does not depend on them is that the result is an integer in units of $e^2/h$, and this integer is what we use in the rest of the course.
+which is [(3.4)](#eq-3-4), since $h=2\pi\hbar$. For the voltage along $y$ and the current along $x$ the result is $-(e^2/h)\,C$, with the same integer.
 :::
 
-This is the central result of the session, and there are two important points about [(3.4)](#eq-3-4). First, $\sigma_{xy}$ depends only on how the wavefunctions change across the Brillouin zone, and not on the energies. We can deform the band structure in any way, and as long as the wavefunctions do not change, the Hall conductivity stays the same.
+This is the central result of the session, and there are two important points about [(3.4)](#eq-3-4). First, we can deform the band energies in any way, and as long as the wavefunctions do not change, the Hall conductivity stays the same.
 
-Second, and more surprising, for a gapped system, which is an insulator, $C$ is always an integer, regardless of the number of bands and of the shape of the dispersion. This is a topological statement. The Brillouin zone of a two-dimensional system is a compact manifold. It is a torus, since opposite edges of the zone are identified, and the integral of a curvature over a closed surface always gives an integer. The same happens for the Gaussian curvature of an ordinary closed surface in differential geometry.
+Second, and more surprising, for a gapped system, which is an insulator, $C$ is always an integer, regardless of the number of bands and of the shape of the dispersion. This is a topological statement. The Brillouin zone of a two-dimensional system is a torus, since opposite edges of the zone are identified, so it is a closed surface. You can think of the curvature in a small piece of this surface as the phase that the Bloch state accumulates when $k$ goes around the piece. When we add all the pieces, every border is shared by two of them and is used once in each direction, so the borders cancel. A phase is only defined up to $2\pi$, so the total has to be a multiple of $2\pi$, and this multiple is $C$. The same happens for the Gaussian curvature of an ordinary closed surface in differential geometry.
 
-This integer $C$ is the **Chern number**, and [(3.4)](#eq-3-4) is the first place in the course where a measurable quantity, the Hall conductivity, is fixed by a topological invariant. As an example, [](#sch:s03:berry_haldane) shows the Berry curvature of two gapped honeycomb lattices, which we build in Section [3.10](#sec-3-10).
+This integer $C$ is the **Chern number**, and [(3.4)](#eq-3-4) is the first place in the course where a measurable quantity, the Hall conductivity, is fixed by a topological invariant. As an example, [](#sch:s03:berry_haldane) shows the Berry curvature of two gapped honeycomb lattices, which we build in Section [3.10](#sec-3-10). The curvature is concentrated at the corners of the Brillouin zone, where the gap is smallest, and the integer comes from their sum.
 
-![The Berry curvature of the filled band of the honeycomb lattice in reciprocal space, computed with pyqula. The dashed hexagon is the first Brillouin zone, and the map continues into the neighboring zones. The momenta are in units of the inverse bond length, and the curvature is in units where its average over the zone is the Chern number. In (a) the gap comes from the Haldane coupling `h.add_haldane(0.1)`, which opens a gap of $0.9$ in units of the first-neighbor hopping. In (b) it comes from a staggered sublattice potential of $0.5$, with a gap of $1.0$. The curvature is concentrated at the corners of the zone, which are the Dirac points $K$ and $K'$, where the gap is smallest. In (a) it has the same sign at all the corners, and its average gives $C=1$. In (b) the corners alternate in sign and the average vanishes. Look at the colors of the corners, since the integer comes from their sum.](figures/web/session03/berry_haldane.svg){#sch:s03:berry_haldane alt="Two color maps of reciprocal space with the first Brillouin zone as a dashed hexagon and the axes k x and k y. All six corners are red for the Haldane coupling, and the corners alternate between red and blue for the staggered potential." script="berry_curvature_honeycomb.py"}
+![The Berry curvature of the filled band of the honeycomb lattice in reciprocal space, computed with pyqula. The dashed hexagon is the first Brillouin zone. The momenta are in units of the inverse bond length, and the curvature is in units where its average over the zone is the Chern number. In (a) the gap comes from the Haldane coupling `h.add_haldane(0.1)`, and in (b) from a staggered sublattice potential of $0.5$, in units of the first-neighbor hopping. Look at the colors of the corners, which are the Dirac points $K$ and $K'$. In (a) they all have the same sign and $C=1$. In (b) they alternate in sign and the average vanishes.](figures/web/session03/berry_haldane.svg){#sch:s03:berry_haldane alt="Two color maps of reciprocal space with the first Brillouin zone as a dashed hexagon and the axes k x and k y. All six corners are red for the Haldane coupling, and the corners alternate between red and blue for the staggered potential." script="berry_curvature_honeycomb.py"}
 
 ::: {.lab ours="2.3 meV"}
 In a Hall bar we measure the Hall resistance. Inside the gap the longitudinal conductivity vanishes, so the Hall resistance is $1/\sigma_{xy}$, and for $C=1$ equation [(3.4)](#eq-3-4) gives $h/e^2=25.8$ k$\Omega$, with no parameter of the material in it. In twisted bilayer graphene aligned to hBN this value is measured at zero magnetic field, within $0.1\%$, and the quantization stays up to temperatures of several kelvin. The gap that transport gives is about $27$ K, which is $2.3$ meV. The measurement is in [this article](https://www.science.org/doi/10.1126/science.aay5533), which is also the one given in the notebook `session3.ipynb`.
 
-[](#sch:s03:hall_plateau) shows the Hall conductivity of the model of panel (a) of [](#sch:s03:berry_haldane), when the chemical potential is moved through the gap. It is not the full experiment. There the axis is the electron density, and a plateau in the density needs localized states. The deviation from $h/e^2$ at higher temperature comes there from the longitudinal conductivity, which this calculation does not have.
+[](#sch:s03:hall_plateau) shows the Hall conductivity of the model of panel (a) of [](#sch:s03:berry_haldane), when the chemical potential is moved through the gap. The Berry curvature of each state is weighted with its occupation, which is the Fermi function. This calculation is not the full experiment. There the axis is the electron density, and a plateau in the density needs localized states, which this calculation does not have.
 
-![The Hall conductivity of the honeycomb lattice with the Haldane coupling `h.add_haldane(0.1)` against the chemical potential $\mu$, for three temperatures, all in units of the first-neighbor hopping, computed with pyqula. We weight the Berry curvature of each state with its occupation, which is the Fermi function, and integrate over the Brillouin zone. The grey band is the gap, of width $0.9$. While $\mu$ is in the gap and $k_BT$ is much smaller than the gap, the value is $e^2/h$. For $k_BT=0.2$, which is $0.22$ of the gap, the value in the middle of the gap is $0.94$. Look at the plateau, since its width is the gap and the temperature rounds its edges. Only the part that comes from the Berry curvature is computed, and outside the gap the bands are partly filled and the value is not quantized.](figures/web/session03/hall_plateau.svg){#sch:s03:hall_plateau alt="Three curves of the Hall conductivity against the chemical potential, with a flat plateau at one inside the gap that becomes rounder and lower as the temperature grows." script="hall_conductivity_haldane.py"}
+![The Hall conductivity of the honeycomb lattice with the Haldane coupling `h.add_haldane(0.1)` against the chemical potential $\mu$, for three temperatures, all in units of the first-neighbor hopping, computed with pyqula. The grey band is the gap, of width $0.9$. Look at the plateau at $e^2/h$, since its width is the gap and the temperature rounds its edges. For $k_BT=0.2$ the value in the middle of the gap is $0.94$. Outside the gap the bands are partly filled and the value is not quantized.](figures/web/session03/hall_plateau.svg){#sch:s03:hall_plateau alt="Three curves of the Hall conductivity against the chemical potential, with a flat plateau at one inside the gap that becomes rounder and lower as the temperature grows." script="hall_conductivity_haldane.py"}
 :::
 
 ::: quiz
@@ -88,33 +88,31 @@ We change all the band energies. The states $|u_n\rangle$ do not change, and the
 
     This is false. Take two samples with $C=1$ and Landau level gaps of 10 meV and 20 meV. Both give $\sigma_{xy}=e^2/h$, and not values that differ by a factor two.
 
-- [ ] It becomes zero, since the energies are different.
-
-    This is false. Add the same term $0.3\cos k_x$ to both bands. The eigenvectors are the same, so the Berry curvature is the same and $C=1$ stays at $1$.
-
 - [x] It does not change.
 
     This is true. The formula contains only the states $|u_n\rangle$, through the Berry curvature. The energies canceled between the numerator and the denominator of the Kubo formula.
 
+- [ ] It becomes zero, since the energies are different.
+
+    This is false. Add the same term $0.3\cos k_x$ to both bands. The eigenvectors are the same, so the Berry curvature is the same and $C=1$ stays at $1$.
 :::
 
 ::: quiz
-We sum the Berry curvature of a gapped band on a coarse k-mesh. The result is $C=0.37$. What is the most likely reason?
+We sum the Berry curvature of a gapped band over the points of a k-mesh. The result is $C=0.37$. What is the most likely reason?
 
 - [ ] The band has a fractional Chern number.
 
     This is false. An isolated gapped band has an integer $C$. For $\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)$ with $m=-1.9$ the sum of the curvature is $5.4$ on an 8 by 8 mesh and $2.7$ on a 12 by 12 mesh, and it converges to $1$.
 
-- [x] The curvature is peaked and the k-mesh is too coarse to resolve it.
+- [x] The k-mesh is too coarse for the curvature.
 
-    This is true. For this model the mass at $\Gamma$ is only $0.1$, so the curvature is concentrated there. The sum is $1.00$ on a 100 by 100 mesh, and the integral is an integer.
+    This is true. The curvature can have a narrow peak, and a coarse mesh does not resolve it. For the model of the figure the mass at $\Gamma$ is only $0.1$, so the curvature is concentrated there. The sum is $1.00$ on a 100 by 100 mesh, and the integral is an integer.
 
     ![The model $\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)$ with $m=-1.9$ of the options. In (a) the curvature on the line $k_y=0$ has a narrow peak at $\Gamma$, and the dots are the points of the mesh 8 by 8, where one point sits on the peak. In (b) the sum of the curvature divided by $2\pi$ against the number of points $n_k$ in each direction.](figures/web/session03/chern_mesh.svg){alt="Left, a narrow peak of the Berry curvature at the center of the zone with the points of a coarse mesh. Right, the sum over the mesh falling to one as the mesh grows."}
 
 - [ ] The Brillouin zone is not a torus.
 
     This is false. The Brillouin zone of a lattice is periodic in both directions, so it is a torus for every model. The same model gives $1.00$ on a fine mesh, so the non-integer value comes from the sampling.
-
 :::
 
 ::: quiz
@@ -124,18 +122,17 @@ $$\sigma_{xy} = \frac{e^2}{h}\,\frac{1}{2\pi}\int_{\text{BZ}} \Omega(k)\, d^2k.$
 
 Which lattice has $\sigma_{xy}\neq 0$?
 
-- [ ] ![A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Its corners alternate between red spots and blue spots of the same size.](figures/web/session03/quiz_berrymap_staggered.svg)
-
-    This is false. The red spots and the blue spots have the same weight, about $0.7\pi$ for each color over one zone, so the integral is zero. This lattice has a staggered sublattice potential of $0.5$ and no Haldane coupling.
-
 - [x] ![A map of reciprocal space with the first Brillouin zone as a dashed hexagon. All six corners have a blue spot of the same size.](figures/web/session03/quiz_berrymap_haldane.svg)
 
     This is true. All the spots are blue, so nothing cancels. The integral over one zone is $-2\pi$ and $\sigma_{xy}=-e^2/h$, which is not zero. This lattice has the Haldane coupling $-0.1$. The sign of the coupling sets the sign of the Hall conductivity.
 
+- [ ] ![A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Its corners alternate between red spots and blue spots of the same size.](figures/web/session03/quiz_berrymap_staggered.svg)
+
+    This is false. The red spots and the blue spots have the same weight, about $0.7\pi$ for each color over one zone, so the integral is zero. This lattice has a staggered sublattice potential of $0.5$ and no Haldane coupling.
+
 - [ ] ![A map of reciprocal space with the first Brillouin zone as a dashed hexagon. Three corners have a small and strong blue spot, and the other three a wide and weak red spot.](figures/web/session03/quiz_berrymap_both.svg)
 
     This is false. This lattice has the Haldane coupling $0.1$ and also a staggered potential of $0.8$. The two kinds of spots do not look the same, but the integral over each kind has the same size, so they cancel. The potential is larger than $0.45$, half of the gap $0.9$ that the Haldane coupling opens. At this value the gap closes at one Dirac point, and the integer changes from $1$ to $0$.
-
 :::
 
 :::: problem

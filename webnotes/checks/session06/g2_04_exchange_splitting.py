@@ -29,8 +29,8 @@ say('lab: the stored abstract states "narrower than 7 nm reveal a bandgap of abo
 d = style.run_script('session06/g2_chain_meanfield.py')
 _g2_chain.check_meanfield(d)
 
-# the caption of the ferromagnet: n=0.2 is filling=0.1, and m = 0.200 with the splitting 0.800 also on nk=1000, while
-# the odd mesh nk=301 gives 0.1993, a k-point less, which still rounds to 0.20
+# the caption of the ferromagnet: n=0.2 is filling=0.1, and m = 0.200 with the splitting 0.800 also on nk=1000 and on the odd
+# mesh nk=301, where 0.2 is not a whole number of k-points and pyqula leaves the last level partly filled
 ms = {}
 for nk in (301, 1000):
     h1 = geometry.chain().get_hamiltonian(tij=[-1.])
@@ -38,9 +38,8 @@ for nk in (301, 1000):
     hf = h1.get_mean_field_hamiltonian(U=4., filling=0.1, mf=seed, mix=0.9, nk=nk)
     on = np.real(np.diag(hf.intra))
     ms[nk] = (float(np.real(hf.get_vev('mz', nk=nk)[0])), on[1] - on[0])
-say('caption: the ferromagnet at filling=0.1 has m = 0.200 and Um = 0.800 on nk=1000, and m = 0.1993 on nk=301',
-    abs(ms[1000][0] - 0.2) < 1e-6 and abs(ms[1000][1] - 0.8) < 1e-6 and round(ms[301][0], 4) == 0.1993
-    and round(ms[301][0], 2) == 0.20, ms)
+say('caption: the ferromagnet at filling=0.1 has m = 0.200 and Um = 0.800 on nk=1000 and on nk=301',
+    all(abs(ms[nk][0] - 0.2) < 1e-6 and abs(ms[nk][1] - 0.8) < 1e-6 for nk in (301, 1000)), ms)
 
 # the picture quiz: at U = 0 and half filling every site holds 1/2 electron of each spin, so the Hartree field of the
 # paramagnet, U <n_other spin> = U/2, is the same constant everywhere. Its bands are those of U = 0 moved by U/2, the
@@ -115,9 +114,11 @@ d2 = style.run_script('session06/g2_chain_energy_difference.py')
 _g2_chain.check_energy(d2)
 
 # the problem: the saturated ferromagnet needs -2t + U > 2t. A loop started from its field, with spin up below spin down
-# as on the page, keeps |m| = 1 with spin up at 4.1t for every mix. At 3.9t it leaves the saturated state, and where it
-# ends depends on mix and on maxerror: with mix=0.9 and the default maxerror it stops close to the paramagnet with a moment
-# of one or two k-points, 1/40 on nk=40 and 2/41 on nk=41, and with mix 0.5 or 0.3, or with mix=0.9 and maxerror=1e-9, it
+# as on the page, keeps |m| = 1 with spin up at 4.1t with mix 0.9, 0.5 and the default 0.6. The saturated state is not stable
+# there, so a loop of many steps, as with mix=0.3, can leave it for the antiferromagnet by rounding errors, which the
+# GitHub version does and the release 0.0.98 does not. At 3.9t it leaves the saturated state, and where it
+# ends depends on mix and on tol: with mix=0.9 and the default tol it stops close to the paramagnet with a moment
+# of one or two k-points, 1/40 on nk=40 and 2/41 on nk=41, and with mix 0.5 or 0.3, or with mix=0.9 and tol=1e-9, it
 # reaches the antiferromagnet of the gap equation, lower in energy. That
 # antiferromagnet may point away from z, so |m| is read from the three components. The gap of the saturated state is
 # U - 4t. mix is the weight of the new mean field in each step, which mix_mf of pyqula states.
@@ -134,34 +135,38 @@ def moment3(hf, nk):
 
 
 res = {}
-for U, mixes in ((3.9, (0.9, 0.5, 0.3)), (4.1, (0.9, 0.5, 0.3)), (6.0, (0.9,))):
+for U, mixes in ((3.9, (0.9, 0.5, 0.3)), (4.1, (0.9, 0.5, 0.3, 0.6)), (6.0, (0.9,))):
     for nk in (40, 41):
         for mix in mixes:
             h = geometry.bichain().get_hamiltonian(tij=[-1.])
             seed = h.copy(); seed.clean(); seed.add_zeeman([0., 0., -U / 2])
             hf, e = h.get_mean_field_hamiltonian(U=U, mf=seed, mix=mix, nk=nk, return_total_energy=True)
             res[(U, nk, mix)] = (moment3(hf, nk), np.real(hf.get_vev('mz', nk=nk)), e, hf.get_gap())
-# corrected on 2026-11-22: the end also depends on maxerror, the change of the mean field below which the loop stops. With
-# mix=0.9 and maxerror=1e-9 the same loop at 3.9t reaches the antiferromagnet on nk 40 and 41, so the end of the default
-# maxerror is an early stop
+# corrected on 2026-11-22: the end also depends on tol, the change of the mean field below which the loop stops. With
+# mix=0.9 and tol=1e-9 the same loop at 3.9t reaches the antiferromagnet on nk 40 and 41, so the end of the default
+# tol is an early stop
 for nk in (40, 41):
     h = geometry.bichain().get_hamiltonian(tij=[-1.])
     seed = h.copy(); seed.clean(); seed.add_zeeman([0., 0., -3.9 / 2])
-    hf, e = h.get_mean_field_hamiltonian(U=3.9, mf=seed, mix=0.9, nk=nk, maxerror=1e-9, return_total_energy=True)
+    hf, e = h.get_mean_field_hamiltonian(U=3.9, mf=seed, mix=0.9, nk=nk, tol=1e-9, return_total_energy=True)
     res[(3.9, nk, 'tight')] = (moment3(hf, nk), np.real(hf.get_vev('mz', nk=nk)), e, hf.get_gap())
 import inspect
 from pyqula.scftk import spinspin
 from pyqula.scftk.densitydensity import generic_densitydensity
-dflt = inspect.signature(spinspin.VJinteraction).parameters['maxerror'].default
+dflt = inspect.signature(spinspin.VJinteraction).parameters['tol'].default
 src_loop = inspect.getsource(generic_densitydensity)
-say('problem: the default maxerror is 1e-5, and the loop stops when the change of the mean field is below it',
-    dflt == 1e-5 and 'if diff<maxerror:' in src_loop and 'diff = diff_mf(mfnew,mf)' in src_loop, dflt)
+say('problem: the default tol is 1e-5, and the loop stops when the change of the mean field is below it',
+    dflt == 1e-5 and 'maxerror = tol' in src_loop and 'if diff<maxerror:' in src_loop and 'diff = diff_mf(mfnew,mf' in src_loop, dflt)
 say('problem: the bands -2t cos k and -2t cos k + U do not overlap only for U > 4t', (-2 + 4.1 > 2) and not (-2 + 3.9 > 2), 'ok')
 say('problem: add_zeeman([0, 0, -U/2]) is the field of spin up, and at 4.1t the loop keeps m = 1 with spin up and zero '
-    'energy on nk 40 and 41, with mix 0.9, 0.5 and 0.3',
+    'energy on nk 40 and 41, with mix 0.9, 0.5 and the default 0.6',
     all(np.allclose(res[(4.1, nk, mix)][0], 1, atol=1e-6) and np.allclose(res[(4.1, nk, mix)][1], 1, atol=1e-6)
-        and abs(res[(4.1, nk, mix)][2]) < 1e-8 for nk in (40, 41) for mix in (0.9, 0.5, 0.3)),
-    {(nk, mix): np.round(res[(4.1, nk, mix)][1], 6) for nk in (40, 41) for mix in (0.9, 0.5, 0.3)})
+        and abs(res[(4.1, nk, mix)][2]) < 1e-8 for nk in (40, 41) for mix in (0.9, 0.5, 0.6)),
+    {(nk, mix): np.round(res[(4.1, nk, mix)][1], 6) for nk in (40, 41) for mix in (0.9, 0.5, 0.6)})
+say('problem: at 4.1t with mix=0.3 the loop ends at the saturated state or at the antiferromagnet, lower in energy',
+    all(np.allclose(res[(4.1, nk, 0.3)][0], 1, atol=1e-6) or (np.allclose(res[(4.1, nk, 0.3)][0], _mf.moment(4.1), atol=1e-3)
+        and abs(res[(4.1, nk, 0.3)][2] - 2 * energy_afm(4.1)[0]) < 1e-3) for nk in (40, 41)),
+    {nk: (np.round(res[(4.1, nk, 0.3)][0], 4), round(res[(4.1, nk, 0.3)][2], 5)) for nk in (40, 41)})
 m40, m41 = res[(3.9, 40, 0.9)][0], res[(3.9, 41, 0.9)][0]
 e_pm = 2 * (-4 / np.pi + 3.9 / 4)                  # the paramagnet per cell of two sites, -0.5965
 say('problem: at 3.9t with mix=0.9 the loop stops close to the paramagnet, |m| = 0.025 = 1/40 on nk=40 and 0.049 = 2/41 '
@@ -176,8 +181,8 @@ say('problem: at 3.9t with mix 0.5 or 0.3 the loop reaches the antiferromagnet o
     all(np.allclose(res[(3.9, nk, mix)][0], _mf.moment(3.9), atol=1e-3) and abs(res[(3.9, nk, mix)][2] - e_af) < 1e-3
         and res[(3.9, nk, mix)][2] < res[(3.9, nk, 0.9)][2] - 0.3 for nk in (40, 41) for mix in (0.5, 0.3)),
     {(nk, mix): (np.round(res[(3.9, nk, mix)][0], 4), round(res[(3.9, nk, mix)][2], 5)) for nk in (40, 41) for mix in (0.5, 0.3)})
-say('problem: at 3.9t with mix=0.9 and maxerror=1e-9 the loop reaches the antiferromagnet on nk 40 and 41, so the end of '
-    'the default maxerror is an early stop',
+say('problem: at 3.9t with mix=0.9 and tol=1e-9 the loop reaches the antiferromagnet on nk 40 and 41, so the end of '
+    'the default tol is an early stop',
     all(np.allclose(res[(3.9, nk, 'tight')][0], _mf.moment(3.9), atol=1e-3) and abs(res[(3.9, nk, 'tight')][2] - e_af) < 1e-3
         for nk in (40, 41)),
     {nk: (np.round(res[(3.9, nk, 'tight')][0], 5), round(res[(3.9, nk, 'tight')][2], 5)) for nk in (40, 41)})

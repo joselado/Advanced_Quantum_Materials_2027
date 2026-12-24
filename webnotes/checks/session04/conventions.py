@@ -126,11 +126,24 @@ def tiling(h, g):
     return Hb, pos, n
 
 
-def plaquette_fluxes(g, phi, sides, bond=1.0):
+def refused(g, phi, **kw):
+    """If pyqula refuses the field phi on the geometry g, since the Peierls phases are not periodic on its cell."""
+    try:
+        g.get_hamiltonian(has_spin=False).add_orbital_magnetic_field(phi, **kw)
+    except ValueError as err:
+        return 'not periodic' in str(err)
+    return False
+
+
+def plaquette_fluxes(g, phi, sides, bond=1.0, quanta=None):
     """The loop phase over 2 pi of every plaquette with its center in one cell of the geometry g with
-    add_orbital_magnetic_field(phi), counterclockwise, for plaquettes of 4 sides (square) or 6 sides (honeycomb)."""
+    add_orbital_magnetic_field(phi), counterclockwise, for plaquettes of 4 sides (square) or 6 sides (honeycomb). With
+    quanta the field is add_periodic_peierls(quanta), so many flux quanta through the cell."""
     h = g.get_hamiltonian(has_spin=False)
-    h.add_orbital_magnetic_field(phi)
+    if quanta is None:
+        h.add_orbital_magnetic_field(phi)
+    else:
+        h.add_periodic_peierls(quanta)
     Hb, pos, n = tiling(h, g)
     rad = bond / (2 * np.sin(np.pi / sides))
     dirs = np.array([[np.cos(a), np.sin(a)] for a in np.arange(24) * np.pi / 12])
@@ -459,9 +472,10 @@ def main():
     hz = gz.get_hamiltonian(has_spin=False); hz.add_haldane(0.1)
     yz, genz, top = np.array(gz.r)[:, 1], hz.get_hk_gen(), []
     for kz in (0.45, 0.5, 0.55):
-        ez, vz = np.linalg.eigh(D(genz([kz, 0, 0]))); ez2 = np.linalg.eigvalsh(D(genz([kz + 1e-5, 0, 0])))
-        yy = (np.abs(vz) ** 2).T @ yz
-        top += [np.sign(ez2[j] - ez[j]) for j in range(len(ez)) if abs(ez[j]) < 0.2 and yy[j] > 0.6 * yz.max()]
+        ez, vz = np.linalg.eigh(D(genz([kz, 0, 0])))
+        dHz = D(genz([kz + 1e-5, 0, 0])) - D(genz([kz - 1e-5, 0, 0]))                  # the slope is <v|dH/dk|v>, also at the
+        yy = (np.abs(vz) ** 2).T @ yz                                                   # crossing of the two edges at k = 0.5
+        top += [np.sign((vz[:, j].conj() @ dHz @ vz[:, j]).real) for j in range(len(ez)) if abs(ez[j]) < 0.2 and yy[j] > 0.6 * yz.max()]
     import importlib.util                                          # the numpy ribbon of Session 6, which takes -k
     spec = importlib.util.spec_from_file_location('_haldane_s06', os.path.join(WEBNOTES, 'figures', 'session06', '_haldane.py'))
     hd6 = importlib.util.module_from_spec(spec); spec.loader.exec_module(hd6)
@@ -479,40 +493,38 @@ def main():
     for kw in ({}, {'gauge': 'symmetric'}):
         hi = gi.get_hamiltonian(has_spin=False); hi.add_orbital_magnetic_field(0.03, **kw); lv_i.append(np.linalg.eigvalsh(D(hi.intra)))
     g20 = geometry.square_ribbon(20)
-
-    def ribbon_levels(phi, **kw):
-        hr = g20.get_hamiltonian(has_spin=False); hr.add_orbital_magnetic_field(phi, **kw)
-        gen = hr.get_hk_gen()
-        return np.sort(np.concatenate([np.linalg.eigvalsh(D(gen([k, 0, 0]))) for k in np.linspace(0, 1, 30, endpoint=False)]))
-    sym, lan, hlf = ribbon_levels(0.03, gauge='symmetric'), ribbon_levels(0.03), ribbon_levels(0.015)
-    check('gauge="symmetric"', np.allclose(lv_i[0], lv_i[1], atol=1e-12) and np.abs(sym - hlf).max() < 1e-10 and np.abs(sym - lan).max() > 0.05,
-          'on an island it gives the levels of the Landau gauge to %.0e, and on the square ribbon of 20 with the field 0.03 it gives the '
-          'levels of the Landau gauge with 0.015, half of the field, to %.0e' % (max(np.abs(lv_i[0] - lv_i[1]).max(), 1e-16), max(np.abs(sym - hlf).max(), 1e-16)))
+    check('gauge="symmetric"', np.allclose(lv_i[0], lv_i[1], atol=1e-12) and refused(g20, 0.03, gauge='symmetric') and not refused(g20, 0.03),
+          'on an island it gives the levels of the Landau gauge to %.0e, and on the square ribbon of 20 pyqula raises a ValueError with it, '
+          'since its phases are not periodic along the ribbon' % max(np.abs(lv_i[0] - lv_i[1]).max(), 1e-16))
     sq10 = geometry.square_lattice().get_supercell((1, 10))
-    fsq = [plaquette_fluxes(sq10, p, 4) for p in (0.1, 0.013)]
+    fsq = plaquette_fluxes(sq10, 0.1, 4)
     rot = lambda n: geometry.honeycomb_lattice_square_cell().rotate(90).get_supercell((n, 1))
     unr = lambda n: geometry.honeycomb_lattice_square_cell().get_supercell((1, n))
     area = lambda g: abs(np.linalg.det(np.array([g.a1[:2], g.a2[:2]])))
     hexok = {}
-    for name, g, F in (('rotated', rot(10), 1), ('rotated', rot(10), 0.5), ('unrotated', unr(10), 2), ('unrotated', unr(10), 1)):
-        fl = plaquette_fluxes(g, F / area(g), 6)
-        hexok[(name, F)] = np.allclose(fl, -F / area(g) * 1.5 * S3, atol=1e-9)
-    ok = np.allclose(fsq[0], -0.1) and len(fsq[0]) == 10 and np.sum(np.abs(fsq[1] + 0.013) < 1e-9) == 9 and np.sum(np.abs(fsq[1] - 0.117) < 1e-9) == 1
-    ok = ok and hexok[('rotated', 1)] and not hexok[('rotated', 0.5)] and hexok[('unrotated', 2)] and not hexok[('unrotated', 1)]
+    for name, g, F, quanta in (('rotated', rot(10), 1, 1), ('unrotated', unr(10), 1, 1), ('rotated', rot(10), 2, None), ('unrotated', unr(10), 6, None)):
+        fl = plaquette_fluxes(g, F / area(g), 6, quanta=quanta)
+        hexok[(name, F)] = len(fl) >= 20 and np.allclose(fl, -F / area(g) * 1.5 * S3, atol=1e-9)
+    ok = np.allclose(fsq, -0.1) and len(fsq) == 10 and refused(sq10, 0.013) and all(hexok.values())
+    ok = ok and all(refused(rot(10), F / area(rot(10))) for F in (0.5, 1)) and all(refused(unr(10), F / area(unr(10))) for F in (1, 2))
     span = {}
     for sc in ((2, 1), (1, 2)):                                    # one flux quantum per cell in both, the pi flux of Session 8
-        hq = geometry.square_lattice().get_supercell(sc).get_hamiltonian(has_spin=False); hq.add_orbital_magnetic_field(0.5)
+        hq = geometry.square_lattice().get_supercell(sc).get_hamiltonian(has_spin=False)
+        if sc == (2, 1):
+            ok = ok and refused(geometry.square_lattice().get_supercell(sc), 0.5)
+            hq.add_periodic_peierls(1)
+        else:
+            hq.add_orbital_magnetic_field(0.5)
         genq = hq.get_hk_gen()
         eq = np.array([np.linalg.eigvalsh(D(genq([a_, b_, 0]))) for a_ in np.linspace(0, 1, 41) for b_ in np.linspace(0, 1, 41)])
-        span[sc] = (eq.min(), eq.max(), np.abs(np.imag(D(hq.intra))).max())
-    ok = ok and np.allclose(span[(2, 1)][:2], [-4, 4], atol=1e-9) and span[(2, 1)][2] == 0
-    ok = ok and np.allclose(span[(1, 2)][:2], [-2 * np.sqrt(2), 2 * np.sqrt(2)], atol=1e-9)
+        span[sc] = (eq.min(), eq.max())
+    ok = ok and all(np.allclose(s, [-2 * np.sqrt(2), 2 * np.sqrt(2)], atol=1e-9) for s in span.values())
     check('a two-dimensional cell with a field', ok,
-          'the square supercell (1, 10) has the loop phase -2 pi times 0.1 on all its 10 plaquettes for the field 0.1, and with 0.013 one '
-          'plaquette has %+.3f, with no warning; the supercell (2, 1) with 0.5 has the bands from %.4f to %.4f and no imaginary hopping, '
-          'and (1, 2) from %.4f to %.4f; a hexagon has the right flux everywhere with 1 flux quantum per rotated cell and with 2 per '
-          'cell of the other orientation, and not with 1/2 and 1' % (-fsq[1][np.argmax(np.abs(fsq[1] + 0.013))], span[(2, 1)][0],
-                                                                    span[(2, 1)][1], span[(1, 2)][0], span[(1, 2)][1]))
+          'the square supercell (1, 10) has the loop phase -2 pi times 0.1 on all its 10 plaquettes for the field 0.1, and with 0.013 pyqula '
+          'raises a ValueError; the supercell (2, 1) raises with 0.5 and has with add_periodic_peierls(1) the bands from %.4f to %.4f, as '
+          '(1, 2) with 0.5, from %.4f to %.4f; on the honeycomb lattice add_orbital_magnetic_field raises with 1 flux quantum per cell in '
+          'both orientations, and add_periodic_peierls(1) gives every hexagon the flux phi, as add_orbital_magnetic_field does with 2 '
+          'quanta in the rotated cell and with 6 in the other one' % (*span[(2, 1)], *span[(1, 2)]))
     hd = g20.get_hamiltonian(has_spin=False); hd.add_orbital_magnetic_field(0.02)
     en = np.linspace(-4.5, 4.5, 1801)
     _, d1 = hd.get_dos(energies=en, delta=1e-2, nk=400)
@@ -632,7 +644,7 @@ def main():
     for n_ in (40, 20):
         g = rot(n_)
         phi = 1 / area(g)
-        hh = g.get_hamiltonian(has_spin=False); hh.add_orbital_magnetic_field(phi)
+        hh = g.get_hamiltonian(has_spin=False); hh.add_periodic_peierls(1)
         e = np.sort(np.linalg.eigvalsh(pc.from_pyqula(hh)[0](np.array([0.07, 0.03]))))
         mm = len(e) // 2
         lv = np.array([e[mm + 1:mm + 3].mean(), e[mm + 3:mm + 5].mean()])
@@ -646,7 +658,7 @@ def main():
         ens, spr = central_level(ga40, phi, (0.85 * E1c, 1.05 * E1c))
         rib1.append(np.mean(ens)); spread.append((np.ptp(ens), spr.max()))
     g10 = rot(10)                                                  # one flux quantum, phi = 0.0192
-    hh = g10.get_hamiltonian(has_spin=False); hh.add_orbital_magnetic_field(1 / area(g10))
+    hh = g10.get_hamiltonian(has_spin=False); hh.add_periodic_peierls(1)
     hk10, B10 = pc.from_pyqula(hh)
     e10 = np.array([np.linalg.eigvalsh(hk10(k))[21:23] for k in pc.kmesh(B10, 6)])
     band = (e10.min(), e10.max())
@@ -757,7 +769,7 @@ def main():
     # ---------------------------------------------------------------- the Haldane model and the field
     g = rot(20)
     phi = 1 / area(g)
-    hh = g.get_hamiltonian(has_spin=False); hh.add_orbital_magnetic_field(phi)
+    hh = g.get_hamiltonian(has_spin=False); hh.add_periodic_peierls(1)
     hkr, Br = pc.from_pyqula(hh)
     mm = hkr(np.zeros(2)).shape[0] // 2
     Cg = [pc.chern_links(hkr, Br, range(nf), nk=6) for nf in (mm - 1, mm + 1, mm + 3)]

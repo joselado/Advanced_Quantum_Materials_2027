@@ -22,11 +22,13 @@ $$M^2=\frac34+2\sum_{\langle ij\rangle}S^z_iS^z_j, \qquad\text{so}\qquad H=\frac
 Three spins one half cannot have $M=0$, since $M$ is a sum of three half-integers. The lowest value is $|M|=\tfrac12$, with two spins up and one down, or the opposite. Each case has 3 configurations, one for each position of the minority spin, so there are $3+3=6$ ground states at $\frac J2\big(\frac14-\frac34\big)=-\frac J4$. The two aligned configurations have $M=\pm\tfrac32$ and the energy $\frac J2\big(\frac94-\frac34\big)=+\frac34J$. Three satisfied bonds would give $3\cdot(-\tfrac J4)=-\tfrac34J$, and no configuration reaches it.
 :::
 
-This geometric frustration gives many classical ground states that are degenerate, which means that they have the same energy and different spin configurations. When we add quantum fluctuations, they mix these degenerate configurations into one quantum superposition, which in general does not break time-reversal symmetry.
+This geometric frustration gives many classical ground states that are degenerate, which means that they have the same energy and different spin configurations. The Ising spins leave out the quantum fluctuations. As we saw for the dimer, the Heisenberg coupling also exchanges two antiparallel spins. On a triangle with two spins up and one down, this moves the down spin to another corner, which costs no energy. When we add quantum fluctuations, they mix these degenerate configurations into one quantum superposition, which in general does not break time-reversal symmetry.
 
-This is the reason why the **triangular** and **kagome** lattices, which are both built only from triangles, are the standard place to look for quantum spin liquid physics. An antiferromagnetic Heisenberg model on either lattice is a real candidate for a QSL ground state, in the right range of couplings. This is also the reason why herbertsmithite, a compound with spin-$1/2$ sites on a kagome lattice, is the main real candidate material. A second route to frustration, from the bond-dependent Kitaev interaction on the honeycomb lattice, is in Section [6.12](#sec-6-12). Figure [8.2](#fig:s08:frustration) shows the geometry behind the whole argument. It is a frustrated triangle with its degenerate configurations, and the kagome lattice that is built only from such triangles. The plaquette without frustration and the single frustrated triangle are the ones of Figure [6.3](#fig:s06:frustration).
+This is the reason why the **triangular** and **kagome** lattices, which are both built only from triangles, are the standard place to look for quantum spin liquid physics. An antiferromagnetic Heisenberg model on either lattice is a real candidate for a QSL ground state, in the right range of couplings. This is also the reason why herbertsmithite, a compound with spin-$1/2$ sites on a kagome lattice, is the main real candidate material. A second route to frustration, from the bond-dependent Kitaev interaction on the honeycomb lattice, is in Section [6.12](#sec-6-12).
 
-![Frustration, with the spins drawn as collinear Ising variables, which is how the argument in the text is written. If the spins can rotate freely, the triangle goes instead into the $120^\circ$ noncollinear state of Figure [6.3](#fig:s06:frustration), and the degeneracy that we discuss here is the Ising one. The plaquette without frustration and the single frustrated triangle are panels (a) and (b) of Figure [6.3](#fig:s06:frustration). On a bipartite plaquette every antiferromagnetic bond can be satisfied at the same time. The ground state is then the Néel state, with two configurations related by a global flip, and each of them breaks time-reversal symmetry. On a triangle this is not possible, since once two spins are antiparallel the third bond cannot be satisfied for both directions of the last spin. (a) The frustrated bond, in red, can be on any of the three edges, so the classical ground state is degenerate and not unique. Quantum fluctuations mix the degenerate configurations. The three spins one half of one triangle keep a fourfold ground level, and with an even number of sites the mixing can give one superposition with $\langle\mathbf S_i\rangle=\mathbf 0$, which does *not* break time-reversal symmetry. (b) The kagome lattice of herbertsmithite is built only from corner-sharing triangles, so all of them are frustrated at the same time, here with one frustrated bond on every triangle. The classical degeneracy then becomes macroscopic. This is why triangular and kagome lattices are the standard place to look for quantum spin liquids.](figures/s08f02_frustration.svg){#fig:s08:frustration number="8.2"}
+Figure [8.2](#fig:s08:frustration) shows a frustrated triangle with its degenerate configurations, and the kagome lattice that is built only from such triangles. A single triangle is still too small to be a spin liquid. The three spins one half of one triangle keep a fourfold ground level, and with an even number of sites the mixing can give one superposition with $\langle\mathbf S_i\rangle=\mathbf 0$, which does *not* break time-reversal symmetry.
+
+![Frustration, with the spins drawn as collinear Ising variables, which is how the argument in the text is written. (a) The frustrated bond, in red, can be on any of the three edges, so the classical ground state is degenerate and not unique. (b) The kagome lattice of herbertsmithite is built only from corner-sharing triangles, so all of them are frustrated at the same time. Look at the red bonds, one on every triangle. If the spins can rotate freely, the triangle goes instead into the $120^\circ$ noncollinear state of Figure [6.3](#fig:s06:frustration), and the degeneracy that we discuss here is the Ising one.](figures/s08f02_frustration.svg){#fig:s08:frustration number="8.2"}
 
 ::: key
 On a triangle of Ising spins with antiferromagnetic bonds, no configuration satisfies all three bonds, and six of the eight configurations are ground states. On a lattice built from triangles this degeneracy becomes macroscopic, meaning that the number $W$ of classical ground states of $N$ sites grows exponentially,
@@ -38,7 +40,7 @@ while the square lattice, which is bipartite, has only the two Néel states.
 
 [](#sch:s08:ising_degeneracy) shows this count on small periodic clusters.
 
-![How large the classical degeneracy is. We count by brute force the ground states of the antiferromagnetic Ising model on small periodic clusters of $N$ sites. On the square lattice there are always two, the two Néel states. On the triangular and kagome lattices the number grows exponentially with $N$. The dashed lines have the slopes $0.32$ and $0.50$, which are the entropies per site of the infinite lattices. This is what a macroscopic degeneracy means, and quantum fluctuations mix the states of this large set.](figures/web/session08/ising_degeneracy.svg){#sch:s08:ising_degeneracy alt="The logarithm of the number of Ising ground states against the number of sites, flat at ln 2 for the square lattice and rising along two dashed lines for the triangular and kagome lattices."}
+![How large the classical degeneracy is. We count the ground states of the antiferromagnetic Ising model on small periodic clusters of $N$ sites. On the square lattice there are always two, the two Néel states. On the triangular and kagome lattices the number grows exponentially with $N$. The dashed lines have the slopes $0.32$ and $0.50$, which are the entropies per site of the infinite lattices.](figures/web/session08/ising_degeneracy.svg){#sch:s08:ising_degeneracy alt="The logarithm of the number of Ising ground states against the number of sites, flat at ln 2 for the square lattice and rising along two dashed lines for the triangular and kagome lattices."}
 
 ::: {.lab ours="6000"}
 In the kagome antiferromagnet ZnCu$_3$(OH)$_6$Cl$_2$, with spin-$1/2$ sites, the magnetic susceptibility gives a Curie-Weiss temperature of about $-300$ K, and no magnetic order is observed down to $50$ mK. The measurement is in [this article](https://doi.org/10.1103/PhysRevLett.98.107204). What follows is our own reading. The size of the Curie-Weiss temperature is set by the antiferromagnetic exchange, and in mean field a magnet without frustration orders at a temperature of this order. Here the order is still absent at a temperature about $6000$ times lower, which fits a lattice made only of frustrated triangles.
@@ -53,13 +55,13 @@ Three Ising spins sit on a triangle with antiferromagnetic bonds. How many of th
 
     ![The eight Ising configurations of an antiferromagnetic triangle. A red bond joins two parallel spins and costs energy. Six configurations have one red bond and the lowest energy.](figures/web/session08/triangle_configs.svg){alt="Eight triangles with an arrow up or down on each corner, red bonds between parallel spins, and the energies minus one quarter for six of them and plus three quarters for two."}
 
-- [x] 6, the ones with exactly one unsatisfied bond.
-
-    This is true. The two fully aligned configurations have three unsatisfied bonds and energy $+3/4$. Each of the other six has one unsatisfied bond and energy $-1/4$, which is the minimum, so the ground state is sixfold degenerate.
-
 - [ ] 3, one for each bond.
 
     This is false. The unsatisfied bond can be any of the three, but for each choice there are two states, the configuration and its spin flip. So $\uparrow\uparrow\downarrow$ and $\downarrow\downarrow\uparrow$ are both ground states, giving 6.
+
+- [x] 6, with one unsatisfied bond.
+
+    This is true. The two fully aligned configurations have three unsatisfied bonds and energy $+3/4$. Each of the other six has one unsatisfied bond and energy $-1/4$, which is the minimum, so the ground state is sixfold degenerate.
 :::
 
 ::: quiz
@@ -69,9 +71,9 @@ $$H=J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j, \qquad J>0.$$
 
 Why is it not a good place to look for a spin liquid?
 
-- [x] It is bipartite, so the classical Néel state satisfies every bond and breaks time-reversal symmetry.
+- [x] The classical Néel state satisfies every bond of the lattice.
 
-    This is true. On a bipartite lattice all bonds are satisfied at the same time by two sublattices of opposite spin. There is then no frustration and no macroscopic degeneracy for the quantum fluctuations to mix.
+    This is true. On a bipartite lattice all bonds are satisfied at the same time by two sublattices of opposite spin, and this state breaks time-reversal symmetry. There is then no frustration and no macroscopic degeneracy for the quantum fluctuations to mix.
 
     ![Look at panel (a), where all bonds of the bipartite plaquette are satisfied.](figures/s06f03_frustration.svg){alt="Three plaquettes, a bipartite one where every bond is satisfied, a frustrated triangle, and the 120 degree state."}
 
@@ -95,13 +97,13 @@ In which cluster can every bond be satisfied?
 
     This is false. Two spins of the triangle can be antiparallel, but the third one is then parallel to one of them. The lowest energy is $-J/4$, with one unsatisfied bond, and not the $-3J/4$ of three satisfied bonds.
 
+- [ ] ![A tetrahedron of four sites with a bond between every pair, drawn in perspective with the bond behind dashed.](figures/web/session08/g2_quiz_cluster_tetra.svg)
+
+    This is false. Every pair of the four sites is a bond, so the cluster is made of four triangles, and each triangle has at least one unsatisfied bond.
+
 - [x] ![A square of four sites joined by four bonds along its edges.](figures/web/session08/g2_quiz_cluster_square.svg)
 
     This is true. The square is bipartite. With up spins on one diagonal and down spins on the other, every bond joins two antiparallel spins, and the energy is $4\cdot(-J/4)=-J$.
-
-- [ ] ![A tetrahedron of four sites with a bond between every pair, drawn in perspective with the bond behind dashed.](figures/web/session08/g2_quiz_cluster_tetra.svg)
-
-    This is false. Every pair of the four sites is a bond, so the cluster is made of four triangles. The best we can do is two spins up and two down, and the two parallel pairs cost energy. The lowest energy is $-J/2$, and not the $-3J/2$ of six satisfied bonds.
 :::
 
 :::: problem

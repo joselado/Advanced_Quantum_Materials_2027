@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 11 of 11 of this session</p>
 <h1 id="sec-2-12"><span class="num">2.12</span> Measuring band structures with ARPES</h1>
-<p>Can any of this formalism be observed? The energy eigenvalue <span class="math inline">\(E(\mathbf{k})\)</span> is clearly physical, but the quasi-momentum <span class="math inline">\(\mathbf{k}\)</span> itself was introduced as a symmetry eigenvalue in Section <a href="06-the-meaning-of-the-phase-which-is-the-quasi-momentum.html#sec-2-6">2.6</a>. So we ask whether we can measure it directly, and whether we can measure the <em>relation</em> between the two. We will now see that one experiment measures both, since the total energy and the momentum along the surface are kept when a photon removes an electron from the material.</p>
+<p>Can we measure a band structure directly? The energy <span class="math inline">\(E(\mathbf{k})\)</span> is clearly physical, but we introduced the quasi-momentum <span class="math inline">\(\mathbf{k}\)</span> as a symmetry eigenvalue in Section <a href="06-the-meaning-of-the-phase-which-is-the-quasi-momentum.html#sec-2-6">2.6</a>, and we need the <em>relation</em> between the two. We will now see that one experiment measures both, since the total energy and the momentum along the surface are kept when a photon removes an electron from the material.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -176,14 +178,14 @@ From before
 </div>
 <p>The answer is yes, with <strong>angle-resolved photoemission spectroscopy (ARPES)</strong>. The idea is simple in principle. We send photons of known energy and momentum onto a material, and each photon can remove an electron from the material completely, which is the photoelectric effect. The kinetic energy and the emission angle of the electron are measured outside the material, and together they give its momentum there. Conservation of energy and of the momentum along the surface then gives its energy and its momentum along the surface when it was still inside. So when we scan the emission angle and the kinetic energy of the emitted electrons, we map <span class="math inline">\(E(\mathbf{k})\)</span> directly.</p>
 <p>This is how the band structure and the Fermi surface of graphene are measured in practice. The measured bands show the Dirac cone of Section <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>, distorted by the coupling of the electrons to each other, to phonons and to plasmons, in <a href="https://arxiv.org/abs/cond-mat/0609660">this article</a>.</p>
-<p>The component of the momentum along the surface does not change when the electron leaves the material, and this gives the main result of this section.</p>
+<p>Why do we know the momentum inside, if we only measure outside? The surface keeps the translations along itself. So by the symmetry argument of this session the momentum along the surface does not change when the electron leaves the material, and this gives the main result of this section.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>An electron that leaves the surface with the kinetic energy <span class="math inline">\(E_\text{kin}\)</span>, at the angle <span class="math inline">\(\theta\)</span> from the normal, has the momentum along the surface</p>
 <p><span class="math display">\[\hbar k_\parallel=\sqrt{2mE_\text{kin}}\,\sin\theta,\]</span></p>
-<p>and this is also the quasi-momentum along the surface of the state that it left, up to a vector of the reciprocal lattice. This neglects the momentum of the photon, which is about <span class="math inline">\(0.1\)</span> nm<span class="math inline">\(^{-1}\)</span> for photons of <span class="math inline">\(20\)</span> to <span class="math inline">\(25\)</span> eV. The kinetic energy, together with the photon energy <span class="math inline">\(h\nu\)</span> and the work function <span class="math inline">\(\phi\)</span>, gives the energy of the occupied state, <span class="math inline">\(E-E_F=E_\text{kin}+\phi-h\nu\)</span>, and the angle gives its momentum. So a scan of both maps <span class="math inline">\(E(\mathbf k)\)</span> below the Fermi level.</p>
+<p>and this is also the quasi-momentum along the surface of the state that it left, up to a vector of the reciprocal lattice. This neglects the momentum of the photon, which is about <span class="math inline">\(0.1\)</span> nm<span class="math inline">\(^{-1}\)</span> for photons of <span class="math inline">\(20\)</span> to <span class="math inline">\(25\)</span> eV. The kinetic energy gives the energy of the occupied state, <span class="math inline">\(E-E_F=E_\text{kin}+\phi-h\nu\)</span>. Here <span class="math inline">\(h\nu\)</span> is the photon energy, and the work function <span class="math inline">\(\phi\)</span> is the energy that an electron at the Fermi level needs to leave the material. So a scan of the angle and of the energy maps <span class="math inline">\(E(\mathbf k)\)</span> below the Fermi level.</p>
 </div>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the emission angle to the momentum</span></summary>
@@ -200,7 +202,7 @@ To remember
 <p><a href="#sch:s02:arpes_geometry">Schematic 2.15</a> shows the geometry and this relation.</p>
 <figure id="sch:s02:arpes_geometry" class="schematic">
 <img src="../figures/web/session02/arpes_geometry.svg" loading="lazy" alt="A photon hitting a material and an electron leaving at an angle theta from the normal, and a curve of the parallel momentum against the angle." />
-<figcaption><strong>Schematic 2.15.</strong> The geometry of ARPES. On the left, a photon removes an electron, which leaves at the angle <span class="math inline">\(\theta\)</span> from the normal with the kinetic energy <span class="math inline">\(E_\text{kin}\)</span>, and the momentum <span class="math inline">\(k_\parallel\)</span> along the surface is kept. On the right, <span class="math inline">\(k_\parallel\)</span> against <span class="math inline">\(\theta\)</span> for <span class="math inline">\(E_\text{kin}=20\)</span> eV, with <span class="math inline">\(\hbar^2/2m=3.81\)</span> eV Å<span class="math inline">\(^2\)</span>. The angles <span class="math inline">\(10^\circ\)</span> and <span class="math inline">\(20^\circ\)</span> give <span class="math inline">\(4.0\)</span> and <span class="math inline">\(7.8\)</span> nm<span class="math inline">\(^{-1}\)</span>.</figcaption>
+<figcaption><strong>Schematic 2.15.</strong> The geometry of ARPES. On the left, a photon of energy <span class="math inline">\(\hbar\omega=h\nu\)</span> removes an electron, which leaves at the angle <span class="math inline">\(\theta\)</span> from the normal with the kinetic energy <span class="math inline">\(E_\text{kin}\)</span>, and the momentum <span class="math inline">\(k_\parallel\)</span> along the surface is kept. On the right, <span class="math inline">\(k_\parallel\)</span> against <span class="math inline">\(\theta\)</span> for <span class="math inline">\(E_\text{kin}=20\)</span> eV, with <span class="math inline">\(\hbar^2/2m=3.81\)</span> eV Å<span class="math inline">\(^2\)</span>. The angles <span class="math inline">\(10^\circ\)</span> and <span class="math inline">\(20^\circ\)</span> give <span class="math inline">\(4.0\)</span> and <span class="math inline">\(7.8\)</span> nm<span class="math inline">\(^{-1}\)</span>.</figcaption>
 </figure>
 <figure class="again panel">
 <img src="../figures/panel/s02f04_dirac_c.svg" loading="lazy" alt="A hexagonal Brillouin zone with a Dirac cone at two of its corners." />
@@ -212,7 +214,7 @@ In the lab
 </div>
 <p>The armchair graphene ribbons of this measurement are nine carbon atoms wide and are made on Au(111). ARPES, together with scanning tunneling spectroscopy with a Fourier transform, gives their band gap of <span class="math inline">\(1.4\)</span> eV and effective masses of about <span class="math inline">\(0.1\,m_e\)</span> for both electrons and holes. Our reading is that this mass is the curvature <a href="09-properties-of-an-electronic-dispersion.html#eq-2-18">(2.18)</a> of the measured bands at their edges. The measurement is in <a href="https://pubs.acs.org/doi/full/10.1021/acsnano.6b06405">this article</a>, which is also the one given in the notebook <code>session2.ipynb</code>.</p>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -221,20 +223,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The energy and the quasi-momentum of the electron inside the material, which gives <span class="math inline">\(E(\mathbf k)\)</span>.</li>
-<li>Only the density of states, since the angle is averaged out.</li>
-<li>The hopping <span class="math inline">\(t\)</span> only, with no information on the momentum.</li>
+<li>Only the density of states of the material.</li>
+<li>Only the hopping <span class="math inline">\(t\)</span> between the atoms.</li>
+<li>The energy and the momentum along the surface.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. Conservation of energy and of the momentum along the surface relates the measured values to the ones inside. Scanning the angle and the energy then maps the band structure directly.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. The density of states counts the states of all the momenta together. Here the angle separates them, since electrons with the same kinetic energy and a larger angle have a larger momentum along the surface.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The angle is not averaged out. For electrons of <span class="math inline">\(20\)</span> eV, an angle of <span class="math inline">\(10^\circ\)</span> gives <span class="math inline">\(k_\parallel\approx 4.0\ \text{nm}^{-1}\)</span> and <span class="math inline">\(20^\circ\)</span> gives <span class="math inline">\(7.8\ \text{nm}^{-1}\)</span>, so each angle is a different momentum.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. For the chain <span class="math inline">\(\epsilon=-2t\cos(ka)\)</span> the electrons seen at <span class="math inline">\(k=0\)</span> have energy <span class="math inline">\(-2t\)</span>, and at <span class="math inline">\(ka=\pi/2\)</span> they have <span class="math inline">\(0\)</span>. The energy depends on the angle, so we get the momentum too.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. Conservation of energy and of the momentum along the surface relates the measured values to the ones inside. Scanning the angle and the energy then maps the band structure directly.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -242,7 +244,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -253,24 +255,24 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(4.0\)</span> nm<span class="math inline">\(^{-1}\)</span></li>
 <li><span class="math inline">\(7.8\)</span> nm<span class="math inline">\(^{-1}\)</span></li>
+<li><span class="math inline">\(4.0\)</span> nm<span class="math inline">\(^{-1}\)</span></li>
 <li><span class="math inline">\(0.40\)</span> nm<span class="math inline">\(^{-1}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The square root gives <span class="math inline">\(\sqrt{20/3.81}\)</span> Å<span class="math inline">\(^{-1}=2.29\)</span> Å<span class="math inline">\(^{-1}\)</span>, which is <span class="math inline">\(22.9\)</span> nm<span class="math inline">\(^{-1}\)</span>. With <span class="math inline">\(\sin10^\circ=0.174\)</span> this is <span class="math inline">\(k_\parallel=3.98\)</span> nm<span class="math inline">\(^{-1}\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the value at <span class="math inline">\(\theta=20^\circ\)</span>, where <span class="math inline">\(\sin20^\circ=0.342\)</span>. At <span class="math inline">\(10^\circ\)</span> the sine is <span class="math inline">\(0.174\)</span>, about half of it, and so is <span class="math inline">\(k_\parallel\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The square root gives <span class="math inline">\(\sqrt{20/3.81}\)</span> Å<span class="math inline">\(^{-1}=2.29\)</span> Å<span class="math inline">\(^{-1}\)</span>, which is <span class="math inline">\(22.9\)</span> nm<span class="math inline">\(^{-1}\)</span>. With <span class="math inline">\(\sin10^\circ=0.174\)</span> this is <span class="math inline">\(k_\parallel=3.98\)</span> nm<span class="math inline">\(^{-1}\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The square root is <span class="math inline">\(2.29\)</span> in units of Å<span class="math inline">\(^{-1}\)</span>, so <span class="math inline">\(k_\parallel=0.398\)</span> Å<span class="math inline">\(^{-1}\)</span>. One Å<span class="math inline">\(^{-1}\)</span> is <span class="math inline">\(10\)</span> nm<span class="math inline">\(^{-1}\)</span>, so this is <span class="math inline">\(3.98\)</span> nm<span class="math inline">\(^{-1}\)</span>, and <span class="math inline">\(0.40\)</span> is the number in Å<span class="math inline">\(^{-1}\)</span> with the wrong unit.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>The edge of the Brillouin zone, <span class="math inline">\(\pi/a\)</span>, is <span class="math inline">\(7.85\)</span> nm<span class="math inline">\(^{-1}\)</span> for <span class="math inline">\(a=0.4\)</span> nm, so at <span class="math inline">\(20\)</span> eV ARPES reaches it at an angle of about <span class="math inline">\(20^\circ\)</span>.</p>
+<p>The momentum along the surface grows with the angle and with the kinetic energy.</p>
 </div>
 </details>
 </div>
@@ -284,8 +286,8 @@ Problem
 <div class="fold-body">
 <p>The edge of the zone is at <span class="math inline">\(\pi/a=\pi/0.4\)</span> nm<span class="math inline">\(^{-1}=7.85\)</span> nm<span class="math inline">\(^{-1}\)</span>. For <span class="math inline">\(20\)</span> eV the size of the momentum is <span class="math inline">\(\sqrt{20/3.81}\)</span> Å<span class="math inline">\(^{-1}=22.9\)</span> nm<span class="math inline">\(^{-1}\)</span>, so</p>
 <p><span class="math display">\[\sin\theta=\frac{7.85}{22.9}=0.343,\qquad \theta\approx20^\circ.\]</span></p>
-<p>For <span class="math inline">\(80\)</span> eV the momentum is twice as large, <span class="math inline">\(45.8\)</span> nm<span class="math inline">\(^{-1}\)</span>, since it grows as <span class="math inline">\(\sqrt{E_\text{kin}}\)</span>. Then <span class="math inline">\(\sin\theta=0.171\)</span> and <span class="math inline">\(\theta\approx9.9^\circ\)</span>. At <span class="math inline">\(80\)</span> eV the photon has about <span class="math inline">\(0.4\)</span> nm<span class="math inline">\(^{-1}\)</span>, five percent of <span class="math inline">\(\pi/a\)</span>, so this angle holds to about half a degree.</p>
-<p>So a higher kinetic energy covers more of the Brillouin zone for the same range of angles. In an experiment the photon energy sets the kinetic energy, and it decides which part of the zone a given range of angles maps.</p>
+<p>For <span class="math inline">\(80\)</span> eV the momentum is twice as large, <span class="math inline">\(45.8\)</span> nm<span class="math inline">\(^{-1}\)</span>, since it grows as <span class="math inline">\(\sqrt{E_\text{kin}}\)</span>. Then <span class="math inline">\(\sin\theta=0.171\)</span> and <span class="math inline">\(\theta\approx9.9^\circ\)</span>.</p>
+<p>So a higher kinetic energy covers more of the Brillouin zone for the same range of angles. In an experiment the photon energy sets the kinetic energy, and it decides which part of the zone a given range of angles maps. At <span class="math inline">\(80\)</span> eV the photon has about <span class="math inline">\(0.4\)</span> nm<span class="math inline">\(^{-1}\)</span>, five percent of <span class="math inline">\(\pi/a\)</span>, so the second angle holds to about half a degree.</p>
 </div>
 </details>
 </div>
@@ -301,7 +303,7 @@ Problem
   q_y\sigma_y)\)</span> at <span class="math inline">\(K\)</span>, with the opposite sign of the <span class="math inline">\(\sigma_y\)</span> term at <span class="math inline">\(K&#39;\)</span>, and <span class="math inline">\(E_\pm=\pm\hbar v_F|\mathbf{q}|\)</span> at both, in <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#eq-2-20">(2.20)</a> and <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#eq-2-21">(2.21)</a>, is the most important example of this session. We derived it directly from the vanishing of the off-diagonal Bloch Hamiltonian <a href="11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#eq-2-19">(2.19)</a> at the points <span class="math inline">\(K,K&#39;\)</span>. The Lieb and kagome lattices realize flat bands with interference in real space, and with no fine-tuning.</p></li>
 <li><p>All of this band-structure method generalizes directly to phonons, magnons and Bogoliubov-de Gennes quasiparticles, and not only to electrons. It is tested against real materials in experiments with ARPES.</p></li>
 </ul>
-<p>The spectra of periodic systems are computed with band-structure theory, by choosing the common eigenbasis of the symmetry operator and the Hamiltonian. The dispersion relation <span class="math inline">\(E(\mathbf{k})\)</span> alone then determines many of the electronic properties of a material, before interactions are included again.</p>
+<p>You can read this session as one path. A symmetry gives a phase, each phase has its energies, which are the bands, and the bands give what we measure. The dispersion relation <span class="math inline">\(E(\mathbf{k})\)</span> alone determines many of the electronic properties of a material, before interactions are included again. In <a href="../session3/index.html">Session 3</a> we will see what the eigenstates add to the energies.</p>
 <p>After this session we can do the following.</p>
 <ul>
 <li>Use a symmetry that commutes with <span class="math inline">\(H\)</span> to label the eigenstates by phases, as in Section <a href="03-symmetry-operators-in-a-formal-way.html#sec-2-3">2.3</a>.</li>
@@ -349,7 +351,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -358,18 +360,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session02/g4_quiz_dos_chain.svg" loading="lazy" alt="A density of states with a flat bottom in the middle and two sharp peaks at minus two and two." /></li>
 <li><img src="../figures/web/session02/g4_quiz_dos_honeycomb.svg" loading="lazy" alt="A density of states with a V that dips to about 0.04 at zero energy, two sharp peaks at minus one and one, and edges at minus three and three." /></li>
+<li><img src="../figures/web/session02/g4_quiz_dos_chain.svg" loading="lazy" alt="A density of states with a flat bottom in the middle and two sharp peaks at minus two and two." /></li>
 <li><img src="../figures/web/session02/g4_quiz_dos_kagome.svg" loading="lazy" alt="A density of states with a V at minus one, two peaks at minus two and zero, and a very high narrow peak at two." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This is the chain, with <span class="math inline">\(g(E)=1/(\pi\sqrt{4t^2-E^2})\)</span> per site. It is <span class="math inline">\(1/(2\pi t)\approx0.16/t\)</span> at zero energy, it does not vanish there, and it diverges at the band edges <span class="math inline">\(\pm2t\)</span>, as a band in one dimension does. In the picture the broadening of <span class="math inline">\(0.04\,t\)</span> cuts the two peaks to about <span class="math inline">\(0.64/t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. It vanishes in proportion to <span class="math inline">\(|E|\)</span> at zero energy, where the two Dirac cones are, and the broadening of the calculation rounds the tip of the V. It has two peaks at <span class="math inline">\(\pm t\)</span> from the saddle points at <span class="math inline">\(M\)</span>, and it ends at <span class="math inline">\(\pm3t\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. This is the chain, with <span class="math inline">\(g(E)=1/(\pi\sqrt{4t^2-E^2})\)</span> per site. It is <span class="math inline">\(1/(2\pi t)\approx0.16/t\)</span> at zero energy, it does not vanish there, and it diverges at the band edges <span class="math inline">\(\pm2t\)</span>, as a band in one dimension does. In the picture the broadening of <span class="math inline">\(0.04\,t\)</span> cuts the two peaks to about <span class="math inline">\(0.64/t\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. It also has a V, but at <span class="math inline">\(-t\)</span>, where two bands cross, and it has a narrow peak at <span class="math inline">\(2t\)</span> that goes far above the plot. This peak is a flat band, and this is the kagome lattice with <span class="math inline">\(H=-t\sum c_i^\dagger c_j\)</span>. Graphene has no flat band, and its V is at zero energy.</p></li>
 </ul>

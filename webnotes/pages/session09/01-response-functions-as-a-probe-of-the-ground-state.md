@@ -2,7 +2,7 @@
 
 If we perturb a material at one place and at one time, what does the signal at another place and time tell us about its ground state? We will now see that the relation between the two is contained in a response function, which is a property of the unperturbed material. In a clean material whose Hamiltonian does not change in time, it depends only on $x'-x$ and $t'-t$, so each wavevector and frequency $(q,\omega)$ responds alone.
 
-Let us first set up the general experiment, since it will come back in every example of this session. We take a quantum material with a ground state that we understand, or that we think we understand, and we make a small perturbation at position $x$ and time $t$. Then we measure some observable at a different position $x'$ and at a different time $t'$, which is typically later. The relation between what we did at $(x,t)$ and what we observe at $(x',t')$ is contained in a **response function**. Once we know that function completely, we know how the material reacts to a perturbation applied at any place and at any time. We built a first version of this idea in Section [3.2](#sec-3-2), and in Section [3.4](#sec-3-4) linear response gave the Hall conductivity. In this session we use it for every class of material of the course.
+Let us first set up the general experiment, since it will come back in every example of this session. We make a small perturbation at position $x$ and time $t$, and we measure some observable at another position $x'$ and at a later time $t'$. What connects the two is the **response function**. Once we know it completely, we know how the material reacts to a perturbation applied at any place and at any time. We built a first version of this idea in Section [3.2](#sec-3-2), and in Section [3.4](#sec-3-4) linear response gave the Hall conductivity. In this session we use it for most of the materials of the course.
 
 ![The experiment of this section. We perturb the material at one place and one time, and we measure at another place and a later time. The response function is what connects the two. When the ground state has translational symmetry in space and in time, it depends only on the differences $x'-x$ and $t'-t$, which is why we will use $(q,\omega)$.](figures/web/session09/probe.svg){#sch:s09:probe alt="A chain of sites with a red arrow pointing into one site and a blue arrow pointing out of a distant site, joined by an arrow labeled with the response function."}
 
@@ -10,15 +10,15 @@ This point of view does not depend on the observable that we choose, and the sam
 
 - A perturbation in the local electrostatic potential, measured as a change in the local charge density, which gives the **dielectric function**.
 
-- A local magnetic moment or field, measured as a change in the local magnetization at another place, which gives the **magnetic susceptibility**, also called the spin-fluctuation response.
+- A local magnetic moment or field, measured as a change in the local magnetization at another place, which gives the **magnetic susceptibility**.
 
 - A local change of temperature, measured as a change of temperature at another place, which gives the **thermal diffusivity**, the thermal conductivity divided by the heat capacity per unit volume.
 
-There are also two quite different ways to do this experiment in the lab, and we will use both in this session. The first way is a real physical perturbation. If we replace one atom of a metal by an atom of a different element, we have created a real, localized impurity. As we will see in detail in Section [9.6](#sec-9-6), the **Friedel oscillations** that appear in the electronic density show us directly the Fermi surface of the material.
+There are also two different ways to do this experiment in the lab, and we will use both in this session. The first way is a real physical perturbation. If we replace one atom of a metal by an atom of a different element, we have created a real, localized impurity. As we will see in detail in Section [9.6](#sec-9-6), the **Friedel oscillations** that appear in the electronic density show us directly the Fermi surface of the material.
 
-In the second way, the measurement itself is the perturbation. We send a neutron, whose magnetic moment couples to the local moments of a magnetic material. The scattering cross-section that we record then gives directly the magnetic fluctuations of the material, and this is called inelastic neutron scattering. These two experiments look very different, but the formalism behind them, and the kind of information that we obtain, is the same in both cases.
+In the second way, the measurement itself is the perturbation. We send a neutron, whose magnetic moment couples to the local moments of a magnetic material. The scattering cross-section that we record then gives directly the magnetic fluctuations of the material, and this is called inelastic neutron scattering. These two experiments look very different, but the formalism behind them is the same.
 
-Finally, a simplification makes almost everything below possible to compute. When the unperturbed Hamiltonian has translational symmetry in space and does not depend on time, the response function can only depend on $x'-x$ and $t'-t$, and not on $x,t,x',t'$ separately. In this situation the natural language is to Fourier transform to reciprocal space and frequency, $(q,\omega)$, and this is the language that we will use for almost all the rest of this session.
+Finally, a simplification makes almost everything below possible to compute. When the unperturbed Hamiltonian has translational symmetry in space and does not depend on time, the response function can only depend on $x'-x$ and $t'-t$. We then Fourier transform to reciprocal space and frequency, $(q,\omega)$. You can think of a perturbation as a sum of waves, and each wave gives a response with its own wavevector and frequency, so we can study them one by one.
 
 ::: key
 To first order in a perturbation $f(x,t)$, a material that is clean and does not change in time gives the response
@@ -29,7 +29,7 @@ which after a Fourier transform becomes
 
 $$\delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega).$$
 
-With translational symmetry in space and in time, a perturbation at one $(q,\omega)$ gives a response at the same $(q,\omega)$ only. In a crystal, which has only the translations of its lattice, a perturbation at $q$ can also give a response at $q+G$, with $G$ a reciprocal lattice vector.
+So a perturbation at one $(q,\omega)$ gives a response at the same $(q,\omega)$ only. In a crystal it can also give one at $q+G$, with $G$ a reciprocal lattice vector.
 :::
 
 ::: {.steps title="From a response in real space to one in (q, omega)"}
@@ -53,15 +53,15 @@ $$\delta A(x')=\sum_x\chi(x,x')\,f(x).$$
 
 We move the perturbation and the measurement by ten sites, and nothing changes. What does this tell us about $\chi$?
 
-- [ ] It must vanish at large distance.
-
-    This is false. A response that depends only on $x'-x$ can still be constant at all distances, which translational symmetry allows. Symmetry alone does not fix the decay.
-
-- [x] $\chi(x,x')=\chi(x'-x)$, so a perturbation at one wavevector $q$ gives a response at $q$ only.
+- [x] $\chi(x,x')=\chi(x'-x)$, so each wavevector $q$ responds alone.
 
     This is true. Take the pairs $(x,x')=(0,5)$ and $(10,15)$. Both have $x'-x=5$ and the same response, so $\chi$ is a function of one variable. A perturbation $f(x)=e^{iqx}$ then gives $\delta A(x')=\chi(q)\,e^{iqx'}$, with the same $q$.
 
-- [ ] It depends on $x$ and $x'$ separately, as two independent variables.
+- [ ] $\chi(x,x')$ must vanish when $x'$ is far from $x$.
+
+    This is false. A response that depends only on $x'-x$ can still be constant at all distances, which translational symmetry allows. Symmetry alone does not fix the decay.
+
+- [ ] $\chi(x,x')$ depends on $x$ and $x'$ as two independent variables.
 
     This is false. If $\chi$ depended on $x$ and $x'$ separately, the pairs $(0,5)$ and $(10,15)$ would give different values. This happens near a wall or an impurity, but not in the clean infinite chain.
 :::
@@ -73,13 +73,13 @@ We lower the onsite energy of site $x$ by $\delta\mu$. The density at site $x'$ 
 
     This is false. An onsite energy $2t$ sits at $x=20$, and the stripes break on the row and the column of that site. The computed values are $\chi(20,20)=0.09/t$ on that site and $0.25/t$ far from it, at $x=0$. So the response depends on where we perturb, and not only on the distance.
 
-- [x] ![A square map over x and x prime with a red diagonal and stripes parallel to it, which alternate between blue and red and fade away from the diagonal.](figures/web/session09/g1_quiz_ring_clean.svg)
-
-    This is true. Each line parallel to the diagonal has one color, so $\chi(x,x')$ depends only on $x'-x$. The computed value on the diagonal is $0.25/t$ on every site.
-
 - [ ] ![A square map over x and x prime with a red diagonal and irregular red and blue patches next to it, of a different size at each place along the diagonal.](figures/web/session09/g1_quiz_ring_random.svg)
 
     This is false. Every site has a random onsite energy between $-1.5t$ and $1.5t$. The color then changes along the lines next to the diagonal, so two perturbations at the same distance give different responses.
+
+- [x] ![A square map over x and x prime with a red diagonal and stripes parallel to it, which alternate between blue and red and fade away from the diagonal.](figures/web/session09/g1_quiz_ring_clean.svg)
+
+    This is true. Each line parallel to the diagonal has one color, so $\chi(x,x')$ depends only on $x'-x$. The computed value on the diagonal is $0.25/t$ on every site.
 
 The three rings have the hopping $t$, the chemical potential $\mu=0$ at the center of the band and the temperature $0.05t$. They share one color scale, which ends at $\pm0.1/t$, so the diagonal is dark red in all three maps. Only in the clean ring is $\chi$ a function of $x'-x$ alone, which is what allows us to use one $\chi(q)$ for each wavevector.
 :::

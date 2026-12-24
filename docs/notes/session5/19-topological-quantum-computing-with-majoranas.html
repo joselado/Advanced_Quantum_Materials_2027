@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -174,13 +176,13 @@ From before
 </div>
 <p>This is the inverse of <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-17">(5.17)</a> of Section <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a>. An ordinary fermion <span class="math inline">\(c\)</span> is written with two Majorana operators <span class="math inline">\(\gamma_A\)</span> and <span class="math inline">\(\gamma_B\)</span>, which are Hermitian, square to one and anticommute with each other.</p>
 </div>
-<p>Majorana modes get so much attention, beyond their own unusual properties, because of their proposed use in fault-tolerant quantum computing. Majoranas are <strong>non-Abelian anyons</strong>. Exchanging, or braiding, one Majorana around another does not only multiply the many-body ground state by a phase. It acts as a unitary matrix on a degenerate ground-state manifold, so the <em>order</em> in which different braiding operations are done matters. This means that the algebra does not commute, and this is what is called non-Abelian. This follows directly from the structure of the BdG Hamiltonian when more than two Majoranas are present.</p>
-<p>For concreteness, four Majorana operators <span class="math inline">\(\gamma_1,\gamma_2,\gamma_3,\gamma_4\)</span> can be combined again, with pairings of the type of <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-18">(5.18)</a>, into two ordinary fermionic operators, which we can call artificial fermions. So a system with four Majoranas encodes two ordinary fermionic modes. The resulting many-body ground-state manifold, with the states empty, one mode filled, the other mode filled and both filled, is four-fold degenerate. All four states cost zero energy, by the same argument that made <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> zero-energy modes in the Kitaev chain, and this degenerate manifold is the proposed computational basis for a topological qubit.</p>
+<p>Majorana modes get so much attention, beyond their own unusual properties, because of their proposed use in fault-tolerant quantum computing. Majoranas are <strong>non-Abelian anyons</strong>. Exchanging, or braiding, one Majorana around another does not only multiply the many-body ground state by a phase. It acts as a unitary matrix on a degenerate ground-state manifold, so the <em>order</em> in which different braiding operations are done matters, and this is what is called non-Abelian.</p>
+<p>For concreteness, four Majorana operators <span class="math inline">\(\gamma_1,\gamma_2,\gamma_3,\gamma_4\)</span> can be combined again, with pairings of the type of <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-18">(5.18)</a>, into two ordinary fermionic operators, which we can call artificial fermions. So a system with four Majoranas encodes two ordinary fermionic modes. The resulting many-body ground-state manifold, with the states empty, one mode filled, the other mode filled and both filled, is four-fold degenerate. All four states cost zero energy, by the same argument that made <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> zero-energy modes in the Kitaev chain, and a topological qubit is proposed to live in this degenerate manifold.</p>
 <figure id="sch:s05:four_majoranas" class="schematic">
 <img src="../figures/web/session05/four_majoranas.svg" loading="lazy" alt="Four circles for the Majoranas grouped in two pairs on the left, and four short lines at zero energy on the right, two colored for even parity and two for odd parity." />
 <figcaption><strong>Schematic 5.20.</strong> Four Majoranas make two ordinary fermion modes. The four states of the two modes sit at <span class="math inline">\(E=0\)</span>, and the total fermion parity splits them into two even and two odd states. A braid of two Majoranas keeps the parity.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -189,24 +191,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>One.</li>
 <li>Two.</li>
+<li>One.</li>
 <li>Four.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. A single ground state would give no qubit. With four Majoranas, <span class="math inline">\(|00\rangle\)</span> and <span class="math inline">\(|11\rangle\)</span> have even parity and the same zero energy, so there are two states.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Two modes give <span class="math inline">\(2\times2=4\)</span> states, all at zero energy. Only <span class="math inline">\(|00\rangle\)</span> and <span class="math inline">\(|11\rangle\)</span> have even parity, so two states remain for a fixed parity.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. A single ground state would give no qubit. With four Majoranas, <span class="math inline">\(|00\rangle\)</span> and <span class="math inline">\(|11\rangle\)</span> have even parity and the same zero energy, so there are two states.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The four states include <span class="math inline">\(|01\rangle\)</span> and <span class="math inline">\(|10\rangle\)</span> with odd parity. A move from <span class="math inline">\(|00\rangle\)</span> to <span class="math inline">\(|01\rangle\)</span> changes <span class="math inline">\(N\)</span> by one, which no term of a superconductor does, so these are not reached.</p></li>
 </ul>
 </div>
 </details>
 </div>
+<p>So four Majoranas give one qubit, which lives in the two states of one parity.</p>
 <p>Braiding two Majoranas, for example the exchange of <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>, acts on the ground-state manifold as a unitary, which is the main result of this page.</p>
 <div class="keybox">
 <div class="keybox-label">
@@ -228,24 +231,23 @@ To remember
 <p><span class="math display">\[U_{12}\,\gamma_1\,U_{12}^\dagger=\tfrac12\left(\gamma_1-\gamma_2\right)\left(1-\gamma_1\gamma_2\right)=-\gamma_2,\qquad U_{12}\,\gamma_2\,U_{12}^\dagger=\gamma_1,\]</span></p>
 <p>meaning that the braid exchanges the two Majoranas, with a sign on one of them. For two braids that share <span class="math inline">\(\gamma_2\)</span> the same algebra gives</p>
 <p><span class="math display">\[U_{12}U_{23}-U_{23}U_{12}=\gamma_1\gamma_3\neq0 .\]</span></p>
-<p>The products <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_3\gamma_4\)</span> commute instead, since moving one pair past the other takes four exchanges of anticommuting operators, so <span class="math inline">\(U_{12}U_{34}=U_{34}U_{12}\)</span>. We checked these relations with the <span class="math inline">\(4\times4\)</span> matrices of four Majoranas made of two fermion modes.</p>
+<p>The products <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_3\gamma_4\)</span> commute instead, since moving one pair past the other takes four exchanges of anticommuting operators, so <span class="math inline">\(U_{12}U_{34}=U_{34}U_{12}\)</span>.</p>
 </div>
 </details>
 </div>
-<p>This unitary multiplies states by a relative phase built from <span class="math inline">\(e^{i\pi/4}\)</span> times the Majorana product. The exact form is less important than what it implies. Two exchanges that share a Majorana do not commute. Braiding the pair <span class="math inline">\((1,2)\)</span> and then the pair <span class="math inline">\((2,3)\)</span> gives a different final state than braiding <span class="math inline">\((2,3)\)</span> first and <span class="math inline">\((1,2)\)</span> second, since <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_2\gamma_3\)</span> anticommute. Exchanges of disjoint pairs, such as <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((3,4)\)</span>, commute instead.</p>
-<p>This braid algebra that does not commute is what allows sequences of purely topological and geometric moves, which physically means moving Majoranas around one another, to implement non-trivial quantum logic gates. The resulting qubit is stored non-locally, divided between spatially separated Majoranas instead of being in one local degree of freedom. For this reason it is intrinsically resistant to local decoherence and to weak local disorder, and this robustness is the main reason for the interest in topological quantum computing. No section of <code>session5.ipynb</code> implements braiding dynamics or a qubit manifold, since braiding is a dynamical calculation and not a static tight-binding diagonalization.</p>
-<p><a href="#sch:s05:braid_order">Schematic 5.21</a> draws the three cases as worldlines, with time going up. The two exchanges that share a Majorana give two different arrangements, and the two disjoint exchanges give the same one.</p>
+<p>The exact form of this unitary is less important than what it implies. Braiding the pair <span class="math inline">\((1,2)\)</span> and then the pair <span class="math inline">\((2,3)\)</span> gives a different final state than the opposite order. The reason for this is that <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_2\gamma_3\)</span> anticommute. <a href="#sch:s05:braid_order">Schematic 5.21</a> draws these exchanges as worldlines, with time going up, next to two exchanges of disjoint pairs.</p>
 <figure id="sch:s05:braid_order" class="schematic">
 <img src="../figures/web/session05/braid_order.svg" loading="lazy" alt="Three braid diagrams with worldlines that cross. The first two use the same two exchanges in opposite order and end in different arrangements. The third uses two exchanges of disjoint pairs." />
-<figcaption><strong>Schematic 5.21.</strong> Exchanges of Majoranas as worldlines. (a) The exchange of <span class="math inline">\((1,2)\)</span> followed by <span class="math inline">\((2,3)\)</span>. (b) The same exchanges in the opposite order, which ends in a different arrangement. (c) The exchange of <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((3,4)\)</span>, which gives the same result in either order. The operators <span class="math inline">\(i\gamma_1\gamma_2\)</span> and <span class="math inline">\(i\gamma_2\gamma_3\)</span> anticommute, and <span class="math inline">\(i\gamma_1\gamma_2\)</span> and <span class="math inline">\(i\gamma_3\gamma_4\)</span> commute, as we checked on four Majoranas of two fermion modes.</figcaption>
+<figcaption><strong>Schematic 5.21.</strong> Exchanges of Majoranas as worldlines. (a) The exchange of <span class="math inline">\((1,2)\)</span> followed by <span class="math inline">\((2,3)\)</span>. (b) The same exchanges in the opposite order, which ends in a different arrangement. (c) The exchange of <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((3,4)\)</span>, which gives the same result in either order.</figcaption>
 </figure>
+<p>Because the order matters, sequences of purely topological and geometric moves, which physically means moving Majoranas around one another, can implement non-trivial quantum logic gates. The resulting qubit is stored non-locally, divided between Majoranas that are far apart. A local perturbation touches only one of them, and the parity needs both. For this reason the qubit is intrinsically resistant to local decoherence and to weak local disorder, and this robustness is the main reason for the interest in topological quantum computing. The notebook has no cell on braiding, since braiding is a dynamical calculation.</p>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
 <p>In our reading, the qubit of this page is read by measuring the fermion parity of a pair of Majoranas. This reading holds for a device only if the parity that it measures is carried by such a pair. In an indium arsenide-aluminium device, a gate-defined superconducting nanowire is tunnel-coupled to quantum dots, and a fermion parity of the nanowire is read in a single shot from the quantum capacitance of the dots. The parity measurement has an assignment error probability of <span class="math inline">\(1\%\)</span>. The dwell time in each of the two states is longer than 1 ms at in-plane magnetic fields of approximately <span class="math inline">\(2\)</span> T. The measurement is in <a href="https://www.nature.com/articles/s41586-024-08445-2">this article</a>, which discusses it in terms of both topologically trivial and non-trivial origins.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -255,8 +257,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The exchange of Majoranas <span class="math inline">\((1,2)\)</span> and the exchange of <span class="math inline">\((2,3)\)</span>.</li>
-<li>The exchange of <span class="math inline">\((1,2)\)</span> and the exchange of <span class="math inline">\((3,4)\)</span>.</li>
 <li>The exchange of <span class="math inline">\((2,3)\)</span> and the exchange of <span class="math inline">\((3,4)\)</span>.</li>
+<li>The exchange of <span class="math inline">\((1,2)\)</span> and the exchange of <span class="math inline">\((3,4)\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -264,15 +266,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The braid <span class="math inline">\((1,2)\)</span> is generated by <span class="math inline">\(i\gamma_1\gamma_2\)</span> and <span class="math inline">\((2,3)\)</span> by <span class="math inline">\(i\gamma_2\gamma_3\)</span>. These generators anticommute, like <span class="math inline">\(\sigma_z\)</span> and <span class="math inline">\(\sigma_x\)</span>, so the two braids do not commute and the order changes the final state.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The braids of <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((3,4)\)</span> share no Majorana, so <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_3\gamma_4\)</span> commute and the order does not matter.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. These two share the Majorana <span class="math inline">\(\gamma_3\)</span>, so <span class="math inline">\(\gamma_2\gamma_3\)</span> and <span class="math inline">\(\gamma_3\gamma_4\)</span> anticommute. In the even sector <span class="math inline">\(i\gamma_3\gamma_4\)</span> acts like <span class="math inline">\(\sigma_z\)</span> and <span class="math inline">\(i\gamma_2\gamma_3\)</span> like <span class="math inline">\(\sigma_x\)</span>, which do not commute.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The braids of <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((3,4)\)</span> share no Majorana, so <span class="math inline">\(\gamma_1\gamma_2\)</span> and <span class="math inline">\(\gamma_3\gamma_4\)</span> commute and the order does not matter.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -281,18 +283,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(-1\)</span></li>
 <li><span class="math inline">\(1\)</span></li>
+<li><span class="math inline">\(-1\)</span></li>
 <li><span class="math inline">\(0\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. We write <span class="math inline">\((\gamma_1\gamma_2)^2=\gamma_1\gamma_2\gamma_1\gamma_2\)</span> and move the second <span class="math inline">\(\gamma_1\)</span> to the left, which gives a minus sign. What is left is <span class="math inline">\(-\gamma_1^2\gamma_2^2=-1\)</span>, and this is why <span class="math inline">\(\exp(\frac{\pi}{4}\gamma_1\gamma_2)\)</span> behaves as <span class="math inline">\(e^{i\pi/4}\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The value <span class="math inline">\(1\)</span> holds for two operators that commute, such as <span class="math inline">\(\sigma_z\)</span> on two different sites. For the two Majoranas of one mode <span class="math inline">\(c\)</span>, <span class="math inline">\(\gamma_1\gamma_2=-i(2c^\dagger c-1)\)</span>, which is <span class="math inline">\(i\)</span> on the empty state and <span class="math inline">\(-i\)</span> on the filled one, so its square is <span class="math inline">\(-1\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. We write <span class="math inline">\((\gamma_1\gamma_2)^2=\gamma_1\gamma_2\gamma_1\gamma_2\)</span> and move the second <span class="math inline">\(\gamma_1\)</span> to the left, which gives a minus sign. What is left is <span class="math inline">\(-\gamma_1^2\gamma_2^2=-1\)</span>, and this is why <span class="math inline">\(\exp(\frac{\pi}{4}\gamma_1\gamma_2)\)</span> behaves as <span class="math inline">\(e^{i\pi/4}\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. <span class="math inline">\(\gamma_1\gamma_2\)</span> does not square to zero as <span class="math inline">\(c^2=0\)</span> does. On the empty state it is <span class="math inline">\(i\)</span> and on the filled state <span class="math inline">\(-i\)</span>, so its square is <span class="math inline">\(-1\)</span> on both.</p></li>
 </ul>

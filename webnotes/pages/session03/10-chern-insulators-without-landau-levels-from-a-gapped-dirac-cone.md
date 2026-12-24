@@ -8,11 +8,11 @@ This is the Hall conductivity of Section [3.5](#sec-3-5). The integer $C$ is the
 
 Now we come back to the question from the beginning of the session. A Chern insulator needs a broken time-reversal symmetry. In fact, one can show directly from [(3.4)](#eq-3-4) that $\sigma_{xy}\equiv 0$ whenever time-reversal symmetry holds, since time reversal changes the sign of the Berry curvature. However, nothing in the derivation of the Chern number required a magnetic field or Landau levels. So the question is if we can obtain a finite Chern number from an ordinary lattice band structure, using only terms that break time-reversal symmetry and that are entirely inside the lattice itself.
 
-The method is to look for a lattice that has a **massive Dirac equation** in its low-energy expansion. Several two-dimensional lattices have massless Dirac points in their band structure, such as the honeycomb lattice, the kagome lattice and a square lattice with $\pi$-flux. This is the same Dirac cone that we derived for graphene in Section [2.11](#sec-2-11). Close to one such point, the low-energy Hamiltonian has the form
+The Berry curvature is large where the filled and the empty band are close in energy. So the method is to look for a lattice that has a **massive Dirac equation**, which is a cone with a small gap, in its low-energy expansion. Several two-dimensional lattices have massless Dirac points in their band structure, such as the honeycomb lattice, the kagome lattice and a square lattice with $\pi$-flux. This is the same Dirac cone that we derived for graphene in Section [2.11](#sec-2-11). Close to one such point, the low-energy Hamiltonian has the form
 
 $$H(k) = k_x\,\sigma_x + \lambda\, k_y\,\sigma_y + m\,\sigma_z, \tag{3.7}$$
 
-with $\lambda = \pm 1$ fixed by the chirality of the lattice at this Dirac point, and $m$ a mass term that opens a gap, $E_\pm(k) = \pm\sqrt{k_x^2+k_y^2+m^2}$. We compute the Berry curvature of the lower band and integrate it, with the same procedure as in [(3.4)](#eq-3-4) but now over the small region of momentum space where the curvature is concentrated.
+with $m$ a mass term that opens a gap, $E_\pm(k) = \pm\sqrt{k_x^2+k_y^2+m^2}$. The sign $\lambda = \pm 1$ is the chirality of this Dirac point. It says if the relative phase between the two components of the massless state grows or decreases when $k$ goes around the point. We compute the Berry curvature of the lower band and integrate it, with the same procedure as in [(3.4)](#eq-3-4) but now over the small region of momentum space where the curvature is concentrated.
 
 ::: key
 The Chern number of a single gapped Dirac cone [(3.7)](#eq-3-7) is
@@ -56,11 +56,11 @@ Let us see what [(3.8)](#eq-3-8) means for one cone, in [](#sch:s03:dirac_mass).
 
 ![A single gapped Dirac cone $H=k_x\sigma_x+\lambda k_y\sigma_y+m\sigma_z$ of [(3.7)](#eq-3-7) with $\lambda=+1$, in units of $|m|$. In (a) the bands are $\pm\sqrt{k^2+m^2}$, the same for both signs of $m$, and the dotted lines are the massless cone. In (b) the Berry curvature of the lower band is $\Omega=\lambda m/2(k^2+m^2)^{3/2}$, and its integral over the plane divided by $2\pi$ is $\pm\tfrac12$, as in [(3.8)](#eq-3-8). Look at how the same bands give opposite curvature, since the sign of $C$ is in the wavefunctions and not in the energies.](figures/web/session03/dirac_mass.svg){#sch:s03:dirac_mass alt="Left, the two bands of a gapped Dirac cone. Right, the Berry curvature of the lower band, a positive peak for positive mass and a negative peak for negative mass."}
 
-The half-integer in [(3.8)](#eq-3-8) is not an inconsistency. A real lattice always has an even number of Dirac points related by time-reversal symmetry, and the honeycomb lattice has two, which are usually called $K$ and $K'$. Only the *sum* of their contributions needs to be an integer.
+The half-integer in [(3.8)](#eq-3-8) is not an inconsistency. A lattice with time-reversal symmetry has an even number of such Dirac points, and the honeycomb lattice has two, which are usually called $K$ and $K'$. Only the *sum* of their contributions needs to be an integer.
 
-![The two Dirac cones of the honeycomb lattice, at $K$ and $K'$, drawn over the Brillouin zone. These are the points where a mass term of [(3.7)](#eq-3-7) opens a gap. Look at the two cones, since a staggered potential gives the same mass at both, while $\lambda$ has opposite signs.](figures/s02f04_dirac.svg){panel="c" alt="Two Dirac cones at the corners of the hexagonal Brillouin zone of the honeycomb lattice."}
+![The two Dirac cones of the honeycomb lattice, at $K$ and $K'$, drawn over the Brillouin zone. These are the points where a mass term of [(3.7)](#eq-3-7) opens a gap.](figures/s02f04_dirac.svg){panel="c" alt="Two Dirac cones at the corners of the hexagonal Brillouin zone of the honeycomb lattice."}
 
-This is where the choice of the mass term matters, and we will work out the two natural choices explicitly, because they give qualitatively different physics. At $K$ and $K'$ the chirality $\lambda$ has opposite sign, since the two points are time-reversal partners. Let us first open the gap with a staggered sublattice potential, which raises the onsite energy on one honeycomb sublattice and lowers it on the other. This mass term is an ordinary scalar potential, so it has the *same* sign $m$ at both $K$ and $K'$. From [(3.8)](#eq-3-8), the two Dirac points then give Chern numbers of opposite sign, $+\tfrac12\,\mathrm{sgn}(m)$ and $-\tfrac12\,\mathrm{sgn}(m)$, which cancel. The result is $C=0$, which is an ordinary insulator that is topologically trivial, and this is the same kind of gap as in boron nitride.
+This is where the choice of the mass term matters. There are two natural choices, which give different physics, and we take the simplest one here and the other one in Section [3.10b](#sec-3-10b). At $K$ and $K'$ the chirality $\lambda$ has opposite sign, since the two points are time-reversal partners. Let us first open the gap with a staggered sublattice potential, which raises the onsite energy on one honeycomb sublattice and lowers it on the other. This mass term is an ordinary scalar potential, so it has the *same* sign $m$ at both $K$ and $K'$. From [(3.8)](#eq-3-8), the two Dirac points then give Chern numbers of opposite sign, $+\tfrac12\,\mathrm{sgn}(m)$ and $-\tfrac12\,\mathrm{sgn}(m)$, which cancel. The result is $C=0$, which is an ordinary insulator that is topologically trivial, and this is the same kind of gap as in boron nitride.
 
 ::: lab
 A gap of this trivial kind has been reported in graphene itself. In graphene grown epitaxially on a SiC substrate a gap of about $0.26$ eV appears in the electronic spectrum, and it decreases as the number of layers grows. The authors propose that the gap comes from the breaking of the sublattice symmetry by the substrate. This is the staggered potential of this page, and with [(3.7)](#eq-3-7) the gap is $2|m|\approx0.26$ eV. Such a gap has $C=0$, so it gives no quantized Hall conductivity. The measurement is in [this article](https://www.nature.com/articles/nmat2003).
@@ -77,14 +77,13 @@ with the mass $m$ and the chirality $\lambda=\pm1$. For $\lambda=+1$ and $m>0$ i
 
     This is false. The jump of $C$ from $m>0$ to $m<0$ is one, since the value goes from $+\tfrac12$ to $-\tfrac12$. The value of a single cone is never larger than $\tfrac12$ in size.
 
-- [ ] $+\tfrac12$, since the gap has the same size.
+- [ ] $+\tfrac12$.
 
     This is false. The curvature is proportional to $m$, so it is odd in $m$. The gap $2|m|$ is the same for $m=0.1$ and $m=-0.1$, but the Berry curvature has the opposite sign and so does $C$.
 
 - [x] $-\tfrac12$.
 
     This is true. The Chern number of one cone is $\tfrac12\,\mathrm{sgn}(m)\,\mathrm{sgn}(\lambda)$. It depends on the sign of the mass and not on its size, so a change of sign of $m$ changes the sign of $C$.
-
 :::
 
 ::: quiz
@@ -94,18 +93,17 @@ $$\Omega(k) = \frac{m}{2\,(k^2+m^2)^{3/2}},$$
 
 where $m$ is the mass and $k$ is the distance to the Dirac point. We make the mass ten times smaller, from $m=1$ to $m=0.1$. What happens to the integral of $\Omega$ over the plane?
 
-- [ ] It becomes ten times smaller, as the gap does.
+- [ ] It becomes ten times smaller.
 
     This is false. For $m=1$ the peak has the height $0.5$, and for $m=0.1$ it has the height $50$. The integral over the plane is $\pi$ for both, which is $C=\tfrac12$.
-
-- [ ] It becomes a hundred times larger, as the height of the peak does.
-
-    This is false. The peak is $100$ times higher, but its width is $|m|$, so the area where it sits is $100$ times smaller. For both masses one half of the integral is inside the radius $k=\sqrt3\,|m|$, which is $1.73$ for $m=1$ and $0.173$ for $m=0.1$.
 
 - [x] It does not change.
 
     This is true. The integral is $\pi\,\mathrm{sgn}(m)$ for any size of the mass. A smaller mass gives a higher and narrower peak with the same area, so a small gap needs a fine k-mesh around the Dirac point.
 
+- [ ] It becomes a hundred times larger.
+
+    This is false. The peak is $100$ times higher, but its width is $|m|$, so the area where it sits is $100$ times smaller. For both masses one half of the integral is inside the radius $k=\sqrt3\,|m|$, which is $1.73$ for $m=1$ and $0.173$ for $m=0.1$.
 :::
 
 ::: quiz
@@ -119,14 +117,13 @@ with the mass $m$ and the chirality $\lambda$. A staggered potential gives $m=0.
 
     This is false. The cone with $\lambda=-1$ gives $\tfrac12\cdot(+1)\cdot(-1)=-\tfrac12$ and not $+\tfrac12$. On the lattice with a staggered potential of $0.5$, the sum of the Berry curvature over a mesh of 60 by 60 points gives $C=0.000$.
 
+- [ ] $C=\tfrac12$
+
+    This is false. Both cones have a gap, so both give their half. A total of $\tfrac12$ would need the second cone to give $0$, but a cone with $m=0.5$ gives $\pm\tfrac12$.
+
 - [x] $C=\tfrac12-\tfrac12=0$
 
     This is true. The mass has the same sign at both cones and the chirality has opposite signs, so the two halves cancel. This is an ordinary insulator, with the same kind of gap as boron nitride.
-
-- [ ] $C=\tfrac12$
-
-    This is false. Both cones have a gap, so both give their half, and the Chern number of a filled band of a lattice is an integer. A total of $\tfrac12$ would need the second cone to give $0$, but a cone with $m=0.5$ gives $\pm\tfrac12$.
-
 :::
 
 ::: quiz
@@ -140,10 +137,9 @@ A lattice model has one gapped Dirac cone and no other states near the gap. The 
 
     This is false. The term $m\sigma_z$ gives the spectrum $\pm\sqrt{k^2+m^2}$ with a gap $2|m|$ for a single cone. The reason is not the gap, but the integer quantization of $C$ on a lattice.
 
-- [x] No, since the Chern number of a filled band of a lattice is an integer.
+- [x] No, since the total Chern number is an integer.
 
-    This is true. The half of the cone is completed by the rest of the zone. This is either a second cone, like $K$ and $K'$ in the honeycomb lattice, or the part of the band far from the cone. An example of the second case is the model with $\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)$ and $m=-1.9$, where one cone with mass $0.1$ comes with $|C|=1$.
-
+    This is true. The Chern number of a filled band of a lattice is an integer. The half of the cone is completed by the rest of the zone. This is either a second cone, like $K$ and $K'$ in the honeycomb lattice, or the part of the band far from the cone. An example of the second case is the model with $\mathbf d=(\sin k_x,\sin k_y,m+\cos k_x+\cos k_y)$ and $m=-1.9$, where one cone with mass $0.1$ comes with $|C|=1$.
 :::
 
 :::: problem

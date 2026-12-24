@@ -1,28 +1,28 @@
 ## Machine learning and many-body physics in two directions {#sec-10-1 number="10.1"}
 
-In which two directions does machine learning meet the many-body physics of the course, and what does it mean to train a network? The session goes in these two directions, and it is useful to know which one we are following at each point. We arrive at the loss and the gradient descent of [(10.1)](#eq-10-1), the one template of the session, where each use of a network is a choice of input, output and loss.
+In which two directions does machine learning meet the many-body physics of the course, and what does it mean to train a network? The session goes in these two directions, and it is useful to know which one we are following at each point. We arrive at the loss and the gradient descent of [(10.1)](#eq-10-1), the one template of the session.
 
 In one direction, we use machine-learning architectures, mostly neural networks, to solve many-body problems. Examples are to represent wavefunctions that are too large to store, to reconstruct states from measurements, to classify phases of matter and to learn Hamiltonians from experimental observables. In the other direction, we use many-body architectures, in particular tensor networks, as machine-learning tools, and we apply them to ordinary tasks such as image classification.
 
-Under both directions there is a third theme, which is probably the most important one in practice. This is to combine machine learning with the condensed-matter methods that we already have, such as density functional theory, phase classification and the extraction of Hamiltonians. Together they solve problems that are hard for each of the two approaches alone. We start with neural networks and how they learn, and then we see neural network quantum states and tomography in Section [10.3](#sec-10-3). Then come tensor networks used as machine learning in Section [10.4](#sec-10-4) and machine learning inside density functional theory in Section [10.5](#sec-10-5). At the end we see phase classification in Section [10.6](#sec-10-6) and Hamiltonian learning in Section [10.7](#sec-10-7).
+Under both directions there is a third theme, which is probably the most important one in practice. This is to combine machine learning with the condensed-matter methods that we already have, such as density functional theory, phase classification and the extraction of Hamiltonians. Together they solve problems that are hard for each of the two approaches alone. We start with neural networks and how they learn. The quantum states of Section [10.3](#sec-10-3), the phases of Section [10.6](#sec-10-6) and the Hamiltonians of Section [10.7](#sec-10-7) then follow the first direction. The tensor networks of Section [10.4](#sec-10-4) follow the second one, and Section [10.5](#sec-10-5) puts a network inside density functional theory.
 
 ## Neural networks as function approximators {#sec-10-2 number="10.2"}
 
-Machine learning is a large field, and we should say clearly which part of it we use in this session. There are three broad types of task. **Supervised learning** maps labeled inputs to outputs, and the standard example is image classification. This is the type that we will use in the rest of the session. **Generative learning** models a probability distribution directly, so that one can *sample* new instances from it. For instance, a generative adversarial network that is trained on photographs of cats can produce realistic images of cats that never existed. **Reinforcement learning** trains an agent to choose the actions that maximize a cumulative reward, given the state of its environment.
+Machine learning is a large field, and we should say clearly which part of it we use in this session. There are three broad types of task. **Supervised learning** maps labeled inputs to outputs, and the standard example is image classification. This is the type that we will use most in this session. The neural network quantum states of Section [10.3a](#sec-10-3) are an exception, since they need no labels. **Generative learning** models a probability distribution directly, so that one can *sample* new instances from it. For instance, a generative adversarial network that is trained on photographs of cats can produce realistic images of cats that never existed. **Reinforcement learning** trains an agent to choose the actions that maximize a cumulative reward, given the state of its environment. We will not develop the last two types further.
 
-In this session we will not develop generative or reinforcement learning further, even though both of them have real uses in other parts of quantum materials. We keep the GAN example with cat faces in mind only to remember that supervised learning is not the whole field, even if it is all that we use in this session.
+We can think of a deep neural network as a very flexible function with parameters. It takes an input, which is an array of numbers, passes it through a sequence of layers, and gives an output, which is another array of numbers. Inside a layer, the value of each node is a nonlinear function of the values of all the nodes in the previous layer, combined with a set of free parameters. These parameters are the *weights*, one for each connection, and the *biases*, one for each node. The simplest case is a node with one input $x$, which gives for example $\tanh(wx+b)$, with the weight $w$ and the bias $b$.
 
-We can think of a deep neural network as a very flexible function with parameters. It takes an input, which is an array of numbers, passes it through a sequence of layers, and gives an output, which is another array of numbers. Inside a layer, the value of each node is a nonlinear function of the values of all the nodes in the previous layer, combined with a set of free parameters. These parameters are the *weights*, one for each connection, and the *biases*, one for each node. The architecture, which is the number and the width of the layers, fixes how complex a function the network *can* represent. The specific values of the weights and biases, which we call together $\theta$, fix which function it *does* represent at a given moment.
+The architecture, which is the number and the width of the layers, fixes how complex a function the network *can* represent. The specific values of the weights and biases, which we call together $\theta$, fix which function it *does* represent at a given moment.
 
 To train a network means to search over $\theta$ for the values that make the network give the function that we want. In practice, we define a **loss function** $\mathcal{L}(\theta)$ that measures how far the output of the network is from the desired one, and we minimize it. This is usually done with backpropagation, which is an efficient and exact way to compute $\partial
-\mathcal{L}/\partial\theta$ with the chain rule, together with gradient descent.
+\mathcal{L}/\partial\theta$ with the chain rule, together with gradient descent. You can think of the loss as a landscape over the values of $\theta$. The gradient points uphill, so each update is a step downhill, and the learning rate $\eta$ sets how long the step is.
 
 ::: key
 The loss of a network and the step of gradient descent are
 
 $$\mathcal{L}(\theta) = \sum_n \left\| f_\theta(x_n) - y_n \right\|^2, \qquad \theta \;\longrightarrow\; \theta - \eta\, \nabla_\theta \mathcal{L}(\theta), \tag{10.1}$$
 
-where $\{(x_n, y_n)\}$ is a set of labeled training examples and $\eta$ is the learning rate. Every use of a network in this session is a choice of the input $x_n$, the output $f_\theta(x_n)$ with its label $y_n$ when there is one, and the loss. The training is always gradient descent, in its simplest form the update above with the learning rate $\eta$.
+where $\{(x_n, y_n)\}$ is a set of labeled training examples and $\eta$ is the learning rate. Every use of a network in this session is a choice of the input $x_n$, the output $f_\theta(x_n)$ with its label $y_n$ when there is one, and the loss. Except for the tensor network of Section [10.4](#sec-10-4), the training is always gradient descent, in its simplest form the update above with the learning rate $\eta$.
 :::
 
 ::: {.steps title="From the squared loss to its gradient by the chain rule"}
@@ -48,8 +48,6 @@ $$\mathcal L(\theta-\eta\nabla\mathcal L)\approx\mathcal L(\theta)-\eta\,|\nabla
 
 and the second term is negative for $\eta>0$ and $\nabla\mathcal L\neq0$. So a small enough step always lowers the loss, while a large step can raise it, as the problem of this page shows.
 :::
-
-Every use of a neural network in this session is a variation of [(10.1)](#eq-10-1), even when the physics attached to it is exotic. We have to choose the right input, the right output and the right loss, and then the training procedure is always the same gradient descent.
 
 ::: quiz
 A network $f_\theta$ is trained with the loss and the update
@@ -80,7 +78,7 @@ In the update $\theta\to\theta-\eta\nabla_\theta\mathcal{L}$ the learning rate $
 
     This is false. Take $\mathcal L=\theta^2/2$, so the update is $\theta\to(1-\eta)\theta$. For $\eta=1$ the minimum is reached in one step, and for $\eta=2.5$ the factor is $-1.5$, which diverges.
 
-- [x] The steps overshoot the minimum, and the loss can oscillate or grow.
+- [x] The steps overshoot, and the loss can oscillate or grow.
 
     This is true. For $\mathcal L=\theta^2/2$ with $\eta=2.5$ we get $\theta\to-1.5\theta$, so the loss grows by $2.25$ at every step. For $\eta=2$ the point oscillates between $\pm\theta$.
 
@@ -91,11 +89,11 @@ In the update $\theta\to\theta-\eta\nabla_\theta\mathcal{L}$ the learning rate $
     This is false. For $\mathcal L=\theta^2/2$ the gradient is $\theta$. A large $\eta$ makes $|\theta|$ larger, so the gradient grows and does not vanish until $\theta=0$.
 :::
 
-The concrete example that we keep in mind is the classification of images of cats and dogs, since we will use the same architecture two more times in this session. An image is an $N\times N$ matrix of pixel values. We flatten it into the input layer of the network. The output layer has only two nodes, with the target $(1,0)$ for a cat and $(0,1)$ for a dog. We train on a labeled set of images by minimizing [(10.1)](#eq-10-1), with $f_\theta$ the output of the network and $y_n$ the one-hot label. Once the network is trained, it classifies new images that have no label.
+The concrete example that we keep in mind is the classification of images of cats and dogs, since we will use the same architecture two more times in this session. An image is an $N\times N$ matrix of pixel values. We flatten it into the input layer of the network. The output layer has only two nodes, with the target $(1,0)$ for a cat and $(0,1)$ for a dog. This is called a one-hot label, since the entry of the right class is one and the others are zero. We train on a labeled set of images by minimizing [(10.1)](#eq-10-1), with $f_\theta$ the output of the network and $y_n$ the one-hot label. Once the network is trained, it classifies new images that have no label.
 
 This template can be used in many cases, since nothing in it depends on the input being a photograph. It only needs the input to be an array of numbers with a categorical label. We will see the same structure, an input matrix and a one-hot output, again in Section [10.6](#sec-10-6), where a spin configuration takes the place of the photograph. Figure [10.1](#fig:s10:template) shows the template once, and the four later constructions of this session use it without change except for the choice of input, output and loss.
 
-![The construction that the rest of this session uses again and again. **Left.** A deep network is a parametric function $f_\theta$. The architecture, which is the number of layers and their width, fixes which functions it *can* represent, and the weights and biases $\theta$ fix which one it *does* represent at a given moment. Here the input is a small picture and the output is a one-hot label. **Right.** Training is the loop of [(10.1)](#eq-10-1). We evaluate the output, compare it with the label through a loss, obtain $\partial\mathcal{L}/\partial\theta$ exactly with backpropagation, take a gradient step and repeat.](figures/s10f01_networktemplate.svg){#fig:s10:template number="10.1"}
+![The construction that the rest of this session uses again and again. **Left.** A deep network is a parametric function $f_\theta$, here with a small picture as the input and a one-hot label as the output. The architecture fixes which functions it *can* represent, and the weights and biases $\theta$ fix which one it *does* represent. **Right.** Training is the loop of [(10.1)](#eq-10-1). We evaluate the output, compare it with the label through a loss, obtain $\partial\mathcal{L}/\partial\theta$ with backpropagation, take a gradient step and repeat.](figures/s10f01_networktemplate.svg){#fig:s10:template number="10.1"}
 
 ::: quiz
 A network with one hidden layer of $H$ neurons gives the function

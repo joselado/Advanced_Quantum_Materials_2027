@@ -14,13 +14,13 @@ where $t_{ij}$ are the hopping matrix elements between sites $i$ and $j$. In thi
 
 $$H = \sum_n \epsilon_n\, \Psi_n^\dagger \Psi_n, \qquad \Psi_n^\dagger = \sum_i a_{n,i}\, c_i^\dagger.$$
 
-Symmetries allow us to find this diagonal form, or at least strong qualitative and quantitative properties of it, without doing the diagonalization explicitly. This is the motivation for everything in this session. We will use symmetry not to classify order, but to simplify how we solve a quantum many-body problem.
+Here $\epsilon_n$ is the energy of the eigenstate $n$, and $a_{n,i}$ is its amplitude on the site $i$. Symmetries allow us to find this diagonal form, or at least strong qualitative and quantitative properties of it, without doing the diagonalization explicitly. This is the motivation for everything in this session.
 
 ## Simplifying problems with symmetry in simple examples {#sec-2-2 number="2.2"}
 
 We have all used this method before, also outside quantum mechanics. Let us take an infinite plane with a uniform positive charge, and let us ask in which direction the electric field points at some position away from the plane. It can point straight out, or it can be tilted by some angle. We can apply a mirror symmetry that exchanges left and right. The charge distribution does not change under this reflection, so the true field must also map to itself under the same reflection. A tilted field does not pass this test, since its mirror image is tilted in the other direction, while a field that points straight out does pass it. Since the electric field at that point is unique, symmetry alone removes every answer except the one perpendicular to the plane, and we never have to compute the integral from Coulomb's law.
 
-The same argument also works for a less simple shape. Let us replace the infinite plane by an ellipse with a uniform charge, which is an egg-shaped charge distribution. We ask the same question about the field at some point on its mirror axis. Mirror symmetry again gives the answer without tilt, this time with the reflection axis of the ellipse, and again without any explicit integration. Note that this only works on the mirror axis. At a point away from it the reflection maps the point to a different point, and symmetry alone does not fix the direction there. [](#sch:s02:mirror_field) draws both cases.
+The same argument also works for a less simple shape. Let us replace the infinite plane by an ellipse with a uniform charge, which is an egg-shaped charge distribution. We ask the same question about the field at some point on its mirror axis. Mirror symmetry again gives the answer without tilt, this time with the reflection axis of the ellipse. Note that this only works on the mirror axis. At a point away from it the reflection maps the point to a different point, and symmetry alone does not fix the direction there. [](#sch:s02:mirror_field) draws both cases.
 
 ::: key
 When a problem has a unique answer, a symmetry that leaves the problem unchanged also leaves the answer unchanged. A mirror leaves every point of its axis in place, so on the mirror axis of a charge the electric field can only point along the axis, and we find this with no integral.
@@ -35,18 +35,18 @@ Each picture shows a charged egg with one mirror axis, dashed. A point sits on t
 
     This is false. The mirror turns this arrow into the arrow that points to the left, at the same point. Take two equal charges at $(\pm d,0)$ and a point $(0,y)$ on the axis $x=0$. Their components along $x$ cancel, and the field points along $y$ only.
 
-- [x] ![The same charged egg, mirror axis and point, with an arrow at the point that points up along the axis.](figures/web/session02/g1_quiz_field_along.svg)
-
-    This is true. A component perpendicular to the axis is mapped by the mirror to the opposite component. The point lies on the axis, so the two are the field at the same point, and this component has to vanish.
-
 - [ ] ![The same charged egg, mirror axis and point, with an arrow at the point that is tilted by 45 degrees from the axis.](figures/web/session02/g1_quiz_field_tilted.svg)
 
     This is false. The tilted arrow has a part across the axis, and the mirror turns it into the arrow tilted to the other side. Both would be the field at the same point, so only the part along the axis can stay. This holds for any charge with this mirror, and it does not need a plane.
 
+- [x] ![The same charged egg, mirror axis and point, with an arrow at the point that points up along the axis.](figures/web/session02/g1_quiz_field_along.svg)
+
+    This is true. A component perpendicular to the axis is mapped by the mirror to the opposite component. The point lies on the axis, so the two are the field at the same point, and this component has to vanish.
+
 Only the components that the mirror leaves unchanged can survive on the axis.
 :::
 
-Mirrors are only the simplest case. A circle stays the same under any rotation. A square stays the same only under rotations by $90^\circ$, $180^\circ$, and $270^\circ$, and a shape with less symmetry may stay the same only under a single mirror. Quantum systems can have much richer symmetries, which are also much less obvious than these, and in the following we turn this richer structure into a systematic tool.
+Mirrors are only the simplest case. A circle stays the same under any rotation. A square stays the same only under a few of them, and a shape with less symmetry may stay the same only under a single mirror. Quantum systems can have much richer symmetries, which are also much less obvious than these, and in the following we turn this richer structure into a systematic tool.
 
 ::: quiz
 How many rotations, counting the identity, leave a square unchanged?

@@ -15,7 +15,7 @@ In this session we started from the Bloch Hamiltonian of Section [2.5](#sec-2-5)
 - A lattice with a **massive Dirac equation** [(3.7)](#eq-3-7) gives Chern number $\tfrac12\,
     \mathrm{sgn}(m)\,\mathrm{sgn}(\lambda)$ for each Dirac point [(3.8)](#eq-3-8). Whether the contributions of Dirac points related by time reversal cancel or add depends only on how the mass term transforms under time reversal. This is what separates the trivial gap of a staggered sublattice potential from a real **Chern insulator**, which is the Haldane model. This is the answer to the opening question of the session, which was what happens when we open a gap in the Dirac cone of the honeycomb lattice.
 
-- If we put together two copies of [(3.7)](#eq-3-7) with opposite masses, one for each spin, time-reversal symmetry is preserved ($C=0$) and the spin Chern number $C_s=\pm2$ stays non-trivial [(3.9)](#eq-3-9). This is the **quantum spin Hall insulator**, with helical edge states that are protected by Kramers degeneracy and not by a broken symmetry.
+- If we put together two copies of the Haldane model with opposite masses, one for each spin, time-reversal symmetry is preserved ($C=0$) and the spin Chern number $C_s=\pm2$ stays non-trivial [(3.9)](#eq-3-9). This is the **quantum spin Hall insulator**, with helical edge states that are protected by Kramers degeneracy and not by a broken symmetry.
 
 - The same invariants apply beyond electrons, for example to magnons, and also beyond quantum mechanics, to any system with a dispersion relation.
 
@@ -38,20 +38,19 @@ $$C_{\text{Dirac}} = \frac{1}{2}\,\mathrm{sgn}(m)\,\mathrm{sgn}(\lambda).$$
 
 Here $m$ is its mass and $\lambda=\pm1$ is its chirality. The chirality is opposite at the two points. What decides whether the two points cancel or add?
 
-- [ ] The lattice constant.
+- [ ] How large the lattice constant is.
 
     This is false. The Chern number is a dimensionless integer. Rescaling the lattice constant from $a$ to $2a$ changes neither the staggered potential, with $C=0$, nor the Haldane coupling, with $C=\pm1$.
 
-- [ ] The size of the mass.
+- [ ] How large the mass is at each point.
 
     This is false. A staggered potential $0.5\,t$ gives the gap $1.0\,t$, and a Haldane coupling $t_2=0.1\,t$ gives the gap $6\sqrt{3}\,t_2\approx1.04\,t$. The two masses have about the same size, but the first one gives $C=0$ and the second one gives $C=\pm1$.
 
-- [x] How the mass term transforms under time reversal.
+- [x] How the mass transforms under time reversal.
 
     This is true. A staggered potential is even under time reversal and gives the same mass at both valleys, so the half-integers cancel. The Haldane coupling is odd under time reversal, so the half-integers add.
 
     ![The two lattices. Left, the staggered potential, which is even under time reversal. Right, the Haldane second-neighbor hopping, which is odd.](figures/s03f05_masses.svg){panel="lat" alt="Two honeycomb lattices, one with a staggered onsite potential plus and minus m, and one with the imaginary second-neighbor hopping of the Haldane coupling."}
-
 :::
 
 ::: quiz
@@ -68,7 +67,6 @@ One edge of a quantum spin Hall insulator has two states inside the gap. They cr
 - [ ] Translational symmetry along the edge.
 
     This is false. Take a ribbon with a random potential on every site, with values between $-0.5\,t$ and $0.5\,t$, the same for both spins. It breaks the translations, and the edge spectrum has no gap. A random exchange field of the same size breaks time reversal. When it has a component in the plane, it opens gaps of order $0.1\,t$ to $0.4\,t$ in the edge spectrum, which change with the realization.
-
 :::
 
 ::: quiz
@@ -78,10 +76,6 @@ $$\sigma_{xy} = \frac{e^2}{h}\,C.$$
 
 On one edge, $|C|$ counts the branches in one direction minus the others. Each picture shows the bands of a ribbon against the momentum $k$. The states of the lower edge are in color. Red is spin up and blue is spin down. Which ribbon has $|\sigma_{xy}|=2e^2/h$?
 
-- [x] ![The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right.](figures/web/session03/g4_quiz_ribbon_chern.svg)
-
-    This is true. The lower edge has two branches inside the gap, one of each spin, and both have the same sign of the slope. So two branches move in the same direction and $|C|=2$. This ribbon has the Haldane coupling for both spins.
-
 - [ ] ![The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle.](figures/web/session03/g4_quiz_ribbon_qsh.svg)
 
     This is false. The two branches of the lower edge have opposite slopes, so the count is $1-1=0$ and $\sigma_{xy}=0$. This is the helical edge of a quantum spin Hall insulator, with $C_\uparrow=1$ and $C_\downarrow=-1$ up to a common sign.
@@ -90,6 +84,9 @@ On one edge, $|C|$ counts the branches in one direction minus the others. Each p
 
     This is false. No branch crosses the gap, so the count is $0$ and $\sigma_{xy}=0$. This ribbon has a staggered sublattice potential $0.45\,t$, which gives an ordinary insulator.
 
+- [x] ![The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right.](figures/web/session03/g4_quiz_ribbon_chern.svg)
+
+    This is true. The lower edge has two branches inside the gap, one of each spin, and both have the same sign of the slope. So two branches move in the same direction and $|C|=2$. This ribbon has the Haldane coupling for both spins.
 :::
 
 ::: comesback

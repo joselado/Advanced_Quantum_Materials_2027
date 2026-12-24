@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -176,7 +178,7 @@
 <li><p>The <strong>SSH model</strong> is the minimal one-dimensional realization. Its <span class="math inline">\(2\times 2\)</span> Bloch Hamiltonian <a href="09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#eq-3-5">(3.5)</a> has a lower-band Zak phase <a href="09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#eq-3-6">(3.6)</a> of <span class="math inline">\(0\)</span> in the trivial phase and <span class="math inline">\(\pi\)</span> in the topological phase. The phase depends on whether the intracell hopping is larger or smaller than the intercell hopping, and the topological phase has protected zero-energy modes at the ends of the chain.</p></li>
 <li><p>A lattice with a <strong>massive Dirac equation</strong> <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-7">(3.7)</a> gives Chern number <span class="math inline">\(\tfrac12\,
   \mathrm{sgn}(m)\,\mathrm{sgn}(\lambda)\)</span> for each Dirac point <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-8">(3.8)</a>. Whether the contributions of Dirac points related by time reversal cancel or add depends only on how the mass term transforms under time reversal. This is what separates the trivial gap of a staggered sublattice potential from a real <strong>Chern insulator</strong>, which is the Haldane model. This is the answer to the opening question of the session, which was what happens when we open a gap in the Dirac cone of the honeycomb lattice.</p></li>
-<li><p>If we put together two copies of <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#eq-3-7">(3.7)</a> with opposite masses, one for each spin, time-reversal symmetry is preserved (<span class="math inline">\(C=0\)</span>) and the spin Chern number <span class="math inline">\(C_s=\pm2\)</span> stays non-trivial <a href="11-quantum-spin-hall-insulators.html#eq-3-9">(3.9)</a>. This is the <strong>quantum spin Hall insulator</strong>, with helical edge states that are protected by Kramers degeneracy and not by a broken symmetry.</p></li>
+<li><p>If we put together two copies of the Haldane model with opposite masses, one for each spin, time-reversal symmetry is preserved (<span class="math inline">\(C=0\)</span>) and the spin Chern number <span class="math inline">\(C_s=\pm2\)</span> stays non-trivial <a href="11-quantum-spin-hall-insulators.html#eq-3-9">(3.9)</a>. This is the <strong>quantum spin Hall insulator</strong>, with helical edge states that are protected by Kramers degeneracy and not by a broken symmetry.</p></li>
 <li><p>The same invariants apply beyond electrons, for example to magnons, and also beyond quantum mechanics, to any system with a dispersion relation.</p></li>
 </ul>
 <p>In <a href="../session4/index.html">Session 4</a> we take the flat-band case of Section <a href="../session2/09-properties-of-an-electronic-dispersion.html#sec-2-10">2.10</a> in full. We will derive the Landau levels from the start, see the integer quantum Hall effect as a set of filled bands with <span class="math inline">\(C=1\)</span>, and build the fractional quantum Hall state.</p>
@@ -201,9 +203,9 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The lattice constant.</li>
-<li>The size of the mass.</li>
-<li>How the mass term transforms under time reversal.</li>
+<li>How large the lattice constant is.</li>
+<li>How large the mass is at each point.</li>
+<li>How the mass transforms under time reversal.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -250,7 +252,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="A" data-fb="1">
+<div class="quiz quiz-pics" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -261,20 +263,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session03/g4_quiz_ribbon_chern.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right." /></li>
 <li><img src="../figures/web/session03/g4_quiz_ribbon_qsh.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle." /></li>
 <li><img src="../figures/web/session03/g4_quiz_ribbon_trivial.svg" loading="lazy" alt="The bands of a ribbon with an empty gap. A short flat red line and a short flat blue line sit at the top of the lower bands." /></li>
+<li><img src="../figures/web/session03/g4_quiz_ribbon_chern.svg" loading="lazy" alt="The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The lower edge has two branches inside the gap, one of each spin, and both have the same sign of the slope. So two branches move in the same direction and <span class="math inline">\(|C|=2\)</span>. This ribbon has the Haldane coupling for both spins.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The two branches of the lower edge have opposite slopes, so the count is <span class="math inline">\(1-1=0\)</span> and <span class="math inline">\(\sigma_{xy}=0\)</span>. This is the helical edge of a quantum spin Hall insulator, with <span class="math inline">\(C_\uparrow=1\)</span> and <span class="math inline">\(C_\downarrow=-1\)</span> up to a common sign.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. No branch crosses the gap, so the count is <span class="math inline">\(0\)</span> and <span class="math inline">\(\sigma_{xy}=0\)</span>. This ribbon has a staggered sublattice potential <span class="math inline">\(0.45\,t\)</span>, which gives an ordinary insulator.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The lower edge has two branches inside the gap, one of each spin, and both have the same sign of the slope. So two branches move in the same direction and <span class="math inline">\(|C|=2\)</span>. This ribbon has the Haldane coupling for both spins.</p></li>
 </ul>
 </div>
 </details>

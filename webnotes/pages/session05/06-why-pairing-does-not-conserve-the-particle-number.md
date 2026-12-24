@@ -1,14 +1,14 @@
 ## Why pairing does not conserve the particle number {#sec-5-6 number="5.6"}
 
-A superconductor is said to have a fixed parity of the electron number, while the number itself is not fixed. What does this mean for the ground state of the pairing Hamiltonian, and why does the pairing term get the gauge phase twice? We will now see that the Hamiltonian changes $N$ only by $0$ or $\pm2$, so the parity is conserved, and that a gauge transformation multiplies the pairing term by $e^{-2i\varphi}$.
+How can the number of electrons in a superconductor fluctuate, while it is always even or always odd? We will now see that the pairing Hamiltonian changes the number $N$ only by $0$ or $\pm2$, so the parity of $N$, even or odd, is conserved. In the second part of the page we see that a gauge transformation multiplies the pairing term by $e^{-2i\varphi}$.
 
 ::: {.recall eq="5.4 1.10"}
 The first equation is the mean-field Hamiltonian of Section [5.5](#sec-5-5) for a chain, with the hopping $t$, the chemical potential $\mu$ and the pair amplitude $\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle$ of each site $n$, for an attractive $U<0$. The second one is the gauge transformation of Section [1.15](#sec-1-15), which changes the phase of every annihilation operator by the same angle $\varphi$.
 :::
 
-Let us now show in an exact way the statement of Section [1.15](#sec-1-15) that the electron number fluctuates, instead of only stating it. We take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$ for the Hamiltonian in [(5.4)](#eq-5-4), and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$. The hopping and chemical-potential terms in [(5.4)](#eq-5-4) conserve $N$, since each of them has one $c^\dagger$ and one $c$. The pairing terms $\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^* c_{n\downarrow}c_{n\uparrow}$ change $N$ by $+2$ and $-2$ respectively. The key point is that *no term in $H_{\text{MF}}$ ever changes $N$ by $\pm 1$*. So $H_{\text{MF}}$ only connects Fock states whose particle numbers differ by an even integer. For $|G\rangle$ to be an eigenstate, $a_N$ can then be nonzero only inside one fixed parity class of $N$, either all even or all odd.
+Section [1.15](#sec-1-15) stated that the electron number of a superconductor fluctuates, and now we show it. We take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$ for the Hamiltonian in [(5.4)](#eq-5-4), and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$. The hopping and chemical-potential terms in [(5.4)](#eq-5-4) conserve $N$, since each of them has one $c^\dagger$ and one $c$. The pairing terms $\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^* c_{n\downarrow}c_{n\uparrow}$ change $N$ by $+2$ and $-2$ respectively. The key point is that *no term in $H_{\text{MF}}$ ever changes $N$ by $\pm 1$*. So $H_{\text{MF}}$ only connects Fock states whose particle numbers differ by an even integer. For $|G\rangle$ to be an eigenstate, $a_N$ can then be nonzero only inside one fixed parity class of $N$, either all even or all odd.
 
-However, this says nothing about which even or odd values of $N$ appear, and in general $a_N \ne 0$ for several values of $N$ in that class, for example $N=0,2,4,\dots$ at the same time. The mean-field ground state is therefore *not* an eigenstate of the total number operator $\hat N$, even though it has a well-defined fermion parity. This is the exact meaning of the statement that a superconductor has a fluctuating electron number but a fixed parity. Session 1 pointed this out in its discussion of the superposition puzzle of the quantum dot, in Section [1.5](#sec-1-5).
+However, this says nothing about which even or odd values of $N$ appear, and in general $a_N \ne 0$ for several values of $N$ in that class, for example $N=0,2,4,\dots$ at the same time. The mean-field ground state is therefore *not* an eigenstate of the total number operator $\hat N$, even though it has a well-defined fermion parity. We met this already in Section [1.5](#sec-1-5), in the superposition puzzle of the quantum dot.
 
 ::: key
 Every term of the mean-field Hamiltonian changes the electron number by $0$ or $\pm2$, so for $\Delta\neq0$
@@ -45,17 +45,17 @@ The parity of a superconducting island can be read in transport. In an Al-Al$_2$
 ::: quiz
 We prepare the ground state of $H_{\text{MF}}$ of [(5.4)](#eq-5-4) many times. Each time we measure the total electron number $N$. What do we find?
 
-- [ ] The same $N$ every time, since $\hat N$ commutes with the hopping.
-
-    This is false. For one site at $\mu=0$ and $\Delta=0.5$, the ground state is $(|0\rangle-|2\rangle)/\sqrt2$. We find $N=0$ in half of the runs and $N=2$ in the other half, because the pairing term does not commute with $\hat N$.
-
-- [x] Different even values from run to run, or different odd values, but never a mix of both.
+- [x] Different values of $N$, all of the same parity.
 
     This is true. The pairing terms of [(5.4)](#eq-5-4) change $N$ by two, so the parity of $N$ is fixed and several values of one parity appear. In the one-site example only $N=0$ and $N=2$ occur.
 
     ![The probability of $N$ electrons in the ground state of one site with $\Delta=0.5$, at $\mu=0$ in blue and at $\mu=0.5$ in red. The weights of $N=0$ and $N=2$ are $0.5$ and $0.5$ at $\mu=0$, and $0.15$ and $0.85$ at $\mu=0.5$, and $N=1$ never appears.](figures/web/session05/particle_number_weights.svg){alt="Bars for the probability of zero, one and two electrons at two chemical potentials. The bars for one electron are empty."}
 
-- [ ] Even and odd values mixed at random.
+- [ ] The same value of $N$ every time.
+
+    This is false. For one site at $\mu=0$ and $\Delta=0.5$, the ground state is $(|0\rangle-|2\rangle)/\sqrt2$. We find $N=0$ in half of the runs and $N=2$ in the other half, because the hopping commutes with $\hat N$ and the pairing term does not.
+
+- [ ] Different values of $N$, both even and odd.
 
     This is false. In the one-site example the state $(|0\rangle-|2\rangle)/\sqrt2$ never gives $N=1$. Every term of $H_\text{MF}$ changes $N$ by $0$ or $\pm2$, so the parity is conserved.
 :::
@@ -74,26 +74,9 @@ $$\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger \;\longrightarrow\; \De
 Both operators are creation operators, so the phase comes twice. The interacting Hamiltonian [(5.2)](#eq-5-2) does not change under this transformation, so a fixed phase of $\Delta$ is a choice that the ground state makes.
 :::
 
-It gets the phase *twice*, because both operators are creation operators and not one creation and one annihilation operator. No choice of $\varphi \ne 0 \pmod \pi$ leaves this term invariant, so a Hamiltonian with a nonzero $\Delta$ is not gauge invariant term by term. In an equivalent way, we can write the transformation as acting on the order parameter itself, $\Delta \to \Delta\, e^{2i\varphi}$. Then any fixed phase of $\Delta$ is a choice that the ground state makes spontaneously, which is the signature of continuous symmetry breaking. This is the same logic that Session 1 used to show the gauge symmetry breaking of equation [(1.9)](#eq-1-9), now applied in full detail. We have now seen why the factor is $2\varphi$ and not $\varphi$.
-
+No choice of $\varphi \ne 0 \pmod \pi$ leaves this term invariant, so a Hamiltonian with a nonzero $\Delta$ is not gauge invariant term by term. In an equivalent way, we can write the transformation as acting on the order parameter itself, $\Delta \to \Delta\, e^{2i\varphi}$. The sign of the phase is now the opposite one, since $\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle$ is an average of two annihilation operators, and each of them gives $e^{i\varphi}$. Then any fixed phase of $\Delta$ is a choice that the ground state makes spontaneously, which is the signature of continuous symmetry breaking, as Session 1 found for equation [(1.9)](#eq-1-9).
 
 ![The condensate phase at points around the ring. The phase of the pair amplitude $\Delta$ is the same kind of variable, and the superconducting ground state chooses one value of it.](figures/s05f01_flux.svg){panel="b" alt="Arrows around a closed contour that show the phase of the condensate at several points."}
-
-::: quiz
-Under the gauge transformation $c\to c\,e^{i\varphi}$ the pairing term gets the phase $e^{-2i\varphi}$. For which angle does $\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ stay unchanged?
-
-- [ ] $\varphi=\pi/2$
-
-    This is false. For $\varphi=\pi/2$ the factor is $e^{-i\pi}=-1$. Then $\Delta\to-\Delta$, which is a different mean-field state, and we only recover the same term after $\varphi=\pi$.
-
-- [x] $\varphi=\pi$
-
-    This is true. The factor $e^{-2i\varphi}$ is $e^{-2\pi i}=1$, so the pairing term does not change. The same holds for $\varphi=0$.
-
-- [ ] $\varphi=\pi/4$
-
-    This is false. For $\varphi=\pi/4$ the factor is $e^{-i\pi/2}=-i$. Then $\Delta\to-i\Delta$, which has the phase shifted by a quarter turn. Here $\Delta$ is the coefficient of $c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ in the Hamiltonian. If we put $c\to c\,e^{i\varphi}$ into $\langle c_{n\downarrow}c_{n\uparrow}\rangle$ and keep the state, the factor is $e^{i\pi/2}=i$ instead.
-:::
 
 ::: quiz
 A gauge transformation changes the phase of every annihilation operator,
@@ -106,15 +89,31 @@ Which term of a Hamiltonian changes under it?
 
     This is false. The two phases cancel, $e^{-i\varphi}c_i^\dagger\, e^{i\varphi}c_j=c_i^\dagger c_j$. For $\varphi=\pi/4$ the factor is $e^{-i\pi/4}e^{i\pi/4}=1$, so a hopping keeps its value.
 
-- [ ] $c_i^\dagger c_i\, c_j^\dagger c_j$
-
-    This is false. Each density $c_i^\dagger c_i$ has one creation and one annihilation operator, so it gets $e^{-i\varphi}e^{i\varphi}=1$. For $\varphi=\pi/4$ the product of the four factors is $1$, so the interaction does not change.
-
 - [x] $c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$
 
     This is true. Both operators are creation operators, so the term gets $e^{-2i\varphi}$. For $\varphi=\pi/4$ this is $-i$, and the term changes.
 
+- [ ] $c_i^\dagger c_i\, c_j^\dagger c_j$
+
+    This is false. Each density $c_i^\dagger c_i$ has one creation and one annihilation operator, so it gets $e^{-i\varphi}e^{i\varphi}=1$. For $\varphi=\pi/4$ the product of the four factors is $1$, so the interaction does not change.
+
 The term that changes is the one with two creation operators, which is why the pair amplitude $\Delta$ is the order parameter of the broken gauge symmetry.
+:::
+
+::: quiz
+Under the gauge transformation $c\to c\,e^{i\varphi}$ the pairing term gets the phase $e^{-2i\varphi}$. For which angle does $\Delta\, c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ stay unchanged?
+
+- [x] $\varphi=\pi$
+
+    This is true. The factor $e^{-2i\varphi}$ is $e^{-2\pi i}=1$, so the pairing term does not change. The same holds for $\varphi=0$.
+
+- [ ] $\varphi=\pi/2$
+
+    This is false. For $\varphi=\pi/2$ the factor is $e^{-i\pi}=-1$. Then $\Delta\to-\Delta$, which is a different mean-field state, and we only recover the same term after $\varphi=\pi$.
+
+- [ ] $\varphi=\pi/4$
+
+    This is false. For $\varphi=\pi/4$ the factor is $e^{-i\pi/2}=-i$, which is a quarter turn of the phase, so the term changes.
 :::
 
 :::: problem

@@ -11,7 +11,7 @@ moments, angles, energies = [], [], []  # one entry for each random guess
 for seed in range(4):  # the guess mf="XY" is random, so we try four of them
     np.random.seed(seed)  # fixes the random guess
     h = g.get_hamiltonian()  # spinful Hamiltonian with first-neighbor hopping 1, at half filling
-    (hmf, e) = h.get_mean_field_hamiltonian(U=U, mf="XY", mix=0.9, maxite=4000, nk=8, return_total_energy=True)  # solve it
+    (hmf, e) = h.get_mean_field_hamiltonian(U=U, mf="XY", mix=0.9, maxiter=4000, nk=8, return_total_energy=True)  # solve it
     m = np.array([np.real(hmf.get_vev(o, nk=8)) for o in ("mx", "my", "mz")]).T  # moment of each site, same k-mesh
     size = np.linalg.norm(m, axis=1)  # length of each moment
     cosines = np.array([m[i] @ m[j]/(size[i]*size[j]) for (i, j) in pairs])  # cosine of the angle on each bond

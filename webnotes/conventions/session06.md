@@ -7,8 +7,8 @@ was checked with a number on 2026-11-21. Two drafts were written apart, and a th
 where they differed or where only one of them had it. The energies are in units of the hopping $t$. The notes write
 the hopping as $-t$, and pyqula takes it as $+1$. A moment is $m=n_\uparrow-n_\downarrow$ of one site. A number of a
 self-consistent loop is given with the k-mesh and the seed it holds for, or as a range over them. The pyqula of the
-checks is the development tree of version 0.0.95, at commit 7567127, and the release 0.0.96 that the students install
-was not run for these lines, except for the loop that does not converge, which is on the sheet of Session 1. A
+checks is the development tree of version 0.0.95, at commit 7567127, and `PYQULA_VERSIONS.md` has what changed since,
+and what the release 0.0.98 that the students install gives. A
 statement that is not on this sheet is checked before a page claims it. The check is
 `webnotes/checks/session06/conventions.py`, which prints one line per bullet below, in the same order.
 
@@ -48,9 +48,9 @@ statement that is not on this sheet is checked before a page claims it. The chec
   antiferromagnet is below both at $U$ equal to $t$, $3t$, $4.5t$, $6t$, $10t$ and $20t$. pyqula started from the field
   of the saturated state, a copy of the Hamiltonian with `clean()` and `add_zeeman`, stays there with $|m|=1.000$ and
   zero energy at $4.1t$ and $4.5t$. At $3.9t$ it leaves the saturated state, and the end depends on `mix` and on
-  `maxerror`. With `mix=0.9` and the default `maxerror=1e-5` it stops close to the paramagnet, $|m|=0.025$ on `nk=40` and
+  `tol`. With `mix=0.9` and the default `tol=1e-5` it stops close to the paramagnet, $|m|=0.025$ on `nk=40` and
   0.049 on `nk=41`, a moment of one or two k-points. With `mix=0.5`, with the default `mix`, which is 0.3, or with
-  `mix=0.9` and `maxerror=1e-9`, it reaches the antiferromagnet, $|m|=0.758$ and $-0.95905$ per cell, with its moment in
+  `mix=0.9` and `tol=1e-9`, it reaches the antiferromagnet, $|m|=0.758$ and $-0.95905$ per cell, with its moment in
   the plane, $m_z$ below $10^{-4}$. So $|m|$ is read from `mx`, `my` and `mz`, as the next section says.
 - $E_\text{FM}-E_\text{AFM}$ per cell of two sites is 0.1995 at $U=20t$ and 0.0999 at $U=40t$, in pyqula and in numpy,
   and $U$ times it is 3.990 and 3.998. So it is $J=4t^2/U$ per cell and $J/2$ per bond, which is $2JS^2$ for $S=1/2$,
@@ -90,8 +90,9 @@ statement that is not on this sheet is checked before a page claims it. The chec
   in the bracket is tested on the Rashba chain below, where it is nonzero.
 - At the default temperature, $10^{-7}$, the occupations of a k-mesh change by whole k-points, so a loop can stop at
   a moment of a few k-points that is not the lowest state. At half filling the guess `mf="ferro"` with the default
-  `nk=8` stays at $|m|=1/8$ at $U$ equal to $6t$, $9t$ and $12t$, with the energies 0.44, 1.92 and 3.39 per cell, above
-  the zero of the saturated ferromagnet, and it reaches the saturated state at $U=20t$, the range of the cell "The
+  `nk=8` stays at $|m|=1/8$ at $U=6t$, with the energy 0.44 per cell, above
+  the zero of the saturated ferromagnet. At $9t$ and $12t$ rounding errors can take it to the antiferromagnet, at
+  $-0.44$ and $-0.33$. It reaches the saturated state at $U=20t$, the range of the cell "The
   strongly interacting limit". The ferro guess of the cell "Magnetic order driven by interactions in a chain", at
   $U=6t$ and with no `mix`, gives the same $|m|=1/8$. With `nk=51` it stops at $2/51$ at $6t$ and $9t$ and saturates
   at $10t$. A moment is quoted only when it holds for an odd and an even `nk`, and the energies of the guesses are
@@ -177,19 +178,18 @@ statement that is not on this sheet is checked before a page claims it. The chec
   $180^\circ$. The Hartree-Fock code of the check, written apart from pyqula, gives $-3.535751$ at $U=10t$ for three
   random seeds, with angles that change
   with the seed, and the same energy for the plain chain with hopping $\sqrt2$, at $180^\circ$. pyqula with
-  `maxite=4000` gives this energy within $10^{-5}$ for four seeds, with angles between $95^\circ$ and $127^\circ$ and
+  `maxiter=4000` gives this energy within $10^{-5}$ for four seeds, with angles between $95^\circ$ and $127^\circ$ and
   $\cos\theta=-n_y^2$. The guess `mf="XY"` is a random field in the plane $xy$, and the moments of the solution leave
   this plane, with the largest $|m_z|/|m|$ from 0.57 to 0.92 in these four runs, since they lie in it only for $n$ along
   $y$. The cell draws `extract("mx")` and `extract("my")`, the field $-\tfrac U2\mathbf m$, so its arrows point opposite
-  to the moments and show only their part in the plane. With the default `maxite=1000` seven of the seeds 0 to 7, all but
-  the seed 1, raise `MeanFieldConvergenceError`. The release
-  0.0.96 of the students prints a line there and returns `None` in place of the Hamiltonian, as the sheets of Sessions
-  1 and 10 say. So the angle
+  to the moments and show only their part in the plane. With the default `maxiter=1000` seven of the seeds 0 to 7, all but
+  the seed 1, raise `MeanFieldConvergenceError`, and since
+  2026-12-24 the cell has `maxiter=4000`. So the angle
   of the cell is set by the random guess and not by the coupling, and the Rashba chain is not the spiral of the line
   above.
-- The triangular lattice of the notebook, a supercell of $3\times3$ at $U=10t$ with `mf="XY"` and `maxite=4000`, has
+- The triangular lattice of the notebook, a supercell of $3\times3$ at $U=10t$ with `mf="XY"` and `maxiter=4000`, has
   $120^\circ$ within $0.2^\circ$ on its 27 bonds and $|m|=0.922$, with the energy $-3.8085$ per cell for two seeds. The
-  spread of $0.2^\circ$ is where the loop stops with the default `maxerror=1e-5`, and with `maxerror=1e-8` the 27 angles
+  spread of $0.2^\circ$ is where the loop stops with the default `tol=1e-5`, and with `tol=1e-8` the 27 angles
   are within $0.001^\circ$ of $120^\circ$.
 
 ## Holstein-Primakoff and the magnons
@@ -262,7 +262,7 @@ its number, in the same order, in `conventions.py`.
   gives the jump at $1.93t$, below the $1.94t$ of (6.3), and reads Figure 6.1, whose render is not changed, as a model
   $f(m)$ where the moment grows continuously. After the independent check of the same day it adds that the cell of the
   notebook can end at a moment between 0 and 0.2, with 0.13 in its title at $1.8t$, a state above $m=0$ that the finite k-mesh
-  keeps, the same with `maxerror=1e-12`, so not an early stop. "Only $m=0$ is stable" below the threshold became a stability against a small
+  keeps, the same with `tol=1e-12`, so not an early stop. "Only $m=0$ is stable" below the threshold became a stability against a small
   magnetization.
 - Section 6.5 said that the uniform solution "is the paramagnet below $U\approx 4t$ and a fully polarized ferromagnet
   above it", and the caption of `mf_chain` put a jump at $4t$. The saturated state exists from $4t$, but it stays above
@@ -287,10 +287,9 @@ its number, in the same order, in `conventions.py`.
 - The try-it box of Section 6.12 read the angle of the Rashba chain as the ground state tilting away from collinear
   order. The Rashba coupling of the chain is a rotation of the spin from bond to bond, which a change of the spin axes
   removes, so the mean field has one energy for every angle from $90^\circ$ to $180^\circ$, and the random guess of the
-  cell picks one, between $95^\circ$ and $127^\circ$ in four runs. With the default `maxite=1000` the cell stops with
-  `MeanFieldConvergenceError` for seven of eight seeds in the development tree, and the sheets of Sessions 1 and 10 give
-  `None` in place of the Hamiltonian in the release. Corrected: the notebook box and the try-it box say this, the try-it
-  box gives `maxite=4000` for most runs, and the notebook box says that the moments leave the plane of the guess.
+  cell picks one, between $95^\circ$ and $127^\circ$ in four runs. With the default `maxiter=1000` the cell stops with
+  `MeanFieldConvergenceError` for seven of eight seeds. Corrected: the notebook box and the try-it box say this, the try-it
+  box gives `maxiter=4000` for most runs, and the notebook box says that the moments leave the plane of the guess.
 - The try-it box of Section 6.16 said that `h.get_chern()` changes sign with `add_haldane(-0.1)` when it is called
   before the ribbon. In the cell, after `set_filling(0.0)` and `add_onsite(0.5)`, it gives 0.0 for both signs. Corrected:
   the box points to the edge branches of the ribbon of the cell.

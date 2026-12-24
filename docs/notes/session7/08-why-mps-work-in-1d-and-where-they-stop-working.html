@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 7 of 12 of this session</p>
 <h1 id="sec-7-8"><span class="num">7.8a</span> Why MPS work in 1D</h1>
-<p>Why is a fixed and moderate bond dimension enough for a gapped chain of any length? We will now see that an MPS can hold at most <span class="math inline">\(\log \chi\)</span> of entanglement entropy across a bond. The area law says that a gapped chain needs only a fixed amount, so the two meet.</p>
+<p>Why are small matrices of a fixed size enough to describe a gapped chain of any length? We will now see that an MPS of bond dimension <span class="math inline">\(\chi\)</span> can hold at most <span class="math inline">\(\log \chi\)</span> of entanglement entropy across a bond. The area law says that a gapped chain needs only a fixed amount, so a fixed <span class="math inline">\(\chi\)</span> is enough.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,9 +179,9 @@ From before
 </div>
 <p>The first equation is the matrix product state of Section <a href="04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a>, where each coefficient of the state is a product of <span class="math inline">\(L\)</span> matrices of size <span class="math inline">\(\chi\times \chi\)</span>, and <span class="math inline">\(\chi\)</span> is the bond dimension. On an open chain the two ends are vectors. The second is the area law of Section <a href="07-two-dimensions-and-the-area-law.html#sec-7-7">7.7</a>. For the ground state of a gapped and local Hamiltonian, the entanglement entropy of a region <span class="math inline">\(A\)</span> grows with the size <span class="math inline">\(|\partial A|\)</span> of its boundary. In one dimension this boundary is one or two points.</p>
 </div>
-<p>The area law is the missing piece that explains why the ansatz <a href="04-the-matrix-product-state-ansatz.html#eq-7-5">(7.5)</a> is a good one. Let us take an MPS at a given bond, and use it to build the Schmidt decomposition of the state for a division of the system at that bond.</p>
+<p>The area law is the missing piece that explains why the ansatz <a href="04-the-matrix-product-state-ansatz.html#eq-7-5">(7.5)</a> is a good one. Let us cut an MPS at one bond, into a left part <span class="math inline">\(A\)</span> and a right part <span class="math inline">\(B\)</span>. The two parts are joined only by the index of that bond, also called virtual index, which takes <span class="math inline">\(\chi\)</span> values. So the state is a sum of at most <span class="math inline">\(\chi\)</span> products of a state of <span class="math inline">\(A\)</span> and a state of <span class="math inline">\(B\)</span>.</p>
 <p><span class="math display">\[|\Psi\rangle = \sum_{\alpha=1}^{\chi} \lambda_\alpha\, |\alpha\rangle_A \otimes |\alpha\rangle_B.\]</span></p>
-<p>This sum has at most <span class="math inline">\(\chi\)</span> terms, because the internal index, also called virtual index, that runs through that bond only takes <span class="math inline">\(\chi\)</span> values. Therefore the reduced density matrix <span class="math inline">\(\rho_A = \sum_\alpha
+<p>Written with orthonormal states <span class="math inline">\(|\alpha\rangle_A\)</span> on the left and <span class="math inline">\(|\alpha\rangle_B\)</span> on the right, this sum is called the Schmidt decomposition. The numbers <span class="math inline">\(\lambda_\alpha^2\)</span> are the Schmidt weights, which add up to one. Therefore the reduced density matrix <span class="math inline">\(\rho_A = \sum_\alpha
 \lambda_\alpha^2 |\alpha\rangle_A
 \langle\alpha|_A\)</span> has rank at most <span class="math inline">\(\chi\)</span>. Among all density matrices with rank <span class="math inline">\(\le \chi\)</span>, the entropy <a href="04-the-matrix-product-state-ansatz.html#eq-7-6">(7.6)</a> is maximal when all the eigenvalues are equal, <span class="math inline">\(\lambda_\alpha^2 = 1/\chi\)</span>, and this gives the bound on the entanglement of an MPS.</p>
 <div class="keybox">
@@ -188,7 +190,7 @@ To remember
 </div>
 <p>An MPS with bond dimension <span class="math inline">\(\chi\)</span> holds across any bond an entanglement entropy of at most</p>
 <p><span id="eq-7-10" class="eq"><span class="math display">\[S \;\le\; \log \chi. \tag{7.10}\]</span></span></p>
-<p>Only <span class="math inline">\(\chi\)</span> equal Schmidt weights reach this value. A gapped chain longer than its correlation length needs the same <span class="math inline">\(\chi\)</span> for 50 or for 500 sites, for the same error at each bond. A state with a volume law would need <span class="math inline">\(\chi\sim2^{L/2}\)</span>.</p>
+<p>Only <span class="math inline">\(\chi\)</span> equal Schmidt weights reach this value. A gapped chain longer than its correlation length needs the same <span class="math inline">\(\chi\)</span> for any length, for the same error at each bond. A state with a volume law would need <span class="math inline">\(\chi\sim2^{L/2}\)</span>.</p>
 </div>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the rank of the reduced density matrix to the bound (7.10)</span></summary>
@@ -204,18 +206,18 @@ To remember
 </div>
 </details>
 </div>
-<p>In other words, an MPS with bond dimension <span class="math inline">\(\chi\)</span> can have an entanglement entropy of at most <span class="math inline">\(\log \chi\)</span> across any bond, which grows only logarithmically with <span class="math inline">\(\chi\)</span>. Let us compare this with <a href="07-two-dimensions-and-the-area-law.html#eq-7-9">(7.9)</a>. A 1D gapped ground state has an entanglement entropy that <em>saturates</em> at a finite value, which does not depend on the size of the subsystem. So a moderate and fixed bond dimension is already enough to describe it with a very small error. This is the quantitative reason why matrix product states are such a good ansatz in one dimension, since the area law limits the same quantity that the bond dimension limits.</p>
-<p>Geometrically, we can think of the full many-body Hilbert space as a large set, and MPS describe only a very small part of it, which is the part of area-law states. This part is reached with a bond dimension that stays moderate (<span class="math inline">\(\chi \sim 10\)</span>, <span class="math inline">\(100\)</span>) as long as we stay in the area-law regime. To reach a general state with a volume law, the bond dimension would have to become very large, <span class="math inline">\(\chi \sim 2^{L/2}\)</span>, which is exponential in <span class="math inline">\(L\)</span>. Figure <a href="#fig:s07:ceiling">7.3</a> shows this comparison directly. It shows the upper limit <span class="math inline">\(\log \chi\)</span> given by <a href="#eq-7-10">(7.10)</a> and the entropy that a gapped, a critical and a general state need when the subsystem grows.</p>
+<p>Let us compare this bound with the area law <a href="07-two-dimensions-and-the-area-law.html#eq-7-9">(7.9)</a>. A 1D gapped ground state has an entanglement entropy that <em>saturates</em> at a finite value, which does not depend on the size of the subsystem. So a moderate and fixed bond dimension is already enough to describe it with a very small error. This is the quantitative reason why matrix product states are such a good ansatz in one dimension.</p>
+<p>Geometrically, we can think of the full many-body Hilbert space as a large set, and MPS describe only a very small part of it, which is the part of area-law states. This part is reached with a bond dimension that stays moderate (<span class="math inline">\(\chi \sim 10\)</span>, <span class="math inline">\(100\)</span>) as long as we stay in the area-law regime. To reach a general state with a volume law, the bond dimension would have to become very large, <span class="math inline">\(\chi \sim 2^{L/2}\)</span>, which is exponential in <span class="math inline">\(L\)</span>. Figure <a href="#fig:s07:ceiling">7.3</a> shows this comparison directly. It shows the upper limit <span class="math inline">\(\log \chi\)</span> given by <a href="#eq-7-10">(7.10)</a> and the entropy that a gapped, a critical and a general state need when the subsystem grows. The critical chain is in between, since there <span class="math inline">\(\chi\)</span> must grow with the system, slowly but without bound.</p>
 <figure id="fig:s07:ceiling">
-<img src="../figures/s07f03_entropyceiling.svg" loading="lazy" alt="The bond dimension is an upper limit on the entanglement, and this determines when matrix product states work." />
-<figcaption><strong>Figure 7.3.</strong> The bond dimension is an upper limit on the entanglement, and this determines when matrix product states work. An MPS with bond dimension <span class="math inline">\(\chi\)</span> has at most <span class="math inline">\(\chi\)</span> Schmidt terms across any bond. So by <a href="#eq-7-10">(7.10)</a> it can have at most <span class="math inline">\(S=\log \chi\)</span> there, which is shown by the two horizontal bars, for <span class="math inline">\(\chi=4\)</span> and <span class="math inline">\(\chi=16\)</span>. A gapped one-dimensional ground state follows the area law of Section <a href="06-entanglement-entropy-of-a-solvable-dimerized-chain.html#sec-7-6">7.6</a>. Its entropy saturates at a value set by the correlation length and not by the subsystem size, so it stays below a fixed and moderate limit for any chain length. A critical chain violates the area law logarithmically, <a href="11-mera-and-peps-beyond-mps.html#eq-7-12">(7.12)</a>, so at some point it goes above any fixed limit, here the lower bar. Then <span class="math inline">\(\chi\)</span> must be increased as the system grows, slowly but without bound. A general state of the Hilbert space of dimension <span class="math inline">\(2^L\)</span> follows a volume law, <span class="math inline">\(S=\ell\log 2\)</span>, and it goes above any usable <span class="math inline">\(\chi\)</span> after a few sites. This is why time evolution over long times, highly excited states and two-dimensional systems are all out of reach. The entropy is drawn in bits, <span class="math inline">\(S/\log 2\)</span>, with central charge <span class="math inline">\(c=1\)</span>, and the curves are schematic and not fits to a specific model. The labels of the drawing write the bond dimension as <span class="math inline">\(M\)</span>.</figcaption>
+<img src="../figures/s07f03_entropyceiling.svg" loading="lazy" alt="The bond dimension is an upper limit on the entanglement." />
+<figcaption><strong>Figure 7.3.</strong> The bond dimension is an upper limit on the entanglement. The two horizontal bars are the largest entropy <span class="math inline">\(\log \chi\)</span> of an MPS, for <span class="math inline">\(\chi=4\)</span> and <span class="math inline">\(\chi=16\)</span>, and <span class="math inline">\(\ell\)</span> is the size of the subsystem. The gapped curve saturates, so it stays below a fixed bar for any chain length. The critical curve is <a href="11-mera-and-peps-beyond-mps.html#eq-7-12">(7.12)</a> with <span class="math inline">\(c=1\)</span> for a block with two ends, which cuts two bonds. Its limit is twice the bar, and the curve goes above this limit too at some size. The volume law, <span class="math inline">\(S=\ell\log 2\)</span>, goes above both bars after a few sites. The entropy is drawn in bits, <span class="math inline">\(S/\log 2\)</span>, and the curves are schematic. The labels of the drawing write the bond dimension as <span class="math inline">\(M\)</span>.</figcaption>
 </figure>
 <p>The bound <a href="#eq-7-10">(7.10)</a> is reached only if all the Schmidt weights are equal, and in a real ground state they are not. The weights across the central bond of a chain with 16 sites, which we can still solve exactly, are shown in <a href="#sch:s07:schmidt_spectrum">Schematic 7.10</a>. They fall quickly, and they fall faster for the dimerized chain than for the uniform one, as we expect for a gapped state. Keeping the <span class="math inline">\(\chi\)</span> largest weights therefore gives an almost exact state.</p>
 <figure id="sch:s07:schmidt_spectrum" class="schematic">
 <img src="../figures/web/session07/schmidt_spectrum.svg" loading="lazy" alt="The Schmidt weights on a logarithmic scale against their index for a uniform and a dimerized chain, falling by many orders of magnitude, with a dashed line at index 16." />
 <figcaption><strong>Schematic 7.10.</strong> The Schmidt weights <span class="math inline">\(\lambda_\alpha^2\)</span> at the central bond of the ground state of an open Heisenberg chain with 16 sites, from exact diagonalization. The bonds alternate between <span class="math inline">\(J_1=1\)</span> and <span class="math inline">\(J_2\)</span>, and the central bond is a <span class="math inline">\(J_2\)</span> bond. The weights fall by orders of magnitude, so a moderate <span class="math inline">\(\chi\)</span> keeps almost everything. Look at the dashed line at <span class="math inline">\(\chi=16\)</span>, where the weight that we remove is <span class="math inline">\(2\times10^{-7}\)</span> for the uniform chain and <span class="math inline">\(3\times10^{-11}\)</span> for the dimerized one.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -224,28 +226,28 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>About ten times larger <span class="math inline">\(\chi\)</span>.</li>
 <li>About the same <span class="math inline">\(\chi\)</span>, since the entropy saturates.</li>
+<li>About ten times larger <span class="math inline">\(\chi\)</span>.</li>
 <li>A smaller <span class="math inline">\(\chi\)</span>, since the chain is longer.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The AKLT chain is exact with <span class="math inline">\(\chi=2\)</span> both for 50 and for 500 sites. The length of the chain does not enter in a gapped state.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. In a gapped state the entropy across a bond is set by the correlation length and not by the length of the chain. The bound <a href="#eq-7-10">(7.10)</a> then asks for the same <span class="math inline">\(\chi\)</span>.</p>
 <div class="eq-again">
 <p><span class="math display">\[S \;\le\; \log \chi. \tag{7.10}\]</span></p>
 </div></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The AKLT chain is exact with <span class="math inline">\(\chi=2\)</span> both for 50 and for 500 sites. The length of the chain does not enter in a gapped state.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The central bond of the chain of 500 sites has the same entropy as the one of 50 sites, once both are longer than the correlation length. A smaller <span class="math inline">\(\chi\)</span> would drop weights that the first calculation had to keep.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -256,20 +258,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><span class="math inline">\(S=\log 16=4\log 2\)</span></li>
 <li><span class="math inline">\(S=16\log 2\)</span></li>
 <li><span class="math inline">\(S=8\log 2\)</span></li>
-<li><span class="math inline">\(S=\log 16=4\log 2\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The entropy of 16 equal weights is <span class="math inline">\(\log16=4\log2\)</span>. The value <span class="math inline">\(16\log2=\log65536\)</span> would need <span class="math inline">\(65536\)</span> Schmidt terms.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The value <span class="math inline">\(8\log2=\log256\)</span> needs 256 equal Schmidt terms, and the MPS has only 16. The entropy is a logarithm of the number of terms and not a fraction of it.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The bound <span class="math inline">\(S\le\log \chi\)</span> is reached when the 16 weights are equal, and <span class="math inline">\(\log 16=4\log 2\)</span>. The number of Schmidt terms is 16 but the entropy grows only as its logarithm.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The entropy of 16 equal weights is <span class="math inline">\(\log16=4\log2\)</span>. The value <span class="math inline">\(16\log2=\log65536\)</span> would need <span class="math inline">\(65536\)</span> Schmidt terms.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The value <span class="math inline">\(8\log2=\log256\)</span> needs 256 equal Schmidt terms, and the MPS has only 16. The entropy is a logarithm of the number of terms and not a fraction of it.</p></li>
 </ul>
 </div>
 </details>

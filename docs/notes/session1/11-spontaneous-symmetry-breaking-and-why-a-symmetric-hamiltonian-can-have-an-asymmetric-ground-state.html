@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,15 +166,15 @@
   <article>
   <p class="crumb">Page 7 of 12 of this session</p>
 <h1 id="sec-1-11"><span class="num">1.11a</span> Spontaneous symmetry breaking and why a symmetric Hamiltonian can have an asymmetric ground state</h1>
-<p>Why do the symmetries of the Hamiltonian so often not survive in the ground state? We will now see that a symmetric energy can have minima that are not symmetric, and that a finite system tunnels between them, with a splitting that goes to zero only in the thermodynamic limit. Before we discuss interactions, we ask this general question, since everything that we do in the rest of the session is an example of it. Physical theories usually have a lot of symmetry. Space is symmetric, time is symmetric, and so on. However, reality is not symmetric, since an object is in one place and not in another, and a system evolves forward in time and usually not backward.</p>
-<p>Let us start with an example from daily life, which is a group of colleagues who sit at a table for a meal, with bread on both sides of each person. Each person has to choose between the bread on the left and the bread on the right. There is of course a “correct” answer from etiquette, but let us say that nobody knows it. Some people will take the left one and others the right one. Once the choice is made, everybody at the table ends up in one of two equally good configurations, which are everybody-left or everybody-right. The initial setup, with bread on both sides, was perfectly symmetric. The final result is not. This difference, a symmetric problem with a solution that is not symmetric, is spontaneous symmetry breaking on a small scale.</p>
+<p>Why do the symmetries of the Hamiltonian so often not survive in the ground state? We will now see that a symmetric energy can have minima that are not symmetric, and that a finite system tunnels between them, while a system in the thermodynamic limit stays in one of them. Before we discuss interactions, we ask this general question, since everything that we do in the rest of the session is an example of it. Physical theories usually have a lot of symmetry. Space is symmetric, time is symmetric, and so on. However, reality is not symmetric, since an object is in one place and not in another, and a system evolves forward in time and usually not backward.</p>
+<p>Let us start with an example from daily life, which is a group of colleagues who sit at a table for a meal, with bread on both sides of each person. Each person has to choose between the bread on the left and the bread on the right. There is of course a “correct” answer from etiquette, but let us say that nobody knows it. When the first person takes the bread on the left, the neighbor on that side can only take the left one too, and so on around the table. So everybody ends up in one of two equally good configurations, which are everybody-left or everybody-right. The initial setup, with bread on both sides, was perfectly symmetric. The final result is not. This difference, a symmetric problem with a solution that is not symmetric, is spontaneous symmetry breaking on a small scale.</p>
 <p>The same logic, in an exact form, is what happens in a classical Ising ferromagnet. The set of ground states of the Hamiltonian is symmetric, since all spins up is as good a solution as all spins down. However, if we take a <em>very</em> large system, which formally means an infinitely large one, or the thermodynamic limit, the system has to choose one of the two, all spins up or all spins down. Which one we measure is decided by fluctuations and not by the Hamiltonian. Once it is decided, the state that we observe is no longer symmetric, even though the Hamiltonian that produced it was always symmetric.</p>
-<p>The requirement of the thermodynamic limit is essential. Strictly speaking, spontaneous symmetry breaking is a statement about infinite systems, and it is a generic feature of many-body interactions and correlations, not something that appears for a few particles. Figure <a href="#fig:s01:ssb">1.2</a> puts all of this in one picture. It shows a symmetric energy landscape whose minima are not symmetric, with a barrier between them that becomes impossible to cross only in the thermodynamic limit.</p>
+<p>The requirement of the thermodynamic limit is essential. Strictly speaking, spontaneous symmetry breaking is a statement about infinite systems, and it is a generic feature of many-body interactions and correlations, not something that appears for a few particles. Figure <a href="#fig:s01:ssb">1.2</a> puts all of this in one picture. It shows the energy as a function of the <em>order parameter</em>, a quantity that is zero in a symmetric state and nonzero once the symmetry is broken, such as the magnetization of the ferromagnet. The energy is symmetric and its minima are not, and the barrier between them becomes impossible to cross only in the thermodynamic limit.</p>
 <figure id="fig:s01:ssb">
 <img src="../figures/s01f02_ssb.svg" loading="lazy" alt="Spontaneous symmetry breaking." />
-<figcaption><strong>Figure 1.2.</strong> Spontaneous symmetry breaking. The energy as a function of the order parameter is symmetric under <span class="math inline">\(m\to-m\)</span>, in the same way as the Hamiltonian. Its minima are not, since the system has to be at <span class="math inline">\(+m_0\)</span> or at <span class="math inline">\(-m_0\)</span>. The system is the ball at <span class="math inline">\(+m_0\)</span>, and the ghost ball at <span class="math inline">\(-m_0\)</span> is the minimum with the same energy that it did not choose. The choice is made by fluctuations and not by the Hamiltonian. The barrier between the minima grows with the system size, from the small system on the left to the large one on the right. This is why spontaneous symmetry breaking is strictly a statement about the thermodynamic limit.</figcaption>
+<figcaption><strong>Figure 1.2.</strong> Spontaneous symmetry breaking. The energy as a function of the order parameter <span class="math inline">\(m\)</span> is symmetric under <span class="math inline">\(m\to-m\)</span>, in the same way as the Hamiltonian. The system is the ball at <span class="math inline">\(+m_0\)</span>, and the ghost ball at <span class="math inline">\(-m_0\)</span> is the minimum with the same energy that it did not choose. The barrier between the minima grows with the system size, from the small system on the left to the large one on the right.</figcaption>
 </figure>
-<p>In a quantum system the barrier is crossed by tunneling, and we can compute how this tunneling dies out when the system grows. The simplest example is a quantum Ising chain, where a small transverse field flips the spins one at a time.</p>
+<p>In a quantum system the barrier is crossed by tunneling, and we can compute how this tunneling dies out when the system grows. The simplest example is a quantum Ising chain, where a small transverse field flips the spins one at a time. To go from all spins up to all spins down the field has to flip every spin, so the tunneling is weaker in a longer chain.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -198,12 +200,12 @@ To remember
 </div>
 </details>
 </div>
-<p><a href="#sch:s01:ising_splitting">Schematic 1.9</a> shows this splitting from the exact diagonalization of chains of up to 14 spins.</p>
+<p><a href="#sch:s01:ising_splitting">Schematic 1.9</a> shows this splitting from the exact diagonalization of chains of up to 14 spins. It goes to zero only in the thermodynamic limit, where the chain can stay in the state that it chose.</p>
 <figure id="sch:s01:ising_splitting" class="schematic">
 <img src="../figures/web/session01/ising_splitting.svg" loading="lazy" alt="The splitting between the two lowest states against the length of the chain, on a logarithmic axis. Two straight falling lines, a steeper one for g equal to 0.3 J and a flatter one for g equal to 0.5 J." />
-<figcaption><strong>Schematic 1.9.</strong> The barrier argument computed for a quantum Ising chain of <span class="math inline">\(L\)</span> spins with open ends, <span class="math inline">\(H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-g\sum_i\sigma^x_i\)</span>, for <span class="math inline">\(g=0.3J\)</span> and <span class="math inline">\(g=0.5J\)</span> and from <span class="math inline">\(L=2\)</span> to <span class="math inline">\(L=14\)</span>, by exact diagonalization. The small transverse field <span class="math inline">\(g\)</span> lets the chain tunnel between all spins up and all spins down. The two lowest states are the even and the odd combination of the two, and the ground state is the even one, which is symmetric. Their splitting <span class="math inline">\(\Delta\)</span> falls exponentially with <span class="math inline">\(L\)</span>, roughly as <span class="math inline">\((g/J)^L\)</span>. So it goes to zero only in the thermodynamic limit, where the chain can stay in the state that it chose.</figcaption>
+<figcaption><strong>Schematic 1.9.</strong> The splitting <span class="math inline">\(\Delta\)</span> between the two lowest states of an open quantum Ising chain, against its number of spins <span class="math inline">\(L\)</span>, by exact diagonalization. The coupling is <span class="math inline">\(J\)</span>, and the transverse field is <span class="math inline">\(g=0.3J\)</span> or <span class="math inline">\(g=0.5J\)</span>. The vertical axis is logarithmic, so the straight lines mean that <span class="math inline">\(\Delta\)</span> falls exponentially with <span class="math inline">\(L\)</span>, roughly as <span class="math inline">\((g/J)^L\)</span>.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -213,8 +215,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>In a finite system the Hamiltonian is not symmetric anymore.</li>
-<li>In a finite system the barrier is finite, so the system tunnels and the ground state stays symmetric.</li>
 <li>A finite system has no ground state.</li>
+<li>A finite system tunnels, so its ground state stays symmetric.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -222,14 +224,14 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Take two Ising spins with <span class="math inline">\(H=-J\sigma_1\sigma_2\)</span>. It is invariant under the flip of both spins for any finite size. The symmetry of <span class="math inline">\(H\)</span> does not depend on the size.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The matrix <span class="math inline">\(\begin{pmatrix}0&amp;-\Delta\\-\Delta&amp;0\end{pmatrix}\)</span> of the two minima has the ground state <span class="math inline">\((1,1)/\sqrt2\)</span> with energy <span class="math inline">\(-\Delta\)</span>. A finite matrix always has a lowest level, and here it is symmetric.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
 <p>This is true. The system can cross the barrier between the two minima, and the true ground state is the symmetric superposition of both. The barrier grows with the system size, and in the thermodynamic limit it cannot be crossed.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session01/tunnel_split.svg" loading="lazy" alt="Above, the even and the odd wave function of a double well against x. Below, the double-well potential against x with its two lowest levels, split by 2 Delta equal to 0.92." />
 <figcaption>The two lowest states of a double well, with <span class="math inline">\(\hbar^2/2m=1\)</span> and <span class="math inline">\(V=8(x^2-1)^2\)</span>, so the minima are at <span class="math inline">\(x=\pm1\)</span> and the barrier is <span class="math inline">\(8\)</span> high. Above are the two wave functions, and below the potential with the two levels. The lower state is even and has weight in both wells, and the odd one is <span class="math inline">\(2\Delta=0.92\)</span> higher, where <span class="math inline">\(\Delta\)</span> is the tunneling amplitude between the two wells. A higher barrier makes <span class="math inline">\(\Delta\)</span> smaller.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The matrix <span class="math inline">\(\begin{pmatrix}0&amp;-\Delta\\-\Delta&amp;0\end{pmatrix}\)</span> of the two minima has the ground state <span class="math inline">\((1,1)/\sqrt2\)</span> with energy <span class="math inline">\(-\Delta\)</span>. A finite matrix always has a lowest level, and here it is symmetric.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -237,7 +239,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -248,18 +250,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\Delta\propto 1/L\)</span></li>
 <li><span class="math inline">\(\Delta\propto (g/J)^L\)</span></li>
+<li><span class="math inline">\(\Delta\propto 1/L\)</span></li>
 <li><span class="math inline">\(\Delta\propto g\)</span>, with no dependence on <span class="math inline">\(L\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Then two more sites, from <span class="math inline">\(L=6\)</span> to <span class="math inline">\(L=8\)</span>, would make <span class="math inline">\(\Delta\)</span> smaller by <span class="math inline">\(8/6=4/3\)</span>. For <span class="math inline">\(g=0.3J\)</span> the exact diagonalization gives a factor <span class="math inline">\(11.1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. To join all spins up with all spins down, the field has to flip all <span class="math inline">\(L\)</span> spins, so the lowest order of perturbation theory that splits the two states is the order <span class="math inline">\(L\)</span>. For <span class="math inline">\(g=0.3J\)</span> the splitting is <span class="math inline">\(1.33\times10^{-3}J\)</span> at <span class="math inline">\(L=6\)</span> and <span class="math inline">\(1.19\times10^{-4}J\)</span> at <span class="math inline">\(L=8\)</span>, smaller by <span class="math inline">\(11.1=(J/g)^2\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Then two more sites, from <span class="math inline">\(L=6\)</span> to <span class="math inline">\(L=8\)</span>, would make <span class="math inline">\(\Delta\)</span> smaller by <span class="math inline">\(8/6=4/3\)</span>. For <span class="math inline">\(g=0.3J\)</span> the exact diagonalization gives a factor <span class="math inline">\(11.1\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. For <span class="math inline">\(g=0.3J\)</span> the splitting is <span class="math inline">\(1.33\times10^{-3}J\)</span> at <span class="math inline">\(L=6\)</span> and <span class="math inline">\(1.19\times10^{-4}J\)</span> at <span class="math inline">\(L=8\)</span>, so it changes by a factor <span class="math inline">\(11.1\)</span> at the same <span class="math inline">\(g\)</span>.</p></li>
 </ul>

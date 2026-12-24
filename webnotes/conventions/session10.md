@@ -19,13 +19,11 @@ were read on 2026-11-22 and are not checked by a script. None of them is a store
 the pages have no lab box.
 
 The pyqula of the checks is the development tree of version 0.0.95, at commit 7567127. The students install the
-release 0.0.96 of PyPI, whose code was read, and run only once for the loop that does not converge. It builds
+release of PyPI, which is 0.0.98 on 2026-12-24. It builds
 `LatticeIsing.add_interaction` from the Bloch matrix at $k=0$ of `tij=Jij`, so it counts every bond twice, as the
 development tree does. It has
-`constrains=["no_magnetism"]` and the guess `mf="potential"` of the mean field, and its `get_dos` has no
-`integration="triangle"`. A mean-field loop that does not converge prints a line in the release and returns `None` in
-place of the Hamiltonian, and `(None, energy)` with `return_total_energy=True`, with spin and without, as a run with
-`maxite=2` gave and as the sheet of Session 1 says, while the development tree raises `MeanFieldConvergenceError`.
+`constraints=["no_magnetism"]` and the guess `mf="potential"` of the mean field. A mean-field loop that does not converge raises
+`MeanFieldConvergenceError`, in the release too.
 
 ## Units and signs
 
@@ -177,7 +175,7 @@ place of the Hamiltonian, and `(None, energy)` with `return_total_energy=True`, 
   "the same factor" of the caption is true to about 10 percent. The stored density changes by 0.3 times this
   difference, the weight of the mixing.
 - In pyqula the same loop is the Hubbard mean field of an open spinful chain of 60 sites with `tij=[-1.]`, the well in
-  `add_onsite`, `U=4`, `filling=40/120` and `mix=0.3`. With `constrains=["no_magnetism"]` it gives the density of the
+  `add_onsite`, `U=4`, `filling=40/120` and `mix=0.3`. With `constraints=["no_magnetism"]` it gives the density of the
   toy to $2\cdot10^{-11}$, and its onsite energy is $v_{\rm ext}+2n(i)$ plus the constant 0.048, which puts the middle
   of the gap between the last filled and the first empty level at zero energy. For a density that is the same on every
   site only $-\sigma Um_i/2$ is left, as the sheet of Session 1 says for the dimer. So the `U` of pyqula is the

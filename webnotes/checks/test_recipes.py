@@ -336,7 +336,7 @@ def dirac(d):
     yield 'K is the label K, at (0, -4 pi/3 sqrt3)', near(K, [0, -4 * np.pi / (3 * S3)], 1e-12) and near(label2k(d['g'], 'K'), [-1 / 3, -1 / 3, 0], 1e-9)
     kp = np.asarray(d['g'].get_kpath(None, nk=400))
     marks = open('BANDLINES.OUT').read().split()
-    yield 'the default path names (1/3,1/3) K', marks[3] == 'K' and near(float(marks[2]), 400 / 3, 1e-9) and near(kp[132][:2], [133 / 400] * 2, 1e-12)
+    yield 'the default path names (1/3,1/3) K', marks[3] == 'K' and near(float(marks[2]), 400 / 3, 1e-9) and near(kp[133][:2], [133 / 400] * 2, 1e-12)
 
 
 def two_site(d):
@@ -429,8 +429,9 @@ def s01_afm_chain(d):
     h8 = g.get_hamiltonian().get_mean_field_hamiltonian(U=1.0, mf="antiferro", mix=0.5)
     yield 'the default nk=8 gives 0.192 at U=1 against 0.0299', near(abs(np.real(h8.get_vev("mz", nk=8))[0]), 0.192, 1e-3) and near(s01_chain_m(1.0), 0.0299, 1e-4)
     h1 = g.get_hamiltonian().get_mean_field_hamiltonian(U=1., mf="antiferro", nk=1001, mix=0.9)
-    yield 'after a loop with nk=1001, 0.030, get_vev with no nk reads 0.050', (near(abs(np.real(h1.get_vev("mz", nk=1001))[0]), 0.030, 5e-4)
-                                                                               and near(abs(np.real(h1.get_vev("mz"))[0]), 0.050, 5e-4))
+    yield 'after a loop with nk=1001, 0.030, also with no nk, and get_vev with nk=30 reads 0.050', (
+        near(abs(np.real(h1.get_vev("mz", nk=1001))[0]), 0.030, 5e-4) and near(np.real(h1.get_vev("mz")), np.real(h1.get_vev("mz", nk=1001)), 1e-9)
+        and near(abs(np.real(h1.get_vev("mz", nk=30))[0]), 0.050, 5e-4))
 
 
 def s01_honeycomb(d):
@@ -531,12 +532,15 @@ def peaks(e, d, lo, hi, rel=0.2):
     return np.array([e[i] for i in range(1, len(e) - 1) if w[i] and d[i] > d[i - 1] and d[i] >= d[i + 1] and d[i] > rel * top])
 
 
-def loop_fluxes(g, phi, sides):
+def loop_fluxes(g, phi, sides, quanta=None):
     """The loop phase over 2 pi of every square (sides=4) or hexagon (sides=6) with its center in one cell of the
     periodic geometry g with add_orbital_magnetic_field(phi), counterclockwise, from a 3 x 3 tiling of the cell built
-    with the hoppings <i,0|H|j,R> of pyqula."""
+    with the hoppings <i,0|H|j,R> of pyqula. With quanta the field is add_periodic_peierls(quanta) in place of phi."""
     h = g.get_hamiltonian(has_spin=False)
-    h.add_orbital_magnetic_field(phi)
+    if quanta is None:
+        h.add_orbital_magnetic_field(phi)
+    else:
+        h.add_periodic_peierls(quanta)
     hm = h.get_multicell()
     T = {tuple(int(round(v)) for v in t.dir[:2]): dense(t.m) for t in hm.hopping}
     T[(0, 0)] = dense(hm.intra)
@@ -564,6 +568,16 @@ def loop_fluxes(g, phi, sides):
     return np.array(out)
 
 
+def refused(g, phi, **kw):
+    """True when add_orbital_magnetic_field(phi) on the geometry g raises, since its gauge is not periodic there."""
+    h = g.get_hamiltonian(has_spin=False)
+    try:
+        h.add_orbital_magnetic_field(phi, **kw)
+    except ValueError as err:
+        return 'not periodic' in str(err)
+    return False
+
+
 def landau_chern(d):
     from pyqula import geometry
     yield 'the levels are -3.70, -3.12 and -2.58', near(d['levels'], [-3.698, -3.118, -2.584], 2e-3)
@@ -574,9 +588,15 @@ def landau_chern(d):
     h.add_orbital_magnetic_field(-1 / 20)
     h.add_onsite(-0.5 * (d['levels'][0] + d['levels'][1]))
     yield 'the opposite field gives -1', near(h.get_chern(nk=20), -1, 1e-6)
-    fl = loop_fluxes(geometry.square_lattice().get_supercell((1, 10)), 0.013, 4)
-    yield 'with 0.013 in the cell of 10 sites one plaquette has 0.117 of the opposite sign', (np.sum([near(f, -0.013, 1e-9) for f in fl]) == 9
-                                                                                          and np.sum([near(f, 0.117, 1e-9) for f in fl]) == 1)
+    ten = geometry.square_lattice().get_supercell((1, 10))
+    row = -0.013 * np.append(np.arange(10), 0)     # the phase over 2 pi of the bonds along x of each row, and of the first row again
+    yield 'with 0.013 in the cell of 10 sites the call raises, since one plaquette has 0.117 of the opposite sign', (
+        refused(ten, 0.013) and near(np.diff(row), [-0.013] * 9 + [0.117], 1e-12) and near(loop_fluxes(ten, 0.1, 4), -0.1, 1e-9))
+    h = g.get_hamiltonian(has_spin=False)
+    h.add_periodic_peierls(1)
+    lv = np.linalg.eigvalsh(dense(h.get_hk_gen()([0., 0., 0.])))[:3]
+    h.add_onsite(-0.5 * (lv[0] + lv[1]))
+    yield 'add_periodic_peierls(1) gives the same levels and the same sign', near(lv, d['levels'], 1e-3) and near(h.get_chern(nk=20), 1, 1e-6)
 
 
 def dos_bulk(d):
@@ -635,13 +655,7 @@ def island_field(d):
                                                                                         and near(np.median(lv[(lv > 0.49) & (lv < 0.53)]), 0.515, 0.01))
     from pyqula import geometry
     gr = geometry.square_ribbon(20)
-    lev = []
-    for kw, phi in (({'gauge': 'symmetric'}, 0.03), ({}, 0.015)):
-        h = gr.get_hamiltonian(has_spin=False)
-        h.add_orbital_magnetic_field(phi, **kw)
-        gen = h.get_hk_gen()
-        lev.append(np.sort(np.concatenate([np.linalg.eigvalsh(dense(gen([k, 0, 0]))) for k in np.linspace(0, 1, 30)])))
-    yield 'on the square ribbon the symmetric gauge is the Landau gauge with half the field', near(lev[0], lev[1], 1e-10)
+    yield 'on a ribbon the symmetric gauge raises and the Landau gauge does not', refused(gr, 0.03, gauge='symmetric') and not refused(gr, 0.03)
 
 
 def chern_gap(d):
@@ -649,14 +663,14 @@ def chern_gap(d):
     g, phi = d['g'], d['phi']
     yield 'phi is 0.0096 and chern is +1', near(phi, 0.00962, 1e-5) and near(d['chern'], 1, 1e-6)
     h = g.get_hamiltonian(has_spin=False)
-    h.add_orbital_magnetic_field(phi)
+    h.add_periodic_peierls(1)
     e = np.sort(np.linalg.eigvalsh(dense(h.get_hk_gen()([0.1, 0.2, 0.]))))
     m = len(e) // 2
     yield 'the first level is at 0.509', near(e[m + 1:m + 3], 0.509, 1e-3)
     cs = []
     for c in (0.25, -0.6):
         hh = g.get_hamiltonian(has_spin=False)
-        hh.add_orbital_magnetic_field(phi)
+        hh.add_periodic_peierls(1)
         hh.add_onsite(c)
         cs.append(hh.get_chern(nk=8))
     hh = g.get_hamiltonian(has_spin=False)
@@ -665,11 +679,11 @@ def chern_gap(d):
     sq = geometry.honeycomb_lattice_square_cell()
     rot, unr = sq.rotate(90).get_supercell((10, 1)), sq.get_supercell((1, 10))
     area = lambda gg: abs(np.linalg.det(np.array([gg.a1[:2], gg.a2[:2]])))
-    ok = {}
-    for name, gg, F in (('rot', rot, 1), ('rot', rot, 0.5), ('unr', unr, 2), ('unr', unr, 1)):
-        ok[(name, F)] = near(loop_fluxes(gg, F / area(gg), 6), -F / area(gg) * 1.5 * np.sqrt(3), 1e-9)
-    yield 'any whole number of flux quanta in this cell and an even number in the other one', (ok[('rot', 1)] and not ok[('rot', 0.5)]
-                                                                                              and ok[('unr', 2)] and not ok[('unr', 1)])
+    hexagon = lambda gg, F: -F / area(gg) * 1.5 * np.sqrt(3)
+    yield 'add_periodic_peierls gives phi on every hexagon for any whole number of flux quanta, in both cells', all(
+        near(loop_fluxes(gg, None, 6, quanta=F), hexagon(gg, F), 1e-9) for gg in (rot, unr) for F in (1, 2, 3))
+    yield 'the Landau gauge raises with one quantum in both cells, and where it is periodic it gives the same flux', all(
+        refused(gg, 1 / area(gg)) and near(loop_fluxes(gg, F / area(gg), 6), hexagon(gg, F), 1e-9) for gg, F in ((rot, 2), (unr, 6)))
 
 
 def haldane_path(d):
@@ -1007,14 +1021,17 @@ def seeded(d):
     hs = gs.get_hamiltonian()
     st = hs.copy(); st.add_antiferromagnetism(0.3)
     x = np.real(np.diag(dense(st.intra))); x = x[0::2] - x[1::2]
-    yield 'add_antiferromagnetism on square_lattice_bipartite is a stripe', (x[1] * x[2] > 0 and x[0] * x[1] < 0
-                                                                            and near(gs.r[1][:2], [0.5, -0.5]) and near(gs.r[2][:2], [0.5, 0.5]))
+    yield 'add_antiferromagnetism on square_lattice_bipartite is the checkerboard', near(x, x[0] * np.exp(1j * np.pi * ((gs.r - gs.r[0])[:, 0]
+                                                                                       + (gs.r - gs.r[0])[:, 1])).real, 1e-12) and near(abs(x[0]), 0.6)
     seed = hs.copy(); seed.clean(); seed.add_exchange(np.array([[0., 0., 0.3 * s] for s in (1, -1, 1, -1)]))
     dg = np.real(np.diag(dense(hs.get_mean_field_hamiltonian(U=2.5, nk=30, mf=seed, filling=0.5, mix=0.9).intra)))
+    st.clean(); st.add_antiferromagnetism(0.3)
+    da = np.real(np.diag(dense(hs.get_mean_field_hamiltonian(U=2.5, nk=30, mf=st, filling=0.5, mix=0.9).intra)))
     k = 2 * np.pi * (np.arange(100) + 0.5) / 100
     e2 = (2 * np.cos(k)[:, None] + 2 * np.cos(k)[None, :]) ** 2
     D = brentq(lambda D: 2.5 * np.mean(1 / (2 * np.sqrt(e2 + D ** 2))) - 1, 1e-6, 5)
     yield 'the checkerboard seed gives 1.20 at U=2.5, the gap equation', (near(abs(dg[0] - dg[1]), 2 * D, 2e-3) and near(2 * D, 1.20, 0.01)
+                                                                         and near(abs(da[0] - da[1]), 2 * D, 2e-3)
                                                                          and dg[0] * dg[4] > 0 and dg[0] * dg[2] < 0)
 
 
@@ -1025,8 +1042,9 @@ def chain_fm(d):
     yield 'sz is -1 on the filled band', near(sz[e < -1e-9], -1, 1e-6)
     yield 'the filled band runs from -0.382 to 0', near(e.min(), -0.382, 5e-4)
     hm = d['g'].get_hamiltonian().get_mean_field_hamiltonian(U=1.8, filling=0.1, mf="ferro", mix=0.9, nk=300)
-    yield 'at U=1.8 the default mesh reads 0.13 and the loop mesh 0.087', \
-        near(np.mean(np.abs(np.real(hm.get_vev("mz")))), 0.13, 5e-3) and near(np.mean(np.abs(np.real(hm.get_vev("mz", nk=300)))), 0.087, 5e-4)
+    yield 'at U=1.8 get_vev with no nk reads the loop mesh, 0.087, and 30 cells give 0.13', (
+        near(np.mean(np.abs(np.real(hm.get_vev("mz")))), 0.087, 5e-4) and near(np.mean(np.abs(np.real(hm.get_vev("mz", nk=300)))), 0.087, 5e-4)
+        and near(np.mean(np.abs(np.real(hm.get_vev("mz", nk=30)))), 0.13, 5e-3))
 
 
 def triangular(d):
@@ -1037,7 +1055,7 @@ def triangular(d):
 def lieb(d):
     m, g = d['m'], d['g']
     yield 'the total is -1.000', near(d['total'], -1, 1e-3)
-    yield 'the sites have -0.551, -0.551 and +0.102', near(np.sort(m), [-0.551, -0.551, 0.102], 5e-4)
+    yield 'the sites have -0.550, -0.550 and +0.100', near(np.sort(m), [-0.550, -0.550, 0.100], 5e-4)
     for U in (0.3, 2.):
         hm = g.get_hamiltonian().get_mean_field_hamiltonian(U=U, mf="ferro", mix=0.9)
         yield 'the total is -1.000 at U=%.1f' % U, near(np.sum(np.real(hm.get_vev("mz"))), -1, 1e-3)
@@ -1250,7 +1268,7 @@ def kondo_exchange(d):
     fl = np.array([np.linalg.eigvalsh(np.asarray(hk([a, b, 0.]))[np.ix_(kondo, kondo)]) for a in ks for b in ks])
     at = lambda q: np.linalg.eigvalsh(np.asarray(hk(q))[np.ix_(kondo, kondo)])
     width = at([0., 0., 0.]).max() - at([1 / 3., 1 / 3., 0.]).min()
-    yield 'the Kondo band of width 9J, with zero at its filling 0.529', near(width, 9 * 0.025, 1e-12) and near(np.mean(fl < 0), 0.529, 1e-3)
+    yield 'the Kondo band of width 9J, half filled below zero', near(width, 9 * 0.025, 1e-12) and near(np.mean(fl < 0), 0.5, 1e-3)
 
 
 def pi_flux(d):
@@ -1275,11 +1293,14 @@ def pi_flux(d):
     zf = sorted((round(a / np.pi, 6), round(b / np.pi, 6)) for a in qx for b in qy if np.diff(np.linalg.eigvalsh(Hfig(a, b)))[0] < 1e-9)
     same = np.allclose(sorted(np.linalg.eigvalsh(Hfig(0.3, 0.7))), sorted(np.linalg.eigvalsh(hk([(0.3 - np.pi / 2) / (2 * np.pi), 0.7 / np.pi, 0.]))))
     yield 'the figure has them at (pi/2, +-pi/2), with the same bands moved', zf == [(0.5, -0.5), (0.5, 0.5)] and same
-    hz = geometry.square_lattice().get_supercell([2, 1]).get_hamiltonian(has_spin=False)
-    hz.add_orbital_magnetic_field(0.5)
-    E = s8_mesh(hz, 20)
-    real = all(np.abs(np.imag(np.asarray(x.m))).max() < 1e-12 for x in hz.get_multicell().hopping)
-    yield 'doubled along x the hoppings stay real, from -4 to 4', real and near([E.min(), E.max()], [-4, 4], 1e-9)
+    gz = geometry.square_lattice().get_supercell([2, 1])
+    hz = gz.get_hamiltonian(has_spin=False)
+    hz.add_periodic_peierls(1)
+    kz, errz = hz.get_hk_gen(), 0.
+    for a, b in pts:                        # the same bands with the two directions exchanged, and the momentum of this gauge
+        errz = max(errz, abs(np.linalg.eigvalsh(dense(kz([a, b, 0.])))[1] - 2 * np.sqrt(np.sin(2 * np.pi * b) ** 2 + np.cos(np.pi * a) ** 2)))
+    yield 'doubled along x the call raises, and add_periodic_peierls(1) gives the same bands', (
+        refused(gz, 0.5) and errz < 1e-12 and near(np.abs(loop_fluxes(gz, None, 4, quanta=1)), 0.5, 1e-9))
 
 
 def spinon_chain(d):
@@ -1369,13 +1390,38 @@ def s09_spin_rpa(d):
     x0 = -hs.get_chi(energies=[0.0], q=[0.5, 0., 0.], nk=400, delta=1e-2)[1][0].real
     yield 'chi_0 = 0.970', near(x0, 0.970, 1e-3) and near(-np.trace(d['bare'][0]).real, x0, 1e-8)
     yield '1/(1 - U chi_0) = 33.7', near(d['enhancement'], 1 / (1 - x0), 1e-6) and near(d['enhancement'], 33.7, 0.05)
+    h = d['g'].get_hamiltonian()
+    cold = h.get_mean_field_hamiltonian(U=1., nk=400, filling=0.5, mf=h.copy())
+    (e, c) = cold.get_spinchi_ladder(energies=np.array([0.]), q=d['q'], imode="mesh", RPA=True, delta=1e-2)
+    yield 'without T the loop is at T=0, U chi_0 is above 1 and the sign of the response changes', np.trace(c[0]).real > 0
+
+
+def s09_afm_chi0(U, nk, energies, delta):
+    """The transverse chi_0 of the mean-field antiferromagnet of the half-filled chain at T=0, one 2 x 2 matrix per energy, with
+    the staggered field of the gap equation on the nk cells of two sites."""
+    from scipy.optimize import brentq
+    k = np.arange(nk) / nk
+    D = brentq(lambda x: U * np.mean(1 / (2 * np.sqrt((2 * np.cos(np.pi * k)) ** 2 + x ** 2))) - 1, 1e-6, 5)
+    X = np.zeros((len(energies), 2, 2), complex)
+    for q in k:
+        (eu, vu), (ed, vd) = (np.linalg.eigh(np.array([[s * D, 1 + np.exp(-2j * np.pi * q)], [1 + np.exp(2j * np.pi * q), -s * D]])) for s in (-1, 1))
+        for a, b in ((0, 1), (1, 0)):                               # one state below zero energy and one above
+            m = np.conj(vu[:, a]) * vd[:, b]
+            X += ((1 if a == 0 else -1) / (energies + 1j * delta + eu[a] - ed[b]))[:, None, None] * np.outer(m, np.conj(m)) / nk
+    return X
 
 
 def s09_spinchi(d):
     e, wb, wr = np.asarray(d['energies']), d['weight_bare'], d['weight_rpa']
     yield 'the weight is positive', np.all(wb > -1e-9) and np.all(wr > -1e-9)
-    yield 'the maximum moves from 4.0 to 0.14, 18 times higher', (near(e[np.argmax(wb)], 4.0, 0.03) and near(e[np.argmax(wr)], 0.136, 0.01)
-                                                                  and 16 < wr.max() / wb.max() < 20)
+    # by numpy with the occupations of T=0, those of the loop, the matrix chi_0 (1 + U chi_0)^-1 has its peak at 0.045, 31.9 times
+    # higher, and with a temperature of the size of delta in chi_0, which is not the one of the loop, at 0.136 and 18 times higher
+    X, Um = s09_afm_chi0(2.0, 100, e, 0.1), 2.0 * np.eye(2)
+    ref = np.array([np.trace(np.linalg.inv(np.eye(2) + Um @ x) @ x).imag for x in X])
+    yield 'the maximum moves from 4.0 to 0.045, 32 times higher', (near(e[np.argmax(wb)], 4.0, 0.03) and near(e[np.argmax(wr)], e[1], 1e-9)
+                                                                   and near(e[1], 0.045, 5e-4) and near(wr.max() / wb.max(), 32, 0.5))
+    bare = np.abs(np.trace(X, axis1=1, axis2=2).imag)
+    yield 'the two weights are those of numpy at T=0', near(wb, bare, 0.04 * bare.max()) and near(wr, np.abs(ref), 0.05) and near(wb.max(), bare.max(), 1e-3)
 
 
 def s09_density_rpa(d):
@@ -1455,9 +1501,16 @@ def s09_pwave_vacancy(d):
 
 def s09_tails(d):
     from pyqula import geometry, tails as tl
-    yield 'the mean decay rate is 0.76, near 2 ln 1.5', near(np.mean(d['rates']), 0.756, 0.01) and near(d['xi'], 2 / 0.756, 0.05)
+    yield 'the mean decay rate is 0.87, near 2 ln 1.5', near(np.mean(d['rates']), 0.867, 0.005) and near(d['xi'], 2 / 0.867, 0.02)
+    hn = d['g'].get_hamiltonian(has_spin=False)
+    hn.add_onsite(3.0 * np.cos(np.sqrt(2) * np.pi * d['g'].r[:, 0]))
+    w0 = np.abs(np.linalg.eigh(s09_dense(hn.intra))[1]) ** 2
+    pk = np.argmax(w0, axis=0)
+    two = np.mean(w0[399 - pk, np.arange(400)] > 0.5 * w0[pk, np.arange(400)])
+    yield 'without the phase the mean is 0.60, and more than a third of the states have two peaks, one the mirror image of the other', (
+        near(np.mean(hn.get_tails()[1]), 0.596, 0.02) and 1 / 3 < two < 0.5)
     yield 'one value per eigenstate', len(d['rates_r']) == 400 and len(d['energies_r']) == 400
-    yield 'xi 23 sites at the band center and 7.5 from all the states', near(d['xi_r'], 22.9, 0.1) and near(d['xi_all'], 7.5, 0.05)
+    yield 'xi 23 sites at the band center and 7.6 from all the states', near(d['xi_r'], 23.1, 0.1) and near(d['xi_all'], 7.6, 0.05)
     other = []
     for seed in (2, 3):
         hr = d['g'].get_hamiltonian(has_spin=False)
@@ -1465,7 +1518,7 @@ def s09_tails(d):
         hr.add_onsite(2.0 * rng.random(len(d['g'].r)) - 1.0)
         es, rs = hr.get_tails()
         other.append(2 / np.mean(np.asarray(rs)[np.abs(es) < 0.3]))
-    yield 'the seeds 2 and 3 give 20 and 28', near(other, [20, 28], 0.6)
+    yield 'the seeds 2 and 3 give 21 and 28', near(other, [21, 28], 0.5)
     yield 'the onsite energies are in [-1, 1]', np.abs(np.diag(s09_dense(d['hr'].intra)).real).max() <= 1.0
     w = np.exp(-np.abs(np.arange(400) - 200) / 5.0); w /= np.linalg.norm(w)
     yield 'a state exp(-|n|/5) gives 2/5', near(tl.loclength([w]), 0.4, 1e-9)
@@ -1552,11 +1605,17 @@ def s10_hartree(d):
         nn = np.real(np.diag(rho))
         mom = np.array([[2 * np.real(rho[2 * i, 2 * i + 1]), 2 * np.imag(rho[2 * i + 1, 2 * i]), nn[2 * i] - nn[2 * i + 1]] for i in range(60)])
         return nn[0::2] + nn[1::2], np.linalg.norm(mom, axis=1).max()
-    mfc, Ec = chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, maxerror=1e-8, constrains=['no_magnetism'],
+    mfc, Ec = chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, tol=1e-8, constraints=['no_magnetism'],
                                                  return_total_energy=True)
-    mfp = chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, maxerror=1e-8, mf='potential')
+    mfp = chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, tol=1e-6, mf='potential')
     dp, mp = spins(mfp)
-    yield 'mf="potential" gives the same density with a moment of 5e-7', near(dp, m, 1e-10) and 1e-8 < mp < 1e-5
+    yield 'mf="potential" with tol=1e-6 gives the same density with a small moment', near(dp, m, 1e-6) and 1e-12 < mp < 1e-5
+    from pyqula.scftk.convergence import MeanFieldConvergenceError as NoEnd
+    try:
+        grows = spins(chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, tol=1e-8, mf='potential'))[1] > mp
+    except NoEnd:
+        grows = True
+    yield 'with tol=1e-8 the loop ends with a larger moment or does not converge', grows
     nu = nd = m / 2                     # a collinear loop in numpy from equal spins with a kick of 1e-6
     kick = 1e-6 * np.random.default_rng(1).normal(size=60)
     nu, nd = nu + kick, nd - kick
@@ -1573,11 +1632,11 @@ def s10_hartree(d):
     from pyqula.scftk.convergence import MeanFieldConvergenceError
     try:
         with contextlib.redirect_stdout(io.StringIO()):     # pyqula prints that the loop stopped
-            chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, maxite=5)
+            chain().get_mean_field_hamiltonian(U=4., filling=40 / 120, mix=0.3, maxiter=5)
         raised = False
     except MeanFieldConvergenceError:
         raised = True
-    yield 'a loop that does not converge raises in the development tree', raised
+    yield 'a loop that does not converge raises', raised
 
 
 def s10_ising(d):

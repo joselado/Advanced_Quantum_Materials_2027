@@ -1,6 +1,6 @@
 ## The Kitaev chain as the minimal model with isolated Majoranas {#sec-5-16 number="5.16"}
 
-What is the simplest Hamiltonian in which the two Majorana halves of an electron end up far apart? We will now see that a spinless chain with pairing on its bonds does it. At one special point the Hamiltonian binds only halves of neighboring sites, so the first and the last half are left alone at the two ends and cost no energy.
+What is the simplest Hamiltonian in which the two halves of an electron end up far apart? We will now see that a spinless chain with pairing on its bonds does it. At one special point the Hamiltonian binds only Majorana halves of neighboring sites, so the first and the last half are left alone at the two ends and cost no energy.
 
 ::: {.recall eq="5.18"}
 These are the two Majorana operators of Section [5.15](#sec-5-15) that make one fermion $c$. They are Hermitian, $\gamma_A^2=\gamma_B^2=1$ and $\{\gamma_A,\gamma_B\}=0$. On a chain we give site $n$ the two halves $\gamma_{2n-1}$ and $\gamma_{2n}$.
@@ -8,15 +8,18 @@ These are the two Majorana operators of Section [5.15](#sec-5-15) that make one 
 
 The simplest superconductor that can host isolated Majoranas is also one of the simplest superconducting Hamiltonians that we can write, which is a one-dimensional *spinless* chain with nearest-neighbor hopping and nearest-neighbor pairing,
 
-$$H_{\text{Kitaev}} = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) - \mu\sum_n c_n^\dagger c_n + \Delta\sum_n \left(c_n c_{n+1} + c_{n+1}^\dagger c_n^\dagger\right). \tag{5.19}$$
+$$\begin{aligned}
+H_{\text{Kitaev}} = &-t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) - \mu\sum_n c_n^\dagger c_n\\[4pt]
+&+ \Delta\sum_n \left(c_n c_{n+1} + c_{n+1}^\dagger c_n^\dagger\right).
+\end{aligned} \tag{5.19}$$
 
 Here the pairing has to be on a bond and not onsite. For spinless fermions, an onsite term $c_n c_n$ vanishes identically because of the Pauli principle ($c_n^2=0$), so the simplest allowed pairing is the nearest-neighbor term above. After a Fourier transform, the dispersion and the pairing become
 
 $$\varepsilon(k) = -2t\cos k - \mu, \qquad \Delta(k) = 2i\Delta\sin k, \tag{5.20}$$
 
-so the anomalous term is explicitly odd in $k$. The sign of $i$ is a gauge choice, $\Delta\to-\Delta$, and the spectrum depends only on $2|\Delta\sin k|$. As [(5.12)](#eq-5-12) already tells us, this means that it is necessarily a superconductor of spin-triplet type, here a spinless p-wave one. This agrees with the fact that the onsite channel is forbidden by the Pauli principle.
+so the anomalous term is explicitly odd in $k$. The sign of $i$ is a gauge choice, $\Delta\to-\Delta$, and the spectrum depends on the pairing only through $2|\Delta\sin k|$. As [(5.12)](#eq-5-12) already tells us, an odd pairing is of spin-triplet type, here a spinless p-wave one.
 
-Now let us set $\mu=0$ and go to the special point $\Delta=t$, and let us substitute the Majorana decomposition [(5.17)](#eq-5-17)-[(5.18)](#eq-5-18) at every site, $c_n = \frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})$. We do this substitution in both the hopping and the pairing term. The algebra is direct but a bit long, and it uses the anticommutation relations of the $\gamma$'s, so we suggest that you check it yourself, and the steps are in the fold below. The two terms combine so that every $\gamma_{2n-1}\gamma_{2n+2}$ contribution cancels exactly between hopping and pairing, and the result is very simple.
+Now let us substitute the Majorana decomposition [(5.17)](#eq-5-17)-[(5.18)](#eq-5-18) at every site, $c_n = \frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})$, in both the hopping and the pairing term. Each term binds two pairs of halves on a bond. One pair is $\gamma_{2n}$ and $\gamma_{2n+1}$, the two halves that face each other, and the other pair is $\gamma_{2n-1}$ and $\gamma_{2n+2}$, the two outer halves. The hopping and the pairing add for the first pair and have opposite signs for the second one. So at the special point $\Delta=t$ and $\mu=0$ the outer pair cancels exactly, and the result is very simple.
 
 ::: key
 At $\Delta=t$ and $\mu=0$ the Kitaev chain of $N$ sites becomes
@@ -44,13 +47,13 @@ meaning that the hopping and the pairing bind the same two pairs of Majoranas, w
 For the chain we sum over the bonds, where the bond between $n$ and $n+1$ has $\gamma_{2n}\gamma_{2n+1}$ in place of $\gamma_2\gamma_3$ and $\gamma_{2n-1}\gamma_{2n+2}$ in place of $\gamma_1\gamma_4$. The chemical potential gives $-\mu c_n^\dagger c_n=-\frac{\mu}{2}\left(1+i\gamma_{2n-1}\gamma_{2n}\right)$, which binds the two halves of the same site and is absent at $\mu=0$. At $\Delta=t$ and $\mu=0$ the sum is [(5.21)](#eq-5-21), where $\gamma_1$ is in no bond on its left and $\gamma_{2N}$ in no bond on its right. Each of these lines can be checked with the $4\times4$ matrices of the operators of two sites.
 :::
 
-Every Majorana operator $\gamma_2, \gamma_3, \gamma_4, \dots, \gamma_{2N-1}$ appears in this sum, paired between neighboring *sites*, but the first Majorana, $\gamma_1$, and the last one, $\gamma_{2N}$, do not appear at all. They are completely absent from the Hamiltonian, so they cost zero energy and are completely decoupled from the rest of the system. On an open chain this gives two levels at zero energy, while every bond $it\gamma_{2n}\gamma_{2n+1}$ costs $2t$ to fill, and [](#sch:s05:g5_kitaev_sweet_spot) shows both.
+On an open chain the two free halves $\gamma_1$ and $\gamma_{2N}$ give two levels at zero energy, while every bond $it\gamma_{2n}\gamma_{2n+1}$ costs $2t$ to fill, and [](#sch:s05:g5_kitaev_sweet_spot) shows both. The ordinary fermion that $\gamma_1$ and $\gamma_{2N}$ form together is now split into two halves, separated by the length of the chain, and this is what *deconfined* means here.
 
 ![The open Kitaev chain of $N=20$ sites at $\Delta=t$ and $\mu=0$, computed from [(5.19)](#eq-5-19) in numpy, with the energy in units of $t$. (a) The 40 BdG levels $E_n$ against their index $n$. Two levels sit at zero, and the other 38 are at $\pm2t$, 19 at each. (b) The weight $|u|^2+|v|^2$ of the two zero levels on each site, averaged over the two. Half of it is on the first site and half on the last, where $\gamma_1$ and $\gamma_{2N}$ live, and nothing is in between.](figures/web/session05/g5_kitaev_sweet_spot.svg){#sch:s05:g5_kitaev_sweet_spot alt="Left, forty dots of the levels against their index, two at zero and the others on two flat lines at plus and minus 2. Right, two bars of height one half on the first and on the last site of the chain, and nothing in between."}
 
-This is the same structure that we saw in the SSH model of Section [3.9](#sec-3-9) and Section [3.9b](#sec-3-9b), in its dimerized strong-coupling limit. There, at full dimerization, the bulk forms bonding and antibonding dimers, while one remaining site at each end decouples and gives a zero-energy edge mode. The Kitaev chain in [(5.21)](#eq-5-21) *is* this same structure, written in terms of Majorana operators instead of ordinary fermion operators. The two decoupled end Majoranas play the role of the two decoupled end sites of the SSH model. We do not derive the SSH model again here, and we only recognize it in terms of a new set of operators. Figure [5.5](#fig:s05:kitaev) shows which Majorana is bound to which, in this phase and in the trivial one.
+This is the same structure that we saw in the SSH model of Section [3.9](#sec-3-9) and Section [3.9b](#sec-3-9b), in its dimerized strong-coupling limit. There, at full dimerization, the bulk forms bonding and antibonding dimers, while one remaining site at each end decouples and gives a zero-energy edge mode. The Kitaev chain in [(5.21)](#eq-5-21) *is* this same structure, written in terms of Majorana operators instead of ordinary fermion operators. The two decoupled end Majoranas play the role of the two decoupled end sites of the SSH model. Figure [5.5](#fig:s05:kitaev) shows which Majorana is bound to which, in this phase and in the trivial one.
 
-![The Kitaev chain in terms of Majorana variables, for $N=5$ sites (so $\gamma_{2N}=\gamma_{10}$), seen from above. Each site carries two balls, its two Majorana halves, and a translucent capsule binds two halves together. Splitting every electron into its two Majorana halves [(5.17)](#eq-5-17) has no physical content by itself, and what matters is which halves the Hamiltonian binds together. In the trivial phase, at the top, the binding is inside each site. The two halves of each electron stay bound to each other, as they were in the vacuum, and every mode costs energy. In the topological phase, at the bottom, the binding is between sites, $\gamma_{2n}$ with $\gamma_{2n+1}$, and the pattern has one bond missing at each end. So $\gamma_1$ and $\gamma_{2N}$ do not appear in [(5.21)](#eq-5-21), cost no energy and are at opposite ends of the sample. The ordinary fermion that they would form together has been split into two halves, which are now separated by the length of the chain, and this is what *deconfined* means here. This is the fully dimerized SSH chain of Session 3 with its two remaining end sites, with new labels, so the counting is the same and only the operators are new.](figures/s05f05_kitaev.svg){#fig:s05:kitaev number="5.5"}
+![The Kitaev chain in terms of Majorana variables, for $N=5$ sites (so $\gamma_{2N}=\gamma_{10}$), seen from above. Each site carries two balls, its two Majorana halves, and a translucent capsule binds two halves together. In the trivial phase, at the top, the binding is inside each site, and every mode costs energy. In the topological phase, at the bottom, the binding is between sites, $\gamma_{2n}$ with $\gamma_{2n+1}$. Look at the two ends of the lower chain, where $\gamma_1$ and $\gamma_{2N}$ have no capsule, so they cost no energy.](figures/s05f05_kitaev.svg){#fig:s05:kitaev number="5.5"}
 
 For comparison, the SSH chain in its two limits is shown again below. The strong intercell hopping leaves one free site at each end, as the Majorana variables do here.
 
@@ -59,13 +62,13 @@ For comparison, the SSH chain in its two limits is shown again below. The strong
 ::: quiz
 At $\Delta=t$ and $\mu=0$ the chain has the dispersion $E(k)=\sqrt{\varepsilon(k)^2+|\Delta(k)|^2}$ with [(5.20)](#eq-5-20). How does the bulk energy depend on $k$?
 
-- [ ] It is zero at $k=0$ and grows away from it.
-
-    This is false. At $k=0$ we have $\varepsilon=-2t$ and $\Delta(0)=0$, so $E=2t$ and not zero. The same holds at $k=\pi/2$, where $\varepsilon=0$ and $|\Delta|=2t$, so the energy does not grow.
-
 - [x] It is flat, $E=2t$ for every $k$.
 
     This is true. Here $\varepsilon=-2t\cos k$ and $|\Delta(k)|=2t|\sin k|$, so $E^2=4t^2(\cos^2k+\sin^2k)=4t^2$. This matches the dimers of [(5.21)](#eq-5-21), where all bulk modes have the same energy.
+
+- [ ] It is zero at $k=0$ and grows away from it.
+
+    This is false. At $k=0$ we have $\varepsilon=-2t$ and $\Delta(0)=0$, so $E=2t$ and not zero. The same holds at $k=\pi/2$, where $\varepsilon=0$ and $|\Delta|=2t$, so the energy does not grow.
 
 - [ ] It is flat at $E=t$ for every $k$.
 
@@ -95,13 +98,13 @@ We split each site into two Majoranas, $c_n=\frac12(\gamma_{2n-1}+i\gamma_{2n})$
 ::: quiz
 Each picture shows the BdG levels $E_n$ of an open Kitaev chain of 10 sites. Which chain has a free Majorana at each end?
 
-- [ ] ![Twenty levels against their index, spread evenly from about minus 2 to plus 2, with no level at zero.](figures/web/session05/g5_quiz_levels_metal.svg)
-
-    This is false. The levels fill the band from $-1.92t$ to $1.92t$, with no gap and no level at zero. This chain has $\Delta=0$ and $\mu=0$, a metal, and its levels are $\pm2t\cos(\pi j/11)$, which come closest to zero at $0.28t$.
-
 - [x] ![Twenty levels against their index, two at zero and the others on two flat lines at plus and minus 2.](figures/web/session05/g5_quiz_levels_sweet.svg)
 
     This is true. Two levels sit at $E=0$ inside a gap, and the 18 other levels are at $\pm2t$. This chain has $\Delta=t$ and $\mu=0$, where $\gamma_1$ and $\gamma_{20}$ do not appear in the Hamiltonian.
+
+- [ ] ![Twenty levels against their index, spread evenly from about minus 2 to plus 2, with no level at zero.](figures/web/session05/g5_quiz_levels_metal.svg)
+
+    This is false. The levels fill the band from $-1.92t$ to $1.92t$, with no gap and no level at zero. This chain has $\Delta=0$ and $\mu=0$, a metal, and its levels are $\pm2t\cos(\pi j/11)$, which come closest to zero at $0.28t$.
 
 - [ ] ![Twenty levels against their index, from about minus 4.5 to plus 4.5, with a gap around zero and no level inside it.](figures/web/session05/g5_quiz_levels_trivial.svg)
 

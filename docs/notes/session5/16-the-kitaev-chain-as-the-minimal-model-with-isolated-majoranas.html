@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 12 of 16 of this session</p>
 <h1 id="sec-5-16"><span class="num">5.16</span> The Kitaev chain as the minimal model with isolated Majoranas</h1>
-<p>What is the simplest Hamiltonian in which the two Majorana halves of an electron end up far apart? We will now see that a spinless chain with pairing on its bonds does it. At one special point the Hamiltonian binds only halves of neighboring sites, so the first and the last half are left alone at the two ends and cost no energy.</p>
+<p>What is the simplest Hamiltonian in which the two halves of an electron end up far apart? We will now see that a spinless chain with pairing on its bonds does it. At one special point the Hamiltonian binds only Majorana halves of neighboring sites, so the first and the last half are left alone at the two ends and cost no energy.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -175,11 +177,14 @@ From before
 <p>These are the two Majorana operators of Section <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a> that make one fermion <span class="math inline">\(c\)</span>. They are Hermitian, <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>. On a chain we give site <span class="math inline">\(n\)</span> the two halves <span class="math inline">\(\gamma_{2n-1}\)</span> and <span class="math inline">\(\gamma_{2n}\)</span>.</p>
 </div>
 <p>The simplest superconductor that can host isolated Majoranas is also one of the simplest superconducting Hamiltonians that we can write, which is a one-dimensional <em>spinless</em> chain with nearest-neighbor hopping and nearest-neighbor pairing,</p>
-<p><span id="eq-5-19" class="eq"><span class="math display">\[H_{\text{Kitaev}} = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) - \mu\sum_n c_n^\dagger c_n + \Delta\sum_n \left(c_n c_{n+1} + c_{n+1}^\dagger c_n^\dagger\right). \tag{5.19}\]</span></span></p>
+<p><span id="eq-5-19" class="eq"><span class="math display">\[\begin{aligned}
+H_{\text{Kitaev}} = &amp;-t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) - \mu\sum_n c_n^\dagger c_n\\[4pt]
+&amp;+ \Delta\sum_n \left(c_n c_{n+1} + c_{n+1}^\dagger c_n^\dagger\right).
+\end{aligned} \tag{5.19}\]</span></span></p>
 <p>Here the pairing has to be on a bond and not onsite. For spinless fermions, an onsite term <span class="math inline">\(c_n c_n\)</span> vanishes identically because of the Pauli principle (<span class="math inline">\(c_n^2=0\)</span>), so the simplest allowed pairing is the nearest-neighbor term above. After a Fourier transform, the dispersion and the pairing become</p>
 <p><span id="eq-5-20" class="eq"><span class="math display">\[\varepsilon(k) = -2t\cos k - \mu, \qquad \Delta(k) = 2i\Delta\sin k, \tag{5.20}\]</span></span></p>
-<p>so the anomalous term is explicitly odd in <span class="math inline">\(k\)</span>. The sign of <span class="math inline">\(i\)</span> is a gauge choice, <span class="math inline">\(\Delta\to-\Delta\)</span>, and the spectrum depends only on <span class="math inline">\(2|\Delta\sin k|\)</span>. As <a href="11-the-general-pairing-hamiltonian-and-its-symmetry-classification.html#eq-5-12">(5.12)</a> already tells us, this means that it is necessarily a superconductor of spin-triplet type, here a spinless p-wave one. This agrees with the fact that the onsite channel is forbidden by the Pauli principle.</p>
-<p>Now let us set <span class="math inline">\(\mu=0\)</span> and go to the special point <span class="math inline">\(\Delta=t\)</span>, and let us substitute the Majorana decomposition <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-17">(5.17)</a>-<a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-18">(5.18)</a> at every site, <span class="math inline">\(c_n = \frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})\)</span>. We do this substitution in both the hopping and the pairing term. The algebra is direct but a bit long, and it uses the anticommutation relations of the <span class="math inline">\(\gamma\)</span>’s, so we suggest that you check it yourself, and the steps are in the fold below. The two terms combine so that every <span class="math inline">\(\gamma_{2n-1}\gamma_{2n+2}\)</span> contribution cancels exactly between hopping and pairing, and the result is very simple.</p>
+<p>so the anomalous term is explicitly odd in <span class="math inline">\(k\)</span>. The sign of <span class="math inline">\(i\)</span> is a gauge choice, <span class="math inline">\(\Delta\to-\Delta\)</span>, and the spectrum depends on the pairing only through <span class="math inline">\(2|\Delta\sin k|\)</span>. As <a href="11-the-general-pairing-hamiltonian-and-its-symmetry-classification.html#eq-5-12">(5.12)</a> already tells us, an odd pairing is of spin-triplet type, here a spinless p-wave one.</p>
+<p>Now let us substitute the Majorana decomposition <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-17">(5.17)</a>-<a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-18">(5.18)</a> at every site, <span class="math inline">\(c_n = \frac{1}{2}(\gamma_{2n-1}+i\gamma_{2n})\)</span>, in both the hopping and the pairing term. Each term binds two pairs of halves on a bond. One pair is <span class="math inline">\(\gamma_{2n}\)</span> and <span class="math inline">\(\gamma_{2n+1}\)</span>, the two halves that face each other, and the other pair is <span class="math inline">\(\gamma_{2n-1}\)</span> and <span class="math inline">\(\gamma_{2n+2}\)</span>, the two outer halves. The hopping and the pairing add for the first pair and have opposite signs for the second one. So at the special point <span class="math inline">\(\Delta=t\)</span> and <span class="math inline">\(\mu=0\)</span> the outer pair cancels exactly, and the result is very simple.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -202,22 +207,22 @@ To remember
 </div>
 </details>
 </div>
-<p>Every Majorana operator <span class="math inline">\(\gamma_2, \gamma_3, \gamma_4, \dots, \gamma_{2N-1}\)</span> appears in this sum, paired between neighboring <em>sites</em>, but the first Majorana, <span class="math inline">\(\gamma_1\)</span>, and the last one, <span class="math inline">\(\gamma_{2N}\)</span>, do not appear at all. They are completely absent from the Hamiltonian, so they cost zero energy and are completely decoupled from the rest of the system. On an open chain this gives two levels at zero energy, while every bond <span class="math inline">\(it\gamma_{2n}\gamma_{2n+1}\)</span> costs <span class="math inline">\(2t\)</span> to fill, and <a href="#sch:s05:g5_kitaev_sweet_spot">Schematic 5.15</a> shows both.</p>
+<p>On an open chain the two free halves <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> give two levels at zero energy, while every bond <span class="math inline">\(it\gamma_{2n}\gamma_{2n+1}\)</span> costs <span class="math inline">\(2t\)</span> to fill, and <a href="#sch:s05:g5_kitaev_sweet_spot">Schematic 5.15</a> shows both. The ordinary fermion that <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> form together is now split into two halves, separated by the length of the chain, and this is what <em>deconfined</em> means here.</p>
 <figure id="sch:s05:g5_kitaev_sweet_spot" class="schematic">
 <img src="../figures/web/session05/g5_kitaev_sweet_spot.svg" loading="lazy" alt="Left, forty dots of the levels against their index, two at zero and the others on two flat lines at plus and minus 2. Right, two bars of height one half on the first and on the last site of the chain, and nothing in between." />
 <figcaption><strong>Schematic 5.15.</strong> The open Kitaev chain of <span class="math inline">\(N=20\)</span> sites at <span class="math inline">\(\Delta=t\)</span> and <span class="math inline">\(\mu=0\)</span>, computed from <a href="#eq-5-19">(5.19)</a> in numpy, with the energy in units of <span class="math inline">\(t\)</span>. (a) The 40 BdG levels <span class="math inline">\(E_n\)</span> against their index <span class="math inline">\(n\)</span>. Two levels sit at zero, and the other 38 are at <span class="math inline">\(\pm2t\)</span>, 19 at each. (b) The weight <span class="math inline">\(|u|^2+|v|^2\)</span> of the two zero levels on each site, averaged over the two. Half of it is on the first site and half on the last, where <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> live, and nothing is in between.</figcaption>
 </figure>
-<p>This is the same structure that we saw in the SSH model of Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a> and Section <a href="../session3/09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#sec-3-9b">3.9b</a>, in its dimerized strong-coupling limit. There, at full dimerization, the bulk forms bonding and antibonding dimers, while one remaining site at each end decouples and gives a zero-energy edge mode. The Kitaev chain in <a href="#eq-5-21">(5.21)</a> <em>is</em> this same structure, written in terms of Majorana operators instead of ordinary fermion operators. The two decoupled end Majoranas play the role of the two decoupled end sites of the SSH model. We do not derive the SSH model again here, and we only recognize it in terms of a new set of operators. Figure <a href="#fig:s05:kitaev">5.5</a> shows which Majorana is bound to which, in this phase and in the trivial one.</p>
+<p>This is the same structure that we saw in the SSH model of Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a> and Section <a href="../session3/09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#sec-3-9b">3.9b</a>, in its dimerized strong-coupling limit. There, at full dimerization, the bulk forms bonding and antibonding dimers, while one remaining site at each end decouples and gives a zero-energy edge mode. The Kitaev chain in <a href="#eq-5-21">(5.21)</a> <em>is</em> this same structure, written in terms of Majorana operators instead of ordinary fermion operators. The two decoupled end Majoranas play the role of the two decoupled end sites of the SSH model. Figure <a href="#fig:s05:kitaev">5.5</a> shows which Majorana is bound to which, in this phase and in the trivial one.</p>
 <figure id="fig:s05:kitaev">
 <img src="../figures/s05f05_kitaev.svg" loading="lazy" alt="The Kitaev chain in terms of Majorana variables, for N=5 sites (so \gamma_{2N}=\gamma_{10}), seen from above." />
-<figcaption><strong>Figure 5.5.</strong> The Kitaev chain in terms of Majorana variables, for <span class="math inline">\(N=5\)</span> sites (so <span class="math inline">\(\gamma_{2N}=\gamma_{10}\)</span>), seen from above. Each site carries two balls, its two Majorana halves, and a translucent capsule binds two halves together. Splitting every electron into its two Majorana halves <a href="15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#eq-5-17">(5.17)</a> has no physical content by itself, and what matters is which halves the Hamiltonian binds together. In the trivial phase, at the top, the binding is inside each site. The two halves of each electron stay bound to each other, as they were in the vacuum, and every mode costs energy. In the topological phase, at the bottom, the binding is between sites, <span class="math inline">\(\gamma_{2n}\)</span> with <span class="math inline">\(\gamma_{2n+1}\)</span>, and the pattern has one bond missing at each end. So <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> do not appear in <a href="#eq-5-21">(5.21)</a>, cost no energy and are at opposite ends of the sample. The ordinary fermion that they would form together has been split into two halves, which are now separated by the length of the chain, and this is what <em>deconfined</em> means here. This is the fully dimerized SSH chain of <a href="../session3/index.html">Session 3</a> with its two remaining end sites, with new labels, so the counting is the same and only the operators are new.</figcaption>
+<figcaption><strong>Figure 5.5.</strong> The Kitaev chain in terms of Majorana variables, for <span class="math inline">\(N=5\)</span> sites (so <span class="math inline">\(\gamma_{2N}=\gamma_{10}\)</span>), seen from above. Each site carries two balls, its two Majorana halves, and a translucent capsule binds two halves together. In the trivial phase, at the top, the binding is inside each site, and every mode costs energy. In the topological phase, at the bottom, the binding is between sites, <span class="math inline">\(\gamma_{2n}\)</span> with <span class="math inline">\(\gamma_{2n+1}\)</span>. Look at the two ends of the lower chain, where <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{2N}\)</span> have no capsule, so they cost no energy.</figcaption>
 </figure>
 <p>For comparison, the SSH chain in its two limits is shown again below. The strong intercell hopping leaves one free site at each end, as the Majorana variables do here.</p>
 <figure class="again">
 <img src="../figures/s03f03_ssh.svg" loading="lazy" alt="Two dimerized chains. When the hopping inside the cell dominates there is no end state. When the hopping between cells dominates there is a state at each end." />
 <figcaption><strong><a href="../session3/09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#fig:s03:ssh">Figure 3.3</a>, shown again.</strong> The SSH chain in the two limits of the hopping, shown again as the model of the Kitaev chain.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -229,21 +234,21 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>It is zero at <span class="math inline">\(k=0\)</span> and grows away from it.</li>
 <li>It is flat, <span class="math inline">\(E=2t\)</span> for every <span class="math inline">\(k\)</span>.</li>
+<li>It is zero at <span class="math inline">\(k=0\)</span> and grows away from it.</li>
 <li>It is flat at <span class="math inline">\(E=t\)</span> for every <span class="math inline">\(k\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. At <span class="math inline">\(k=0\)</span> we have <span class="math inline">\(\varepsilon=-2t\)</span> and <span class="math inline">\(\Delta(0)=0\)</span>, so <span class="math inline">\(E=2t\)</span> and not zero. The same holds at <span class="math inline">\(k=\pi/2\)</span>, where <span class="math inline">\(\varepsilon=0\)</span> and <span class="math inline">\(|\Delta|=2t\)</span>, so the energy does not grow.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Here <span class="math inline">\(\varepsilon=-2t\cos k\)</span> and <span class="math inline">\(|\Delta(k)|=2t|\sin k|\)</span>, so <span class="math inline">\(E^2=4t^2(\cos^2k+\sin^2k)=4t^2\)</span>. This matches the dimers of <a href="#eq-5-21">(5.21)</a>, where all bulk modes have the same energy.</p>
 <div class="eq-again">
 <p><span class="math display">\[H_{\text{Kitaev}}\Big|_{\Delta=t,\ \mu=0} = it\sum_{n=1}^{N-1} \gamma_{2n}\,\gamma_{2n+1}. \tag{5.21}\]</span></p>
 </div></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. At <span class="math inline">\(k=0\)</span> we have <span class="math inline">\(\varepsilon=-2t\)</span> and <span class="math inline">\(\Delta(0)=0\)</span>, so <span class="math inline">\(E=2t\)</span> and not zero. The same holds at <span class="math inline">\(k=\pi/2\)</span>, where <span class="math inline">\(\varepsilon=0\)</span> and <span class="math inline">\(|\Delta|=2t\)</span>, so the energy does not grow.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. At <span class="math inline">\(k=\pi/2\)</span> the term <span class="math inline">\(\varepsilon\)</span> vanishes and <span class="math inline">\(|\Delta(k)|=2t|\sin(\pi/2)|=2t\)</span>, so <span class="math inline">\(E=2t\)</span>. No <span class="math inline">\(\Delta\)</span> gives a band flat at <span class="math inline">\(t\)</span>, since at <span class="math inline">\(k=0\)</span> the pairing vanishes and <span class="math inline">\(E=2t\)</span> for any <span class="math inline">\(\Delta\)</span>.</p></li>
 </ul>
@@ -279,7 +284,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -288,18 +293,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session05/g5_quiz_levels_metal.svg" loading="lazy" alt="Twenty levels against their index, spread evenly from about minus 2 to plus 2, with no level at zero." /></li>
 <li><img src="../figures/web/session05/g5_quiz_levels_sweet.svg" loading="lazy" alt="Twenty levels against their index, two at zero and the others on two flat lines at plus and minus 2." /></li>
+<li><img src="../figures/web/session05/g5_quiz_levels_metal.svg" loading="lazy" alt="Twenty levels against their index, spread evenly from about minus 2 to plus 2, with no level at zero." /></li>
 <li><img src="../figures/web/session05/g5_quiz_levels_trivial.svg" loading="lazy" alt="Twenty levels against their index, from about minus 4.5 to plus 4.5, with a gap around zero and no level inside it." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The levels fill the band from <span class="math inline">\(-1.92t\)</span> to <span class="math inline">\(1.92t\)</span>, with no gap and no level at zero. This chain has <span class="math inline">\(\Delta=0\)</span> and <span class="math inline">\(\mu=0\)</span>, a metal, and its levels are <span class="math inline">\(\pm2t\cos(\pi j/11)\)</span>, which come closest to zero at <span class="math inline">\(0.28t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Two levels sit at <span class="math inline">\(E=0\)</span> inside a gap, and the 18 other levels are at <span class="math inline">\(\pm2t\)</span>. This chain has <span class="math inline">\(\Delta=t\)</span> and <span class="math inline">\(\mu=0\)</span>, where <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_{20}\)</span> do not appear in the Hamiltonian.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The levels fill the band from <span class="math inline">\(-1.92t\)</span> to <span class="math inline">\(1.92t\)</span>, with no gap and no level at zero. This chain has <span class="math inline">\(\Delta=0\)</span> and <span class="math inline">\(\mu=0\)</span>, a metal, and its levels are <span class="math inline">\(\pm2t\cos(\pi j/11)\)</span>, which come closest to zero at <span class="math inline">\(0.28t\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. There is a gap, but no level inside it, and the lowest level is at <span class="math inline">\(0.71t\)</span>. This chain has <span class="math inline">\(\Delta=t\)</span> and <span class="math inline">\(\mu=2.5t\)</span>, and the large <span class="math inline">\(\mu\)</span> binds the two halves of each site to each other.</p></li>
 </ul>

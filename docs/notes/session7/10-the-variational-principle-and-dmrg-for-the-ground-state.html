@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 10 of 12 of this session</p>
 <h1 id="sec-7-10"><span class="num">7.10</span> The variational principle and DMRG for the ground state</h1>
-<p>How do we find the best MPS without searching a space of size <span class="math inline">\(2^L\)</span>? We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.</p>
+<p>How do we find the best matrix product state without searching a space of size <span class="math inline">\(2^L\)</span>? We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -181,10 +183,10 @@ To remember
 </div>
 <p>The energy of a state <span class="math inline">\(|\Psi\rangle\)</span> is the Rayleigh quotient</p>
 <p><span id="eq-7-11" class="eq"><span class="math display">\[E[\Psi] = \frac{\langle \Psi | H | \Psi \rangle}{\langle \Psi | \Psi \rangle}, \tag{7.11}\]</span></span></p>
-<p>and <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, where <span class="math inline">\(E_0\)</span> is the energy of the ground state. An update of one tensor that minimizes <span class="math inline">\(E\)</span> over that tensor cannot raise <span class="math inline">\(E\)</span>, since the old tensor is one of the candidates. The two-site update, which changes two neighboring tensors at once and is the default of <code>dmrgpy</code>, truncates the bond after each step, so there <span class="math inline">\(E\)</span> can go up a little.</p>
+<p>and <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, where <span class="math inline">\(E_0\)</span> is the energy of the ground state. An update of one tensor that minimizes <span class="math inline">\(E\)</span> over that tensor cannot raise <span class="math inline">\(E\)</span>, since the old tensor is one of the candidates.</p>
 </div>
-<p>In an equivalent way, we can introduce a Lagrange multiplier <span class="math inline">\(\lambda\)</span> for the normalization and minimize <span class="math inline">\(\langle
-\Psi|H|\Psi\rangle - \lambda\left(\langle\Psi|\Psi\rangle - 1\right)\)</span> with respect to every matrix in the network. In the diagrams, the derivative with respect to one tensor in the network, for example the matrix at site <span class="math inline">\(k\)</span>, corresponds to erasing that tensor from the diagram. The reason is that each tensor appears once in the bra layer and once in the ket layer, so with the other tensors fixed the energy is a quadratic form in that tensor, and it is linear in the bra copy alone. When we erase the bra tensor of site <span class="math inline">\(k\)</span> from both the numerator and the denominator diagrams, what is left is a generalized eigenvalue problem for that single tensor, which becomes an ordinary one when the other tensors are chosen orthonormal. It involves an effective, reduced Hamiltonian that acts on the indices of site <span class="math inline">\(k\)</span>, and its ground eigenvector is the locally optimal replacement for <span class="math inline">\(M_k^{s_k}\)</span>. Figure <a href="#fig:s07:dmrg">7.5</a> shows this erasure and the sweep that follows from it.</p>
+<p>To change all the tensors at once is a hard problem, so we change only one of them, for example the one of site <span class="math inline">\(k\)</span>. Each tensor appears once in the bra layer and once in the ket layer. So with the other tensors fixed, the numerator and the denominator of the energy are quadratic forms in this tensor, and they are linear in its bra copy alone. In the diagrams, the derivative with respect to the bra copy then corresponds to erasing that tensor from the diagram.</p>
+<p>When we erase the bra tensor of site <span class="math inline">\(k\)</span> from both the numerator and the denominator, what is left is a generalized eigenvalue problem for that single tensor. It becomes an ordinary one when the other tensors are chosen orthonormal. You can think of the rest of the chain as an effective Hamiltonian for this one tensor. Its ground eigenvector is the locally optimal replacement for <span class="math inline">\(M_k^{s_k}\)</span>. Figure <a href="#fig:s07:dmrg">7.5</a> shows this erasure and the sweep that follows from it.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Rayleigh quotient (7.11) to the local eigenvalue problem</span></summary>
 <div class="fold-body">
@@ -204,14 +206,15 @@ To remember
 </div>
 <figure id="fig:s07:dmrg">
 <img src="../figures/s07f05_dmrg.svg" loading="lazy" alt="How DMRG turns an exponentially large minimization into a sequence of small ones." />
-<figcaption><strong>Figure 7.5.</strong> How DMRG turns an exponentially large minimization into a sequence of small ones. (a) The numerator of the Rayleigh quotient <a href="#eq-7-11">(7.11)</a> is a single closed network, made of the ket MPS, the Hamiltonian as an MPO and the bra MPS, all contracted together. It has no free legs, so it is a number. (b) Every tensor enters that network once in the bra layer and once in the ket layer. So the energy is a quadratic form in each tensor and linear in its bra copy. The derivative with respect to the bra tensor at site <span class="math inline">\(k\)</span> removes it, which is the ghost. What is left has three open legs, drawn in red, the two virtual bonds and the physical index of site <span class="math inline">\(k\)</span>, which are the indices of the tensor <span class="math inline">\(M_k^{s_k}\)</span> that we want to find. Everything to the left and right of <span class="math inline">\(k\)</span> has been reduced to an environment. The stationarity condition is then a generalized eigenvalue problem with the size of a single tensor, and it is an ordinary one in an orthonormal gauge. (c) We solve it, move one site along, solve again, and sweep back and forth until the energy stops decreasing. This is the density matrix renormalization group, and at no point do we build an object of size <span class="math inline">\(2^L\)</span>.</figcaption>
+<figcaption><strong>Figure 7.5.</strong> How DMRG turns an exponentially large minimization into a sequence of small ones. (a) The numerator of the Rayleigh quotient <a href="#eq-7-11">(7.11)</a> is a closed network, made of the bra MPS, the Hamiltonian as an MPO and the ket MPS. It has no free legs, so it is a number. (b) The derivative with respect to the bra tensor at site <span class="math inline">\(k\)</span> removes it. Look at the three open legs in red, which are the two virtual bonds and the physical index of the tensor <span class="math inline">\(M_k^{s_k}\)</span> that we want to find. (c) We solve this small problem, move one site along, solve again, and sweep back and forth.</figcaption>
 </figure>
-<p>This suggests an iterative algorithm. We fix every tensor except the one of site <span class="math inline">\(1\)</span>, solve the local eigenvalue problem there, and update <span class="math inline">\(M_1^{s_1}\)</span> with the resulting eigenvector. Then we move to site <span class="math inline">\(2\)</span>, fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the <strong>density matrix renormalization group (DMRG)</strong> algorithm. Its efficiency comes from the property of <a href="#eq-7-11">(7.11)</a> that we used to build it. At every step we optimize only one matrix, which is a small linear-algebra problem. We never search for the ground state in the full exponentially large space at once. In a small chain we can follow the energy after every update, which is what <a href="#sch:s07:dmrg_sweeps">Schematic 7.12</a> does.</p>
+<p>This suggests an iterative algorithm. We fix every tensor except the one of site <span class="math inline">\(1\)</span>, solve the local eigenvalue problem there, and update <span class="math inline">\(M_1^{s_1}\)</span> with the resulting eigenvector. Then we move to site <span class="math inline">\(2\)</span>, fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the <strong>density matrix renormalization group (DMRG)</strong> algorithm. At every step we optimize only one tensor, which is a small linear-algebra problem, and we never build an object of size <span class="math inline">\(2^L\)</span>. In a small chain we can follow the energy after every update, which is what <a href="#sch:s07:dmrg_sweeps">Schematic 7.12</a> does.</p>
+<p>The default of <code>dmrgpy</code> is the two-site update, which changes two neighboring tensors at once. It truncates the bond after each step, so there <span class="math inline">\(E\)</span> can go up a little.</p>
 <figure id="sch:s07:dmrg_sweeps" class="schematic">
 <img src="../figures/web/session07/dmrg_sweeps.svg" loading="lazy" alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels." />
-<figcaption><strong>Schematic 7.12.</strong> The error <span class="math inline">\(E-E_0\)</span> of the energy after every one-site update of a variational sweep, for an open Heisenberg chain <span class="math inline">\(J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}\)</span> with 10 sites and one random start. Each update is the exact minimum over one tensor, and one sweep is 18 updates. After three sweeps the error is <span class="math inline">\(0.2\)</span>, <span class="math inline">\(6\times10^{-3}\)</span> and <span class="math inline">\(1.5\times10^{-5}\)</span> in units of <span class="math inline">\(J\)</span> for <span class="math inline">\(\chi=2\)</span>, <span class="math inline">\(4\)</span> and <span class="math inline">\(8\)</span>. For <span class="math inline">\(\chi=4\)</span>, 50 random starts end between <span class="math inline">\(6.1\times10^{-3}\)</span> and <span class="math inline">\(1.1\times10^{-2}\)</span> after three sweeps, and all of them reach the same <span class="math inline">\(6.1\times10^{-3}\)</span> within eight sweeps. Look at how no curve ever goes up, and how each one stops at a level set by <span class="math inline">\(\chi\)</span>.</figcaption>
+<figcaption><strong>Schematic 7.12.</strong> The error <span class="math inline">\(E-E_0\)</span> of the energy after every one-site update, for an open Heisenberg chain <span class="math inline">\(J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}\)</span> with 10 sites and one random start. One sweep is 18 updates. After three sweeps the error is <span class="math inline">\(0.2\)</span>, <span class="math inline">\(6\times10^{-3}\)</span> and <span class="math inline">\(1.5\times10^{-5}\)</span> in units of <span class="math inline">\(J\)</span> for <span class="math inline">\(\chi=2\)</span>, <span class="math inline">\(4\)</span> and <span class="math inline">\(8\)</span>. Look at how no curve ever goes up, and how each one stops at a level set by <span class="math inline">\(\chi\)</span>.</figcaption>
 </figure>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -222,29 +225,29 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session07/g4_quiz_sweep_up.svg" loading="lazy" alt="A curve of the energy against the update that falls, jumps up at one update, and then falls again to just above a dashed line." /></li>
 <li><img src="../figures/web/session07/g4_quiz_sweep_ok.svg" loading="lazy" alt="A curve of the energy against the update that falls fast and then flattens just above a dashed line." /></li>
+<li><img src="../figures/web/session07/g4_quiz_sweep_up.svg" loading="lazy" alt="A curve of the energy against the update that falls, jumps up at one update, and then falls again to just above a dashed line." /></li>
 <li><img src="../figures/web/session07/g4_quiz_sweep_below.svg" loading="lazy" alt="A curve of the energy against the update that falls and ends below a dashed line." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This curve was changed by hand at one update, where the energy goes up by <span class="math inline">\(1.5J\)</span>. In an update of one tensor the old tensor is one of the candidates of the local minimization, so <span class="math inline">\(E_\text{new}\le E_\text{old}\)</span> at every step. The two-site update changes two tensors at once and truncates after each step, so its energy can go up, but on the open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span> only by about <span class="math inline">\(10^{-4}J\)</span>.</p>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<p>This is true. This is the sweep computed for an open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span>. The energy goes down or stays the same at every update, and after three sweeps it is <span class="math inline">\(6\times10^{-3}J\)</span> above <span class="math inline">\(E_0\)</span>, which on this scale is on the line.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. This curve was changed by hand at one update, where the energy goes up by <span class="math inline">\(1.5J\)</span>. In an update of one tensor the old tensor is one of the candidates of the local minimization, so <span class="math inline">\(E_\text{new}\le E_\text{old}\)</span> at every step. A two-site update truncates after each step and can raise the energy, but in the open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span> only by about <span class="math inline">\(10^{-4}J\)</span>.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session07/dmrg_sweeps.svg" loading="lazy" alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels." />
 <figcaption>The energy error after each update of a sweep never goes up, for three bond dimensions.</figcaption>
 </figure></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. This is the sweep computed for an open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span>. The energy goes down or stays the same at every update, and after three sweeps it is <span class="math inline">\(6\times10^{-3}J\)</span> above <span class="math inline">\(E_0\)</span>, which on this scale is on the line.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. This is the computed sweep shifted down by hand by <span class="math inline">\(0.5J\)</span>, so its last points are below <span class="math inline">\(E_0\)</span>. The Rayleigh quotient of every state is at least <span class="math inline">\(E_0\)</span>, so no sweep can cross the dashed line.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -253,20 +256,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(2\chi^2\)</span>.</li>
 <li><span class="math inline">\(2^L\)</span>.</li>
 <li><span class="math inline">\(2\chi\)</span>.</li>
+<li><span class="math inline">\(2\chi^2\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The open legs of the erased tensor are two virtual bonds of dimension <span class="math inline">\(\chi\)</span> and one physical index of dimension <span class="math inline">\(2\)</span>. The matrix acts on these <span class="math inline">\(2\chi^2\)</span> numbers, and <span class="math inline">\(L\)</span> does not appear.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the exact diagonalization, which needs <span class="math inline">\(2^{40}\approx10^{12}\)</span> numbers for <span class="math inline">\(L=40\)</span>. For <span class="math inline">\(\chi=100\)</span> the local problem has only <span class="math inline">\(2\chi^2=2\times10^4\)</span> numbers.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This is the size at the end of the chain, where the tensor has one bond and one physical leg. At a bulk site there are two bonds, so for <span class="math inline">\(\chi=100\)</span> the size is <span class="math inline">\(2\times10^4\)</span> and not <span class="math inline">\(200\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The open legs of the erased tensor are two virtual bonds of dimension <span class="math inline">\(\chi\)</span> and one physical index of dimension <span class="math inline">\(2\)</span>. The matrix acts on these <span class="math inline">\(2\chi^2\)</span> numbers, and <span class="math inline">\(L\)</span> does not appear.</p></li>
 </ul>
 </div>
 </details>

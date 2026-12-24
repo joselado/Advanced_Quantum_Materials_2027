@@ -26,9 +26,9 @@ After this session we can do the following tasks, and each of them has the secti
 - Tell the local order parameter of the Ising model [(10.9)](#eq-10-9) from the plaquette products of the gauge theory [(10.10)](#eq-10-10). Sections [10.6a](#sec-10-6) and [10.6b](#sec-10-6b).
 - Build a training set for Hamiltonian learning [(10.12)](#eq-10-12) that covers the hidden variables. Section [10.7](#sec-10-7).
 
-We started this course by asking how a small number of identical atoms, arranged in a lattice, can give rise to a phenomenology as rich as the one that we studied in ten sessions. This includes charge density waves, magnets, superconductors, topological insulators, fractional excitations, spin liquids and more, and none of it can be seen in a single atom alone. To answer this question we went through second quantization and the mean-field theory of Section [1.12](#sec-1-12), and through Bloch's theorem of Section [2.5](#sec-2-5) and the topological invariants of Section [3.5](#sec-3-5). Then came the Nambu spinors of Section [5.8](#sec-5-8), the magnon spectra of Section [6.13](#sec-6-13), the tensor networks of Section [7.4](#sec-7-4) and the parton constructions of Section [8.8](#sec-8-8). At the end we used linear response as a diagnostic for all of them, in Section [9.1](#sec-9-1).
+We started this course by asking how a small number of identical atoms, arranged in a lattice, can give rise to a phenomenology as rich as the one that we studied in ten sessions. This includes charge density waves, magnets, superconductors, topological insulators, fractional excitations, spin liquids and more, and none of it can be seen in a single atom alone. To answer this question we went through second quantization and the mean-field theory of Section [1.12](#sec-1-12), and through Bloch's theorem of Section [2.5](#sec-2-5) and the topological invariants of Section [3.5](#sec-3-5). Then came the Nambu spinors of Section [5.8](#sec-5-8), the magnon spectra of Section [6.13](#sec-6-13), the tensor networks of Section [7.4](#sec-7-4) and the parton constructions of Section [8.8](#sec-8-8). At the end we used the response to a perturbation as a diagnostic of the ground states, in Section [9.1](#sec-9-1).
 
-This session closed the arc in two ways. First, it showed that a neural network can take the place of the many-body wavefunction itself. Second, it showed that all the forward methods of the course, with a Hamiltonian as input and an observable as output, can be run backward to infer the Hamiltonians of real materials. This is a good place to end the course, not with a final answer, but with a general method to ask the question again, for the next quantum material that we want to understand.
+This session closed the arc in two ways. First, it showed that a neural network can take the place of the many-body wavefunction itself. Second, it showed that all the forward methods of the course, with a Hamiltonian as input and an observable as output, can be run backward to infer the Hamiltonians of real materials. This is a good place to end the course, since it gives us a general method to ask the question again, for the next quantum material that we want to understand.
 
 ::: quiz
 A network is trained by gradient descent on a loss. For the squared loss this is
@@ -37,15 +37,15 @@ $$\mathcal{L}(\theta) = \sum_n \left\| f_\theta(x_n) - y_n \right\|^2, \qquad \t
 
 Here $x_n$ is an input, $y_n$ its label and $\eta$ the learning rate. The constructions range from a cat-and-dog classifier to a neural network quantum state. Which choices define each construction of this session?
 
-- [ ] The architecture only, since the training is always different.
-
-    This is false. The cat-and-dog classifier and the phase classifier can use the same architecture. They differ in the input, an image or a spin snapshot, and in the meaning of the one-hot label. The squared loss above and the training step are the same.
-
-- [x] The input, the output and the loss, with the training done by the gradient descent above.
+- [x] The input, the output and the loss of the network.
 
     This is true. The phase classifier uses a spin array, a label and the squared loss above. The neural network quantum state uses a configuration, a coefficient and the energy, with the same gradient descent.
 
     ![The template that every construction uses, with an input, an output and a loss.](figures/s10f01_networktemplate.svg){alt="A deep network with an input picture, hidden layers and a one-hot output, next to the training loop of evaluation, loss, gradient and update."}
+
+- [ ] The architecture only, since the training is always different.
+
+    This is false. The cat-and-dog classifier and the phase classifier can use the same architecture. They differ in the input, an image or a spin snapshot, and in the meaning of the one-hot label. The squared loss above and the training step are the same.
 
 - [ ] The physical system only, since the network is always a tensor network.
 
@@ -53,7 +53,7 @@ Here $x_n$ is an input, $y_n$ its label and $\eta$ the learning rate. The constr
 :::
 
 ::: quiz
-Each option gives the input, the output and the loss of a network. Which one makes a neural network quantum state?
+Each option gives what a network takes, what it gives and what it minimizes. Which one makes a neural network quantum state?
 
 Here $s$ is a spin configuration and $C_\theta(s)$ a coefficient of a wavefunction. $\mathcal O$ is an observable, $\lambda$ a parameter of a Hamiltonian and $E[\theta]$ the variational energy.
 
@@ -61,13 +61,13 @@ Here $s$ is a spin configuration and $C_\theta(s)$ a coefficient of a wavefuncti
 
     This is false. This is the phase classifier of the Ising snapshots. Its output is a label for the phase, which must be known for every training snapshot, and not a coefficient of a wavefunction.
 
-- [x] $(s,\,C_\theta(s),\,E[\theta])$
-
-    This is true. The network gives the coefficient $C_\theta(s)$ of each configuration, and the loss is the variational energy, which is never below the ground-state energy $E_0$. No label is needed, since the Hamiltonian itself tells how good the state is.
-
 - [ ] $(\mathcal O,\,\lambda,\,\text{squared error})$
 
     This is false. This is Hamiltonian learning. Its output is a parameter of the Hamiltonian, and every training pair needs its $\lambda$, which a simulation gives by construction.
+
+- [x] $(s,\,C_\theta(s),\,E[\theta])$
+
+    This is true. The network gives the coefficient $C_\theta(s)$ of each configuration, and the loss is the variational energy, which is never below the ground-state energy $E_0$. No label is needed, since the Hamiltonian itself tells how good the state is.
 :::
 
 ::: comesback

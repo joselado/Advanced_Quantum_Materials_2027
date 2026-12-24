@@ -1,12 +1,14 @@
 ## Where MPS stop working {#sec-7-8b number="7.8b"}
 
-When does the bound [(7.10)](#eq-7-10) stop a matrix product state? It does so whenever the entanglement entropy of the state is larger than $\log \chi$ for every bond dimension $\chi$ that we can store. We will now see that this happens after a quench, in two dimensions and in highly excited states, and that in each case the bond dimension has to grow exponentially.
+When does a matrix product state stop working? It does so whenever the entanglement entropy of the state is larger than $\log \chi$ for every bond dimension $\chi$ that we can store. We will now see that this happens after a quench, in two dimensions and in highly excited states, and that in each case the bond dimension has to grow exponentially.
 
 ::: {.recall eq="7.10"}
 This is the bound of Section [7.8a](#sec-7-8) on the entanglement entropy $S$ that an MPS of bond dimension $\chi$ can hold across one bond. It comes from the Schmidt decomposition at that bond, which has at most $\chi$ terms, and only $\chi$ equal Schmidt weights reach it.
 :::
 
-The bound tells us directly where MPS must fail, which is whenever the true entanglement entropy is larger than what a practical bond dimension can give through [(7.10)](#eq-7-10). In practice this happens in four cases. The first case is dynamics over long times, since after a quench the entanglement grows *linearly* with time and not logarithmically, as [](#sch:s07:quench_entropy) shows for a small chain. The second case is systems in more than one dimension. There the length of the boundary in the area law grows with the system size, as we saw in Section [7.7](#sec-7-7). So $\chi$ has to grow too, often exponentially in the linear size of the subsystem. The third case is highly excited states, since the area law is a statement about ground states and not about general eigenstates. The fourth case is, more generally, states far from equilibrium.
+In practice the bound stops an MPS in four cases. The first case is dynamics over long times. After a quench, which is a sudden change of the Hamiltonian, the entanglement grows *linearly* with time and not logarithmically, as [](#sch:s07:quench_entropy) shows for a small chain. You can think of the quench as a source of pairs of entangled excitations that move apart. As time passes, more and more pairs have one partner on each side of the cut.
+
+The second case is systems in more than one dimension. There the length of the boundary in the area law grows with the system size, as we saw in Section [7.7](#sec-7-7). So $\chi$ has to grow too, often exponentially in the linear size of the subsystem. The third case is highly excited states, since the area law is a statement about ground states and not about general eigenstates. The fourth case is, more generally, states far from equilibrium.
 
 However, when the physics stays close to a gapped 1D ground state, MPS can be used for more than the ground-state problem. With a higher cost, they can be used for time evolution, excited states and open quantum systems, routinely in 1D and in some cases in 2D.
 
@@ -36,7 +38,7 @@ $$\chi\ge e^{sW}.$$
 A gapped ground state has a fixed $s$, so $\chi$ grows exponentially with the width $W$, while the length of the strip only adds tensors.
 :::
 
-![The entropy of half of a transverse-field Ising chain with 12 sites after a quench, from exact time evolution. The chain starts with all spins up along $z$ and evolves with $H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-J\sum_i\sigma^x_i$, which is the critical point of the chain, and the time is in units of $\hbar/J$. The entropy is drawn as $S/\log 2$, which is the entropy in bits. Each dashed line is the largest entropy $\log \chi$ that an MPS with that bond dimension can hold. Look at how the curve crosses the lines for $\chi=2$, $\chi=4$ and $\chi=8$ in turn. It turns over at $t\approx4$ only because the chain is finite.](figures/web/session07/quench_entropy.svg){#sch:s07:quench_entropy alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing three horizontal dashed lines for the bond dimensions 2, 4 and 8."}
+![The entropy of half of a transverse-field Ising chain with 12 sites after a quench, from exact time evolution. The chain starts with all spins up along $z$ and evolves with $H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-J\sum_i\sigma^x_i$, and the time is in units of $\hbar/J$. The entropy is drawn in bits, $S/\log 2$. Each dashed line is the largest entropy $\log \chi$ that an MPS with that bond dimension can hold. Look at how the curve crosses the lines for $\chi=2$, $\chi=4$ and $\chi=8$ in turn. It turns over at $t\approx4$ only because the chain is finite.](figures/web/session07/quench_entropy.svg){#sch:s07:quench_entropy alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing three horizontal dashed lines for the bond dimensions 2, 4 and 8."}
 
 ![In two dimensions the boundary of a region grows with its size, so the number of cut bonds grows too. Look at panel (b), where doubling the linear size of $A$ doubles the number of cut bonds. An MPS that runs through the lattice cuts a line of this length, so its bond dimension must grow exponentially with the width of the system.](figures/s07f02_arealaw.svg){alt="A chain of dimers and a square lattice of tetramers, with the bonds cut by the boundary of a region drawn in red."}
 
@@ -51,6 +53,12 @@ $$S\le\log \chi.$$
 
 Why is this growth a problem for an MPS with a fixed $\chi$?
 
+- [x] The needed $\chi$ grows exponentially with time.
+
+    This is true. The bound $S\le\log \chi$ needs $\chi\ge e^{S}$, and a linear growth of $S$ makes this $\chi$ grow exponentially. For this reason long-time dynamics is hard for MPS.
+
+    ![The half-chain entropy after a quench passes each limit $\log \chi$ at a finite time.](figures/web/session07/quench_entropy.svg){alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing horizontal dashed lines for the bond dimensions 2, 4 and 8."}
+
 - [ ] The state stops being normalized after a quench.
 
     This is false. The evolution with a Hamiltonian is unitary, so $\langle\psi|\psi\rangle=1$ at all times. The norm is not what grows after a quench.
@@ -58,13 +66,6 @@ Why is this growth a problem for an MPS with a fixed $\chi$?
 - [ ] The Hamiltonian becomes nonlocal after a quench.
 
     This is false. A quench only changes the parameters. For example $J=1$ becomes $J=2$ and the Hamiltonian is still a sum of nearest-neighbor terms.
-
-- [x] The entropy soon exceeds $\log \chi$, so $\chi$ must grow exponentially with time.
-
-    This is true. The bound $S\le\log \chi$ needs $\chi\ge e^{S}$, and a linear growth of $S$ makes this $\chi$ grow exponentially. For this reason long-time dynamics is hard for MPS.
-
-    ![The half-chain entropy after a quench passes each limit $\log \chi$ at a finite time.](figures/web/session07/quench_entropy.svg){alt="The entropy of half of a chain against time after a quench, rising about linearly and crossing horizontal dashed lines for the bond dimensions 2, 4 and 8."}
-
 :::
 
 ::: quiz

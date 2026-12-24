@@ -5,8 +5,8 @@ Session 1 use. An agent that edits the session reads it first and does not work 
 checked with a number on 2026-11-21. Two drafts were written apart, and a third calculation settled each line where
 they differed or where only one of them had it. The energies are in units of the hopping $t$. The section on the
 Hubbard term is written so that Sessions 6 and 9 can quote it as it is. The pyqula of the checks is the development
-tree at commit 7567127. The notebook and the downloaded scripts run the release 0.0.96 of PyPI, whose code was read,
-and run only for the point below. Its `get_mean_field_hamiltonian` takes `return_total_energy`, its spinless loop
+tree at commit 7567127. The notebook and the downloaded scripts run the release of PyPI, 0.0.96 then and 0.0.98 on
+2026-12-24, and `PYQULA_VERSIONS.md` has what changed since. Its `get_mean_field_hamiltonian` takes `return_total_energy`, its spinless loop
 takes `compute_cross` and `write`, and it has the same default meshes, `nk=8` for the loop and 30 cells for `get_vev`,
 and the same guess `"CDW"`. It differs in one point, which is in the bullet on the mean-field call. A statement that
 is not on this sheet is checked before a page claims it. The check is `webnotes/checks/session01/conventions.py`,
@@ -219,11 +219,8 @@ This section is written for Sessions 6 and 9 as well.
   electrons on 60 sites at `U=4`, has $v_\text{ext}+2n_i$ plus the constant 0.048.
   `filling` is the fraction of all the single-particle states that are filled, so the default 0.5 is half filling,
   one electron per site with spin and one per cell of two sites without, and `filling=0.1` is $n=0.2$ per site with
-  spin. `return_total_energy=True` also returns the energy per cell with the double counting. In the development
-  tree a loop that does not converge in `maxite` steps raises `MeanFieldConvergenceError`. The release 0.0.96 prints
-  "No convergence has been reached" and returns `None` in place of the Hamiltonian, and `(None, energy)` with
-  `return_total_energy=True`, with spin and without. This was read in its code and run once with `maxite=2` apart from
-  the check, as the sheet of Session 10 says.
+  spin. `return_total_energy=True` also returns the energy per cell with the double counting. A loop that
+  does not converge in `maxiter` steps raises `MeanFieldConvergenceError`, in the release 0.0.98 too.
 - The loop runs on its own mesh, `nk=8` cells by default, which holds $k=0$ and the zone edge, while `get_vev` sums on
   a mesh of its own, 30 cells when it gets no `nk`. In a large gap this does not matter, and near a small gap it
   does. On the half-filled chain at $U=t$ the loop on 8 cells converges to $m=0.192$, `get_vev("mz")` with no `nk`
@@ -291,12 +288,11 @@ number.
   exchange field.
 - The cell "Magnetic order driven by interactions in a chain" defines
   $\langle S_z\rangle=\tfrac12(\langle n_\uparrow\rangle-\langle n_\downarrow\rangle)$, and the cell "The interacting
-  Hubbard dimer" plots `get_vev("mz")`, which is $n_\uparrow-n_\downarrow$, with the label $\langle S_z\rangle$. So the
-  label is a factor 2 off, and the curve saturates at 1, as the $m$ of (1.8) does. Left, since the notebook is not
-  edited in the pass of the web notes.
-- The cell "Gap opening of the Hubbard model in a chain" says that the even sites have a positive magnetization, and
-  `get_vev("mz")` with the guess `"antiferro"` is $-0.621$ there. The opposite pattern has the same energy. Left, since
-  the notebook is not edited in the pass of the web notes.
+  Hubbard dimer" plots `get_vev("mz")`, which is $n_\uparrow-n_\downarrow$, which saturates at 1,
+  as the $m$ of (1.8) does. Since 2026-12-24 its label is $\langle n_\uparrow\rangle-\langle n_\downarrow\rangle$.
+- The cell "Gap opening of the Hubbard model in a chain" says since 2026-12-24 that the magnetization has opposite
+  sign on even and odd sites. `get_vev("mz")` with the guess `"antiferro"` is $-0.621$ on the even ones, and the opposite
+  pattern has the same energy.
 - (1.9) defines $\Delta$ as the number $\langle c_ic_j\rangle$, while the figure of Section 1.1 and (5.3) use $\Delta$ as
   an energy, larger by the factor $|U|$, which is 3 in the example above. Since 2026-11-22 the caption of the figure
   of Section 1.1 says that its $\Delta$ is an energy, the pair amplitude of (1.9) times the attraction, and the key box

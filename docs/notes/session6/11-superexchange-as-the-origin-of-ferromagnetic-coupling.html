@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 7 of 11 of this session</p>
 <h1 id="sec-6-11"><span class="num">6.11</span> Superexchange as the origin of ferromagnetic coupling</h1>
-<p>If the direct mechanism between two magnetic sites is always antiferromagnetic, where do ferromagnets come from, and which other couplings appear with spin-orbit coupling? We will now see that a second virtual process, through an atom between the two magnetic ions, can give a ferromagnetic coupling. Then we will see that spin-orbit coupling allows the Dzyaloshinskii-Moriya, Ising and Kitaev terms, and that the first of them turns an antiferromagnetic chain into a spiral.</p>
+<p>Where do ferromagnets come from, if a hop between two magnetic sites always gives an antiferromagnetic coupling? We will now see that a second virtual process, through an atom between the two magnetic ions, can give a ferromagnetic coupling. Then we will see that spin-orbit coupling allows the Dzyaloshinskii-Moriya, Ising and Kitaev terms, and that the first of them turns an antiferromagnetic chain into a spiral.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,21 +176,21 @@ From before
 </div>
 <p>This is the Heisenberg model of Section <a href="09-the-heisenberg-model-on-a-general-lattice.html#sec-6-9">6.9</a>, which a single-orbital Hubbard model gives for <span class="math inline">\(U\gg t_{ij}\)</span>. Each bond is counted once, and <span class="math inline">\(J_{ij}&gt;0\)</span> is antiferromagnetic. Here <span class="math inline">\(J_{ij}=4t_{ij}^2/U\)</span> is always positive.</p>
 </div>
-<p>The direct <span class="math inline">\(t^2/U\)</span> mechanism of Section <a href="09-the-heisenberg-model-on-a-general-lattice.html#sec-6-9">6.9</a> is always antiferromagnetic, but many real magnetic materials are ferromagnets. So a ferromagnetic coupling needs a different microscopic mechanism, and it usually requires an intermediate atom, called a ligand, between the two magnetic ions, instead of a single direct hop. Let us take two transition-metal ions, for example cobalt, iron or nickel, connected by a ligand such as oxygen. As before, electrons can hop directly between the two metal sites, and this channel is antiferromagnetic as in Section <a href="09-the-heisenberg-model-on-a-general-lattice.html#sec-6-9">6.9</a>. However, there is a second virtual process.</p>
-<p>An electron hops from the ligand onto one metal ion, and another electron hops from the ligand onto the other one. The two electrons are now on the metal ions, and this leaves a virtual state with two holes in the <span class="math inline">\(p\)</span> shell of the ligand, which was full before. The energy correction from this virtual channel, with two holes on the ligand, depends on which <span class="math inline">\(d\)</span> orbitals take part and on the metal-ligand-metal bond angle. It can favor the ferromagnetic configuration over the antiferromagnetic one, and in this way it changes the net sign of the effective coupling.</p>
-<p>The systematic version of this argument is given by the <strong>Goodenough-Kanamori rules</strong>, which predict the sign of the exchange coupling from the orbital filling and the bond geometry. These rules can also be derived systematically from self-consistent multi-orbital calculations, for instance with density functional theory. There is no notebook exercise for this mechanism, since the exercises of the notebook stay within the single-orbital Hubbard model.</p>
+<p>The direct <span class="math inline">\(t^2/U\)</span> mechanism of Section <a href="09-the-heisenberg-model-on-a-general-lattice.html#sec-6-9">6.9</a> is always antiferromagnetic, but many real magnetic materials are ferromagnets. So a ferromagnetic coupling needs a different microscopic mechanism, and it usually requires an intermediate atom, called a ligand, between the two magnetic ions. Let us take two transition-metal ions, for example cobalt, iron or nickel, connected by a ligand such as oxygen. As before, electrons can hop directly between the two metal sites, and this channel is antiferromagnetic. However, there is a second virtual process.</p>
+<p>An electron hops from the ligand onto one metal ion, and another electron hops from the ligand onto the other one. The two electrons are now on the metal ions, and this leaves a virtual state with two holes in the <span class="math inline">\(p\)</span> shell of the ligand, which was full before. The energy of this state depends on which <span class="math inline">\(d\)</span> orbitals take part and on the metal-ligand-metal bond angle. The process can favor parallel spins on the two ions. When it is stronger than the direct one, the net coupling is ferromagnetic. For example, when the two holes sit in two different <span class="math inline">\(p\)</span> orbitals, Hund’s rule lowers the energy of the virtual state for parallel spins. We see the direct process and this second one in the two drawings below.</p>
+<p>The systematic version of this argument is given by the <strong>Goodenough-Kanamori rules</strong>, which predict the sign of the exchange coupling from the orbital filling and the bond geometry. In a real material this sign can be computed with density functional theory.</p>
 <figure class="again panel">
 <img src="../figures/panel/s06f02_dimer_a.svg" loading="lazy" alt="Two sites with parallel spins that cannot hop and two sites with antiparallel spins that hop to a virtual doubly occupied state." />
 <figcaption><strong><a href="08-from-the-hubbard-dimer-to-the-heisenberg-model.html#fig:s06:dimer">Figure 6.2</a>, one panel shown again.</strong> The direct mechanism of Section <a href="08-from-the-hubbard-dimer-to-the-heisenberg-model.html#sec-6-8">6.8</a> for comparison. Parallel spins cannot hop because of Pauli exclusion, and the antiparallel pair gains energy through the virtual doubly occupied state.</figcaption>
 </figure>
 <figure id="sch:s06:ligand_exchange" class="schematic">
 <img src="../figures/web/session06/ligand_exchange.svg" loading="lazy" alt="Left, two ions with a ligand between them and a full p shell. Right, the same ions after two hops, with two holes on the ligand." />
-<figcaption><strong>Schematic 6.8.</strong> The second virtual process. Two electrons hop from the filled ligand shell to the two ions, which leaves two holes on the ligand. The energy of this state depends on the orbitals and on the bond angle, and it can favor the ferromagnetic alignment.</figcaption>
+<figcaption><strong>Schematic 6.8.</strong> The second virtual process. Two electrons hop from the filled ligand shell to the two ions, which leaves two holes on the ligand.</figcaption>
 </figure>
 <h1 class="sec-next" id="sec-6-12"><span class="num">6.12</span> Anisotropic exchange with Dzyaloshinskii-Moriya, Ising and Kitaev terms</h1>
 <p>In <a href="09-the-heisenberg-model-on-a-general-lattice.html#eq-6-5">(6.5)</a> we assumed that the coupling is an isotropic scalar product, <span class="math inline">\(\mathbf S_i\cdot\mathbf
 S_j\)</span>, which is what the rotational spin symmetry requires when there is no spin-orbit coupling. Once spin-orbit coupling is included in the underlying electronic Hamiltonian, other spin couplings with lower symmetry become allowed. Three of them appear often in real materials, and we list them now.</p>
-<p><strong>Antisymmetric, or Dzyaloshinskii-Moriya, exchange</strong>, <span class="math display">\[H_\text{DM} = \sum_{\langle ij\rangle} \mathbf D_{ij}\cdot\big(\mathbf S_i\times\mathbf S_j\big),\]</span> which is a cross product and not a dot product. It requires a bond with no inversion center, which is the reason why it is strong at surfaces and interfaces, where the substrate itself breaks the inversion symmetry. It favors neighboring spins rotated by roughly <span class="math inline">\(90^\circ\)</span> with respect to each other, so it favors noncollinear order, which is often a spiral. We see in <a href="#sch:s06:dm_spiral">Schematic 6.9</a> how the angle between neighbors depends on the strength of the term.</p>
+<p><strong>Antisymmetric, or Dzyaloshinskii-Moriya, exchange</strong>, <span class="math display">\[H_\text{DM} = \sum_{\langle ij\rangle} \mathbf D_{ij}\cdot\big(\mathbf S_i\times\mathbf S_j\big),\]</span> which is a cross product and not a dot product. It requires a bond with no inversion center, which is the reason why it is strong at surfaces and interfaces, where the substrate itself breaks the inversion symmetry. A cross product is largest when the two spins are at <span class="math inline">\(90^\circ\)</span> from each other. So this term favors noncollinear order, which is often a spiral. We see in <a href="#sch:s06:dm_spiral">Schematic 6.9</a> how the angle between neighbors depends on the strength of the term.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -213,14 +215,14 @@ To remember
 <figcaption><strong>Schematic 6.9.</strong> Classical spins on a chain with <span class="math inline">\(J&gt;0\)</span> and a vector <span class="math inline">\(\mathbf{D}\)</span> along <span class="math inline">\(z\)</span>, seen looking along <span class="math inline">\(\mathbf D\)</span>, which is from <span class="math inline">\(-z\)</span> for <span class="math inline">\(D&gt;0\)</span>. The angle between neighbors is <span class="math inline">\(\arccos[-J/\sqrt{J^2+D^2}]\)</span>, which is <span class="math inline">\(180^\circ\)</span> for <span class="math inline">\(D=0\)</span>, <span class="math inline">\(135^\circ\)</span> for <span class="math inline">\(D=J\)</span> and <span class="math inline">\(101^\circ\)</span> for <span class="math inline">\(D=5J\)</span>. It goes to <span class="math inline">\(90^\circ\)</span> when <span class="math inline">\(D\)</span> is much larger than <span class="math inline">\(J\)</span>.</figcaption>
 </figure>
 <p><strong>Anisotropic, or Ising-like, exchange</strong>, which is a coupling of a single component such as <span class="math inline">\(\Lambda\, S_i^z S_j^z\)</span>. It favors an easy axis, or an easy plane for the opposite sign, which means that the system magnetizes more easily along one direction than along another.</p>
-<p><strong>Kitaev interaction</strong>, which is a coupling that depends on the bond, on a lattice of honeycomb type. It has an <span class="math inline">\(S^x_iS^x_j\)</span> term on one bond direction, <span class="math inline">\(S^y_iS^y_j\)</span> on a second one and <span class="math inline">\(S^z_iS^z_j\)</span> on a third one, <span class="math display">\[H_\text{Kitaev} = \sum_{\langle ij\rangle \in x\text{-bonds}}\! K\, S_i^xS_j^x \;+\!\!\sum_{\langle ij\rangle \in y\text{-bonds}}\!\! K\, S_i^yS_j^y \;+\!\!\sum_{\langle ij\rangle \in z\text{-bonds}}\!\! K\, S_i^zS_j^z.\]</span> The honeycomb lattice is bipartite, so the geometry alone would not give any frustration. Even so, this dependence on the bond is frustrating by itself, since no single spin orientation can satisfy the three types of bonds at the same time, as Figure <a href="#fig:s06:kitaev">6.4</a> shows. This interaction is what makes the Kitaev model a paradigm for quantum spin liquids. We point it out here as a preparation for the frustrated magnets of <a href="../session8/index.html">Session 8</a>, where frustration is the route to a quantum spin liquid.</p>
+<p><strong>Kitaev interaction</strong>, which is a coupling that depends on the bond, on a lattice of honeycomb type. It has an <span class="math inline">\(S^x_iS^x_j\)</span> term on one bond direction, <span class="math inline">\(S^y_iS^y_j\)</span> on a second one and <span class="math inline">\(S^z_iS^z_j\)</span> on a third one, <span class="math display">\[H_\text{Kitaev} = \sum_{\langle ij\rangle \in x\text{-bonds}}\! K\, S_i^xS_j^x \;+\!\!\sum_{\langle ij\rangle \in y\text{-bonds}}\!\! K\, S_i^yS_j^y \;+\!\!\sum_{\langle ij\rangle \in z\text{-bonds}}\!\! K\, S_i^zS_j^z.\]</span> The honeycomb lattice is bipartite, so the geometry alone would not give any frustration. Even so, no single spin orientation can satisfy the three types of bonds at the same time, as Figure <a href="#fig:s06:kitaev">6.4</a> shows. Here the frustration comes from the interaction and not from the geometry. This makes the Kitaev model a paradigm for quantum spin liquids, which come in <a href="../session8/index.html">Session 8</a>.</p>
 <figure id="fig:s06:kitaev">
-<img src="../figures/s06f04_kitaev.svg" loading="lazy" alt="The Kitaev interaction and the second kind of frustration." />
-<figcaption><strong>Figure 6.4.</strong> The Kitaev interaction and the second kind of frustration. The honeycomb lattice is bipartite, and its sites can be coloured with two colours, dark and light, as in Figure <a href="09-the-heisenberg-model-on-a-general-lattice.html#fig:s06:frustration">6.3</a>(a). For this reason an ordinary Heisenberg antiferromagnet on this lattice is not frustrated at all. The Kitaev coupling gives frustration anyway, because each of the three bond directions, drawn in three styles, couples only <em>one</em> spin component. The <span class="math inline">\(x\)</span>-bond only depends on <span class="math inline">\(S^x\)</span>, so it favors both of its spins along <span class="math inline">\(\pm\hat x\)</span>, the <span class="math inline">\(y\)</span>-bond favors <span class="math inline">\(\pm\hat y\)</span>, and the <span class="math inline">\(z\)</span>-bond favors <span class="math inline">\(\pm\hat z\)</span>. Every site belongs to one bond of each type, and no single orientation can satisfy three mutually orthogonal conditions at the same time, which the three ghost arrows on the marked site show. Here the frustration comes from the interaction and not from the geometry, and this is what makes the Kitaev model a paradigm for quantum spin liquids, the topic of <a href="../session8/index.html">Session 8</a>.</figcaption>
+<img src="../figures/s06f04_kitaev.svg" loading="lazy" alt="The Kitaev interaction on the honeycomb lattice, whose sites have two colors, dark and light." />
+<figcaption><strong>Figure 6.4.</strong> The Kitaev interaction on the honeycomb lattice, whose sites have two colors, dark and light. The three bond directions are drawn in three styles, and each of them couples only <em>one</em> spin component. The <span class="math inline">\(x\)</span>-bond favors both of its spins along <span class="math inline">\(\pm\hat x\)</span>, the <span class="math inline">\(y\)</span>-bond favors <span class="math inline">\(\pm\hat y\)</span>, and the <span class="math inline">\(z\)</span>-bond favors <span class="math inline">\(\pm\hat z\)</span>. Look at the marked site. It belongs to one bond of each type, and the three ghost arrows are the three directions that these bonds ask for.</figcaption>
 </figure>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session6.ipynb"><code>session6.ipynb</code></a>, “(Exercise) Non-collinear magnetism from spin-orbit coupling”</p>
-<p>The cell adds the Rashba spin-orbit coupling to a Hubbard chain of 10 sites and solves it in mean field, starting from a random guess in the plane <span class="math inline">\(xy\)</span>. The moments of the solution leave this plane, and the arrows of the cell show only the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> components of the mean field, which points opposite to the moment. On this chain the Rashba hopping turns the spin by <span class="math inline">\(90^\circ\)</span> about <span class="math inline">\(y\)</span> on every bond, and a change of the spin axes from site to site removes it. So the mean field has the same energy for every angle between neighbors from <span class="math inline">\(90^\circ\)</span> to <span class="math inline">\(180^\circ\)</span>, and the random guess of the cell picks one. This is not the spiral of the key box.</p>
+<p>The cell adds the Rashba spin-orbit coupling to a Hubbard chain of 10 sites and solves it in mean field, starting from a random guess in the plane <span class="math inline">\(xy\)</span>. The moments of the solution leave this plane, and the arrows of the cell show only the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> components of the mean field, which points opposite to the moment. This is not the spiral of the key box. On this chain the mean field has the same energy for every angle between neighbors from <span class="math inline">\(90^\circ\)</span> to <span class="math inline">\(180^\circ\)</span>, and the random guess of the cell picks one. The reason is that a change of the spin axes from site to site removes this Rashba hopping.</p>
 </div>
 <div class="lab">
 <div class="lab-label">
@@ -228,7 +230,7 @@ In the lab
 </div>
 <p>With magneto-optical Kerr effect microscopy, monolayer CrI<span class="math inline">\(_3\)</span> is shown to be an Ising ferromagnet with out-of-plane spin orientation. Its Curie temperature of <span class="math inline">\(45\)</span> K is only slightly lower than the <span class="math inline">\(61\)</span> K of the bulk crystal. The same abstract recalls that the Mermin-Wagner theorem forbids magnetic order at finite temperature in the two-dimensional isotropic Heisenberg model, and that magnetic anisotropy removes this restriction. The measurement is in <a href="https://www.nature.com/articles/nature22391">this article</a>. In our reading this anisotropy plays the role of the Ising-like term <span class="math inline">\(\Lambda S^z_iS^z_j\)</span> of this page. A term on a single site can give an easy axis too, and the abstract does not say which of the two acts in CrI<span class="math inline">\(_3\)</span>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -237,25 +239,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The Dzyaloshinskii-Moriya term and the Heisenberg term.</li>
 <li>Only the isotropic scalar product <span class="math inline">\(\mathbf S_i\cdot\mathbf S_j\)</span>.</li>
+<li>The Dzyaloshinskii-Moriya term and the Heisenberg term.</li>
 <li>Only the Kitaev term, since it is bond dependent.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take <span class="math inline">\(\mathbf D\cdot(\mathbf S_i\times\mathbf S_j)\)</span> with <span class="math inline">\(\mathbf D\)</span> along <span class="math inline">\(z\)</span>. After a global rotation of the spins by <span class="math inline">\(90^\circ\)</span> about <span class="math inline">\(x\)</span> it becomes a term along <span class="math inline">\(y\)</span>, so the energy changes and the term is not allowed.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Without spin-orbit coupling the spin space can be rotated freely, and only the rotation-invariant scalar product survives. The other terms need spin-orbit coupling, which ties the spin to the lattice.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Take <span class="math inline">\(\mathbf D\cdot(\mathbf S_i\times\mathbf S_j)\)</span> with <span class="math inline">\(\mathbf D\)</span> along <span class="math inline">\(z\)</span>. After a global rotation of the spins by <span class="math inline">\(90^\circ\)</span> about <span class="math inline">\(x\)</span> it becomes a term along <span class="math inline">\(y\)</span>, so the energy changes and the term is not allowed.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The term <span class="math inline">\(K S_i^zS_j^z\)</span> becomes <span class="math inline">\(K S_i^xS_j^x\)</span> after a rotation of the spins by <span class="math inline">\(90^\circ\)</span> about <span class="math inline">\(y\)</span>. The energy of a given state then changes, so it is not rotation invariant.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -266,18 +268,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><img src="../figures/web/session06/g3_quiz_spiral_180.svg" loading="lazy" alt="A row of four spins that alternate up and down." /></li>
 <li><img src="../figures/web/session06/g3_quiz_spiral_135.svg" loading="lazy" alt="A row of four spins, each one turned clockwise by 135 degrees from the one before." /></li>
+<li><img src="../figures/web/session06/g3_quiz_spiral_180.svg" loading="lazy" alt="A row of four spins that alternate up and down." /></li>
 <li><img src="../figures/web/session06/g3_quiz_spiral_101.svg" loading="lazy" alt="A row of four spins, each one turned clockwise by about 100 degrees from the one before." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Antiparallel neighbors give <span class="math inline">\(-JS^2\)</span> per bond, and the term with <span class="math inline">\(D\)</span> gives zero for them. The row turned by <span class="math inline">\(135^\circ\)</span> gives <span class="math inline">\(-\sqrt2\,JS^2=-1.41JS^2\)</span> per bond, which is lower.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The angle between neighbors has <span class="math inline">\(\cos\theta=-J/\sqrt{J^2+D^2}=-1/\sqrt2\)</span>, which is <span class="math inline">\(135^\circ\)</span>. The energy is then <span class="math inline">\(-\sqrt2\,JS^2\)</span> per bond.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Antiparallel neighbors give <span class="math inline">\(-JS^2\)</span> per bond, and the term with <span class="math inline">\(D\)</span> gives zero for them. The row turned by <span class="math inline">\(135^\circ\)</span> gives <span class="math inline">\(-\sqrt2\,JS^2=-1.41JS^2\)</span> per bond, which is lower.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The angle <span class="math inline">\(101^\circ\)</span> has <span class="math inline">\(\cos\theta=-1/\sqrt{26}\)</span>, and it is the ground state for <span class="math inline">\(D=5J\)</span>. For <span class="math inline">\(D=J\)</span> this row gives <span class="math inline">\(-1.18JS^2\)</span> per bond, which is above <span class="math inline">\(-1.41JS^2\)</span>.</p></li>
 </ul>
@@ -329,7 +331,7 @@ Problem
 </div>
 </div>
 <div class="tryit">
-<p><strong>Try it.</strong> In the cell, the chain gets <code>h.add_rashba(1.)</code> at <code>U=10.</code>. Run it with and without that line. Without it, neighboring spins are antiparallel. With it, the angle between neighbors moves away from 180 degrees and changes from run to run, since the random guess picks it, while the energy stays the same. With the default <code>maxite=1000</code> the loop stops without converging in most runs, so add <code>maxite=4000</code> to the call.</p>
+<p><strong>Try it.</strong> In the cell, the chain gets <code>h.add_rashba(1.)</code> at <code>U=10.</code>. Run it with and without that line. Without it, neighboring spins are antiparallel. With it, the angle between neighbors moves away from 180 degrees and changes from run to run, since the random guess picks it, while the energy stays the same. The call has <code>maxiter=4000</code>, since with the default <code>maxiter=1000</code> the loop stops without converging in most runs.</p>
 <div class="tryit-links">
 Notebook <code>session6.ipynb</code>, cell “Non-collinear magnetism from spin-orbit coupling”. Open it in <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session6.ipynb">GitHub</a>, <a href="https://colab.research.google.com/github/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session6.ipynb">Colab</a> or <a href="https://mybinder.org/v2/gh/joselado/Advanced_Quantum_Materials_2027/main?labpath=jupyter-notebooks%2Fsession6.ipynb">Binder</a>.
 </div>

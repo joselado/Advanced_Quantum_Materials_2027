@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -167,13 +169,14 @@
 <p>What does a local magnetic moment do inside a metal, and what changes when there is one on every site? We will see that a single moment forms a singlet with a conduction electron close to it. In a lattice of moments the conduction electrons that screen them are shared between the singlets.</p>
 <p>Now that we have the method for quantum spin liquids, we move to a second physical system, which is quite different but which can be solved with the same method. This is the <strong>Kondo lattice model</strong>, which appears whenever a metal and a correlated system of local moments exist together.</p>
 <p>Let us start with the simplest case, which is a single spin-<span class="math inline">\(1/2\)</span> magnetic impurity in a non-interacting two-dimensional electron gas. The total Hamiltonian has a free kinetic term for the conduction electrons, with the sign of the hopping of <a href="../session1/13-worked-example-1-the-charge-density-wave.html#eq-1-6">(1.6)</a>. It also has a Heisenberg-like coupling between the spin of the impurity and the local spin density of the conduction electrons at the impurity site,</p>
-<p><span id="eq-8-17" class="eq"><span class="math display">\[H = -t\sum_{\langle ij\rangle,\sigma}\Big(c^\dagger_{i\sigma}c_{j\sigma} + \text{h.c.}\Big) +
-H_K, \qquad H_K = J_K\sum_{\alpha\beta}\Big(c^\dagger_{0\beta}\,\boldsymbol\sigma_{\beta\alpha}\,
-c_{0\alpha}\Big)\cdot \mathbf S, \tag{8.17}\]</span></span></p>
+<p><span id="eq-8-17" class="eq"><span class="math display">\[\begin{aligned}
+H &amp;= -t\sum_{\langle ij\rangle,\sigma}\Big(c^\dagger_{i\sigma}c_{j\sigma} + \text{h.c.}\Big) + H_K,\\[4pt]
+H_K &amp;= J_K\sum_{\alpha\beta}\Big(c^\dagger_{0\beta}\,\boldsymbol\sigma_{\beta\alpha}\,c_{0\alpha}\Big)\cdot \mathbf S,
+\end{aligned} \tag{8.17}\]</span></span></p>
 <p>where <span class="math inline">\(H_K\)</span> is the <strong>Kondo coupling</strong>. To solve this problem exactly is hard. However, we can describe the ground state in a simple way, even without the full solution. The spin of the impurity forms a singlet, which has the same structure as <a href="03-two-minimal-dimers-a-classical-order-parameter-and-a-quantum-singlet.html#eq-8-3">(8.3)</a>, with an effective conduction electron close to it,</p>
 <p><span class="math display">\[|GS\rangle \sim \frac{1}{\sqrt2}\Big(|{\Uparrow\downarrow}\rangle -
 |{\Downarrow\uparrow}\rangle\Big),\]</span></p>
-<p>and the rest of the electron gas behaves as a Fermi sea without interactions. This is a good approximation to the many-body ground state. The resulting state has total spin zero and does not break time-reversal symmetry, so even if it has a real local moment, it is already a quantum magnet in the sense of Section <a href="01-two-classes-of-magnets-and-where-we-find-them.html#sec-8-1">8.1</a>.</p>
+<p>where the double arrow is the spin of the impurity and the single arrow is the spin of the electron. The impurity then has no average moment left, which is what we call a <strong>screened</strong> impurity, and the rest of the electron gas behaves as a Fermi sea without interactions. This is a good approximation to the many-body ground state. The resulting state has total spin zero and does not break time-reversal symmetry, so even if it has a real local moment, it is already a quantum magnet in the sense of Section <a href="01-two-classes-of-magnets-and-where-we-find-them.html#sec-8-1">8.1</a>.</p>
 <p>Let us now generalize this to a whole <strong>lattice</strong> of magnetic impurities, with one impurity per site, where each impurity is coupled to the same bath of conduction electrons.</p>
 <div class="keybox">
 <div class="keybox-label">
@@ -185,14 +188,14 @@ J_K\sum_{j,\alpha\beta}\Big(c^\dagger_{j\beta}\,\boldsymbol\sigma_{\beta\alpha}\
 \mathbf S_j. \tag{8.18}\]</span></span></p>
 <p>For <span class="math inline">\(J_K&gt;0\)</span> each impurity tends to bind a conduction electron into a singlet. The same conduction electrons screen many impurities, so the screening is shared between them.</p>
 </div>
-<p>Every impurity again tends to form a singlet with a conduction electron close to it. Since many impurities compete for the same sea of electrons, the electrons that screen the impurities are shared, in a fractional way, between the singlets of different impurities. The result is a state with a large entanglement over the whole lattice, between all the magnetic sites and the electron gas, while the total spin stays zero. <a href="#sch:s08:kondo_screening">Schematic 8.10</a> sketches the two cases.</p>
+<p>Many impurities compete for the same sea of electrons, so each electron takes part in the singlets of several impurities, in a fractional way. The result is a state with a large entanglement over the whole lattice, between all the magnetic sites and the electron gas, while the total spin stays zero. <a href="#sch:s08:kondo_screening">Schematic 8.10</a> sketches the two cases.</p>
 <figure id="sch:s08:kondo_screening" class="schematic">
 <img src="../figures/web/session08/kondo_screening.svg" loading="lazy" alt="A magnetic impurity with a bound conduction electron in a sea of electrons, and a lattice of impurities whose screening clouds overlap." />
-<figcaption><strong>Schematic 8.10.</strong> A sketch of the Kondo screening. Left, a magnetic impurity forms a singlet with one conduction electron close to it. Right, in a lattice every impurity wants such a singlet, and the clouds overlap, so the same electrons serve several impurities. Look at the overlaps in the right panel, which are the reason why the screening is shared. The drawing is schematic and no number is computed.</figcaption>
+<figcaption><strong>Schematic 8.10.</strong> A sketch of the Kondo screening. Left, a magnetic impurity forms a singlet with one conduction electron close to it. Right, in a lattice every impurity wants such a singlet, and the clouds overlap, so the same electrons serve several impurities. Look at the overlaps in the right panel, which are the reason why the screening is shared.</figcaption>
 </figure>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session8.ipynb"><code>session8.ipynb</code></a>, “Magnetization of a large Heisenberg model with a magnetic impurity” (Challenge) and “Magnetization of a dimerized Heisenberg model with a magnetic impurity” (Challenge)</p>
-<p>These exercises show, numerically and in real space, how the local field of a single magnetic impurity decays with the distance in a quantum magnet that is otherwise gapless or dimerized. The gapless chain shows an algebraic and staggered decay, which follows the correlation profile of a critical spin liquid. The dimerized chain of Section <a href="05-the-dimerized-heisenberg-model-a-first-step-before-a-spin-liquid.html#sec-8-5">8.5</a>, which is a valence bond solid, shows instead an exponential decay over a finite correlation length, because its ground state is gapped. This is the same physics of the screening cloud as in <a href="#eq-8-17">(8.17)</a>, seen from the side of a single chain in real space and not from the side of itinerant electrons.</p>
+<p>These exercises show, numerically and in real space, how the local field of a single magnetic impurity decays with the distance in a quantum magnet that is otherwise gapless or dimerized. The gapless chain shows an algebraic and staggered decay, as we expect for a critical spin liquid. The dimerized chain of Section <a href="05-the-dimerized-heisenberg-model-a-first-step-before-a-spin-liquid.html#sec-8-5">8.5</a>, which is a valence bond solid, shows instead an exponential decay over a finite correlation length, because its ground state is gapped. This is the same physics of the screening cloud as in <a href="#eq-8-17">(8.17)</a>, seen from the side of a single chain in real space and not from the side of itinerant electrons.</p>
 </div>
 <h1 class="sec-next" id="sec-8-12"><span class="num">8.12</span> Solving the Kondo lattice with the parton method and a hybridization</h1>
 <p>How do we solve a lattice of impurity spins that are coupled to a metal? We write every spin with the Abrikosov fermions of Section <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#sec-8-8">8.8</a> and decouple the Kondo term in mean field. We arrive at a bilinear Hamiltonian, <a href="#eq-8-21">(8.21)</a>, in which the conduction electrons hybridize with the <span class="math inline">\(f\)</span> fermions.</p>
@@ -216,7 +219,7 @@ f_{j\alpha}^\dagger \boldsymbol\sigma_{\alpha\beta} f_{j\beta}\)</span>, with th
 <p><span id="eq-8-20" class="eq"><span class="math display">\[H \sim \sum_{\mathbf k\alpha} \varepsilon_{\mathbf k}\, c^\dagger_{\mathbf k\alpha}c_{\mathbf
 k\alpha} \;-\; J_K\sum_{j,\alpha\beta}\Big(c^\dagger_{j\beta}f_{j\beta}\Big)\Big(f^\dagger_{j\alpha}
 c_{j\alpha}\Big). \tag{8.20}\]</span></span></p>
-<p>As in <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#eq-8-14">(8.14)</a>, we decouple this quartic term at the mean-field level, with the expectation value <span class="math inline">\(\langle c^\dagger_j f_j\rangle\)</span>, and we do a Fourier transform to momentum space. This gives a bilinear Hamiltonian that mixes real electrons and auxiliary fermions.</p>
+<p>As in <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#eq-8-14">(8.14)</a>, we decouple this quartic term at the mean-field level, with the expectation value <span class="math inline">\(\langle c^\dagger_j f_j\rangle\)</span>. You can think of this number as the amplitude of the singlet between the impurity and the conduction electrons, so a nonzero value means that the impurity is screened. After a Fourier transform to momentum space, this gives a bilinear Hamiltonian that mixes real electrons and auxiliary fermions.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -227,7 +230,7 @@ k\alpha} \;-\; \gamma_K \sum_{\mathbf k,\alpha} f^\dagger_{\mathbf k\alpha}c_{\m
 \text{h.c.}, \tag{8.21}\]</span></span></p>
 <p>where <span class="math inline">\(\varepsilon_{\mathbf k}\)</span> is the <strong>conduction band dispersion</strong> and <span class="math inline">\(\gamma_K\)</span> is the <strong>Kondo hybridization</strong>. It is bilinear, and for every <span class="math inline">\(\mathbf k\)</span> and spin it mixes one conduction electron with one <span class="math inline">\(f\)</span> fermion, with the strength <span class="math inline">\(\gamma_K=J_K\langle\sum_\sigma c^\dagger_{j\sigma}f_{j\sigma}\rangle\)</span> that we find self-consistently.</p>
 </div>
-<p>The hybridization is the only mean-field parameter, it is determined self-consistently, and it contains all the information about the strength of the original Kondo coupling <span class="math inline">\(J_K\)</span>. This holds when the <span class="math inline">\(f\)</span> level stays at zero, as for a half-filled conduction band that is symmetric around zero. For another band or another filling the constraint <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#eq-8-11">(8.11)</a>, imposed on average, adds the energy of the <span class="math inline">\(f\)</span> level as a second mean-field parameter.</p>
+<p>The hybridization is the only mean-field parameter, and it contains all the information about the strength of the original Kondo coupling <span class="math inline">\(J_K\)</span>. This holds when the <span class="math inline">\(f\)</span> level stays at zero, as for a half-filled conduction band that is symmetric around zero. For another band or another filling the constraint <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#eq-8-11">(8.11)</a>, imposed on average, adds the energy of the <span class="math inline">\(f\)</span> level as a second mean-field parameter.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Kondo lattice (8.18) to the hybridization (8.21)</span></summary>
 <div class="fold-body">
@@ -313,29 +316,29 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>The <span class="math inline">\(f\)</span> fermions write the impurity spins, and <span class="math inline">\(c\)</span> are the conduction electrons. The conduction band is <span class="math inline">\(\varepsilon_{\mathbf k}\)</span>, and <span class="math inline">\(\gamma_K\)</span> is the hybridization. The Kondo coupling is <span class="math inline">\(J_K\)</span>. Which term puts <span class="math inline">\(c\)</span> and <span class="math inline">\(f\)</span> into the same bands?</p>
+<p>The <span class="math inline">\(f\)</span> fermions write the impurity spins, and <span class="math inline">\(c\)</span> are the conduction electrons. The conduction band is <span class="math inline">\(\varepsilon_{\mathbf k}\)</span> and the Kondo coupling is <span class="math inline">\(J_K\)</span>. The number <span class="math inline">\(\gamma_K\)</span> comes from the mean field. Which term puts <span class="math inline">\(c\)</span> and <span class="math inline">\(f\)</span> into the same bands?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(-\gamma_K\sum_{\mathbf k\alpha}f^\dagger_{\mathbf k\alpha}c_{\mathbf k\alpha}+\text{h.c.}\)</span></li>
 <li><span class="math inline">\(\sum_{\mathbf k\alpha}\varepsilon_{\mathbf k}\,c^\dagger_{\mathbf k\alpha}c_{\mathbf k\alpha}\)</span></li>
 <li><span class="math inline">\(-J_K\sum_{j,\alpha\beta}\big(c^\dagger_{j\beta}f_{j\beta}\big)\big(f^\dagger_{j\alpha}c_{j\alpha}\big)\)</span></li>
+<li><span class="math inline">\(-\gamma_K\sum_{\mathbf k\alpha}f^\dagger_{\mathbf k\alpha}c_{\mathbf k\alpha}+\text{h.c.}\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. It moves an electron from <span class="math inline">\(c\)</span> to <span class="math inline">\(f\)</span> at the same <span class="math inline">\(\mathbf k\)</span>, so <span class="math inline">\(n_c\)</span> and <span class="math inline">\(n_f\)</span> are no longer conserved apart. For every <span class="math inline">\(\mathbf k\)</span> and spin it is the entry <span class="math inline">\(-\gamma_K\)</span> of a <span class="math inline">\(2\times2\)</span> matrix, and at the crossing it splits the two levels into <span class="math inline">\(\pm\gamma_K\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. It acts on the conduction electrons alone. With only this term, a <span class="math inline">\(\mathbf k\)</span> with <span class="math inline">\(\varepsilon_{\mathbf k}=2\)</span> has a conduction electron at <span class="math inline">\(2\)</span> and the <span class="math inline">\(f\)</span> level at <span class="math inline">\(0\)</span>, and the two do not mix.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This quartic term moves an electron from <span class="math inline">\(c\)</span> to <span class="math inline">\(f\)</span> and back on the same site, so it keeps <span class="math inline">\(n_c\)</span> and <span class="math inline">\(n_f\)</span>. On a site with one conduction electron and one <span class="math inline">\(f\)</span> fermion both numbers stay <span class="math inline">\(1\)</span>. Only its mean-field decoupling gives a term that mixes the bands.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. It moves an electron from <span class="math inline">\(c\)</span> to <span class="math inline">\(f\)</span> at the same <span class="math inline">\(\mathbf k\)</span>, so <span class="math inline">\(n_c\)</span> and <span class="math inline">\(n_f\)</span> are no longer conserved apart. For every <span class="math inline">\(\mathbf k\)</span> and spin it is the entry <span class="math inline">\(-\gamma_K\)</span> of a <span class="math inline">\(2\times2\)</span> matrix, and at the crossing it splits the two levels into <span class="math inline">\(\pm\gamma_K\)</span>.</p></li>
 </ul>
 </div>
 </details>

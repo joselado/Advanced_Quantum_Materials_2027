@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -169,15 +171,15 @@
 <p>At the end of this session we should be able to describe what a quantum material is and to explain why we need quantum mechanics, and not classical physics, to understand it. We should also be able to work with the basics of second quantization, and to rationalize why mean-field theory gives rise to spontaneous symmetry breaking.</p>
 <p>Quantum materials are already the basis of technologies that we use every day. Superconductors make MRI machines possible, since they generate the very large magnetic fields that nuclear magnetic resonance needs. Semiconductors are the basis of solar cells, on which a large part of our plan for renewable energy depends. In the future, almost every serious platform for quantum computing, whether it is built from superconductors, semiconductors or a combination of the two, is in the end a quantum materials problem.</p>
 <p>Let us also mention briefly that this is connected to several of the UN Sustainable Development Goals. Quantum computing is connected to the goals on economic growth, industry and innovation. Solar energy and superconducting or topological electronics with low power consumption are connected to the goals on clean energy and climate action. The international and cross-disciplinary character of the field is connected to the goal on partnerships. None of this is mathematics, but it is good to remember why we do the mathematics.</p>
-<p>In the course we will see two kinds of examples, and it is useful to compare them. Semiconductors are in some sense the easy case, since their properties follow from single-particle physics, which you have likely seen already in an earlier course on materials. Superconductors are the harder case, because to understand them we have to account for how electrons interact with each other collectively, and this is the many-body formalism that we start to build in this session. The spectra in <a href="#sch:s01:gap_two_origins">Schematic 1.2</a> show a gap of each kind.</p>
+<p>In the course we will see two kinds of examples, and it is useful to compare them. Semiconductors are in some sense the easy case, since their properties follow from single-particle physics, which you have likely seen already in an earlier course on materials. Superconductors are the harder case, because to understand them we have to account for how electrons interact with each other collectively, and this is the many-body formalism that we start to build in this session. Both have a gap in their spectrum, a range of energies with no states, but the two gaps have a different origin. The spectra in <a href="#sch:s01:gap_two_origins">Schematic 1.2</a> show a gap of each kind. The curves of the two panels are the same, so the energies alone do not tell us where a gap comes from.</p>
 <figure id="sch:s01:gap_two_origins" class="schematic has-script">
 <img src="../figures/web/session01/gap_two_origins.svg" loading="lazy" alt="Two band structures of the energy over t against the momentum k from minus pi to pi, one for a semiconductor and one for a superconductor. The bands reach plus and minus 2.09, and both have a gap from minus 0.6 to 0.6 at k equal to plus and minus pi over 2, and the curves of the two panels are the same." />
 <div class="script-row">
 <a href="../scripts/session01/g1_two_gaps.py" class="script-dl" download="g1_two_gaps.py">Download the pyqula script</a> <span class="script-name"><code>g1_two_gaps.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.2.</strong> Two gaps that look alike, computed with pyqula. On the left, a chain with two different sites per cell, with the onsite energies <span class="math inline">\(\pm m\)</span>, has a gap <span class="math inline">\(2m\)</span>, which single electrons already feel. On the right, the quasiparticles of a superconductor have a gap <span class="math inline">\(2\Delta\)</span>, which exists only because the electrons pair. This superconductor is the half-filled chain with one site per cell and an s-wave pairing <span class="math inline">\(\Delta\)</span>, which we put in by hand, while in a real superconductor it comes from the attraction between the electrons. Here <span class="math inline">\(\Delta\)</span> is an energy, the pair amplitude of <a href="14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a> times the attraction, as in <a href="../session5/index.html">Session 5</a>. Both chains have the hopping <span class="math inline">\(t\)</span>, and <span class="math inline">\(m=\Delta=0.6\,t\)</span>, so both gaps are <span class="math inline">\(1.2\,t\)</span> and sit at <span class="math inline">\(k=\pm\pi/2\)</span>. The momentum <span class="math inline">\(k\)</span> is per site, in units of the inverse distance between sites, and the energy is in units of <span class="math inline">\(t\)</span>. The dotted lines are the edges of the Brillouin zone of the chain with two sites per cell, and its bands repeat outside them. The grey lines are the bands without the gap, <span class="math inline">\(\pm2t\cos k\)</span> in both panels. For <span class="math inline">\(m=\Delta\)</span> the two panels show the same curves, so the energies alone do not tell us where a gap comes from.</figcaption>
+<figcaption><strong>Schematic 1.2.</strong> Two gaps that look alike, computed with pyqula for two chains with the hopping <span class="math inline">\(t\)</span>. On the left, the onsite energies <span class="math inline">\(\pm m\)</span> on the two sites of each cell open a gap <span class="math inline">\(2m\)</span>. On the right, an s-wave pairing <span class="math inline">\(\Delta\)</span>, which we put in by hand, opens a gap <span class="math inline">\(2\Delta\)</span> in the half-filled chain. Here <span class="math inline">\(\Delta\)</span> is an energy, the pair amplitude of <a href="14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a> times the attraction, as in <a href="../session5/index.html">Session 5</a>. We take <span class="math inline">\(m=\Delta=0.6\,t\)</span>, so both gaps are <span class="math inline">\(1.2\,t\)</span>. The grey lines are the bands without the gap, and the dotted lines are the edges of the Brillouin zone of the cell with two sites.</figcaption>
 </figure>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -191,18 +193,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The gap of the semiconductor follows from the single-particle Hamiltonian of the lattice, while the superconducting gap needs the electrons to pair collectively.</li>
 <li>Both gaps follow from a single-particle Hamiltonian, and they differ only in their size.</li>
+<li>The superconducting gap needs the electrons to pair, and the gap of the semiconductor does not.</li>
 <li>The gap of the semiconductor needs interactions between the electrons, and the superconducting gap does not.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
+<p>This is false. Both gaps are <span class="math inline">\(1.2\,t\)</span>, so the size does not tell them apart. With only the single-particle hopping, the chain on the right is a metal with no gap at all. We put <span class="math inline">\(\Delta\)</span> in by hand there, while in a real superconductor it is the mean field of the attraction between the electrons.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The lattice of the semiconductor can be diagonalized one electron at a time, so its gap is a single-particle result. The superconducting gap exists only because many electrons pair together.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. In the two spectra above the gaps have the same size, <span class="math inline">\(1.2\,t\)</span>, so the size does not tell them apart. Take a metal and keep only the single-particle hopping. We get a Fermi surface and no gap at all, however large the attraction between the electrons would be, because the attraction is not in that Hamiltonian. The right panel comes from a bilinear Bogoliubov-de Gennes Hamiltonian only because we put <span class="math inline">\(\Delta\)</span> in by hand. In a real superconductor <span class="math inline">\(\Delta\)</span> is the mean field of the attraction between the electrons, and finding it needs the many-body formalism of this session.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. A chain with onsite energies <span class="math inline">\(\pm m\)</span> and hopping <span class="math inline">\(t\)</span> has a gap <span class="math inline">\(2m\)</span> at the zone edge with no interaction at all, which is <span class="math inline">\(1.2\,t\)</span> for <span class="math inline">\(m=0.6\,t\)</span>. In contrast, switching off the attraction between the electrons closes the superconducting gap.</p></li>
 </ul>

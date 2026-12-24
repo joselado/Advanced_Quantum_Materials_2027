@@ -6,19 +6,24 @@ How do we diagonalize a Hamiltonian that mixes creation and annihilation operato
 This is the mean-field Hamiltonian of Section [5.5](#sec-5-5) for a chain, with the hopping $t$, the chemical potential $\mu$ and the pair amplitude $\Delta_n$ of each site $n$. The pairing terms have two creation or two annihilation operators, and the last term is a constant.
 :::
 
-The pairing term creates a technical problem. We cannot diagonalize [(5.4)](#eq-5-4) with an ordinary vector of orbital operators, because the anomalous term mixes creation and annihilation operators. Every Hamiltonian that we diagonalized from Session 1 to Session 4 paired them up instead. The solution is to *enlarge* the operator basis, so that both the creation and the annihilation operators of the original problem become entries of a bigger spinor that behave like annihilation operators. We work in momentum space, with a single orbital and both spins, and we define the **Nambu spinor**
+The pairing term creates a technical problem. We cannot diagonalize [(5.4)](#eq-5-4) with an ordinary vector of orbital operators, because its pairing terms have two creation or two annihilation operators. Every Hamiltonian that we diagonalized from Session 1 to Session 4 had one of each in every term. The solution is to *enlarge* the operator basis, so that both the creation and the annihilation operators of the original problem become entries of a bigger spinor that behave like annihilation operators. We work in momentum space, with a single orbital and both spins, and we define the **Nambu spinor**
 
 $$\Psi_{\mathbf{k}} = \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{\mathbf{k}\downarrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \\ -c_{-\mathbf{k}\uparrow}^\dagger \end{pmatrix}, \tag{5.6}$$
 
-which has an electron sector and a hole sector. The electron sector is formed by the first two components, which are ordinary annihilation operators. The hole sector is formed by the last two components, which are creation operators at $-\mathbf{k}$, with the spins exchanged and with an extra minus sign on the last entry. This sign has a real role. With it, when we write $H_{\text{MF}}$ in terms of $\Psi_{\mathbf k}$, the pairing term gives two identical and decoupled copies of the same $2\times 2$ problem. Without it, the two blocks would still be decoupled, but with $+\Delta$ in one and $-\Delta$ in the other, so they would not be identical copies.
+which has an electron sector and a hole sector. The electron sector is formed by the first two components, which are ordinary annihilation operators. The hole sector is formed by the last two components, which are creation operators at $-\mathbf{k}$ with the spins exchanged. The last entry has an extra minus sign, whose role we will see below.
 
-Let us take a spin-singlet pairing $\Delta(\mathbf k)$ that does not depend on momentum, which is equal to $\Delta$ for the Fourier transform of the onsite case of [(5.4)](#eq-5-4). Using the fermionic anticommutation relations to reorder operators where needed, one can check directly that the mean-field Hamiltonian can be written exactly as
+Let us take the onsite pairing of [(5.4)](#eq-5-4), whose Fourier transform is a spin-singlet pairing $\Delta(\mathbf k)=\Delta$ that does not depend on momentum. When we reorder the operators with the anticommutation relations, as in the fold below, the mean-field Hamiltonian can be written exactly as
 
-$$H_{\text{MF}} = \frac{1}{2}\sum_{\mathbf{k}} \Psi_{\mathbf{k}}^\dagger\, H_{\text{BdG}}(\mathbf{k})\, \Psi_{\mathbf{k}} + \text{const.}, \qquad H_{\text{BdG}}(\mathbf{k}) = \begin{pmatrix} \varepsilon(\mathbf{k}) & 0 & \Delta(\mathbf k) & 0 \\ 0 & \varepsilon(\mathbf k) & 0 & \Delta(\mathbf k) \\ \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf{k}) & 0 \\ 0 & \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf k) \end{pmatrix}, \tag{5.7}$$
+$$\begin{aligned}
+H_{\text{MF}} &= \frac{1}{2}\sum_{\mathbf{k}} \Psi_{\mathbf{k}}^\dagger\, H_{\text{BdG}}(\mathbf{k})\, \Psi_{\mathbf{k}} + \text{const.},\\[4pt]
+H_{\text{BdG}}(\mathbf{k}) &= \begin{pmatrix} \varepsilon(\mathbf{k}) & 0 & \Delta(\mathbf k) & 0 \\ 0 & \varepsilon(\mathbf k) & 0 & \Delta(\mathbf k) \\ \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf{k}) & 0 \\ 0 & \Delta(\mathbf k)^* & 0 & -\varepsilon(\mathbf k) \end{pmatrix},
+\end{aligned} \tag{5.7}$$
 
-where $\varepsilon(\mathbf k) = -2t(\cos k_x + \cos k_y) - \mu$ is the ordinary band dispersion, which we assume to be inversion symmetric, $\varepsilon(-\mathbf k) = \varepsilon(\mathbf k)$. This $4\times 4$ matrix is called the **Bogoliubov-de Gennes (BdG) Hamiltonian**, and in a concrete sense it is the most important object to describe the excitations of a superconductor. Note that the two diagonal entries in the lower-right part have $-\varepsilon(\mathbf k)$ and not $+\varepsilon(\mathbf k)$. This comes directly from writing $c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ in terms of $c_{-\mathbf k\sigma}c_{-\mathbf k\sigma}^\dagger = 1 - c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ with the anticommutation relations. This is also where the name hole comes from, since a missing electron at $-\mathbf k$ behaves like a particle with opposite energy.
+where $\varepsilon(\mathbf k) = -2t(\cos k_x + \cos k_y) - \mu$ is the ordinary band dispersion, which we assume to be inversion symmetric, $\varepsilon(-\mathbf k) = \varepsilon(\mathbf k)$. This $4\times 4$ matrix is called the **Bogoliubov-de Gennes (BdG) Hamiltonian**, and it is the most important object to describe the excitations of a superconductor. Note that the two diagonal entries in the lower-right part have $-\varepsilon(\mathbf k)$ and not $+\varepsilon(\mathbf k)$. This comes directly from writing $c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ in terms of $c_{-\mathbf k\sigma}c_{-\mathbf k\sigma}^\dagger = 1 - c_{-\mathbf k\sigma}^\dagger c_{-\mathbf k\sigma}$ with the anticommutation relations. This is also where the name hole comes from, since a missing electron at $-\mathbf k$ behaves like a particle with opposite energy.
 
-The $4\times 4$ problem in [(5.7)](#eq-5-7) splits into two $2\times 2$ blocks, and it would split also without the extra minus sign of the spinor [(5.6)](#eq-5-6). There is one block built from $(c_{\mathbf k\uparrow}, c_{-\mathbf k\downarrow}^\dagger)$ and one built from $(c_{\mathbf k\downarrow}, -c_{-\mathbf k\uparrow}^\dagger)$, and the minus sign is what makes the second one identical to the first.
+A larger matrix does not mean more states. The spinor counts every electron twice, once as an electron at $\mathbf k$ and once as a hole at $-\mathbf k$, which is the reason for the factor $\frac12$ in [(5.7)](#eq-5-7). So each excitation is one positive level, and the negative levels are copies of the positive ones.
+
+The $4\times 4$ problem in [(5.7)](#eq-5-7) splits into two $2\times 2$ blocks. There is one block built from $(c_{\mathbf k\uparrow}, c_{-\mathbf k\downarrow}^\dagger)$ and one built from $(c_{\mathbf k\downarrow}, -c_{-\mathbf k\uparrow}^\dagger)$, and the minus sign is what makes the second one identical to the first. Without it, the two blocks would still be decoupled, but with $+\Delta$ in one and $-\Delta$ in the other, so they would not be identical copies.
 
 ::: key
 Each of the two blocks is the reduced BdG matrix
@@ -28,9 +33,9 @@ $$h_{\text{BdG}}(\mathbf k) = \begin{pmatrix} \varepsilon(\mathbf k) & \Delta(\m
 The first entry is the energy $\varepsilon(\mathbf k)$ of an electron at $\mathbf k$. The second one is the energy $-\varepsilon(\mathbf k)$ of a hole, which is a missing electron of the opposite spin at $-\mathbf k$, and the pair amplitude $\Delta(\mathbf k)$ couples the two.
 :::
 
-![The BdG matrix [(5.7)](#eq-5-7) before and after a reordering of the basis. In the order of the Nambu spinor [(5.6)](#eq-5-6) the two blocks are interleaved, as the two tints show. If we put $c^\dagger_{-\mathbf k\downarrow}$ next to $c_{\mathbf k\uparrow}$, the matrix splits into two copies of $h_{\text{BdG}}$ of [(5.8)](#eq-5-8). The minus sign on the last entry of the spinor is what makes the two copies identical.](figures/web/session05/nambu_blocks.svg){#sch:s05:nambu_blocks alt="Two four by four matrices side by side. The left one has epsilon twice and minus epsilon twice on the diagonal and Delta in four off-diagonal places. The right one is the same matrix reordered into two identical two by two blocks."}
+![The BdG matrix [(5.7)](#eq-5-7) before and after a reordering of the basis. In the order of the Nambu spinor [(5.6)](#eq-5-6) the two blocks are interleaved, as the two tints show. If we put $c^\dagger_{-\mathbf k\downarrow}$ next to $c_{\mathbf k\uparrow}$, the matrix splits into two copies of $h_{\text{BdG}}$ of [(5.8)](#eq-5-8).](figures/web/session05/nambu_blocks.svg){#sch:s05:nambu_blocks alt="Two four by four matrices side by side. The left one has epsilon twice and minus epsilon twice on the diagonal and Delta in four off-diagonal places. The right one is the same matrix reordered into two identical two by two blocks."}
 
-So the BdG Hamiltonian of a single orbital with two spins is a $4\times 4$ matrix, with diagonal entries $\varepsilon(\mathbf k)$, $\varepsilon(\mathbf k)$, $-\varepsilon(\mathbf k)$, $-\varepsilon(\mathbf k)$ and off-diagonal entries $\Delta$. If we diagonalize [(5.8)](#eq-5-8), we obtain the standard BCS quasiparticle dispersion.
+If we diagonalize [(5.8)](#eq-5-8), we obtain the standard BCS quasiparticle dispersion.
 
 ::: key
 The eigenvalues of [(5.8)](#eq-5-8) are the quasiparticle energies
@@ -66,27 +71,11 @@ $$\det\begin{pmatrix}\varepsilon-E&\Delta\\ \Delta^*&-\varepsilon-E\end{pmatrix}
 which is [(5.9)](#eq-5-9). As a number, $\varepsilon=0.3$ and $\Delta=0.4$ give $E=\pm0.5$.
 :::
 
-![The Nambu doubling for a chain with $t=1$, $\mu=-1$ and $\Delta=0.45$, computed with pyqula. The energy is in units of $t$, the momentum $k$ in units of the inverse lattice constant, and the color is the electron weight of each state. (a) Without pairing the hole band $-\varepsilon(k)$ is the mirror image of the electron band $\varepsilon(k)=-2t\cos k-\mu$, and the two cross at the Fermi points $k=\pm\pi/3$. (b) A nonzero $\Delta$ opens a gap of $2|\Delta|=0.9$ at each crossing, and the two new bands mix electron and hole, which the blend of the colors shows. Look at the Fermi points, where the electron weight of both branches is one half.](figures/web/session05/nambu_bands.svg){#sch:s05:nambu_bands alt="Two panels of a cosine band colored from red for a hole to blue for an electron. On the left an electron band and its mirrored hole band cross at two points. On the right the crossings are replaced by a gap of size two Delta, with mixed colors next to it." script="g2_nambu_chain.py"}
+![The Nambu doubling for a chain with $t=1$, $\mu=-1$ and $\Delta=0.45$, computed with pyqula. The energy is in units of $t$, the momentum $k$ in units of the inverse lattice constant, and the color is the electron weight of each state. (a) Without pairing the hole band $-\varepsilon(k)$ is the mirror image of the electron band $\varepsilon(k)=-2t\cos k-\mu$, and the two cross at the Fermi points $k=\pm\pi/3$. (b) A nonzero $\Delta$ opens a gap of $2|\Delta|=0.9$ at each crossing. Look at the blend of the colors at the Fermi points, where the electron weight of both branches is one half.](figures/web/session05/nambu_bands.svg){#sch:s05:nambu_bands alt="Two panels of a cosine band colored from red for a hole to blue for an electron. On the left an electron band and its mirrored hole band cross at two points. On the right the crossings are replaced by a gap of size two Delta, with mixed colors next to it." script="g2_nambu_chain.py"}
 
 The same happens on the square lattice of the notebook, in [](#sch:s05:g2_nambu_square). The Fermi surface is a closed curve there, and the path through the Brillouin zone crosses it twice, with the same gap $2|\Delta|$ at both crossings.
 
-![The BdG bands of the square lattice of the notebook along the path $\Gamma$, $X$, $M$, $\Gamma$, computed with pyqula, with the energy in units of $|t|$ and the color as the electron weight. In pyqula the hopping is $+1$, so the band is $2(\cos k_x+\cos k_y)$, which is $\varepsilon(\mathbf k)$ of [(5.7)](#eq-5-7) with $t=-1$. The call `h.set_filling(0.2, nk=20)` of the cell puts the Fermi level at $\mu=-1.90$, where about a fraction $0.2$ of the electron states is filled. With the default `nk=10` the same call gives $\mu=-2.24$. The filled states form a pocket around $M$. (a) Without pairing the electron band and the hole band cross on the Fermi surface, once between $X$ and $M$ and once between $M$ and $\Gamma$. (b) With `h.add_swave(0.8)` the two bands anticross at both crossings, where the smallest energy is $|\Delta|=0.8$. Look at the two crossings, since the gap $2|\Delta|=1.6$ is the same at both.](figures/web/session05/g2_nambu_square.svg){#sch:s05:g2_nambu_square alt="Two panels of bands along Gamma, X, M, Gamma, colored from red for a hole to blue for an electron. On the left a blue band and a red band cross at two points near zero energy. On the right the crossings are replaced by gaps of the same size." script="g2_nambu_square.py"}
-
-::: quiz
-In [(5.9)](#eq-5-9) the quasiparticle energy is $E=\pm\sqrt{\varepsilon^2+|\Delta|^2}$. Where is $|E|$ smallest, and how large is it?
-
-- [ ] At the bottom of the band, and it is $|\Delta|$.
-
-    This is false. Take $t=1$, $\mu=0$ and $\Delta=0.2$. At the band bottom $\varepsilon=-4$, so $E=\sqrt{16+0.04}\approx4.0$, which is the largest value of $|E|$ and not the smallest.
-
-- [x] On the original Fermi surface, where $\varepsilon=0$, and it is $|\Delta|$.
-
-    This is true. Since $E^2=\varepsilon^2+|\Delta|^2$ in [(5.9)](#eq-5-9), the smallest $|E|$ is at $\varepsilon=0$, and there $|E|=|\Delta|$.
-
-- [ ] On the original Fermi surface, and it is $2|\Delta|$.
-
-    This is false. For $\Delta=0.2$ at $\varepsilon=0$ we get $E=\pm0.2$ and not $\pm0.4$. The value $2|\Delta|=0.4$ is the full gap between the two branches, and not the smallest $|E|$.
-:::
+![The BdG bands of the square lattice of the notebook along the path $\Gamma$, $X$, $M$, $\Gamma$, computed with pyqula, with the energy in units of $|t|$ and the color as the electron weight. In pyqula the hopping is $+1$, which is $t=-1$ in [(5.7)](#eq-5-7), so the filled states, about a fraction $0.2$ of the electron states, form a pocket around $M$. (a) Without pairing the electron band and the hole band cross on the Fermi surface, once between $X$ and $M$ and once between $M$ and $\Gamma$. (b) The pairing is $|\Delta|=0.8$. Look at the two crossings, since the gap $2|\Delta|=1.6$ is the same at both.](figures/web/session05/g2_nambu_square.svg){#sch:s05:g2_nambu_square alt="Two panels of bands along Gamma, X, M, Gamma, colored from red for a hole to blue for an electron. On the left a blue band and a red band cross at two points near zero energy. On the right the crossings are replaced by gaps of the same size." script="g2_nambu_square.py"}
 
 ::: quiz
 One block of the BdG Hamiltonian is the matrix
@@ -109,6 +98,22 @@ What are its two eigenvalues?
 :::
 
 ::: quiz
+In [(5.9)](#eq-5-9) the quasiparticle energy is $E=\pm\sqrt{\varepsilon^2+|\Delta|^2}$. Where is $|E|$ smallest, and how large is it?
+
+- [x] On the original Fermi surface, and it is $|\Delta|$.
+
+    This is true. Since $E^2=\varepsilon^2+|\Delta|^2$ in [(5.9)](#eq-5-9), the smallest $|E|$ is at $\varepsilon=0$, and there $|E|=|\Delta|$.
+
+- [ ] At the bottom of the band, and it is $|\Delta|$.
+
+    This is false. Take $t=1$, $\mu=0$ and $\Delta=0.2$. At the band bottom $\varepsilon=-4$, so $E=\sqrt{16+0.04}\approx4.0$, which is the largest value of $|E|$ and not the smallest.
+
+- [ ] On the original Fermi surface, and it is $2|\Delta|$.
+
+    This is false. For $\Delta=0.2$ at $\varepsilon=0$ we get $E=\pm0.2$ and not $\pm0.4$. The value $2|\Delta|=0.4$ is the full gap between the two branches, and not the smallest $|E|$.
+:::
+
+::: quiz
 Each picture shows the BdG bands of a square lattice with a uniform pairing $\Delta$. The color is the electron weight, blue for an electron and red for a hole. The quasiparticle energy is
 
 $$E=\pm\sqrt{\varepsilon^2+|\Delta|^2}.$$
@@ -119,15 +124,15 @@ Which lattice has $|\Delta|=0.8$?
 
     This is false. Here the two branches come closest at $E=\pm0.4$, so they are $0.8$ apart. This $0.8$ is the gap $2|\Delta|$, and the pairing is $|\Delta|=0.4$.
 
-- [x] ![BdG bands along Gamma, X, M, Gamma, where the two branches come closest at plus and minus 0.8, at the ticks.](figures/web/session05/g2_quiz_nambu_08.svg)
-
-    This is true. The smallest $|E|$ is $0.8$, at the two crossings of the electron and the hole band, where $\varepsilon=0$. So $|\Delta|=0.8$, and the two branches are $1.6$ apart.
-
 - [ ] ![BdG bands along Gamma, X, M, Gamma, where the two branches come closest at plus and minus 0.2, close to zero energy.](figures/web/session05/g2_quiz_nambu_02.svg)
 
     This is false. Here the branches come closest at $E=\pm0.2$, so $|\Delta|=0.2$, and the gap between the branches is $0.4$, half of $0.8$.
 
-The three pictures are the notebook cell of the square lattice with `h.add_swave(0.4)`, `0.8` and `0.2`.
+- [x] ![BdG bands along Gamma, X, M, Gamma, where the two branches come closest at plus and minus 0.8, at the ticks.](figures/web/session05/g2_quiz_nambu_08.svg)
+
+    This is true. The smallest $|E|$ is $0.8$, at the two crossings of the electron and the hole band, where $\varepsilon=0$. So $|\Delta|=0.8$, and the two branches are $1.6$ apart.
+
+The three pictures are the notebook cell of the square lattice with `h.add_swave(0.2)`, `h.add_swave(0.4)` and `h.add_swave(0.8)`.
 :::
 
 :::: problem

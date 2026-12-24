@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -178,10 +180,10 @@ From before
 <p><span class="math display">\[H = \sum_{ij} t_{ij}\, c_i^\dagger c_j,\]</span></p>
 <p>where <span class="math inline">\(t_{ij}\)</span> are the hopping matrix elements between sites <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. In this language, to solve a quantum material means to diagonalize this Hamiltonian, which is to find the unitary transformation that brings it into the diagonal form</p>
 <p><span class="math display">\[H = \sum_n \epsilon_n\, \Psi_n^\dagger \Psi_n, \qquad \Psi_n^\dagger = \sum_i a_{n,i}\, c_i^\dagger.\]</span></p>
-<p>Symmetries allow us to find this diagonal form, or at least strong qualitative and quantitative properties of it, without doing the diagonalization explicitly. This is the motivation for everything in this session. We will use symmetry not to classify order, but to simplify how we solve a quantum many-body problem.</p>
+<p>Here <span class="math inline">\(\epsilon_n\)</span> is the energy of the eigenstate <span class="math inline">\(n\)</span>, and <span class="math inline">\(a_{n,i}\)</span> is its amplitude on the site <span class="math inline">\(i\)</span>. Symmetries allow us to find this diagonal form, or at least strong qualitative and quantitative properties of it, without doing the diagonalization explicitly. This is the motivation for everything in this session.</p>
 <h1 class="sec-next" id="sec-2-2"><span class="num">2.2</span> Simplifying problems with symmetry in simple examples</h1>
 <p>We have all used this method before, also outside quantum mechanics. Let us take an infinite plane with a uniform positive charge, and let us ask in which direction the electric field points at some position away from the plane. It can point straight out, or it can be tilted by some angle. We can apply a mirror symmetry that exchanges left and right. The charge distribution does not change under this reflection, so the true field must also map to itself under the same reflection. A tilted field does not pass this test, since its mirror image is tilted in the other direction, while a field that points straight out does pass it. Since the electric field at that point is unique, symmetry alone removes every answer except the one perpendicular to the plane, and we never have to compute the integral from Coulomb’s law.</p>
-<p>The same argument also works for a less simple shape. Let us replace the infinite plane by an ellipse with a uniform charge, which is an egg-shaped charge distribution. We ask the same question about the field at some point on its mirror axis. Mirror symmetry again gives the answer without tilt, this time with the reflection axis of the ellipse, and again without any explicit integration. Note that this only works on the mirror axis. At a point away from it the reflection maps the point to a different point, and symmetry alone does not fix the direction there. <a href="#sch:s02:mirror_field">Schematic 2.2</a> draws both cases.</p>
+<p>The same argument also works for a less simple shape. Let us replace the infinite plane by an ellipse with a uniform charge, which is an egg-shaped charge distribution. We ask the same question about the field at some point on its mirror axis. Mirror symmetry again gives the answer without tilt, this time with the reflection axis of the ellipse. Note that this only works on the mirror axis. At a point away from it the reflection maps the point to a different point, and symmetry alone does not fix the direction there. <a href="#sch:s02:mirror_field">Schematic 2.2</a> draws both cases.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -192,7 +194,7 @@ To remember
 <img src="../figures/web/session02/mirror_field.svg" loading="lazy" alt="A charged plane with a vertical mirror line and a field arrow, and an egg-shaped charge with a point on the mirror axis and a point off it." />
 <figcaption><strong>Schematic 2.2.</strong> The mirror argument for the electric field. In (a), a tilted field turns into a different tilted field under the mirror, so only the field perpendicular to the plane survives. In (b), the same argument works for a point on the mirror axis of an egg-shaped charge, and it fails for a point away from the axis.</figcaption>
 </figure>
-<div class="quiz quiz-pics" data-correct="B" data-fb="1">
+<div class="quiz quiz-pics" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -202,8 +204,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session02/g1_quiz_field_across.svg" loading="lazy" alt="A uniformly charged egg with a dashed vertical mirror axis, a point on the axis above the egg, and an arrow at the point that points to the right, across the axis." /></li>
-<li><img src="../figures/web/session02/g1_quiz_field_along.svg" loading="lazy" alt="The same charged egg, mirror axis and point, with an arrow at the point that points up along the axis." /></li>
 <li><img src="../figures/web/session02/g1_quiz_field_tilted.svg" loading="lazy" alt="The same charged egg, mirror axis and point, with an arrow at the point that is tilted by 45 degrees from the axis." /></li>
+<li><img src="../figures/web/session02/g1_quiz_field_along.svg" loading="lazy" alt="The same charged egg, mirror axis and point, with an arrow at the point that points up along the axis." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -211,10 +213,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The mirror turns this arrow into the arrow that points to the left, at the same point. Take two equal charges at <span class="math inline">\((\pm d,0)\)</span> and a point <span class="math inline">\((0,y)\)</span> on the axis <span class="math inline">\(x=0\)</span>. Their components along <span class="math inline">\(x\)</span> cancel, and the field points along <span class="math inline">\(y\)</span> only.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. A component perpendicular to the axis is mapped by the mirror to the opposite component. The point lies on the axis, so the two are the field at the same point, and this component has to vanish.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The tilted arrow has a part across the axis, and the mirror turns it into the arrow tilted to the other side. Both would be the field at the same point, so only the part along the axis can stay. This holds for any charge with this mirror, and it does not need a plane.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. A component perpendicular to the axis is mapped by the mirror to the opposite component. The point lies on the axis, so the two are the field at the same point, and this component has to vanish.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -222,7 +224,7 @@ Question
 </div>
 </details>
 </div>
-<p>Mirrors are only the simplest case. A circle stays the same under any rotation. A square stays the same only under rotations by <span class="math inline">\(90^\circ\)</span>, <span class="math inline">\(180^\circ\)</span>, and <span class="math inline">\(270^\circ\)</span>, and a shape with less symmetry may stay the same only under a single mirror. Quantum systems can have much richer symmetries, which are also much less obvious than these, and in the following we turn this richer structure into a systematic tool.</p>
+<p>Mirrors are only the simplest case. A circle stays the same under any rotation. A square stays the same only under a few of them, and a shape with less symmetry may stay the same only under a single mirror. Quantum systems can have much richer symmetries, which are also much less obvious than these, and in the following we turn this richer structure into a systematic tool.</p>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question

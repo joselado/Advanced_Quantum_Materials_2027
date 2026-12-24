@@ -108,11 +108,11 @@ with tempfile.TemporaryDirectory() as tmp:
         vals = {U: abs(h.get_mean_field_hamiltonian(U=U, filling=0.1, nk=100, mix=0.5, mf="swave").intra[0, 2])
                 for U in (-0.5, -0.75)}
         # the quiz on U > 0: with the settings of the notebook at U = +1 the loop does not converge. It sits in a
-        # two-cycle, so the error after 60 and after 150 steps is the same, far above maxerror = 1e-5
+        # two-cycle, so the error after 60 and after 150 steps is the same, far above tol = 1e-5
         res = {}
         for mi in (60, 150):
             try:
-                h.get_mean_field_hamiltonian(U=1.0, filling=0.1, nk=100, mix=0.5, mf="swave", maxite=mi)
+                h.get_mean_field_hamiltonian(U=1.0, filling=0.1, nk=100, mix=0.5, mf="swave", maxiter=mi)
                 res[mi] = None
             except MeanFieldConvergenceError as ex:
                 res[mi] = ex.scf.residual

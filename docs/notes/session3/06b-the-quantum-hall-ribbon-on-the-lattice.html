@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -165,8 +167,8 @@
   <p class="crumb">Page 6 of 16 of this session</p>
 <h1 id="sec-3-6b"><span class="num">3.6b</span> The quantum Hall ribbon on the lattice</h1>
 <p>Do the flat Landau levels and the chiral edge states also appear in a lattice model, where we only diagonalize a matrix? We will now see that they do. A ribbon of the square lattice in a magnetic field has flat bands in the bulk and one branch at each edge that crosses the gap. At low field the spacing of the flat bands is the cyclotron energy of the continuum.</p>
-<p>Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular magnetic field and cut it into a ribbon of finite width, which has translational invariance along the ribbon but is finite across it. When we diagonalize this ribbon, we find the structure described above. There are flat bulk bands similar to Landau levels, and there are dispersive edge branches that cross the gap, with one branch confined to each edge and propagating in only one direction.</p>
-<p>In the low-energy region the spacing between the flat bands approaches the equal spacing of a continuum two-dimensional electron gas in a magnetic field. So the tight-binding model reproduces the Landau problem in this limit, which we solve in Section <a href="../session4/09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>. The notebook box below asks you to compute this band structure, with the flat bulk bands and the two edge branches that propagate in opposite directions.</p>
+<p>Let us look at a concrete model. We take a tight-binding square lattice with a perpendicular magnetic field and cut it into a ribbon of finite width. The ribbon has translational invariance along its length, so its bands depend on one momentum <span class="math inline">\(k\)</span>, and it is finite across. When we diagonalize it, we find flat bulk bands similar to Landau levels, and dispersive edge branches that cross the gap.</p>
+<p>In the low-energy region the spacing between the flat bands approaches the equal spacing of a continuum two-dimensional electron gas in a magnetic field. So the tight-binding model reproduces the Landau problem in this limit, which we solve in Section <a href="../session4/09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -194,6 +196,7 @@ To remember
 </div>
 </details>
 </div>
+<p>To read these spectra, you can think of the momentum <span class="math inline">\(k\)</span> as the position of the state across the ribbon. In the middle of the ribbon the energy does not depend on this position, so the band is flat. When the state comes to a wall its energy goes up, and this is the edge branch.</p>
 <figure class="again panel">
 <img src="../figures/panel/s04f01_ribbon_a.svg" loading="lazy" alt="Flat Landau levels of a ribbon with the edge branches that bend up near the walls and cross the gap." />
 <figcaption><strong><a href="../session4/05-edge-states-and-why-an-insulating-bulk-still-conducts.html#fig:s04:ribbon">Figure 4.1</a>, one panel shown again.</strong> The spectrum of a quantum Hall ribbon, which we compute in Section <a href="../session4/05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a>. The flat bulk levels are the Landau levels. The branches that bend up near the walls are the edge states, one for each edge. This panel is computed in the continuum with hard walls, and the lattice ribbon of the notebook gives the same picture. Look at the number of branches that cross the chemical potential, the translucent plane.</figcaption>
@@ -204,13 +207,13 @@ To remember
 <div class="script-row">
 <a href="../scripts/session03/g2_square_ribbon.py" class="script-dl" download="g2_square_ribbon.py">Download the pyqula script</a> <span class="script-name"><code>g2_square_ribbon.py</code></span>
 </div>
-<figcaption><strong>Schematic 3.8.</strong> The bands of a ribbon of the square lattice with 40 sites across, near the bottom of the band, computed with pyqula. In (a) there is no field and every band disperses. In (b) the flux through each plaquette is <span class="math inline">\(0.02\)</span> of a flux quantum. The bands are flat in the middle of the zone, and the dashed lines are the continuum levels <span class="math inline">\(-4t+\hbar\omega_c(n+\tfrac12)\)</span> with <span class="math inline">\(\hbar\omega_c=4\pi\alpha t=0.25\,t\)</span>. The first spacing of the lattice is <span class="math inline">\(0.24\,t\)</span>. The color is the position across the ribbon, with the same scale in both panels. Look at the two ends of each flat band in (b), where the states are blue at one edge and red at the other, and the two slopes are opposite.</figcaption>
+<figcaption><strong>Schematic 3.8.</strong> The bands of a ribbon of the square lattice with 40 sites across, near the bottom of the band, computed with pyqula. In (a) there is no field and every band disperses. In (b) the flux through each plaquette is <span class="math inline">\(0.02\)</span> of a flux quantum, and the dashed lines are the continuum levels <span class="math inline">\(-4t+\hbar\omega_c(n+\tfrac12)\)</span> with <span class="math inline">\(\hbar\omega_c=4\pi\alpha t=0.25\,t\)</span>. The color is the position across the ribbon, with the same scale in both panels. Look at the two ends of each flat band in (b), where the states are blue at one edge and red at the other, and the two slopes are opposite.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>In a Hall bar the Hall resistance on a plateau is <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span> divided by an integer. A plateau needs the chemical potential in a gap between two Landau levels, and a temperature with <span class="math inline">\(k_BT\)</span> much smaller than this gap. For a long time the quantum Hall effect was observed only at the temperature of liquid helium. In graphene, which is a single atomic layer of carbon, it is measured even at room temperature. The measurement is in <a href="https://www.science.org/doi/10.1126/science.1137201">this article</a>, which is the one given in the notebook <code>session3.ipynb</code>.</p>
+<p>In a Hall bar the Hall resistance on a plateau is <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span> divided by an integer, and a plateau needs <span class="math inline">\(k_BT\)</span> much smaller than the gap between two Landau levels. In graphene, which is a single atomic layer of carbon, the quantum Hall effect is measured even at room temperature. The measurement is in <a href="https://www.science.org/doi/10.1126/science.1137201">this article</a>, which is the one given in the notebook <code>session3.ipynb</code>.</p>
 <p>The honeycomb ribbon of the notebook box below is the model of this experiment. Its electrons are Dirac electrons, and the gap above their first Landau level grows as <span class="math inline">\(\sqrt{B}\)</span>, as we derive in Section <a href="../session4/10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a>. At low field it is larger than the gap <span class="math inline">\(\hbar\omega_c\)</span> of a parabolic band, which grows only as <span class="math inline">\(B\)</span>.</p>
 </div>
 <div class="quiz" data-correct="B" data-fb="1">
@@ -242,7 +245,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -254,8 +257,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><img src="../figures/web/session03/g2_quiz_ribbon_low.svg" loading="lazy" alt="Bands of a ribbon with many flat bands close to each other, each one bending up at both ends." /></li>
-<li><img src="../figures/web/session03/g2_quiz_ribbon_mid.svg" loading="lazy" alt="Bands of a ribbon with five flat bands, each one bending up at both ends." /></li>
 <li><img src="../figures/web/session03/g2_quiz_ribbon_high.svg" loading="lazy" alt="Bands of a ribbon with four flat bands, each one bending up at both ends." /></li>
+<li><img src="../figures/web/session03/g2_quiz_ribbon_mid.svg" loading="lazy" alt="Bands of a ribbon with five flat bands, each one bending up at both ends." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -263,39 +266,39 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. The flat bands are <span class="math inline">\(0.12\,t\)</span> apart, which is the smallest spacing of the three. This ribbon has the flux <span class="math inline">\(0.01\)</span> per plaquette, in units of the flux quantum, and the spacing is close to <span class="math inline">\(\hbar\omega_c=4\pi\times0.01\,t=0.13\,t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The flat bands are <span class="math inline">\(0.18\,t\)</span> apart, for the flux <span class="math inline">\(0.015\)</span> per plaquette. Another ribbon has only four flat bands in the same window, with a spacing of <span class="math inline">\(0.24\,t\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The spacing <span class="math inline">\(\hbar\omega_c\)</span> grows in proportion to <span class="math inline">\(B\)</span>, and here it is the largest, <span class="math inline">\(0.24\,t\)</span> for the flux <span class="math inline">\(0.02\)</span> per plaquette. The flat part of each band is also the widest, since a larger field moves the state across the ribbon over a wider range of <span class="math inline">\(k\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. The flat bands are <span class="math inline">\(0.18\,t\)</span> apart, for the flux <span class="math inline">\(0.015\)</span> per plaquette. Another ribbon has only four flat bands in the same window, with a spacing of <span class="math inline">\(0.24\,t\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
 <p>The lowest Landau levels of a square lattice have the spacing</p>
-<p><span class="math display">\[\hbar\omega_c = 4\pi\alpha\,t,\]</span></p>
-<p>with <span class="math inline">\(t\)</span> the hopping and <span class="math inline">\(\alpha\)</span> the flux per plaquette in flux quanta. We double the hopping <span class="math inline">\(t\)</span> and keep the field. What happens to the spacing?</p>
+<p><span class="math display">\[\hbar\omega_c = \frac{\hbar eB}{m^*},\]</span></p>
+<p>with <span class="math inline">\(B\)</span> the magnetic field. The effective mass <span class="math inline">\(m^*\)</span> is the one at the bottom of the band. We double the first-neighbor hopping <span class="math inline">\(t\)</span> and keep the field. What happens to the spacing?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\hbar\omega_c \to \hbar\omega_c/2\)</span></li>
 <li><span class="math inline">\(\hbar\omega_c \to 2\,\hbar\omega_c\)</span></li>
+<li><span class="math inline">\(\hbar\omega_c \to \hbar\omega_c/2\)</span></li>
 <li><span class="math inline">\(\hbar\omega_c \to \hbar\omega_c\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take <span class="math inline">\(\alpha=0.02\)</span>. For <span class="math inline">\(t=1\)</span> the spacing is <span class="math inline">\(0.25\)</span> and for <span class="math inline">\(t=2\)</span> it is <span class="math inline">\(0.50\)</span>, in the same units, so it does not decrease. A larger hopping gives a lighter particle and not a heavier one.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The effective mass at the bottom of the band is <span class="math inline">\(m^*=\hbar^2/2ta^2\)</span>, so a hopping twice as large gives half the mass, and <span class="math inline">\(\omega_c=eB/m^*\)</span> doubles.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Take a flux of <span class="math inline">\(0.02\)</span> flux quanta per plaquette. For <span class="math inline">\(t=1\)</span> the spacing is <span class="math inline">\(0.25\)</span> and for <span class="math inline">\(t=2\)</span> it is <span class="math inline">\(0.50\)</span>, in the same units, so it does not decrease. A larger hopping gives a lighter particle and not a heavier one.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The field alone does not fix the spacing. For <span class="math inline">\(\alpha=0.02\)</span> we get <span class="math inline">\(0.25\)</span> with <span class="math inline">\(t=1\)</span> and <span class="math inline">\(0.50\)</span> with <span class="math inline">\(t=2\)</span>, because the mass <span class="math inline">\(m^*=\hbar^2/2ta^2\)</span> depends on the hopping.</p></li>
+<p>This is false. The field alone does not fix the spacing. For <span class="math inline">\(0.02\)</span> flux quanta per plaquette we get <span class="math inline">\(0.25\)</span> with <span class="math inline">\(t=1\)</span> and <span class="math inline">\(0.50\)</span> with <span class="math inline">\(t=2\)</span>, because the mass <span class="math inline">\(m^*=\hbar^2/2ta^2\)</span> depends on the hopping.</p></li>
 </ul>
 </div>
 </details>

@@ -9,17 +9,17 @@ This is the Heisenberg model of Section [6.9](#sec-6-9), with each bond $\langle
 Until now we have only asked about ground states. Let us now ask about excitations. We take the Heisenberg model [(6.5)](#eq-6-5) with $J<0$, which is ferromagnetic, and we promote the spins to real quantum operators that satisfy the angular-momentum algebra $[S_i^a,S_j^b] = i\hbar\,\delta_{ij}\epsilon^{abc}S_i^c$. From here on we set $\hbar=1$, which is the standard choice for this kind of calculation, and we ask for the low-lying excited states.
 
 In contrast with the interacting electron problem, the exact ground state of the ferromagnetic Heisenberg model is known immediately. It is the fully polarized state with all spins aligned, since for $J<0$ no other configuration can make $\langle \mathbf S_i\cdot\mathbf
-S_j\rangle$ larger than $S^2$, its value in this state, on any bond. A **magnon** is a small fluctuation of the magnetization that propagates on top of this fully polarized state. Qualitatively, it is a single spin tilted slightly out of alignment, delocalized coherently over the whole lattice as a wave. The question is how to obtain these excitations systematically from a many-body spin Hamiltonian. The answer is a change of variables that turns the spin problem into a bosonic tight-binding problem.
+S_j\rangle$ larger than $S^2$, its value in this state, on any bond. A **magnon** is a small fluctuation of the magnetization that propagates on top of this fully polarized state. You can think of one unit of spin that is missing, and that all the sites share as a wave. To obtain these excitations from the spin Hamiltonian we use a change of variables, which turns the spin problem into a bosonic tight-binding problem.
 
 ## The Holstein-Primakoff transformation {#sec-6-14 number="6.14"}
 
-There is an exact mapping between spin operators and bosonic creation and annihilation operators $a_i^\dagger, a_i$ with $[a_i,a_j^\dagger]=\delta_{ij}$, which is called the **Holstein-Primakoff transformation**. For a spin of magnitude $S$ on site $i$, it reads
+The projection $S^z$ of one spin goes down from its maximum $S$ in steps of one. We can count these steps as bosons, with no boson in the polarized state. This gives an exact mapping between spin operators and bosonic creation and annihilation operators $a_i^\dagger, a_i$ with $[a_i,a_j^\dagger]=\delta_{ij}$, which is called the **Holstein-Primakoff transformation**. For a spin of magnitude $S$ on site $i$, it reads
 
 $$S_i^z = S - a_i^\dagger a_i, \qquad S_i^+ = \sqrt{2S-a_i^\dagger a_i}\;a_i, \qquad S_i^- = a_i^\dagger\sqrt{2S-a_i^\dagger a_i}. \tag{6.6}$$
 
-This is an *exact* rewriting. If we insert [(6.6)](#eq-6-6) and use the bosonic commutation relations, we obtain exactly the full $SU(2)$ spin algebra $[S_i^z,S_i^\pm]=\pm S_i^\pm$, $[S_i^+,S_i^-]=2S_i^z$, without any approximation so far. The physical picture is direct. The operator $a_i^\dagger a_i$ counts how many units of spin have been removed from the fully polarized value $S$ on site $i$. This means that it counts the **magnons** on that site, which is what $S_i^z=S-a_i^\dagger a_i$ states. The square-root operators are what make [(6.6)](#eq-6-6) exact even far from full polarization. They are also the reason why the Hamiltonian, written in this form, looks more complicated and not simpler.
+This is an *exact* rewriting. If we insert [(6.6)](#eq-6-6) and use the bosonic commutation relations, we obtain exactly the full $SU(2)$ spin algebra $[S_i^z,S_i^\pm]=\pm S_i^\pm$, $[S_i^+,S_i^-]=2S_i^z$, without any approximation so far. The operator $a_i^\dagger a_i$ counts the units of spin that are removed on site $i$, meaning that it counts the **magnons** on that site. The square roots make [(6.6)](#eq-6-6) exact even far from full polarization, but with them the Hamiltonian looks more complicated and not simpler.
 
-The simplification comes from linearizing. When the expectation value of $a_i^\dagger a_i$ stays much smaller than $S$, which means when we stay close to the fully polarized ground state, we can expand the square roots and keep only the leading term. This is the regime that we want, since we are looking for low-lying excitations above this ground state.
+The simplification comes from linearizing. When $\langle a_i^\dagger a_i\rangle$ stays much smaller than $S$, we can expand the square roots and keep only the leading term. This is the regime that we want, since the low-lying excitations are close to the fully polarized state.
 
 ::: key
 Close to full polarization, when $\langle a_i^\dagger a_i\rangle\ll S$, the square roots of [(6.6)](#eq-6-6) become $\sqrt{2S}$, and the spins are linear in the bosons,
@@ -29,24 +29,23 @@ $$S_i^+ \approx \sqrt{2S}\, a_i, \qquad S_i^- \approx \sqrt{2S}\, a_i^\dagger, \
 The operator $S_i^-$ creates a magnon on site $i$ and $S_i^+$ removes one, so the total magnetization is $\sum_i S_i^z=NS-\sum_i a_i^\dagger a_i$, one unit of spin less for every magnon.
 :::
 
-This linearized form is the one that is used in practice to compute magnon spectra. The counting that follows from it is the easiest way to remember the whole transformation, so we write it out. The operator $S^+$ *raises* $S^z$, meaning that it increases the local magnetization back toward saturation, and it *destroys* a magnon. The operator $S^-$ lowers the magnetization, and it *creates* a magnon.
+This linearized form is the one that is used in practice to compute magnon spectra. The counting is the easiest way to remember it. The operator $S^+$ brings the spin back toward saturation, so it *destroys* a magnon, and $S^-$ *creates* one. Each magnon takes away one unit of spin, so magnons are $S=1$ excitations, as we said in Section [6.1](#sec-6-1). They exist only because the ground state on which they live has already broken spin-rotation symmetry spontaneously.
 
-The total magnetization of the system is the fully saturated value minus the total number of magnons, $\sum_i \langle S_i^z\rangle = NS - \sum_i\langle a_i^\dagger a_i\rangle$. Each magnon has one unit of spin, so magnons are $S=1$ excitations, in agreement with what we said about them in Section [6.1](#sec-6-1). They exist only because the ground state on which they live has already broken spin-rotation symmetry spontaneously. Figure [6.5](#fig:s06:magnon) shows the three parts, which are the fully polarized ground state, the delocalized precession wave that carries a single magnon, and this rule for raising and lowering.
+Figure [6.5](#fig:s06:magnon) shows the polarized state, one magnon and the counting rule. The whole lattice shares the unit of spin that one magnon takes away, so $\langle a_i^\dagger a_i\rangle\ll S$ on every site. This is the condition under which we expanded the square roots.
 
-![The states that [(6.6)](#eq-6-6) and [(6.7)](#eq-6-7) describe. (a) The ferromagnetic ground state, where every spin has its maximal value $S^z=S$, and so there are no magnons. (b) A single magnon is *not* one spin flipped on one site. Instead, every spin is tilted slightly out of alignment and precesses on its cone, and the precession phase advances by $\mathbf
-k\cdot\boldsymbol\delta$ from one site to the next. This is seen most clearly in the view from above, where the transverse component turns at a constant rate and comes back to itself after one wavelength. The missing unit of spin is therefore shared coherently by the whole lattice, and $\sum_i\langle S_i^z\rangle=NS-1$. Since the tilting angle is small, we have $\langle a_i^\dagger
-a_i\rangle\ll S$ everywhere, which is the condition under which we can expand the square roots in [(6.6)](#eq-6-6). In the drawing the tilting angle is much larger than in reality. (c) The counting rule that makes the transformation easy to remember. The boson number counts the spin removed from saturation, so the *lowering* operator $S^-$ creates a magnon and the *raising* operator $S^+$ destroys one.](figures/s06f05_magnon.svg){#fig:s06:magnon number="6.5"}
+![The states that [(6.6)](#eq-6-6) and [(6.7)](#eq-6-7) describe. (a) The ferromagnetic ground state, where every spin has its maximal value $S^z=S$, so there are no magnons. (b) One magnon, which is *not* one spin flipped on one site. Every spin is tilted slightly and precesses on its cone, and the precession phase advances by $\mathbf
+k\cdot\boldsymbol\delta$ from one site to the next. Look at the view from above, where the tilt turns once in one wavelength. In the drawing the tilting angle is much larger than in reality. (c) The counting rule of the transformation.](figures/s06f05_magnon.svg){#fig:s06:magnon number="6.5"}
 
 ::: quiz
 We create one magnon on top of the saturated ferromagnet. Which operator does it, and how does the total $S^z$ change?
 
-- [x] $S^-$ creates it, and the total $S^z$ decreases by one.
-
-    This is true. The boson number counts the spin removed from saturation, so $\sum_i\langle S_i^z\rangle=NS-\sum_i\langle a_i^\dagger a_i\rangle$. The lowering operator $S^-$ creates a boson and reduces $S^z$ by one.
-
 - [ ] $S^+$ creates it, and the total $S^z$ increases by one.
 
     This is false. On the saturated state with all spins up, $S^+_i|\uparrow\rangle=0$. Nothing is created, because $S^z=S$ is already the maximum.
+
+- [x] $S^-$ creates it, and the total $S^z$ decreases by one.
+
+    This is true. The boson number counts the spin removed from saturation, so $\sum_i\langle S_i^z\rangle=NS-\sum_i\langle a_i^\dagger a_i\rangle$. The lowering operator $S^-$ creates a boson and reduces $S^z$ by one.
 
 - [ ] $S^-$ creates it, and the total $S^z$ does not change.
 
@@ -80,15 +79,17 @@ $$H = J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j = J\sum_{\langle ij\r
 and we keep the terms up to quadratic order in the bosonic operators,
 
 $$S_i^zS_j^z \approx S^2 - S\big(a_i^\dagger a_i + a_j^\dagger a_j\big), \qquad
-\tfrac12\big(S_i^+S_j^- + S_i^-S_j^+\big) \approx S\big(a_i^\dagger a_j + a_j^\dagger a_i\big),$$
+\tfrac12\big(S_i^+S_j^- + S_i^-S_j^+\big) \approx S\big(a_i^\dagger a_j + a_j^\dagger a_i\big).$$
 
-and in this way the spin Hamiltonian becomes a bosonic tight-binding Hamiltonian for magnons, and its hopping amplitude is set directly by the exchange coupling $J$, as we said before. The magnon hops between sites with an amplitude proportional to $JS$, in direct analogy with the electronic tight-binding Hamiltonians that we have diagonalized during the whole course.
+The first term counts the magnons of the two sites, so it is an onsite energy. The second one removes a magnon on one site and creates it on the neighbor, so it is a hop with an amplitude proportional to $JS$. In this way the spin Hamiltonian becomes a bosonic tight-binding Hamiltonian for magnons, in direct analogy with the electronic ones that we have diagonalized during the whole course.
 
 ::: {.steps title="From a ferromagnetic bond to the magnon hopping"}
 Let us take the simplest case, two spins $S$ with one bond, $H=J\,\mathbf S_1\cdot\mathbf S_2$ with $J=-|J|$. With the two quadratic forms above, and without the quartic terms, we get
 
-$$H \approx JS^2 - JS\big(a_1^\dagger a_1 + a_2^\dagger a_2\big) + JS\big(a_1^\dagger a_2 + a_2^\dagger a_1\big)
-= -|J|S^2 + |J|S\big(a_1^\dagger a_1 + a_2^\dagger a_2\big) - |J|S\big(a_1^\dagger a_2 + a_2^\dagger a_1\big).$$
+$$\begin{aligned}
+H &\approx JS^2 - JS\big(a_1^\dagger a_1 + a_2^\dagger a_2\big) + JS\big(a_1^\dagger a_2 + a_2^\dagger a_1\big)\\[4pt]
+&= -|J|S^2 + |J|S\big(a_1^\dagger a_1 + a_2^\dagger a_2\big) - |J|S\big(a_1^\dagger a_2 + a_2^\dagger a_1\big).
+\end{aligned}$$
 
 The constant $-|J|S^2$ is the energy of the polarized pair. The bond gives each of its two sites the onsite energy $|J|S$, and it lets the boson hop from one site to the other with the amplitude $-|J|S$. With one magnon the Hamiltonian is a matrix of size two,
 
@@ -103,7 +104,9 @@ $$H \approx E_0 + z|J|S\sum_i a_i^\dagger a_i - |J|S\sum_{\langle ij\rangle}\big
 with $E_0=-|J|S^2Nz/2$ the energy of the polarized state of $N$ spins. This is the bosonic tight-binding Hamiltonian that Section [6.15](#sec-6-15) diagonalizes with a Fourier transform.
 :::
 
-![The one-magnon states of a ferromagnetic Heisenberg ring, from exact diagonalization, against the band [(6.8)](#eq-6-8) with $z=2$. The circles are a ring of 10 spins $S=\tfrac12$ and the squares a ring of 8 spins $S=1$. The lines are $E=2|J|S(1-\cos k)$. The dots sit on the lines, so the linear form [(6.7)](#eq-6-7) is exact for one magnon. The reason is that with one magnon the square roots of [(6.6)](#eq-6-6) only act on sites with no magnon, where they are exactly $\sqrt{2S}$. The band is twice as wide for $S=1$, since the hopping of the magnon is $JS$.](figures/web/session06/one_magnon.svg){#sch:s06:one_magnon alt="Two cosine-shaped bands that start at zero energy at k equal to zero, the upper one for spin one and the lower one for spin one half, with open circles and squares from exact diagonalization lying on them."}
+How good is the linear form? For one magnon it is exact, as [](#sch:s06:one_magnon) shows for a ring of spins. With one magnon the square roots of [(6.6)](#eq-6-6) only act on sites with no magnon, where they are exactly $\sqrt{2S}$.
+
+![The one-magnon states of a ferromagnetic Heisenberg ring, from exact diagonalization. The circles are a ring of 10 spins $S=\tfrac12$ and the squares a ring of 8 spins $S=1$. The lines are the band $E=2|J|S(1-\cos k)$ of the linear form. Look at the height of the two bands. It is twice as large for $S=1$, since the hopping of the magnon is $JS$.](figures/web/session06/one_magnon.svg){#sch:s06:one_magnon alt="Two cosine-shaped bands that start at zero energy at k equal to zero, the upper one for spin one and the lower one for spin one half, with open circles and squares from exact diagonalization lying on them."}
 
 ::: quiz
 On a ferromagnetic ring the magnon hops with $-|J|S$ and has the onsite energy $2|J|S$. Take $S=1$ and $|J|=1$. Which picture is the one-magnon band?
@@ -112,13 +115,13 @@ On a ferromagnetic ring the magnon hops with $-|J|S$ and has the onsite energy $
 
     This is false. This band reaches $2$ at $k=\pm\pi$, which is the ring of spins $S=\tfrac12$. For $S=1$ the onsite energy $2$ and the two hops of $-1$ give $2-2\cos\pi=4$ at $k=\pi$.
 
-- [x] ![A cosine-shaped band against k that is zero at k equal to zero and reaches 4 at k equal to plus and minus pi.](figures/web/session06/g4_quiz_magnon_w4.svg)
-
-    This is true. A plane wave $e^{ikj}$ on the ring has the energy $2|J|S-2|J|S\cos k=2|J|S(1-\cos k)$. It is zero at $k=0$, where all the spins turn together, and $4|J|S=4$ at $k=\pi$.
-
 - [ ] ![A cosine-shaped band against k that is zero at k equal to zero and reaches 8 at k equal to plus and minus pi.](figures/web/session06/g4_quiz_magnon_w8.svg)
 
     This is false. This band reaches $8$, which a ring of spins $S=2$ has, since $4|J|S=8$ for $S=2$. For $S=1$ the top of the band is $4$.
+
+- [x] ![A cosine-shaped band against k that is zero at k equal to zero and reaches 4 at k equal to plus and minus pi.](figures/web/session06/g4_quiz_magnon_w4.svg)
+
+    This is true. A plane wave $e^{ikj}$ on the ring has the energy $2|J|S-2|J|S\cos k=2|J|S(1-\cos k)$. It is zero at $k=0$, where all the spins turn together, and $4|J|S=4$ at $k=\pi$.
 :::
 
 :::: problem

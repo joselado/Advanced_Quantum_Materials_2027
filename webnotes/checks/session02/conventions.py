@@ -309,12 +309,13 @@ def main():
     s3c = (Bh[0] + Bh[1]) / 3
     lblK = np.array(label2k(gh, 'K'), float)[:2] @ Bh
     diff = np.linalg.solve(Bh.T, kK - lblK)
-    ok = near(np.abs(honey_f(kK, DELTA)), 0, 1e-12) and near(diff, np.round(diff), 1e-9) and near(kK, [-2 * np.pi / 3, 2 * np.pi / (3 * S3)], 1e-9)
-    ok = ok and near(kd[132][:2], [133 / 400] * 2, 1e-12) and dmarks[3] == 'K' and abs(float(dmarks[2]) - 400 / 3) < 1e-9
+    ok = near(np.abs(honey_f(kK, DELTA)), 0, 1e-12) and near(diff, np.round(diff), 1e-9) and near(kK, lblK, 1e-9)       # the release 0.0.98
+    # walks to the corner (-2pi/3, 2pi/3sqrt3) of the same valley
+    ok = ok and near(kd[133][:2], [133 / 400] * 2, 1e-12) and dmarks[3] == 'K' and abs(float(dmarks[2]) - 400 / 3) < 1e-9
     ok = ok and near(s3c, [0, 4 * np.pi / (3 * S3)], 1e-12) and near(lblK, -s3c, 1e-12)
     nK = np.linalg.solve(Bh.T, KN - lblK)
     check('K and K\' of pyqula', ok and near(nK, np.round(nK), 1e-9),
-          'get_bands(kpath=["G","K","M","G"]) walks to the corner (%.4f, %.4f), the same valley as label2k K at (0, %.4f), '
+          'get_bands(kpath=["G","K","M","G"]) walks to the corner (%.4f, %.4f), the label2k K at (0, %.4f), '
           'which is the K of the notes minus b1, while the default path writes "K" in BANDLINES.OUT at the step of (1/3,1/3), '
           'the corner (0, %.4f) that label2k calls K\'' % (kK[0], kK[1], lblK[1], s3c[1]))
 
@@ -323,15 +324,15 @@ def main():
     Ehk = ehk.reshape(-1, 2)
     kdsq = np.array(G['square_lattice'].get_kpath(None, nk=400, write=False))
     kdkg = np.array(G['kagome_lattice'].get_kpath(None, nk=400, write=False))
-    ok = near(kd[0][:2], [1 / 400, 1 / 400], 1e-12) and near(kd[-1][:2], [1, 1], 1e-12) and len(kd) == 400
-    ok = ok and near(kdsq[-1][:2], [1, -1], 1e-12) and near(kdkg[-1][:2], [1, -1], 1e-12)
-    ok = ok and near(np.abs(Ehk[[132, 266]]).min(), 0.00908, 1e-4) and near(Ehk[199], [-1, 1], 1e-12) and near(Ehk[399], [-3, 3], 1e-12)
+    s_ = np.arange(400) / 400
+    ok = kd.shape[0] == 400 and all(near(p[:, :2], np.outer(s_, d), 1e-12) for p, d in ((kd, [1, 1]), (kdsq, [1, -1]), (kdkg, [1, -1])))
+    ok = ok and near(np.abs(Ehk[[133, 267]]).min(1), 0.00908, 1e-4) and near(Ehk[200], [-1, 1], 1e-12) and near(Ehk[0], [-3, 3], 1e-12)
     corners = [kc[0], kc[np.argmin(np.linalg.norm(kc - [0.5, 0, 0], axis=1))], kc[-1]]
     ok = ok and near(corners[1], [0.5, 0, 0], 1e-12) and near(corners[2], [0.5, 0.5, 0.5], 1e-12)
     check('the default path of get_bands()', ok,
           'in 2D 400 steps s(1,1) for the honeycomb and triangular lattices and s(1,-1) for the square, Lieb and kagome '
-          'lattices, s from 1/400 to 1, the honeycomb bands are %.4f at steps 132 and 266, +-1 at 199 and +-3 at 399, and in '
-          '3D the path goes from Gamma to X, M, Gamma and R' % np.abs(Ehk[[132, 266]]).min())
+          'lattices, s from 0 to 399/400, the honeycomb bands are %.4f at steps 133 and 267, +-1 at 200 and +-3 at 0, and in '
+          '3D the path goes from Gamma to X, M, Gamma and R' % np.abs(Ehk[[133, 267]]).min())
 
     hk, _, Bt = cart(Hm['triangular_lattice'])
     Kt = np.array(label2k(G['triangular_lattice'], 'K'), float)[:2] @ Bt

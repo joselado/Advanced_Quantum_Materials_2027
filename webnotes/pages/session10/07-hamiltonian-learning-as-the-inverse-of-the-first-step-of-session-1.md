@@ -1,6 +1,6 @@
 ## Hamiltonian learning as the inverse of the first step of session 1 {#sec-10-7 number="10.7"}
 
-Can we run the forward arrow of Session 1 backwards, from a measured observable to the Hamiltonian that gives it? We will now see that a network trained on simulated pairs of an observable and its parameters does this, and that the training set must cover the variables that we do not want to fit. This is the part of the session that closes the loop of the course in the most explicit way.
+Can we go backwards, from a measured observable to the Hamiltonian that gives it? We will now see that a network trained on simulated pairs of an observable and its parameters does this, and that the training set must cover the variables that we do not want to fit. This closes the loop of the course, since it runs the first step of Session 1 in reverse.
 
 ::: {.recall eq="10.1"}
 This is the loss and the update of a network in Section [10.2](#sec-10-2). The network gives the output $f_\theta(x_n)$ for the input $x_n$, $y_n$ is the label that we want for it, $\theta$ holds the weights and the biases, and $\eta$ is the learning rate. In this section the input is an observable and the label is a parameter of the Hamiltonian.
@@ -10,12 +10,13 @@ Let us go back to Session 1, Section [1.4](#sec-1-4). Every quantum mechanical s
 
 However, this is not the arrow that an experimentalist can use. A real measurement never gives us the Hamiltonian. It gives an observable directly, such as a density, a conductivity, the ARPES spectrum of Section [2.12](#sec-2-12) or a neutron-scattering structure factor. The Hamiltonian is the thing that we do *not* have and would like to infer.
 
-**Hamiltonian learning** writes this explicitly as the inverse problem. We write the Hamiltonian as $H(\lambda_i, w_i)$, where its dependence is split into two parts. The first part are the physical parameters of interest $\lambda$, such as magnetic or electric fields, hopping amplitudes and many-body interaction strengths. The second part is a set of hidden, or nuisance, variables $w$ that one does *not* want to fit. Examples are smaller parameters, disorder realizations, artifacts of the computational method that generated the training data, and plain randomness. If we write $\mu
-\equiv w$ for this vector of hidden variables, the forward direction is the map
+**Hamiltonian learning** writes this explicitly as the inverse problem. We write the Hamiltonian as $H(\lambda,\mu)$, where its dependence is split into two parts. The first part contains the physical parameters of interest $\lambda$, such as magnetic or electric fields, hopping amplitudes and many-body interaction strengths. The second part is a set of hidden variables $\mu$ that one does *not* want to fit. Examples are smaller parameters, disorder realizations, artifacts of the computational method that generated the training data, and plain randomness. The forward direction is the map
 
 $$\mathcal{O} = \mathcal{O}\big[H(\lambda,\mu)\big], \tag{10.11}$$
 
-and Hamiltonian learning asks for the inverse map, $\mathcal{O} \mapsto \lambda$, where we marginalize over $\mu$ as well as we can instead of trying to fit it. In general this is a difficult inverse problem, since many different $\lambda$ can be compatible with the same measured $\mathcal{O}$, and there is little real experimental data to train on. The practical strategy is, once again, to use theory to compensate for the lack of experimental data. We simulate the observable $\mathcal{O}$ from many different and *known* Hamiltonians $H(\lambda_n)$ that cover the range of parameters of physical interest. These are the same forward calculations, such as the density, the magnetization and the spectroscopy, that we learned to compute directly in the earlier sessions. Then we train a neural network $\mathcal{N}_\theta$ on this synthetic data to invert [(10.11)](#eq-10-11), and we do this by minimizing a squared loss.
+and Hamiltonian learning asks for the inverse map, $\mathcal{O} \mapsto \lambda$, where we marginalize over $\mu$, meaning that we average over its possible values instead of trying to fit it. In general this is a difficult inverse problem, since many different $\lambda$ can be compatible with the same measured $\mathcal{O}$, and there is little real experimental data to train on.
+
+The practical strategy is to use theory to compensate for the lack of experimental data. We simulate the observable $\mathcal{O}$ from many different and *known* Hamiltonians $H(\lambda_n)$ that cover the range of parameters of physical interest. These are the same forward calculations, such as the density, the magnetization and the spectroscopy, that we learned to compute directly in the earlier sessions. Then we train a neural network $\mathcal{N}_\theta$ on this synthetic data to invert [(10.11)](#eq-10-11), and we do this by minimizing a squared loss.
 
 ::: key
 The network $\mathcal{N}_\theta$ that inverts [(10.11)](#eq-10-11) is trained by minimizing
@@ -38,21 +39,21 @@ $$\sum_{m=1}^{M}(y-\lambda_m)^2 = M\,(y-\bar\lambda)^2 + C,$$
 
 where $C$ depends only on the labels and not on $y$. A network that can take any value at each input then gives $y=\bar\lambda$, the average of $\lambda$ over all the $\lambda$ and $\mu$ of the training set that give this observable. The part $C$ is what no network can remove, and it measures the uncertainty of the estimate. With many training pairs, inputs that are close to each other play the role of the same input.
 
-The linear network of [](#sch:s10:ham_learning) cannot take any value at each input. It gives the linear function of $\mathcal O$ that is closest to these averages in the sum of $M\,(y-\bar\lambda)^2$ over the inputs, meaning that each average counts as many times as it has pairs. So for a network trained with disorder the target is the average $t_2$ of the training rings, of every disorder strength, that give the measured observable. This argument says nothing about the network trained on clean rings, since the disordered test rings give observables that are not in its training set.
+The linear network of [](#sch:s10:ham_learning) cannot take any value at each input. It gives the linear function of $\mathcal O$ that is closest to these averages. So for a network trained with disorder the target is the average $t_2$ of the training rings that give the measured observable. For a network trained on clean rings this argument says nothing, since the disordered test rings give observables that are not in its training set.
 :::
 
 Once the network is trained on simulated pairs, where the answer $\lambda_n$ is known by construction, the same network is applied to a real experimental observable $\mathcal{O}_{\rm
 exp}$. A concrete example is a two-dimensional spectroscopy of a quantum magnet. Then $\hat\lambda = \mathcal{N}_\theta(\mathcal{O}_{\rm exp})$ gives an estimate of the physical parameters of the Hamiltonian, for instance the first-, second- and third-neighbor exchange couplings of that magnet. They are extracted directly from a measurement for which there is no closed-form inversion formula at all. Figure [10.6](#fig:s10:hamlearning) shows both stages, the synthetic training set and the use on real data, together with the forward arrow that the two stages invert.
 
-![Hamiltonian learning, and why it closes the loop of the course instead of going outside it. **Top.** The forward arrow $H\mapsto\mathcal{O}$ of [(10.11)](#eq-10-11) is what the first nine sessions built during all their time. The arrow that an experiment needs goes in the other direction, and there is no closed-form inversion of it. **(a)** The solution to the lack of experimental training data is to produce the data. We simulate $\mathcal{O}$ from many *known* Hamiltonians, so that every training pair comes with its answer $\lambda_n$ by construction, and we fit the network with [(10.12)](#eq-10-12). **(b)** Only after this step the trained network is applied to a real measurement. Note what the training set is made of, which is the forward methods of the whole course, run many times. The final method of the course and its first method are the same method, applied in opposite directions.](figures/s10f06_hamiltonianlearning.svg){#fig:s10:hamlearning number="10.6"}
+![Hamiltonian learning, and why it closes the loop of the course instead of going outside it. **Top.** The forward arrow $H\mapsto\mathcal{O}$ of [(10.11)](#eq-10-11) is what the first nine sessions built. The arrow that an experiment needs goes in the other direction, and there is no closed-form inversion of it. **(a)** We simulate $\mathcal{O}$ from many *known* Hamiltonians, so that every training pair comes with its answer $\lambda_n$, and we fit the network with [(10.12)](#eq-10-12). **(b)** Only after this step the trained network is applied to a real measurement, and it gives the parameters $\lambda$.](figures/s10f06_hamiltonianlearning.svg){#fig:s10:hamlearning number="10.6"}
 
-This is the mirror image of the starting point of Session 1, and we want to stop for a moment on this symmetry. In nine sessions we built more and more sophisticated ways to go from a Hamiltonian to an observable. These are the mean-field decoupling of Section [1.12](#sec-1-12), Bloch's theorem of Section [2.5](#sec-2-5), the topological invariants of Section [3.5](#sec-3-5), the Landau levels of Section [4.9](#sec-4-9) and the Nambu spinors of Section [5.8](#sec-5-8). Then come the magnon spectra of Section [6.13](#sec-6-13), the tensor-network ground states of Section [7.4](#sec-7-4), the parton constructions of Section [8.8](#sec-8-8) and the response functions of Section [9.1](#sec-9-1).
+This is the mirror image of the starting point of Session 1. In nine sessions we built more and more sophisticated ways to go from a Hamiltonian to an observable. These are the mean-field decoupling of Section [1.12](#sec-1-12), Bloch's theorem of Section [2.5](#sec-2-5), the topological invariants of Section [3.5](#sec-3-5), the Landau levels of Section [4.9](#sec-4-9) and the Nambu spinors of Section [5.8](#sec-5-8). Then come the magnon spectra of Section [6.13](#sec-6-13), the tensor-network ground states of Section [7.4](#sec-7-4), the parton constructions of Section [8.8](#sec-8-8) and the response functions of Section [9.1](#sec-9-1).
 
 Hamiltonian learning does not leave any of these behind. Instead, it uses the same forward methods, run many times on synthetic data, as the training set to learn how to run the process in reverse. In this sense, the first method of the course and its final method are the same method, applied in opposite directions.
 
-Let us see the two stages on the smallest example, a ring of sites where the parameter that we want is the second-neighbor hopping and the hidden variable is a random onsite energy. The toy of [](#sch:s10:ham_learning) shows that a network trained on clean rings misses the hopping of disordered rings, while the same network trained with disorder finds it. So the training set must cover $\mu$, and then we do not need to know $\mu$.
+Let us see the two stages on the smallest example, a ring of sites where the parameter that we want is the second-neighbor hopping and the hidden variable is a random onsite energy. The toy of [](#sch:s10:ham_learning) shows that a network trained on clean rings misses the hopping of disordered rings, while the same network trained with disorder finds it. Over ten random draws of the rings, the root mean square error of $t_2$ is $0.06$ to $0.07$ for the first network and $0.004$ to $0.005$ for the second one. So the training set must cover $\mu$, and then we do not need to know $\mu$.
 
-![A toy version of [(10.11)](#eq-10-11) and [(10.12)](#eq-10-12), with the energies in units of $t$. The Hamiltonian is a ring of $200$ sites with a first-neighbor hopping $t=1$. The parameter that we want is the second-neighbor hopping $\lambda=t_2$, and the hidden variable is a random onsite energy in $[-W,W]$. The observable $\mathcal{O}$ is the density of states in $40$ bins, which is the fraction of the $200$ levels in each bin of width $0.175$ between $-3.5$ and $3.5$. On the left we see $\mathcal{O}$ for $t_2=0.05$ and $t_2=0.35$, each for $W=0$ (thick) and for $W=0.7$ and $1.4$ (thin), so the hidden variable changes $\mathcal{O}$ too. This panel is computed with pyqula, in the script under the figure. On the right we see the predicted $t_2$ against the true one for $200$ disordered test rings, with $W$ drawn from $[0,1.5]$. The network is the simplest one, a linear map with no hidden layer, fitted with [(10.12)](#eq-10-12) on $600$ rings with $t_2$ drawn from $[0,0.4]$. Some bins are empty in all the training rings, $12$ of the $40$ for the clean rings, so [(10.12)](#eq-10-12) has many solutions, and we take the one of smallest norm. Trained on clean rings only, it misses $t_2$ by $0.06$ to $0.07$ as a root mean square over ten random draws of the rings, and by about $0.1$ for $W>1$. Trained with $W$ drawn from $[0,1.5]$, the error is $0.004$ to $0.005$. So the training set must cover the hidden variables, and then we do not need to know them.](figures/web/session10/ham_learning.svg){#sch:s10:ham_learning alt="Left, densities of states of a ring for two values of the second-neighbor hopping, sharp and smeared, against the energy. Right, predicted against true hopping, with blue points on the diagonal and red points scattered below it." script="g5_ring_dos.py"}
+![A toy version of [(10.11)](#eq-10-11) and [(10.12)](#eq-10-12), with the energies in units of $t$. The Hamiltonian is a ring of $200$ sites with a first-neighbor hopping $t=1$, a second-neighbor hopping $\lambda=t_2$ and a random onsite energy in $[-W,W]$. On the left we see the observable $\mathcal{O}$, the density of states in $40$ energy bins, for $W=0$ (thick) and for $W=0.7$ and $1.4$ (thin), so the hidden variable changes $\mathcal{O}$ too. The script under the figure computes this panel. On the right we see the predicted $t_2$ against the true one for $200$ disordered test rings, with $W$ drawn from $[0,1.5]$. The network is a linear map with no hidden layer, the fit of [(10.12)](#eq-10-12) with the smallest norm.](figures/web/session10/ham_learning.svg){#sch:s10:ham_learning alt="Left, densities of states of a ring for two values of the second-neighbor hopping, sharp and smeared, against the energy. Right, predicted against true hopping, with blue points on the diagonal and red points scattered below it." script="g5_ring_dos.py"}
 
 ::: quiz
 A network $\mathcal N_\theta$ takes an observable $\mathcal O$ and gives the parameters $\lambda$ of a Hamiltonian. It is trained with the loss
@@ -65,13 +66,13 @@ Here $\mathcal O[H(\lambda_n)]$ is the observable of the Hamiltonian with the pa
 
     This is false. A mean-field simulation of a strongly correlated model can be wrong compared to the experiment. Even so, it gives the exact $\lambda_n$ of its own input, which is what training needs.
 
-- [x] There are few measurements, and the Hamiltonian that produced them is unknown, while a simulation gives the answer $\lambda_n$ by construction.
-
-    This is true. A measurement does not come with its $\lambda_n$, since this is what we want to find. A simulation gives a pair $(\mathcal O,\lambda)$ for each run, so we can make $10^5$ pairs.
-
 - [ ] Measured data cannot be written as arrays of numbers.
 
     This is false. A measured dI/dV is an array of numbers, one for each value of the voltage, and it can be the input of the network. At the end it is the input of the trained network.
+
+- [x] The $\lambda_n$ behind a measured observable is not known.
+
+    This is true. There are few measurements, and a measurement does not come with its $\lambda_n$, since this is what we want to find. A simulation gives a pair $(\mathcal O,\lambda)$ for each run, so we can make $10^5$ pairs.
 :::
 
 ::: quiz
@@ -81,15 +82,15 @@ Many different values of $\lambda$ give nearly the same observable $\mathcal{O}$
 
     This is false. For a chain with $t>0$ the bandwidth is $4t$, so $\mathcal O$ fixes $t$ and the inverse map exists. It is not defined only where the observable is not enough.
 
-- [x] The network gives only an estimate with an uncertainty, and the hidden variables $\mu$ must be covered by the training set.
+- [ ] The network gives the exact $\lambda$, with zero loss [(10.12)](#eq-10-12).
+
+    This is false. The pairs $(\mathcal O,t)$ and $(\mathcal O,-t)$ have the same input and different labels. The squared loss is minimal when the network gives the mean of the two labels, which is $0$, and then the loss is $2t^2$, which is $t^2$ per pair, and not zero.
+
+- [x] The network gives only an estimate with an uncertainty.
 
     This is true. A chain with $t$ and a chain with $-t$ have the same density of states, so the network cannot give the sign and gives an estimate with an uncertainty. This estimate is the average of the labels of the training pairs with the same observable, so the training set must cover the hidden variables $\mu$.
 
     ![The bands of the chains with $t=1$ and $t=-1$ are upside down with respect to each other, and the density of states per site, $1/(\pi\sqrt{4t^2-E^2})$, is the same. Both are computed with pyqula, with the energies in units of $|t|$.](figures/web/session10/dos_sign.svg){alt="Two cosine bands that are upside down with respect to each other, next to one density of states curve that is the same for both."}
-
-- [ ] The network must always give the exact $\lambda$, since the loss [(10.12)](#eq-10-12) is zero for the training pairs.
-
-    This is false. The pairs $(\mathcal O,t)$ and $(\mathcal O,-t)$ have the same input and different labels. The squared loss is minimal when the network gives the mean of the two labels, which is $0$, and then the loss is $2t^2$, which is $t^2$ per pair, and not zero.
 :::
 
 ::: quiz

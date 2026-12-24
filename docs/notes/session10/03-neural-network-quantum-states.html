@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 2 of 9 of this session</p>
 <h1 id="sec-10-3"><span class="num">10.3a</span> Neural network quantum states</h1>
-<p>Can a neural network take the place of the <span class="math inline">\(2^L\)</span> coefficients of a many-body wavefunction, and which loss do we train it with? We will now see that the network gives each coefficient when we ask for it, and that its loss is the variational energy <a href="#eq-10-3">(10.3)</a>, which is never below the ground-state energy <span class="math inline">\(E_0\)</span>.</p>
+<p>Can a neural network take the place of the exponentially many coefficients of a many-body wavefunction, and which loss do we train it with? We will now see that the network gives each coefficient when we ask for it, and that its loss is the variational energy <a href="#eq-10-3">(10.3)</a>, which is never below the ground-state energy <span class="math inline">\(E_0\)</span>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,13 +176,14 @@ From before
 </div>
 <p>This is the loss and the update of a network in Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a>. The network gives the output <span class="math inline">\(f_\theta(x_n)\)</span> for the input <span class="math inline">\(x_n\)</span>, <span class="math inline">\(y_n\)</span> is the label that we want for it, <span class="math inline">\(\theta\)</span> holds the weights and the biases, and <span class="math inline">\(\eta\)</span> is the learning rate.</p>
 </div>
-<p>These networks are called neural network quantum states (NNQS). We meet them here for the first time in the course, and we treat them directly with the machine-learning methods of Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a>. The idea in one sentence is that a neural network can take the place of the exponentially many coefficients of a many-body wavefunction. In this way it has its own place in the hierarchy of variational many-body states that this course has been building since the matrix product states of Section <a href="../session7/04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a>. In this section we make this idea precise. We will see what the network computes, which loss function is used to train it, and how it is related to the ansätze that we already know.</p>
+<p>A state that is given by a network in this way is called a neural network quantum state (NNQS). It is one more family in the hierarchy of variational many-body states that this course has been building since the matrix product states of Section <a href="../session7/04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a>. We will see what the network computes, which loss function is used to train it, and how it is related to the ansätze that we already know.</p>
 <p>We start from a difficulty that we have met before, most recently in the discussion of entanglement growth in Section <a href="../session7/08b-where-mps-stop-working.html#sec-7-8b">7.8b</a>. A wavefunction for <span class="math inline">\(L\)</span> spins,</p>
 <p><span id="eq-10-2" class="eq"><span class="math display">\[|\psi\rangle = \sum_{s_1,\dots,s_L} C(s_1,\dots,s_L)\, |s_1,\dots,s_L\rangle, \tag{10.2}\]</span></span></p>
-<p>is given by <span class="math inline">\(2^L\)</span> coefficients, and it is not possible to store them explicitly once <span class="math inline">\(L\)</span> is much bigger than 30 or 40. The idea of a neural network quantum state (NNQS) is to not store <span class="math inline">\(C(s_1,\dots,s_L)\)</span>, and instead to <em>generate</em> it. We build a neural network <span class="math inline">\(C_\theta\)</span> that takes a spin configuration <span class="math inline">\((s_1,\dots,s_L)\)</span> as input, which is formally an image of <span class="math inline">\(L\)</span> pixels, and returns the coefficient. For a wavefunction that is complex, it returns its real and imaginary parts as two output numbers, or in an equivalent way its modulus and phase. This is the same idea as the matrix product state of Section <a href="04-tensor-networks-for-machine-learning-and-the-many-body-wavefunction-as-a-big-data-problem.html#sec-10-4">10.4</a> below, where a compact generator takes the place of exponentially many numbers. Here, however, the generator is built from the parameters of a neural network and not from a chain of matrices.</p>
+<p>is given by <span class="math inline">\(2^L\)</span> coefficients, and it is not possible to store them explicitly once <span class="math inline">\(L\)</span> is much bigger than 30 or 40. The idea of an NNQS is to not store <span class="math inline">\(C(s_1,\dots,s_L)\)</span>, and instead to <em>generate</em> it. We build a neural network <span class="math inline">\(C_\theta\)</span> that takes a spin configuration <span class="math inline">\((s_1,\dots,s_L)\)</span> as input, which is formally an image of <span class="math inline">\(L\)</span> pixels, and returns the coefficient. For a wavefunction that is complex, the network returns the real and imaginary parts as two output numbers, or in an equivalent way the modulus and phase.</p>
+<p>You can think of the wavefunction as a function of the configuration, and a network is a flexible function with parameters. So we store only its weights and biases, and we compute a coefficient when we need it. This is the same idea as the matrix product state of Section <a href="04-tensor-networks-for-machine-learning-and-the-many-body-wavefunction-as-a-big-data-problem.html#sec-10-4">10.4</a> below, where a compact generator takes the place of exponentially many numbers. Here, however, the generator is built from the parameters of a neural network and not from a chain of matrices.</p>
 <figure id="sch:s10:memory" class="schematic">
 <img src="../figures/web/session10/memory.svg" loading="lazy" alt="Memory in bytes against the number of spins on a logarithmic axis, a straight red line for the full table with open circles at L equal to 29 and 35, an almost flat blue line for the matrix product state, and two dashed horizontal lines for a laptop and a large node." />
-<figcaption><strong>Schematic 10.2.</strong> The memory of the table of <a href="#eq-10-2">(10.2)</a>, with <span class="math inline">\(16\)</span> bytes for each complex coefficient, against the number of spins <span class="math inline">\(L\)</span>, in decimal units, with <span class="math inline">\(1\)</span> GB <span class="math inline">\(=10^9\)</span> bytes and <span class="math inline">\(1\)</span> TB <span class="math inline">\(=10^{12}\)</span> bytes. The open circles mark the largest tables that fit, so a laptop with 16 GB holds <span class="math inline">\(L=29\)</span> and a node with 1 TB holds <span class="math inline">\(L=35\)</span>. A matrix product state with <span class="math inline">\(D=10\)</span> and <span class="math inline">\(d=2\)</span>, which Section <a href="04-tensor-networks-for-machine-learning-and-the-many-body-wavefunction-as-a-big-data-problem.html#sec-10-4">10.4</a> introduces, needs <span class="math inline">\(L\,d\,D^2\)</span> numbers and stays below a megabyte up to <span class="math inline">\(L=300\)</span>. This last value is computed and not drawn, since the plot ends at <span class="math inline">\(L=60\)</span>. Look at the slope of the table, since on a logarithmic axis an exponential is a straight line.</figcaption>
+<figcaption><strong>Schematic 10.2.</strong> The memory of the table of <a href="#eq-10-2">(10.2)</a>, with <span class="math inline">\(16\)</span> bytes for each complex coefficient, against the number of spins <span class="math inline">\(L\)</span>, in decimal units, with <span class="math inline">\(1\)</span> GB <span class="math inline">\(=10^9\)</span> bytes and <span class="math inline">\(1\)</span> TB <span class="math inline">\(=10^{12}\)</span> bytes. The open circles mark the largest tables that fit, so a laptop with 16 GB holds <span class="math inline">\(L=29\)</span> and a node with 1 TB holds <span class="math inline">\(L=35\)</span>. The blue line is a matrix product state with <span class="math inline">\(D=10\)</span> and <span class="math inline">\(d=2\)</span>, which Section <a href="04-tensor-networks-for-machine-learning-and-the-many-body-wavefunction-as-a-big-data-problem.html#sec-10-4">10.4</a> introduces, and it needs only <span class="math inline">\(L\,d\,D^2\)</span> numbers. Look at the slope of the table, since each spin more doubles the memory.</figcaption>
 </figure>
 <p>The question is then how to find the right <span class="math inline">\(\theta\)</span> for the ground state, and here the methods of Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a> appear again with almost no change. The variational principle, which we used for DMRG in Section <a href="../session7/10-the-variational-principle-and-dmrg-for-the-ground-state.html#sec-7-10">7.10</a>, gives the following bound.</p>
 <div class="keybox">
@@ -191,7 +194,7 @@ To remember
 <p><span id="eq-10-3" class="eq"><span class="math display">\[E[\theta] \;=\; \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle} \;=\; \frac{\sum_{s,s&#39;} C_\theta^*(s)\, H_{s s&#39;}\, C_\theta(s&#39;)}{\sum_s |C_\theta(s)|^2} \;\geq\; E_0, \tag{10.3}\]</span></span></p>
 <p>with <span class="math inline">\(C_\theta(s)\)</span> the coefficient that the network gives for the configuration <span class="math inline">\(s\)</span> and <span class="math inline">\(H_{ss&#39;}=\langle s|H|s&#39;\rangle\)</span>. The variational energy is the loss of the network. It is never below the ground-state energy <span class="math inline">\(E_0\)</span>, and it is equal to <span class="math inline">\(E_0\)</span> only when <span class="math inline">\(|\psi_\theta\rangle\)</span> is a ground state.</p>
 </div>
-<p>In practice the training reaches the best state that the ansatz can give, and its energy is above <span class="math inline">\(E_0\)</span> unless the ansatz contains a ground state. Equation <a href="#eq-10-3">(10.3)</a> <em>is</em> the loss function of <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#eq-10-1">(10.1)</a>, meaning that the quantity that the network is trained to minimize is the energy of the system.</p>
+<p>At best the training reaches the best state that the ansatz can give, and its energy is above <span class="math inline">\(E_0\)</span> unless the ansatz contains a ground state. The energy <a href="#eq-10-3">(10.3)</a> takes the place of the squared error of <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#eq-10-1">(10.1)</a>. Note that it needs no labels <span class="math inline">\(y_n\)</span>, since the Hamiltonian itself tells how good a state is.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the expansion in eigenstates to the variational bound (10.3)</span></summary>
 <div class="fold-body">
@@ -211,7 +214,7 @@ To remember
 <img src="../figures/s10f01_networktemplate.svg" loading="lazy" alt="A deep network with an input picture, hidden layers and a one-hot output, next to the training loop of evaluation, loss, gradient and update." />
 <figcaption><strong><a href="01-machine-learning-and-many-body-physics-in-two-directions.html#fig:s10:template">Figure 10.1</a>, shown again.</strong> The template of Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a>, now used for a wavefunction. The picture on the input becomes a spin configuration <span class="math inline">\(s\)</span>, and the output becomes the single coefficient <span class="math inline">\(C_\theta(s)\)</span>. The loss of the training loop is the variational energy <a href="#eq-10-3">(10.3)</a> in place of the squared error of <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#eq-10-1">(10.1)</a>.</figcaption>
 </figure>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -222,47 +225,47 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>About <span class="math inline">\(10^{12}\)</span> numbers, which is about <span class="math inline">\(17.6\)</span> terabytes.</li>
 <li>About <span class="math inline">\(40^2\)</span> numbers, which is about <span class="math inline">\(26\)</span> kilobytes.</li>
 <li>About <span class="math inline">\(10^6\)</span> numbers, which is about <span class="math inline">\(16\)</span> megabytes.</li>
-<li>About <span class="math inline">\(10^{12}\)</span> numbers, which is about <span class="math inline">\(17.6\)</span> terabytes.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. A product state of <span class="math inline">\(40\)</span> spins needs only <span class="math inline">\(80\)</span> numbers, but a generic entangled state has <span class="math inline">\(2^{40}\)</span> independent amplitudes. A table of <span class="math inline">\(40^2\)</span> numbers does not describe it.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. <span class="math inline">\(10^6\)</span> numbers is about <span class="math inline">\(2^{20}\)</span>, so this table is the size for <span class="math inline">\(20\)</span> spins, about <span class="math inline">\(16\)</span> MB. For <span class="math inline">\(40\)</span> spins it is a factor <span class="math inline">\(10^6\)</span> too small.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. There are <span class="math inline">\(2^{40}\approx1.1\times10^{12}\)</span> coefficients of <span class="math inline">\(16\)</span> bytes, which is <span class="math inline">\(1.8\times10^{13}\)</span> bytes, roughly <span class="math inline">\(16\)</span> TiB. A network with a few thousand parameters avoids this table.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. A product state of <span class="math inline">\(40\)</span> spins needs only <span class="math inline">\(80\)</span> numbers, but a generic entangled state has <span class="math inline">\(2^{40}\)</span> independent amplitudes. A table of <span class="math inline">\(40^2\)</span> numbers does not describe it.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. <span class="math inline">\(10^6\)</span> numbers is about <span class="math inline">\(2^{20}\)</span>, so this table is the size for <span class="math inline">\(20\)</span> spins, about <span class="math inline">\(16\)</span> MB. For <span class="math inline">\(40\)</span> spins it is a factor <span class="math inline">\(10^6\)</span> too small.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
 <p>The variational energy of a network state is</p>
-<p><span class="math display">\[E[\theta] = \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle} \geq E_0,\]</span></p>
-<p>with <span class="math inline">\(E_0\)</span> the ground-state energy of <span class="math inline">\(H\)</span>. For a spin chain we know <span class="math inline">\(E_0\)</span> from an exact solution. A student finds <span class="math inline">\(E[\theta]\)</span> clearly below <span class="math inline">\(E_0\)</span>, well beyond the statistical error. What should we conclude?</p>
+<p><span class="math display">\[E[\theta] = \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle}.\]</span></p>
+<p>For a spin chain we know the ground-state energy <span class="math inline">\(E_0\)</span> from an exact solution. A student finds <span class="math inline">\(E[\theta]\)</span> clearly below <span class="math inline">\(E_0\)</span>, well beyond the statistical error. What should we conclude?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li>There is a mistake in the calculation of the energy.</li>
 <li>The network has found a state that is better than the ground state.</li>
-<li>There is a mistake, since <span class="math inline">\(E[\theta]\geq E_0\)</span> for any state.</li>
 <li>The network is too small, so it should be made larger.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Expand the state in eigenstates, so <span class="math inline">\(E=\sum_n|c_n|^2E_n\geq E_0\)</span>. For the two-site Heisenberg model <span class="math inline">\(E_0=-3J/4\)</span>, so a value <span class="math inline">\(-0.8J\)</span> cannot be a state energy.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Every normalized state has <span class="math inline">\(E\geq E_0\)</span> by the variational principle. A value below <span class="math inline">\(E_0\)</span> beyond the error points to a bug in <span class="math inline">\(H\)</span>, in the local energy or in the sampling.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Expand the state in eigenstates, so <span class="math inline">\(E=\sum_n|c_n|^2E_n\geq E_0\)</span>. For the two-site Heisenberg model <span class="math inline">\(E_0=-3J/4\)</span>, so a value <span class="math inline">\(-0.8J\)</span> cannot be a state energy.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. A larger network also obeys <span class="math inline">\(E\geq E_0\)</span>, since it is a bigger family of states and still states. An energy below <span class="math inline">\(E_0\)</span> is not cured by more parameters.</p></li>
 </ul>

@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 6 of 9 of this session</p>
 <h1 id="sec-10-6"><span class="num">10.6a</span> Phase classification with local order parameters and topological order</h1>
-<p>Can a network that is trained on snapshots of spins find a phase transition, and what does it learn? We will now see that for the Ising model it finds again the logic of the magnetization <a href="#eq-10-9">(10.9)</a>, which is a local order parameter. The drop of <span class="math inline">\(|m|\)</span> at <span class="math inline">\(T_c=2J/\ln(1+\sqrt2)\approx2.27J\)</span> becomes sharper as the lattice grows, and the trained classifier shows this too.</p>
+<p>Can a network that is trained on snapshots of spins find a phase transition, and what does it learn? We will now see that for the Ising model it finds again the logic of the magnetization <a href="#eq-10-9">(10.9)</a>, which is a local order parameter. The drop of <span class="math inline">\(|m|\)</span> at the transition becomes sharper as the lattice grows, and the trained classifier shows this too.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,7 +176,7 @@ From before
 </div>
 <p>This is the loss and the update of a network in Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a>. On this page the input <span class="math inline">\(x_n\)</span> is a snapshot of the spins, and the label <span class="math inline">\(y_n\)</span> is a one-hot vector for ordered or disordered. As before, <span class="math inline">\(\theta\)</span> holds the weights and the biases, and <span class="math inline">\(\eta\)</span> is the learning rate.</p>
 </div>
-<p>This section is, in a real sense, a review of the classification scheme of the whole course, seen from the point of view of machine learning. In this course we have used two quite different tools to distinguish phases. <a href="../session1/index.html">Session 1</a>, <a href="../session5/index.html">Session 5</a> and <a href="../session6/index.html">Session 6</a> used a <strong>local order parameter</strong>, which is a quantity built from a simple local expectation value that is zero in one phase and nonzero in the other. It comes with the spontaneous symmetry breaking of Section <a href="../session1/11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11</a>. Examples are the charge imbalance for the charge density wave of Section <a href="../session1/13-worked-example-1-the-charge-density-wave.html#sec-1-13">1.13</a>, the magnetization for the magnet and the pairing amplitude for the superconductor.</p>
+<p>This section reviews how the whole course tells phases apart, seen from the point of view of machine learning. In this course we have used two quite different tools to distinguish phases. <a href="../session1/index.html">Session 1</a>, <a href="../session5/index.html">Session 5</a> and <a href="../session6/index.html">Session 6</a> used a <strong>local order parameter</strong>, which is a quantity built from a simple local expectation value that is zero in one phase and nonzero in the other. It comes with the spontaneous symmetry breaking of Section <a href="../session1/11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11</a>. Examples are the charge imbalance for the charge density wave of Section <a href="../session1/13-worked-example-1-the-charge-density-wave.html#sec-1-13">1.13</a>, the magnetization for the magnet and the pairing amplitude for the superconductor.</p>
 <p><a href="../session3/index.html">Session 3</a> and <a href="../session4/index.html">Session 4</a> instead used a <strong>topological invariant</strong>, such as the Chern number of Section <a href="../session3/05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#sec-3-5">3.5</a> or the Zak phase of Section <a href="../session3/09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#sec-3-9c">3.9c</a>. The reason is that the phases there are <em>not</em> distinguished by any local quantity at all, and the difference can only be seen in a non-local way. In this session the same contrast gives an easy and a hard worked example of machine learning.</p>
 <p><strong>The easy case, the Ising model.</strong> Let us take classical Ising spins <span class="math inline">\(\sigma_i = \pm 1\)</span> on a square lattice, with the standard nearest-neighbor Hamiltonian and a local order parameter.</p>
 <div class="keybox">
@@ -185,18 +187,18 @@ To remember
 <p><span id="eq-10-9" class="eq"><span class="math display">\[H_{\rm Ising} = -J\sum_{\langle i,j\rangle} \sigma_i \sigma_j, \qquad m = \frac{1}{N}\sum_i \sigma_i, \tag{10.9}\]</span></span></p>
 <p>with <span class="math inline">\(N\)</span> spins and the sum over the pairs <span class="math inline">\(\langle i,j\rangle\)</span> of first neighbors. Here <span class="math inline">\(m\)</span> is a local order parameter. Well below <span class="math inline">\(T_c=2J/\ln(1+\sqrt2)\approx2.27J\)</span> a snapshot has <span class="math inline">\(|m|\)</span> close to one, and far above it <span class="math inline">\(|m|\)</span> is of order <span class="math inline">\(1/\sqrt N\)</span>, so one number per snapshot tells the phase.</p>
 </div>
-<p>This model has ferromagnetic order (<span class="math inline">\(|m|&gt;0\)</span>) below a critical temperature <span class="math inline">\(T_c\)</span> and is disordered (<span class="math inline">\(m\to 0\)</span>) above it. Note the sign, since here <span class="math inline">\(J&gt;0\)</span> favors parallel spins, while in the Heisenberg model <a href="../session6/09-the-heisenberg-model-on-a-general-lattice.html#eq-6-5">(6.5)</a> of <a href="../session6/index.html">Session 6</a> a positive <span class="math inline">\(J\)</span> is antiferromagnetic. If we only have a single snapshot of the spin configuration, at some unknown temperature, we can see the phase even by eye. We sum the spins and check whether the result is close to <span class="math inline">\(\pm N\)</span> or close to <span class="math inline">\(0\)</span>. Even so, it is a clean and controlled test case for machine learning.</p>
+<p>This model has ferromagnetic order (<span class="math inline">\(|m|&gt;0\)</span>) below a critical temperature <span class="math inline">\(T_c\)</span> and is disordered (<span class="math inline">\(m\to 0\)</span>) above it. If we only have a single snapshot of the spin configuration, at some unknown temperature, we can see the phase even by eye. We sum the spins and check whether the result is close to <span class="math inline">\(\pm N\)</span> or close to <span class="math inline">\(0\)</span>. So a network is not needed for this model. This is what makes it a clean test case for machine learning, since we know the answer and we can check what the network learns. Note that here <span class="math inline">\(J&gt;0\)</span> favors parallel spins, while in the Heisenberg model <a href="../session6/09-the-heisenberg-model-on-a-general-lattice.html#eq-6-5">(6.5)</a> of <a href="../session6/index.html">Session 6</a> a positive <span class="math inline">\(J\)</span> is antiferromagnetic.</p>
 <p>We train the same cat-versus-dog architecture of Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a> on labeled snapshots below and above <span class="math inline">\(T_c\)</span>, where the input is the <span class="math inline">\(L\times L\)</span> spin snapshot and the output is a one-hot label for ordered or disordered. The classifier then gives a transition that becomes sharper as the system size grows, for sizes from <span class="math inline">\(L = 10\)</span> up to <span class="math inline">\(L = 60\)</span>, and this reproduces what we already know analytically.</p>
 <figure id="sch:s10:onsager" class="schematic">
 <img src="../figures/web/session10/onsager.svg" loading="lazy" alt="The magnetization of the Ising model against the temperature in units of J, close to one at low temperature, falling steeply to zero at the critical temperature 2.27, which a dashed line marks." />
-<figcaption><strong>Schematic 10.6.</strong> The order parameter of <a href="#eq-10-9">(10.9)</a> from the exact solution of the Ising model on the square lattice, <span class="math inline">\(|m|=(1-\sinh^{-4}(2J/k_BT))^{1/8}\)</span> below <span class="math inline">\(T_c=2J/\ln(1+\sqrt2)\approx2.27J\)</span>, and zero above it. A single snapshot has <span class="math inline">\(|m|\)</span> close to one well below <span class="math inline">\(T_c\)</span> and close to zero above it, so a sum over the spins is already a good test. The network of Section <a href="01-machine-learning-and-many-body-physics-in-two-directions.html#sec-10-2">10.2</a> learns this test by itself.</figcaption>
+<figcaption><strong>Schematic 10.6.</strong> The order parameter of <a href="#eq-10-9">(10.9)</a> from the exact solution of the Ising model on the square lattice, <span class="math inline">\(|m|=(1-\sinh^{-4}(2J/k_BT))^{1/8}\)</span> below <span class="math inline">\(T_c=2J/\ln(1+\sqrt2)\approx2.27J\)</span>, and zero above it. A single snapshot has <span class="math inline">\(|m|\)</span> close to one well below <span class="math inline">\(T_c\)</span> and close to zero above it, so a sum over the spins is already a good test.</figcaption>
 </figure>
 <figure id="sch:s10:ising_sizes" class="schematic">
 <img src="../figures/web/session10/ising_sizes.svg" loading="lazy" alt="The mean absolute magnetization against temperature for three lattice sizes. The curves agree at low temperature and drop near the critical temperature, more steeply for the larger lattice." />
-<figcaption><strong>Schematic 10.7.</strong> The same order parameter on finite lattices, from Metropolis Monte Carlo with <span class="math inline">\(L=8\)</span>, <span class="math inline">\(16\)</span> and <span class="math inline">\(32\)</span>, with <span class="math inline">\(1500\)</span> sweeps to thermalize and <span class="math inline">\(3000\)</span> sweeps to average at each temperature. The grey curve is the exact result for the infinite lattice. Up to <span class="math inline">\(k_BT=2.1J\)</span> the three sizes agree with it within <span class="math inline">\(0.007\)</span>, and at <span class="math inline">\(2.2J\)</span>, close to <span class="math inline">\(T_c\)</span>, the lattice of <span class="math inline">\(8\)</span> is <span class="math inline">\(0.03\)</span> above it. Above <span class="math inline">\(T_c\)</span> a finite lattice keeps a magnetization of order <span class="math inline">\(1/L\)</span>, so the drop at <span class="math inline">\(T_c\)</span> becomes sharper as <span class="math inline">\(L\)</span> grows. This is the finite-size behavior that the trained classifier shows too.</figcaption>
+<figcaption><strong>Schematic 10.7.</strong> The same order parameter on finite lattices, from Metropolis Monte Carlo with <span class="math inline">\(L=8\)</span>, <span class="math inline">\(16\)</span> and <span class="math inline">\(32\)</span>. The grey curve is the exact result for the infinite lattice. Well below <span class="math inline">\(T_c\)</span> the three sizes agree with it. Above <span class="math inline">\(T_c\)</span> a finite lattice keeps a magnetization of order <span class="math inline">\(1/L\)</span>, so the drop at <span class="math inline">\(T_c\)</span> becomes sharper as <span class="math inline">\(L\)</span> grows. This is the finite-size behavior that the trained classifier shows too.</figcaption>
 </figure>
 <p>Next we will see a model where this simple test fails.</p>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -206,8 +208,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>Above <span class="math inline">\(T_c\)</span>, since the spins look random from site to site.</li>
-<li>Below <span class="math inline">\(T_c\)</span>, in the ordered phase.</li>
 <li>We cannot say from one snapshot, since <span class="math inline">\(m\)</span> fluctuates.</li>
+<li>Below <span class="math inline">\(T_c\)</span>, in the ordered phase.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -215,35 +217,35 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. Random-looking spins give <span class="math inline">\(m\approx0\)</span>. For <span class="math inline">\(N=64^2=4096\)</span> spins far above <span class="math inline">\(T_c\)</span> the typical value is <span class="math inline">\(1/\sqrt N\approx0.016\)</span>, so <span class="math inline">\(0.93\)</span> is not random-looking.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. For <span class="math inline">\(N=4096\)</span> the fluctuation of <span class="math inline">\(m\)</span> far above <span class="math inline">\(T_c\)</span> is about <span class="math inline">\(0.016\)</span>, so <span class="math inline">\(|m|=0.93\)</span> is more than <span class="math inline">\(50\)</span> standard deviations. The snapshot comes from the ordered phase.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The fluctuations of <span class="math inline">\(m\)</span> are small for a large system, about <span class="math inline">\(0.016\)</span> for <span class="math inline">\(N=4096\)</span> far above <span class="math inline">\(T_c\)</span>. A single snapshot with <span class="math inline">\(0.93\)</span> is therefore enough to decide.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. For <span class="math inline">\(N=4096\)</span> the fluctuation of <span class="math inline">\(m\)</span> far above <span class="math inline">\(T_c\)</span> is about <span class="math inline">\(0.016\)</span>, so <span class="math inline">\(|m|=0.93\)</span> is more than <span class="math inline">\(50\)</span> standard deviations. The snapshot comes from the ordered phase.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="A" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>The classifier of cats and dogs takes an image and gives a one-hot label. We train it on snapshots of the Ising model on <span class="math inline">\(L\times L\)</span> sites. What are the input and the output?</p>
+<p>We take the network that tells cats from dogs. Now we train it on the phases of the Ising model on <span class="math inline">\(L\times L\)</span> sites. What are the input and the output?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>The <span class="math inline">\(L\times L\)</span> array of spins as input, and a one-hot label for ordered or disordered as output.</li>
 <li>The temperature as input, and the magnetization as output.</li>
+<li>The array of spins as input, and the label of the phase as output.</li>
 <li>The energy of the snapshot as input, and the critical temperature as output.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The network sees the spin array, and the label is the phase at which it was sampled. With this the network can find the transition without being told the local order parameter.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. If the temperature is the input, the answer is a comparison with <span class="math inline">\(T_c\)</span>, which we must already know. The network would learn nothing about the snapshot.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<p>This is true. The network sees the <span class="math inline">\(L\times L\)</span> spin array, and the one-hot label is the phase at which it was sampled. With this the network can find the transition without being told the local order parameter.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The critical temperature <span class="math inline">\(T_c=2.27J\)</span> is a property of the model and not of a snapshot. An output that is the same constant for every input is not a classifier.</p></li>
 </ul>

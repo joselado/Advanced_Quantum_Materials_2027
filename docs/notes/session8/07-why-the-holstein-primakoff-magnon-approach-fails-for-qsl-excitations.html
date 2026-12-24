@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 6 of 11 of this session</p>
 <h1 id="sec-8-7"><span class="num">8.7</span> Why the Holstein-Primakoff magnon approach fails for QSL excitations</h1>
-<p>Can magnons describe the excitations of a quantum spin liquid? We will now see that they cannot. The magnon picture needs a small number of bosons per site, while in a spin liquid this number is as large as the spin <span class="math inline">\(S\)</span>, which is <a href="#eq-8-9">(8.9)</a>. In the second part of the page we write each spin with two fermions instead, <a href="#eq-8-10">(8.10)</a>, and with one fermion per site, <a href="#eq-8-11">(8.11)</a>, the Heisenberg bond becomes the bond identity <a href="#eq-8-12">(8.12)</a>.</p>
+<p>Can magnons describe the excitations of a quantum spin liquid? We will now see that they cannot. The magnon picture needs a small number of bosons per site, while in a spin liquid this number is as large as the spin <span class="math inline">\(S\)</span>. In the second part of the page we write each spin with two fermions instead. With one fermion per site, the Heisenberg coupling of two sites becomes the hop of a fermion to the other site and back, <a href="#eq-8-12">(8.12)</a>.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -187,7 +189,7 @@ To remember
 <p><span id="eq-8-9" class="eq"><span class="math display">\[\langle a_i^\dagger a_i \rangle = S, \tag{8.9}\]</span></span></p>
 <p>meaning that the boson density is as large as the spin itself. The linearization <a href="#eq-8-8">(8.8)</a> needs <span class="math inline">\(\langle a_i^\dagger a_i\rangle\ll S\)</span>, so it does not hold for a spin liquid.</p>
 </div>
-<p>This is the regime where the condition of a small boson density, the basis of the linearized Holstein-Primakoff mapping, fails completely. For a QSL there is no ordered reference state close to it, around which we can expand. As a result, the magnon method that worked for the ordered magnets of <a href="../session6/index.html">Session 6</a> is not the right tool here. We need a different approximation for the excitations of a quantum spin liquid. <a href="#sch:s08:hp_boson_density">Schematic 8.6</a> shows the counting for one site.</p>
+<p>You can think of a magnon as a small deviation from an ordered state. For a QSL there is no ordered reference state close to it, around which we can expand, so we need a different approximation for its excitations. <a href="#sch:s08:hp_boson_density">Schematic 8.6</a> shows the counting for one site.</p>
 <figure id="sch:s08:hp_boson_density" class="schematic">
 <img src="../figures/web/session08/hp_boson_density.svg" loading="lazy" alt="Two bar charts of the probability of zero or one boson on a site, one bar at zero for the ferromagnet and two equal bars for the singlet." />
 <figcaption><strong>Schematic 8.6.</strong> The number of Holstein-Primakoff bosons <span class="math inline">\(n=S-S^z\)</span> on one site with <span class="math inline">\(S=1/2\)</span>. In the ferromagnet every site is up, so <span class="math inline">\(n=0\)</span>. In the singlet a site is up or down with the same probability, so <span class="math inline">\(\langle n\rangle=\tfrac12=S\)</span>. Look at the right panel, where the boson density is as large as <span class="math inline">\(S\)</span> and not small compared with it.</figcaption>
@@ -196,7 +198,7 @@ To remember
 <img src="../figures/panel/s06f05_magnon_side.svg" loading="lazy" alt="A chain of parallel spins above a chain of spins that move on cones around the same direction." />
 <figcaption><strong><a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#fig:s06:magnon">Figure 6.5</a>, one panel shown again.</strong> The Holstein-Primakoff expansion needs a reference direction. In the top chain all spins point the same way, and in the bottom chain a magnon makes every spin move on a cone around this direction. A quantum spin liquid has no such direction, since <span class="math inline">\(\langle\mathbf S_i\rangle=0\)</span> on every site.</figcaption>
 </figure>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -208,8 +210,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(0\)</span>, since there are no magnons.</li>
-<li><span class="math inline">\(1/2\)</span>, which is equal to <span class="math inline">\(S\)</span> and not small compared with it.</li>
 <li>Much smaller than <span class="math inline">\(S\)</span>.</li>
+<li><span class="math inline">\(1/2\)</span>, which is equal to <span class="math inline">\(S\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -217,23 +219,23 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. If <span class="math inline">\(\langle a_i^\dagger a_i\rangle\)</span> were zero then <span class="math inline">\(\langle S^z_i\rangle=S-0=1/2\)</span>, which is the ferromagnet. A zero magnetization requires a finite number of bosons.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. From <span class="math inline">\(S^z_i=S-a_i^\dagger a_i\)</span> and a zero expectation value we find <span class="math inline">\(\langle a_i^\dagger a_i\rangle=S\)</span>. The linearization needs this number to be small compared with <span class="math inline">\(S\)</span>, so it fails.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. If <span class="math inline">\(\langle a_i^\dagger a_i\rangle=0.05\)</span> then <span class="math inline">\(\langle S^z_i\rangle=0.45\)</span>, which is nearly a full moment and not a zero one. A zero magnetization needs the value <span class="math inline">\(S\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. From <span class="math inline">\(S^z_i=S-a_i^\dagger a_i\)</span> and a zero expectation value we find <span class="math inline">\(\langle a_i^\dagger a_i\rangle=S\)</span>. The linearization needs this number to be small compared with <span class="math inline">\(S\)</span>, so it fails.</p></li>
 </ul>
 </div>
 </details>
 </div>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session8.ipynb"><code>session8.ipynb</code></a>, “Magnetization of a large Heisenberg model” (Core)</p>
-<p>Diagonalize a quantum Heisenberg chain of moderate size and check numerically that the local magnetization stays zero on every site. This also holds with a small external field, as long as the field is weaker than the finite-size gap to the neighboring sector of total spin. This is how the defining property behind <a href="05-the-dimerized-heisenberg-model-a-first-step-before-a-spin-liquid.html#eq-8-5">(8.5)</a> and <a href="#eq-8-9">(8.9)</a> appears in a numerical calculation.</p>
+<p>Compute the ground state of a quantum Heisenberg chain of moderate size with DMRG, and check that the local magnetization stays zero on every site. This also holds with a small external field, as long as the field is weaker than the finite-size gap to the neighboring sector of total spin. This is how the defining property behind <a href="05-the-dimerized-heisenberg-model-a-first-step-before-a-spin-liquid.html#eq-8-5">(8.5)</a> and <a href="#eq-8-9">(8.9)</a> appears in a numerical calculation.</p>
 </div>
 <h1 class="sec-next" id="sec-8-8"><span class="num">8.8</span> The parton construction with Abrikosov fermions and the single-occupancy constraint</h1>
 <p>How can we write a spin with fermions, and what does this cost? The construction that allows us to treat QSL excitations does not write each spin as a bosonic fluctuation around an ordered reference state. Instead, it writes each spin with an auxiliary <strong>fermion</strong> field <span class="math inline">\(f_{i\sigma}\)</span> (<span class="math inline">\(\sigma=\uparrow,\downarrow\)</span>) on every site. This is a particle with spin <span class="math inline">\(1/2\)</span> and no electric charge, which is the spinon of Section <a href="01-two-classes-of-magnets-and-where-we-find-them.html#sec-8-2">8.2</a>, now written in a formal way. These particles are called <strong>Abrikosov fermions</strong>, and the operator identity that defines the parton transformation is</p>
 <p><span id="eq-8-10" class="eq"><span class="math display">\[\mathbf S_i = \frac12 \sum_{\alpha\beta} f_{i\alpha}^\dagger\, \boldsymbol\sigma_{\alpha\beta}\,
 f_{i\beta}, \tag{8.10}\]</span></span></p>
-<p>where <span class="math inline">\(\boldsymbol\sigma\)</span> is the vector of Pauli matrices. One can check directly, from the anticommutation relations of the fermions, that <a href="#eq-8-10">(8.10)</a> gives the correct <span class="math inline">\(SU(2)\)</span> spin algebra <span class="math inline">\([S_i^a,S_i^b] = i\varepsilon^{abc}S_i^c\)</span> on the full Fock space of <span class="math inline">\(f_{i\uparrow},f_{i\downarrow}\)</span>. This Fock space has four states, which are empty, singly occupied with spin up, singly occupied with spin down and doubly occupied. No extra input is needed for this. The problem is that this transformation makes the local Hilbert space <em>artificially larger</em>, since a physical spin-<span class="math inline">\(1/2\)</span> has only two states, while <span class="math inline">\(f_{i\uparrow},f_{i\downarrow}\)</span> give four. We remove the two extra unphysical states, which are the empty and the doubly occupied ones and which <a href="#eq-8-10">(8.10)</a> maps to <span class="math inline">\(\mathbf S_i=0\)</span> in any case. We do this by imposing by hand the <strong>single-occupancy constraint</strong>.</p>
+<p>where <span class="math inline">\(\boldsymbol\sigma\)</span> is the vector of Pauli matrices. One can check directly, from the anticommutation relations of the fermions, that <a href="#eq-8-10">(8.10)</a> gives the correct <span class="math inline">\(SU(2)\)</span> spin algebra <span class="math inline">\([S_i^a,S_i^b] = i\varepsilon^{abc}S_i^c\)</span> on the full Fock space of <span class="math inline">\(f_{i\uparrow},f_{i\downarrow}\)</span>. This Fock space has four states, which are empty, singly occupied with spin up, singly occupied with spin down and doubly occupied. The problem is that this transformation makes the local Hilbert space <em>artificially larger</em>, since a physical spin-<span class="math inline">\(1/2\)</span> has only two states, while <span class="math inline">\(f_{i\uparrow},f_{i\downarrow}\)</span> give four. We remove the two extra unphysical states, which are the empty and the doubly occupied ones and which <a href="#eq-8-10">(8.10)</a> maps to <span class="math inline">\(\mathbf S_i=0\)</span> in any case. We do this by imposing by hand the <strong>single-occupancy constraint</strong>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -242,13 +244,13 @@ To remember
 <p><span id="eq-8-11" class="eq"><span class="math display">\[\sum_\sigma f_{i\sigma}^\dagger f_{i\sigma} = 1 \qquad \text{at every site } i. \tag{8.11}\]</span></span></p>
 <p>Under this constraint <a href="#eq-8-10">(8.10)</a> is an exact way to write a spin <span class="math inline">\(1/2\)</span>, and the Heisenberg bond <span class="math inline">\(\mathbf S_i\cdot\mathbf S_j\)</span> becomes the fermion bond identity <a href="#eq-8-12">(8.12)</a>.</p>
 </div>
-<p>This is the fermionic analogue of the Gutzwiller projection <a href="06-the-resonating-valence-bond-wavefunction-as-the-qsl-ground-state.html#eq-8-7">(8.7)</a> that we applied before to the many-body wavefunction. To project the many-body state onto the singly-occupied subspace and to fix the fermion filling to one per site are the same statement. The first one is seen from the side of the wavefunction, and the second one from the side of the operators. Figure <a href="09-the-mean-field-spinon-hamiltonian-and-its-dispersion-classes.html#fig:s08:parton">8.4</a>a shows which two states the constraint has to remove, and why they were never spin states in the first place.</p>
-<p>When <a href="#eq-8-11">(8.11)</a> holds, <a href="#eq-8-10">(8.10)</a> is an <em>exact</em> way to write a spin-<span class="math inline">\(1/2\)</span> operator in the language of fermions, and we can put it directly into the Heisenberg Hamiltonian <span class="math inline">\(\mathcal H=\sum_{\langle
+<p>This is the same condition as the Gutzwiller projection <a href="06-the-resonating-valence-bond-wavefunction-as-the-qsl-ground-state.html#eq-8-7">(8.7)</a>, which we applied before to the many-body wavefunction, now written for the operators. Figure <a href="09-the-mean-field-spinon-hamiltonian-and-its-dispersion-classes.html#fig:s08:parton">8.4</a>a shows which two states the constraint has to remove, and why they were never spin states in the first place.</p>
+<p>With the constraint, we can put <a href="#eq-8-10">(8.10)</a> directly into the Heisenberg Hamiltonian <span class="math inline">\(\mathcal H=\sum_{\langle
 ij\rangle}J_{ij}\,\mathbf S_i\cdot\mathbf S_j\)</span>. With the Fierz identity for Pauli matrices <span class="math inline">\(\sum_a \sigma^a_{\alpha\beta}\sigma^a_{\gamma\delta} = 2\delta_{\alpha\delta}\delta_{\beta\gamma} -
 \delta_{\alpha\beta}\delta_{\gamma\delta}\)</span> and the constraint <a href="#eq-8-11">(8.11)</a> on both sites, we obtain the simple identity</p>
 <p><span id="eq-8-12" class="eq"><span class="math display">\[\mathbf S_i \cdot \mathbf S_j = \frac14 - \frac12\, \chi_{ij}^\dagger \chi_{ij}, \qquad \chi_{ij}
 \equiv \sum_\sigma f_{i\sigma}^\dagger f_{j\sigma}, \tag{8.12}\]</span></span></p>
-<p>where <span class="math inline">\(\chi_{ij}\)</span> is the spinon bond operator, or hopping operator, between sites <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+<p>where <span class="math inline">\(\chi_{ij}\)</span> is the spinon bond operator, or hopping operator, between sites <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. The minus sign means that an antiferromagnetic bond gains energy when a fermion hops to the other site and back.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Fierz identity to (8.12)</span></summary>
 <div class="fold-body">
@@ -271,11 +273,12 @@ ij\rangle}J_{ij}\,\mathbf S_i\cdot\mathbf S_j\)</span>. With the Fierz identity 
 <p>This is the same problem that we had in <a href="../session1/index.html">Session 1</a> and <a href="../session6/index.html">Session 6</a> with the Hubbard interaction <a href="../session1/14-worked-example-2-magnetism.html#eq-1-7">(1.7)</a>, which is a quartic term that we cannot diagonalize directly. We treat it in the same way as in Section <a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#sec-1-12">1.12</a>, with a <strong>mean-field decoupling</strong>,</p>
 <p><span id="eq-8-14" class="eq"><span class="math display">\[\chi_{ij}^\dagger\chi_{ij} \;\approx\; \langle\chi_{ij}^\dagger\rangle\,\chi_{ij} +
 \chi_{ij}^\dagger\,\langle\chi_{ij}\rangle - |\langle\chi_{ij}\rangle|^2. \tag{8.14}\]</span></span></p>
+<p>The number <span class="math inline">\(\langle\chi_{ij}\rangle\)</span> that we have to find is the amplitude of a hopping. It has no spin direction, in contrast with the magnetization of <a href="../session6/index.html">Session 6</a>, so the mean field does not have to be a magnet. The next page solves the resulting Hamiltonian.</p>
 <figure class="again">
 <img src="../figures/s08f04_parton.svg" loading="lazy" alt="The four fermionic states of one site, with the two singly occupied states as the spin doublet and the other two crossed out." />
 <figcaption><strong><a href="09-the-mean-field-spinon-hamiltonian-and-its-dispersion-classes.html#fig:s08:parton">Figure 8.4</a>, shown again.</strong> The four states of a site written with the fermions <span class="math inline">\(f_{i\uparrow}\)</span> and <span class="math inline">\(f_{i\downarrow}\)</span>. Look at panel (a), where the two states with a cross, the empty and the doubly occupied one, are the ones that the constraint <a href="#eq-8-11">(8.11)</a> removes.</figcaption>
 </figure>
-<div class="quiz" data-correct="C" data-fb="1">
+<div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -287,8 +290,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(0\)</span>.</li>
-<li><span class="math inline">\(1\)</span>.</li>
 <li><span class="math inline">\(2\)</span>.</li>
+<li><span class="math inline">\(1\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -296,15 +299,15 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is the value for a triplet, since <span class="math inline">\(2(\tfrac14-\tfrac14)=0\)</span> with <span class="math inline">\(\mathbf S_i\cdot\mathbf S_j=+1/4\)</span>. Our bond has <span class="math inline">\(-3/4\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This needs <span class="math inline">\(\mathbf S_i\cdot\mathbf S_j=-1/4\)</span>, which is not an eigenvalue of two spin-1/2. The only values are <span class="math inline">\(-3/4\)</span> and <span class="math inline">\(+1/4\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. From the identity we have <span class="math inline">\(\chi^\dagger\chi=2(\tfrac14-\mathbf S_i\cdot\mathbf S_j)=2\)</span> for the singlet. For a triplet it is <span class="math inline">\(0\)</span>, so the bond operator measures how much singlet there is on the bond.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This needs <span class="math inline">\(\mathbf S_i\cdot\mathbf S_j=-1/4\)</span>, which is not an eigenvalue of two spin-1/2. The only values are <span class="math inline">\(-3/4\)</span> and <span class="math inline">\(+1/4\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -316,8 +319,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(\tfrac12\big(f^\dagger_{i\uparrow}f_{i\uparrow}+f^\dagger_{i\downarrow}f_{i\downarrow}\big)\)</span></li>
-<li><span class="math inline">\(\tfrac12\big(f^\dagger_{i\uparrow}f_{i\uparrow}-f^\dagger_{i\downarrow}f_{i\downarrow}\big)\)</span></li>
 <li><span class="math inline">\(f^\dagger_{i\uparrow}f_{i\downarrow}\)</span></li>
+<li><span class="math inline">\(\tfrac12\big(f^\dagger_{i\uparrow}f_{i\uparrow}-f^\dagger_{i\downarrow}f_{i\downarrow}\big)\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -325,10 +328,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. This is half the number of fermions on the site. It gives <span class="math inline">\(+1/2\)</span> for one fermion with spin down, where <span class="math inline">\(S_i^z\)</span> must be <span class="math inline">\(-1/2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The matrix <span class="math inline">\(\sigma^z\)</span> is diagonal with the entries <span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span>, so only the terms with <span class="math inline">\(\alpha=\beta\)</span> remain. One fermion with spin up gives <span class="math inline">\(S_i^z=+1/2\)</span>, and one with spin down gives <span class="math inline">\(-1/2\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. This operator turns a fermion with spin down into one with spin up, so it is <span class="math inline">\(S_i^+=S_i^x+iS_i^y\)</span>. On the state with one fermion up it gives <span class="math inline">\(0\)</span>, while <span class="math inline">\(S_i^z\)</span> gives <span class="math inline">\(+1/2\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The matrix <span class="math inline">\(\sigma^z\)</span> is diagonal with the entries <span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span>, so only the terms with <span class="math inline">\(\alpha=\beta\)</span> remain. One fermion with spin up gives <span class="math inline">\(S_i^z=+1/2\)</span>, and one with spin down gives <span class="math inline">\(-1/2\)</span>.</p></li>
 </ul>
 </div>
 </details>

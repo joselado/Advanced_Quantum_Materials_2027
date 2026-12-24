@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -164,7 +166,7 @@
   <article>
   <p class="crumb">Page 10 of 16 of this session</p>
 <h1 id="sec-3-9c"><span class="num">3.9c</span> The SSH model, the Bloch Hamiltonian and the Zak phase</h1>
-<p>The end states were found on a finite chain. Can we know from the bulk alone, where there are no ends, whether a chain has them? We will now see that the Bloch Hamiltonian of the chain gives a phase, which is <span class="math inline">\(\pi\)</span> for <span class="math inline">\(t&lt;1\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(t&gt;1\)</span>, and that this phase tells us when the end states exist.</p>
+<p>Can the bulk of a chain, where there are no ends, tell us whether the open chain has end states? We will now see that it can. The Bloch Hamiltonian of the chain gives a phase, which is <span class="math inline">\(\pi\)</span> for <span class="math inline">\(t&lt;1\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(t&gt;1\)</span>, and this phase tells us when the end states exist.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -178,17 +180,19 @@ From before
 </div>
 <p>The first relation, of Section <a href="../session2/06-the-meaning-of-the-phase-which-is-the-quasi-momentum.html#sec-2-6">2.6</a>, says that the phase <span class="math inline">\(\varphi\)</span> of a Bloch state is its quasi-momentum <span class="math inline">\(k\)</span> when the lattice constant is <span class="math inline">\(a=1\)</span>. The second is the Bloch Hamiltonian of the chain with two orbitals per cell of Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a>, with the intracell hopping <span class="math inline">\(1\)</span> and the intercell hopping <span class="math inline">\(\eta\)</span>. On this page the same chain has the intracell hopping <span class="math inline">\(t\)</span> and the intercell hopping <span class="math inline">\(1\)</span>, and the phase is written with the opposite sign, which does not change the bands.</p>
 </div>
-<p>So far the topological phase was defined by the end states of a finite chain. We can make this fully precise with the Bloch Hamiltonian of Section <a href="../session2/05-blochs-theorem-and-the-first-band-structure.html#sec-2-5">2.5</a>. With the lattice constant <span class="math inline">\(a=1\)</span> the phase <span class="math inline">\(\varphi\)</span> of <a href="../session2/index.html">Session 2</a> is the quasi-momentum <span class="math inline">\(k\)</span>, by <a href="../session2/06-the-meaning-of-the-phase-which-is-the-quasi-momentum.html#eq-2-10">(2.10)</a>. We take the intracell hopping <span class="math inline">\(t\)</span> and the intercell hopping normalized to <span class="math inline">\(1\)</span>, and we write the Hamiltonian in momentum space in the <span class="math inline">\((A,B)\)</span> basis.</p>
+<p>So far the topological phase was defined by the end states of a finite chain. Now we take the infinite chain, and we write its Hamiltonian in momentum space in the <span class="math inline">\((A,B)\)</span> basis, as in Section <a href="../session2/05-blochs-theorem-and-the-first-band-structure.html#sec-2-5">2.5</a>.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>The Bloch Hamiltonian of the SSH chain is the <span class="math inline">\(2\times 2\)</span> matrix</p>
-<p><span id="eq-3-5" class="eq"><span class="math display">\[H(k) = \begin{pmatrix} 0 &amp; d(k) \\ d^*(k) &amp; 0 \end{pmatrix}
-= (t + \cos k)\,\sigma_x - \sin k\,\sigma_y, \qquad d(k) = t + e^{ik}. \tag{3.5}\]</span></span></p>
+<p><span id="eq-3-5" class="eq"><span class="math display">\[\begin{aligned}
+H(k) &amp;= \begin{pmatrix} 0 &amp; d(k) \\ d^*(k) &amp; 0 \end{pmatrix} = (t + \cos k)\,\sigma_x - \sin k\,\sigma_y,\\[4pt]
+d(k) &amp;= t + e^{ik}.
+\end{aligned} \tag{3.5}\]</span></span></p>
 <p>Its eigenvalues are <span class="math inline">\(E_\pm(k) = \pm|d(k)|\)</span>, with <span class="math inline">\(|d(k)|=\sqrt{1 + t^2 + 2t\cos k}\)</span>. The two bands are fixed by the complex number <span class="math inline">\(d(k)\)</span>, and the gap closes only where <span class="math inline">\(d(k)=0\)</span>.</p>
 </div>
-<p>The gap closes only where <span class="math inline">\(d(k)=0\)</span>, which requires <span class="math inline">\(t=1\)</span> and <span class="math inline">\(k=\pi\)</span>. This is the topological phase transition point. It agrees with the separation between <span class="math inline">\(t&lt;1\)</span> and <span class="math inline">\(t&gt;1\)</span> above, since at <span class="math inline">\(t=0\)</span> the end sites are fully dangling, which is topological. At <span class="math inline">\(t=1\)</span> the chain becomes the fully symmetric gapless chain.</p>
+<p>For <span class="math inline">\(t&gt;0\)</span> the condition <span class="math inline">\(d(k)=0\)</span> requires <span class="math inline">\(t=1\)</span> and <span class="math inline">\(k=\pi\)</span>. There the two hoppings are equal and the chain is gapless, and this point separates the topological chain, <span class="math inline">\(t&lt;1\)</span>, from the trivial one, <span class="math inline">\(t&gt;1\)</span>. The energies only use the size of the complex number <span class="math inline">\(d(k)\)</span>. Its phase does not appear in them, but it appears in the eigenvectors, and this is where the two insulators differ.</p>
 <p>The topological invariant here is the one-dimensional Berry phase that the lower-band Bloch state <span class="math inline">\(|u_-(k)\rangle\)</span> accumulates as <span class="math inline">\(k\)</span> goes once around the Brillouin zone, which is called the <strong>Zak phase</strong>.</p>
 <div class="keybox">
 <div class="keybox-label">
@@ -214,20 +218,19 @@ H(k)\,|u_-(k)\rangle = -|d(k)|\,|u_-(k)\rangle .\]</span></p>
 </div>
 </details>
 </div>
-<p>Geometrically, <span class="math inline">\(\gamma/\pi\)</span> counts how many times <span class="math inline">\(d(k)\)</span> winds around the origin as <span class="math inline">\(k\)</span> goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\pi\)</span>. From <a href="#eq-3-5">(3.5)</a>, <span class="math inline">\(d(k) = t + e^{ik}\)</span> draws a unit circle centered at <span class="math inline">\((t,0)\)</span> in the complex plane. This circle encloses the origin when <span class="math inline">\(|t|&lt;1\)</span>, and it does not enclose it when <span class="math inline">\(|t|&gt;1\)</span>. This agrees with everything above, since <span class="math inline">\(\gamma = \pm\pi\)</span> for <span class="math inline">\(t&lt;1\)</span>, which means one winding, a topological insulator and gapless edge modes, and <span class="math inline">\(\gamma = 0\)</span> for <span class="math inline">\(t&gt;1\)</span>, which means no winding, a trivial insulator and no edge modes.</p>
+<p>We can see this number in a picture. As <span class="math inline">\(k\)</span> goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\pi\)</span>, <span class="math inline">\(d(k) = t + e^{ik}\)</span> draws a unit circle centered at <span class="math inline">\((t,0)\)</span> in the complex plane. This circle encloses the origin when <span class="math inline">\(|t|&lt;1\)</span>, and it does not enclose it when <span class="math inline">\(|t|&gt;1\)</span>. The only way to go from one case to the other is to move the circle across the origin, and there <span class="math inline">\(d(k)=0\)</span> and the gap closes. So the invariant cannot change while the chain stays insulating, as long as the two sites of the cell have the same onsite energy.</p>
 <p>The value of the Zak phase is in exact one-to-one correspondence with the presence or absence of a zero-energy edge state, and this is the one-dimensional version of the bulk-boundary correspondence of Section <a href="07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>. Figure <a href="#fig:s03:winding">3.4</a> shows this winding together with the bands that it controls, and it shows that the two insulating phases cannot be distinguished from their spectra alone.</p>
 <figure id="fig:s03:winding">
 <img src="../figures/s03f04_winding.svg" loading="lazy" alt="A drawing of the one-dimensional invariant." />
-<figcaption><strong>Figure 3.4.</strong> A drawing of the one-dimensional invariant. On the left of each panel is the off-diagonal element <span class="math inline">\(d(k)=t+e^{ik}\)</span> of the SSH Bloch Hamiltonian <a href="#eq-3-5">(3.5)</a> in the complex plane, as <span class="math inline">\(k\)</span> goes once through the Brillouin zone. The arrow shows the direction of increasing <span class="math inline">\(k\)</span>. It is always the unit circle, but centred at <span class="math inline">\((t,0)\)</span>, so it encloses the origin, the ball, for <span class="math inline">\(t&lt;1\)</span> and does not enclose it for <span class="math inline">\(t&gt;1\)</span>. The winding number of this curve around the origin is <span class="math inline">\(\gamma/\pi\)</span>, which is the Zak phase <a href="#eq-3-6">(3.6)</a> in units of <span class="math inline">\(\pi\)</span>. On the right of each panel are the corresponding bands <span class="math inline">\(E_\pm(k)=\pm|d(k)|\)</span>, with gap <span class="math inline">\(2|1-t|\)</span>. The two halves give the same information in two ways. The only way to unwind the curve is to move it across the origin, and <span class="math inline">\(d(k)=0\)</span> is where the gap closes, so the invariant cannot change while the system stays insulating. Note that (a) and (c) have the same gap and look like ordinary spectra. The difference between them cannot be seen in the energies and is only in the wavefunctions, which is the main point of <a href="05-the-berry-curvature-and-why-the-hall-conductivity-is-an-integer.html#eq-3-4">(3.4)</a>. By the bulk-boundary correspondence, <span class="math inline">\(\gamma=\pi\)</span> is also the condition for the zero-energy end modes of Figure <a href="09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#fig:s03:ssh">3.3</a>.</figcaption>
+<figcaption><strong>Figure 3.4.</strong> A drawing of the one-dimensional invariant. On the left of each panel is the element <span class="math inline">\(d(k)=t+e^{ik}\)</span> of <a href="#eq-3-5">(3.5)</a> in the complex plane, as <span class="math inline">\(k\)</span> goes once through the Brillouin zone, and the ball is the origin. On the right are the bands <span class="math inline">\(E_\pm(k)=\pm|d(k)|\)</span>, with gap <span class="math inline">\(2|1-t|\)</span>. The curve encloses the origin in (a), passes through it in (b), where the gap closes, and does not enclose it in (c). Look at (a) and (c), since they have the same gap and look like ordinary spectra. Only the chain of (a) has the zero-energy end modes of Figure <a href="09b-the-ssh-chain-in-the-opposite-limit-and-the-zero-modes.html#fig:s03:ssh">3.3</a>.</figcaption>
 </figure>
-<p>The notebook <code>session3.ipynb</code> has no section on the SSH chain. Its exercises start directly from the two-dimensional ribbons of the quantum Hall and quantum anomalous Hall states, in Sections <a href="06-landau-levels-and-chiral-edge-states-in-the-quantum-hall-state.html#sec-3-6">3.6</a> and <a href="10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a>. To see the zero modes and the winding of <a href="#eq-3-6">(3.6)</a> numerically, you can build by hand the finite chain with <span class="math inline">\(N\)</span> sites of Section <a href="08-three-topological-material-classes.html#sec-3-9">3.9</a>. The method is the same tight-binding diagonalization that we used for the finite islands of Section <a href="../session1/08-first-versus-second-quantization-for-the-same-problem.html#sec-1-10">1.10</a>. Then you can see how the two eigenvalues close to zero move away from zero as <span class="math inline">\(t\)</span> is increased above <span class="math inline">\(1\)</span>.</p>
-<p><a href="#sch:s03:g3_zak_phase">Schematic 3.11</a> shows the result of such a calculation, done with pyqula. The Zak phase of the infinite chain and the level closest to zero of the open chain change at the same value of <span class="math inline">\(t\)</span>.</p>
+<p>The notebook <code>session3.ipynb</code> has no section on the SSH chain. To see the zero modes numerically, you can build the finite chain of Section <a href="08-three-topological-material-classes.html#sec-3-9">3.9</a> by hand and diagonalize it, as the finite islands of Section <a href="../session1/08-first-versus-second-quantization-for-the-same-problem.html#sec-1-10">1.10</a>. The result of such a calculation, done with pyqula, is in <a href="#sch:s03:g3_zak_phase">Schematic 3.11</a>. The Zak phase of the infinite chain and the level closest to zero of the open chain change at the same value of <span class="math inline">\(t\)</span>.</p>
 <figure id="sch:s03:g3_zak_phase" class="schematic has-script">
 <img src="../figures/web/session03/g3_zak_phase.svg" loading="lazy" alt="Top, the bulk gap falling to zero at t equal to one and growing again, and the lowest level of the open chain, at zero for small t and growing for large t. Bottom, the Zak phase, a step from one to zero at t equal to one." />
 <div class="script-row">
 <a href="../scripts/session03/g3_ssh_zak.py" class="script-dl" download="g3_ssh_zak.py">Download the pyqula script</a> <span class="script-name"><code>g3_ssh_zak.py</code></span>
 </div>
-<figcaption><strong>Schematic 3.11.</strong> The SSH chain with the intercell hopping <span class="math inline">\(1\)</span>, against the intracell hopping <span class="math inline">\(t\)</span>. At the top are the gap of the infinite chain, which is <span class="math inline">\(2|1-t|\)</span>, and the smallest <span class="math inline">\(|E|\)</span> of an open chain of 40 sites. At the bottom is the Zak phase <a href="#eq-3-6">(3.6)</a> of the lower band, in units of <span class="math inline">\(\pi\)</span>. It is <span class="math inline">\(\pi\)</span>, modulo <span class="math inline">\(2\pi\)</span>, for <span class="math inline">\(t&lt;1\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(t&gt;1\)</span>, and it changes only at <span class="math inline">\(t=1\)</span>, where the gap closes. Look at the red curve, since the open chain has a level at zero in the same range of <span class="math inline">\(t\)</span> where the Zak phase is <span class="math inline">\(\pi\)</span>. Close to <span class="math inline">\(t=1\)</span> the two end states of a chain of 40 sites overlap, so their level leaves zero a bit before <span class="math inline">\(t=1\)</span>, and it is <span class="math inline">\(0.024\)</span> at <span class="math inline">\(t=0.9\)</span>.</figcaption>
+<figcaption><strong>Schematic 3.11.</strong> The SSH chain with the intercell hopping <span class="math inline">\(1\)</span>, against the intracell hopping <span class="math inline">\(t\)</span>. At the top are the gap of the infinite chain, which is <span class="math inline">\(2|1-t|\)</span>, and the smallest <span class="math inline">\(|E|\)</span> of an open chain of 40 sites. At the bottom is the Zak phase <a href="#eq-3-6">(3.6)</a> of the lower band, in units of <span class="math inline">\(\pi\)</span>. Look at the red curve, since the open chain has a level at zero in the same range of <span class="math inline">\(t\)</span> where the Zak phase is <span class="math inline">\(\pi\)</span>. Close to <span class="math inline">\(t=1\)</span> the two end states overlap, so their level leaves zero a bit before.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
@@ -235,7 +238,7 @@ In the lab
 </div>
 <p>The Zak phase has been measured with cold atoms in a one-dimensional optical lattice with two sites per cell and alternating hoppings, which is the SSH chain. The atoms are moved across the Brillouin zone with Bloch oscillations, and the phase that they accumulate is read with Ramsey interferometry. The difference of the Zak phase between the two dimerizations of the lattice is measured as <span class="math inline">\(0.97(2)\,\pi\)</span>, and <a href="#eq-3-6">(3.6)</a> gives <span class="math inline">\(\pi-0=\pi\)</span> for this difference. The measurement is in <a href="https://arxiv.org/abs/1212.0572">this article</a>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -247,8 +250,8 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li><span class="math inline">\(t=2\)</span> and <span class="math inline">\(k=\pi\)</span>.</li>
-<li><span class="math inline">\(t=1\)</span> and <span class="math inline">\(k=\pi\)</span>.</li>
 <li><span class="math inline">\(t=1\)</span> and <span class="math inline">\(k=0\)</span>.</li>
+<li><span class="math inline">\(t=1\)</span> and <span class="math inline">\(k=\pi\)</span>.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -256,10 +259,10 @@ Question
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
 <p>This is false. At <span class="math inline">\(k=\pi\)</span> we get <span class="math inline">\(d=t+e^{i\pi}=2-1=1\)</span>, which is not zero. The energy there is <span class="math inline">\(\pm1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The gap closes when <span class="math inline">\(d(k)=t+e^{ik}=0\)</span>. This requires <span class="math inline">\(e^{ik}=-t\)</span>, which has a solution only for <span class="math inline">\(|t|=1\)</span>, and for <span class="math inline">\(t=1\)</span> it is <span class="math inline">\(k=\pi\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. At <span class="math inline">\(k=0\)</span> we get <span class="math inline">\(d=1+1=2\)</span>, so the energy is <span class="math inline">\(\pm2\)</span>, which is the top of the band and not a crossing.</p></li>
+<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<p>This is true. The gap closes when <span class="math inline">\(d(k)=t+e^{ik}=0\)</span>. This requires <span class="math inline">\(e^{ik}=-t\)</span>, which has a solution only for <span class="math inline">\(|t|=1\)</span>, and for <span class="math inline">\(t=1\)</span> it is <span class="math inline">\(k=\pi\)</span>.</p></li>
 </ul>
 </div>
 </details>
@@ -273,9 +276,9 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Only the chain with <span class="math inline">\(t=1/2\)</span> has end states, since its <span class="math inline">\(d(k)=t+e^{ik}\)</span> goes around the origin.</li>
+<li>Only the chain with <span class="math inline">\(t=1/2\)</span> has end states.</li>
 <li>Only the chain with <span class="math inline">\(t=3/2\)</span> is gapless.</li>
-<li>Only the chain with <span class="math inline">\(t=3/2\)</span> has end states, since its bonds are stronger.</li>
+<li>Only the chain with <span class="math inline">\(t=3/2\)</span> has end states.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -291,7 +294,7 @@ Question
 </div>
 </details>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -302,25 +305,25 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\gamma=0.9\,\pi\)</span></li>
 <li><span class="math inline">\(\gamma=\pi\)</span></li>
+<li><span class="math inline">\(\gamma=0.9\,\pi\)</span></li>
 <li><span class="math inline">\(\gamma=0\)</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The phase does not follow <span class="math inline">\(t\)</span>. A sum over 200 points of the Brillouin zone gives <span class="math inline">\(\gamma/\pi=1.000\)</span> for <span class="math inline">\(t=0.5\)</span> and also for <span class="math inline">\(t=0.9\)</span>. It can only change where the gap closes, at <span class="math inline">\(t=1\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The curve <span class="math inline">\(d(k)=t+e^{ik}\)</span> is a circle of radius <span class="math inline">\(1\)</span> around the point <span class="math inline">\(t=0.9\)</span>, so it still goes once around the origin, and each turn gives <span class="math inline">\(\pi\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The phase does not follow <span class="math inline">\(t\)</span>. A sum over 200 points of the Brillouin zone gives <span class="math inline">\(\gamma/\pi=1.000\)</span> for <span class="math inline">\(t=0.5\)</span> and also for <span class="math inline">\(t=0.9\)</span>. It can only change where the gap closes, at <span class="math inline">\(t=1\)</span>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. The value <span class="math inline">\(0\)</span> belongs to <span class="math inline">\(t&gt;1\)</span>. For <span class="math inline">\(t=0.9\)</span> the smallest <span class="math inline">\(|d(k)|\)</span> is <span class="math inline">\(0.1\)</span>, at <span class="math inline">\(k=\pi\)</span>, so the gap is small but open, and the origin is still inside the circle. For <span class="math inline">\(t=1.1\)</span> the same sum gives <span class="math inline">\(0.000\)</span>.</p></li>
 </ul>
 </div>
 </details>
 </div>
-<div class="quiz quiz-pics" data-correct="C" data-fb="1">
+<div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -331,20 +334,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
+<li><img src="../figures/web/session03/g3_quiz_winding_inside.svg" loading="lazy" alt="A circle of radius three quarters with its center at one quarter on the real axis, and the origin inside it." /></li>
 <li><img src="../figures/web/session03/g3_quiz_winding_outside.svg" loading="lazy" alt="A circle of radius one with its center at one and a half on the real axis, and the origin outside it." /></li>
 <li><img src="../figures/web/session03/g3_quiz_winding_large.svg" loading="lazy" alt="A circle of radius one and a half with its center at two on the real axis, and the origin outside it." /></li>
-<li><img src="../figures/web/session03/g3_quiz_winding_inside.svg" loading="lazy" alt="A circle of radius three quarters with its center at one quarter on the real axis, and the origin inside it." /></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The circle has its center at <span class="math inline">\(t=1.5\)</span> and the radius <span class="math inline">\(t&#39;=1\)</span>, so the origin is outside and the winding is zero. The open chain of 40 sites has its levels closest to zero at <span class="math inline">\(\pm0.53\)</span>.</p></li>
-<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the largest circle, with <span class="math inline">\(t=2\)</span> and <span class="math inline">\(t&#39;=1.5\)</span>, but the origin is outside it. The gap is <span class="math inline">\(2|t-t&#39;|=1\)</span>, the same as in the other two chains, and the open chain of 40 sites has its levels closest to zero at <span class="math inline">\(\pm0.55\)</span>. The size of the curve does not matter, only whether the origin is inside.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. The curve goes once around the origin, so the Zak phase is <span class="math inline">\(\pi\)</span>. Here <span class="math inline">\(t=0.25\)</span> and <span class="math inline">\(t&#39;=0.75\)</span>, and the open chain of 40 sites has two levels at <span class="math inline">\(\pm2\times10^{-10}\)</span>, inside a gap of <span class="math inline">\(1\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. The circle has its center at <span class="math inline">\(t=1.5\)</span> and the radius <span class="math inline">\(t&#39;=1\)</span>, so the origin is outside and the winding is zero. The open chain of 40 sites has its levels closest to zero at <span class="math inline">\(\pm0.53\)</span>.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
+<p>This is false. This is the largest circle, with <span class="math inline">\(t=2\)</span> and <span class="math inline">\(t&#39;=1.5\)</span>, but the origin is outside it. The gap is <span class="math inline">\(2|t-t&#39;|=1\)</span>, the same as in the other two chains, and the open chain of 40 sites has its levels closest to zero at <span class="math inline">\(\pm0.55\)</span>. The size of the curve does not matter, only whether the origin is inside.</p></li>
 </ul>
 </div>
 </details>

@@ -1,19 +1,21 @@
 \chapter{Second Quantization, Mean-Field, and Spontaneous Symmetry Breaking}
 
-This is the first session of the course, so we start with the question that organizes the whole course. How do we go from a single atom, which
-is an object that we understand rather well, to a \emph{quantum material}, where electrons that move
-together give rise to phenomena that no single atom can show? To answer this question we need a new
-mathematical language, which is second quantization, and a first tool to use it, which is
-mean-field theory. In this session we will use this tool three times, and we will obtain a charge
-density wave, a magnet and a superconductor from the same starting Hamiltonian, only by changing
-the sign and the geometry of one interaction term. These three cases are broken translational
-symmetry, broken time-reversal symmetry and broken gauge symmetry, and they are the structure on
-which the rest of the course is built, so it is useful to keep them in mind from the start. Note
-also that this session is the \emph{only} place in the course where we discuss the general logic of
-spontaneous symmetry breaking in detail. The next session goes directly to symmetry and band
-structure and does not come back to it, and magnetism and superconductivity are discussed in full
-only much later, in sessions 6 and 5 respectively. For this reason, what we build here has to
-carry these concepts on its own.
+This is the first session of the course, so from before we need only the quantum mechanics of a
+single particle and some linear algebra. We start with the question that organizes the whole course.
+How do we go from a single atom, which we understand rather well, to a \emph{quantum material},
+where electrons that move together give rise to phenomena that no single atom can show?
+
+To answer this question we need a new language, which is second quantization, and a first tool to
+use it, which is mean-field theory. First we will see why a fixed number of particles is not enough,
+and how creation and annihilation operators solve this. Then we will see that the many-body Hilbert
+space grows as $2^L$ with the number of sites $L$. We will also see why a symmetric Hamiltonian can
+have a ground state that is not symmetric.
+
+At the end we will use mean-field theory three times. From the same starting Hamiltonian we obtain a
+charge density wave, a magnet and a superconductor, only by changing the sign and the geometry of
+one interaction term. These three states break translational symmetry, time-reversal symmetry and
+gauge symmetry, and the rest of the course is built on them. Session 2 goes directly to symmetry and
+band structure, superconductivity comes back in full in Session 5, and magnetism in Session 6.
 
 \section{Why quantum materials, and why now}
 
@@ -30,23 +32,28 @@ material is and to explain why we need quantum mechanics, and not classical phys
 it. We should also be able to work with the basics of second quantization, and to rationalize why
 mean-field theory gives rise to spontaneous symmetry breaking.
 
-Quantum materials are already the basis of technologies that we use today. Superconductors make MRI machines possible, since they generate the
-very large magnetic fields that nuclear magnetic resonance needs, and semiconductors are the basis
-of solar cells, on which a large part of our plan for renewable energy depends. In the future,
-almost every serious platform for quantum computing, whether it is built from superconductors,
-semiconductors or a combination of the two, is in the end a quantum materials problem. Let us also
-mention briefly that this is connected to several of the UN Sustainable Development Goals. Quantum
-computing is connected to goals 8 and 9, which are economic growth, industry and innovation. Solar
-energy and superconducting or topological electronics with low power consumption are connected to
-goals 7 and 13, which are clean energy and climate action. The international and
-cross-disciplinary character of the field is connected to goal 17, which is partnerships. None of
-this is mathematics, but it is good to remember why we do the mathematics.
+Quantum materials are already the basis of technologies that we use every day. Superconductors make
+MRI machines possible, since they generate the very large magnetic fields that nuclear magnetic
+resonance needs. Semiconductors are the basis of solar cells, on which a large part of our plan for
+renewable energy depends. In the future, almost every serious platform for quantum computing,
+whether it is built from superconductors, semiconductors or a combination of the two, is in the end
+a quantum materials problem.
+
+Let us also mention briefly that this is connected to several of the UN Sustainable Development
+Goals. Quantum computing is connected to the goals on economic growth, industry and innovation.
+Solar energy and superconducting or topological electronics with low power consumption are connected
+to the goals on clean energy and climate action. The international and cross-disciplinary character
+of the field is connected to the goal on partnerships. None of this is mathematics, but it is good
+to remember why we do the mathematics.
 
 In the course we will see two kinds of examples, and it is useful to compare them. Semiconductors
 are in some sense the easy case, since their properties follow from single-particle physics, which
-you have likely seen already in an earlier course on materials. Superconductors are the harder
-case, because to understand them we have to account for how electrons interact with each other
-collectively, and this is the many-body formalism that we start to build in this session.
+you have likely seen already in an earlier course on materials. Superconductors are the harder case,
+because to understand them we have to account for how electrons interact with each other
+collectively. This is the many-body formalism that we start to build in this session. Both have a
+gap in their spectrum, a range of energies with no states, but the two gaps have a different origin.
+The gap of the semiconductor is already felt by a single electron, and the gap of the superconductor
+exists only because the electrons pair.
 
 \section{A tour of the quantum materials we will meet}
 
@@ -54,27 +61,27 @@ Let us first give a short preview of the materials that this formalism will allo
 so that the abstract tools of this session have concrete targets.
 
 \begin{itemize}
-\item \textbf{Insulators}, such as magnesium oxide, sodium chloride or boron
-  nitride, where a finite band gap does not allow electrons to propagate. \emph{Topological}
-  insulators look the same in the bulk, but they behave in a completely different way at the edge,
-  and we will need one full session to explain this difference.
+\item \textbf{Insulators}, such as magnesium oxide, sodium chloride or boron nitride, where a finite
+  band gap does not allow electrons to propagate. \emph{Topological} insulators look the same in the
+  bulk, but they behave in a completely different way at the edge, and Session 3 explains this
+  difference.
 \item \textbf{Semiconductors}, such as gallium nitride, silicon and gallium arsenide, which have the
   same single-particle description as insulators but are lightly doped. For this reason they have
   free carriers, and these carriers are the ones that do the work in electronics and solar cells.
 \item \textbf{Magnets.} Ferromagnets, antiferromagnets and spin spirals are all \emph{correlated}
   materials, in the sense that they exist only because electrons repel each other through the
   Coulomb interaction. A different and more exotic case is the \emph{quantum magnet}, where there
-  are local moments at every site but they are so strongly entangled with each other that the
-  material has no net magnetization at all at the microscopic level, and every site forms a singlet
-  with its neighbors. We will come back to these systems in detail later in the course.
+  are local moments at every site. These moments are so strongly entangled with each other that the
+  material has no net magnetization at the microscopic level, and every site forms a singlet with
+  its neighbors. We come back to these systems in Session 8.
 \item \textbf{Dirac and topological matter.} The prototype is graphene, which is a single honeycomb
   layer of carbon, where electrons propagate with a topologically protected phase that is called a
   Berry phase. The same family includes quantum spin Hall insulators, which have helical edge
   states, Chern insulators, which have chiral edge states, and chiral superconductors, which host
   Majorana excitations.
-\item \textbf{Superconductors.} These go from conventional superconductors mediated by phonons,
-  such as aluminum, to \emph{correlated} superconductors such as the cuprates and the pnictides,
-  whose mechanism is still one of the biggest open problems in the field.
+\item \textbf{Superconductors.} These go from conventional superconductors mediated by phonons, such
+  as aluminum, to \emph{correlated} superconductors such as the cuprates and the pnictides. The
+  mechanism of the correlated ones is still one of the biggest open problems in the field.
 \item \textbf{Fractional quantum matter.} Here the fundamental excitations are real fractions of an
   electron. The fractional quantum Hall state is the best established example, and it has been
   observed for decades in materials such as gallium arsenide. Fractional Chern insulators are a
@@ -82,73 +89,86 @@ so that the abstract tools of this session have concrete targets.
   for new quantum devices.
 \end{itemize}
 
+The first two items of this list differ only in how the bands of a single electron are filled. The
+states are filled up to the Fermi level $E_F$. In a metal $E_F$ cuts a band, so there are empty
+states next to the occupied ones, and the electrons can move. In an insulator $E_F$ lies in the gap,
+with a full valence band below it and an empty conduction band above it. Doping leaves the bands as
+they are. It adds a few electrons to the conduction band or a few holes to the valence band, and
+these carry the current.
+
 \section{Emergent quasiparticles and what the lattice gives us}
 
-Let us now state the puzzle that motivates everything that follows. All this phenomenology is
-built from the same four ingredients, which are electrons, protons, neutrons and photons, and a
-single isolated atom shows none of it. In a single atom there is no fractionalization, there are no
+Let us now state the puzzle that motivates everything that follows. All this phenomenology is built
+from the same four ingredients, which are electrons, protons, neutrons and photons, and a single
+isolated atom shows none of it. In a single atom there is no fractionalization, there are no
 vortices, no magnons and no spinons. So how can a lattice of identical atoms give rise to so many
-different kinds of collective behavior? Before we build the formalism to answer this question, it
-is useful to know what we are looking for. Some of the emergent quasiparticles that we will meet are
-the following.
+different kinds of collective behavior?
+
+Before we build the formalism to answer this question, it is useful to know what we are looking for.
+We can think of a quasiparticle as a collective motion of many atoms or electrons that behaves as a
+single particle, with its own energy, spin and charge. Some of the emergent quasiparticles that we
+will meet are the following.
 
 \begin{itemize}
 \item \textbf{Phonons.} These are lattice vibrations, and they are the simplest quasiparticle of
   all, since they exist also in classical physics.
 \item \textbf{Magnons.} These are spin-1 excitations of a magnetically ordered state, which are
   small precessions of the local moment that carry energy and spin through the material. Note that
-  magnons can propagate also in a Mott insulator, where charge cannot propagate, so a magnetic
-  insulator can still carry spin and heat.
+  magnons can propagate also in a Mott insulator, which is insulating because its electrons repel
+  each other. Charge cannot propagate there, but a magnetic insulator can still carry spin and heat.
 \item \textbf{Spinons.} These are spin-1/2 excitations without charge that live in quantum magnets,
   where time-reversal symmetry is \emph{not} broken. In some sense a spinon is only the spin part of
   an electron, without its charge part, and this is an example of electron fractionalization that
   is called spin-charge separation.
-\item \textbf{Dirac fermions.} These are electrons with a linear dispersion that look massless, and
-  they do not come from interactions but from the geometry of the lattice, as in the standard
-  example of the honeycomb lattice of graphene.
+\item \textbf{Dirac fermions.} These are electrons with a linear dispersion that look massless. They
+  do not come from interactions but from the geometry of the lattice, as in the honeycomb lattice of
+  graphene.
 \item \textbf{Vortices.} These are topological defects in the phase of a superconductor, and they
-  are dynamical quasiparticles themselves. The same superconducting phase gives rise to flux quantization and
-  to the Josephson effect, and these are the basis of some of our most precise measurements of the
-  ratio between Planck's constant and the electron charge.
+  are dynamical quasiparticles themselves. The same superconducting phase gives rise to flux
+  quantization and to the Josephson effect. These two effects were the basis of some of our most
+  precise measurements of the ratio between Planck's constant and the electron charge, and now both
+  constants have exact values in SI units.
 \end{itemize}
 
-The summary slide of the course for this list also shows Majorana fermions, which we will meet
-again soon in connection with chiral superconductors, and anyons, next to these five. Anyons in
-particular are not discussed further in this session, neither in the slides nor in the lecture.
-They belong to the material on the fractional quantum Hall effect in a later session, and we
-mention them here only so that the name is familiar.
+Two more emergent particles belong to this list. The first are Majorana fermions, which we meet in
+Session 5 in connection with chiral superconductors. The second are anyons, which belong to the
+fractional quantum Hall effect of Session 4, and we mention them here only so that the name is
+familiar.
 
 \section{Setting up the formalism with the Schrödinger equation in two ways}
 
 Every quantum mechanical system is described by the Schrödinger equation, which is built from a
-Hamiltonian acting on a wave function, where for our purposes we can think of the Hamiltonian as a
-matrix. If we know the wave function at time zero and the Hamiltonian, in principle we can
-integrate this equation forward in time and know the state at any later time. This statement is
-completely general, and it holds both when the wave function describes one particle and when it
-describes a whole many-body system. In practice, however, the difference is very large. Single-particle problems can always be solved exactly, in every case that is relevant
-for us. Many-body problems in general cannot, and the difficulty grows very fast with the size of
-the system, as we will see in a concrete way below. Since most of the quantum matter that we are
-interested in is truly many-body, we need a systematic way to deal with this difficulty, even if
+Hamiltonian acting on a wave function. For our purposes we can think of the Hamiltonian as a matrix.
+If we know the wave function at time zero and the Hamiltonian, in principle we can integrate this
+equation forward in time and know the state at any later time. This statement is completely general,
+and it holds both when the wave function describes one particle and when it describes a whole
+many-body system.
+
+In practice, however, the difference is very large. Single-particle problems can always be solved
+exactly, in every case that is relevant for us. Many-body problems in general cannot, because the
+motion of each particle depends on where all the others are. The difficulty grows very fast with the
+size of the system, as we will see in a concrete way below. Most of the quantum matter that we are
+interested in is truly many-body. So we need a systematic way to deal with this difficulty, even if
 this way is often approximate, and this is what we build in this session.
 
 \subsection{First quantization}
 
-When the electrons can be treated as independent of each other, we can describe the system with a
-single-particle wave function that lives in an ordinary Hilbert space. This is what is called
-\emph{first quantization}, which is the language that you already know from a standard course on
-quantum mechanics. It is a very capable tool, and it is enough to describe metals, semiconductors,
-insulators and even topological insulators.
+We can describe the system with a wave function with a fixed number of particles, which for
+independent electrons is a single-particle wave function that lives in an ordinary Hilbert space.
+This is what is called \emph{first quantization}, which is the language that you already know from a
+standard course on quantum mechanics. It is a very capable tool, and it is enough to describe
+metals, semiconductors, insulators and even topological insulators.
 
 \subsection{Second quantization}
 
 First quantization assumes that the number of particles is fixed, and this assumption fails for a
-whole class of quantum materials. It fails for any system where the electrons are not independent,
-and also, which is more surprising, for systems where the \emph{number} of electrons is itself not
-fixed. For these systems we need \emph{second quantization}, which is a formalism that is not built
-around the question of ``how many electrons are present'' but around how electrons are created and
-destroyed. This formalism is essential for superconductors, superfluids and correlated materials in
-general, and it is what makes phenomena such as spinon fractionalization straightforward to
-describe at all.
+whole class of quantum materials. For interacting electrons it still works, but the wave function
+depends on the coordinates of all of them at once. It fails, which is more surprising, for systems
+where the \emph{number} of electrons is itself not fixed. For these systems we need \emph{second
+quantization}, which is a formalism that is not built around the question of ``how many electrons
+are present'' but around how electrons are created and destroyed. This formalism is essential for
+superconductors, superfluids and correlated materials in general, and it is what makes phenomena
+such as spinon fractionalization straightforward to describe at all.
 
 \section{A warm-up in first quantization, and the puzzle that breaks it}
 
@@ -160,18 +180,18 @@ level'' and ``one electron in the first excited level'' are two different single
 and we can also take superpositions of the two. In every case, however, there is exactly one
 electron in the system.
 
-Now let us say that we want to describe a quantum dot in a coherent
-superposition of zero electrons and two electrons, each with 50\% probability. We cannot write this
-as an ordinary wave function, because a wave function needs a fixed number of coordinates, and it
-makes no sense to have zero coordinates and two coordinates ``at the same time.'' This example is
-not artificial. This kind of reasoning, about a number of electrons that fluctuates, is what allows
-us to understand how local magnetic moments couple to each other in real oxides, which is the basis
-of the Goodenough-Kanamori rules that predict ferromagnetism or antiferromagnetism. It is also part
-of the definition of a superconductor, whose mean-field order parameter conserves only the
-\emph{parity} of the electron number and not the number itself. This description of
-superconductors, which does not conserve the number of particles, has its own name, the
-Bogoliubov-de Gennes formalism. The slides introduce it here, but we will only use it in practice
-when we reach the session on superconductivity.
+Now let us say that we want to describe a quantum dot in a coherent superposition of zero electrons
+and two electrons, each with 50\% probability. We cannot write this as an ordinary wave function. A
+wave function needs a fixed number of coordinates, and it makes no sense to have zero coordinates
+and two coordinates at the same time.
+
+This example is not artificial. Reasoning about a number of electrons that fluctuates is what allows
+us to understand how local magnetic moments couple to each other in real oxides. This is the basis
+of the Goodenough-Kanamori rules, which predict ferromagnetism or antiferromagnetism. It is also
+part of the definition of a superconductor, whose mean-field order parameter conserves only the
+\emph{parity} of the electron number and not the number itself. This description of superconductors,
+which does not conserve the number of particles, has its own name, the Bogoliubov-de Gennes
+formalism. We use it in practice in Session 5.
 
 \section{Building second quantization with creation and annihilation operators}
 
@@ -194,10 +214,14 @@ H_\text{hop} = t\left(c_0^\dagger c_1 + c_1^\dagger c_0\right),
 \end{equation}
 
 and we read it as ``destroy an electron at 1 and create one at 0'' plus the reverse process. If we
-start from the vacuum and apply creation operators, we obtain all the states of the two-site
-system. These are $|0\rangle$, then $c_0^\dagger|0\rangle$ with one electron at site 0, then
+start from the vacuum and apply creation operators, we obtain all the states of the two-site system.
+These are $|0\rangle$, then $c_0^\dagger|0\rangle$ with one electron at site 0, then
 $c_1^\dagger|0\rangle$ with one electron at site 1, and finally $c_0^\dagger c_1^\dagger|0\rangle$
 with both sites occupied.
+
+One electron has two levels, which are the antisymmetric combination of the two sites, with the
+energy $-t$, and the symmetric one, with the energy $+t$. We write $+t$ here, and from Section 1.13
+on the hopping is $-t$, so the two combinations exchange their levels.
 
 \begin{notebookbox}{\texttt{session1.ipynb}, ``The spectra of a dimer'' (Core)}
 Build this two-site system and diagonalize it. Check that the Fock states above give the same
@@ -207,20 +231,23 @@ we add any interactions.
 
 \section{Enforcing fermionic statistics}
 
-Up to now nothing distinguishes fermions from bosons, and everything above applies to both in the
-same way. The difference is introduced through the algebra of the operators. Fermi statistics
-requires that the many-body wave function changes sign when we exchange two particles, and a
-direct consequence is that a given single-particle level can have zero fermions or one fermion,
-but never two. We impose this with anticommutation relations,
+The vacuum (1.1) and the hopping (1.2) are the same for fermions and for bosons. The list of the
+four states above already used that the particles are fermions, since two bosons can also share a
+site. The difference is introduced through the algebra of the operators. Fermi statistics requires
+that the many-body wave function changes sign when we exchange two particles. A direct consequence
+is that a given single-particle level can have zero fermions or one fermion, but never two. We
+impose this with anticommutation relations, where the curly bracket of two operators is their
+product in one order plus their product in the other order,
 
 \begin{equation}
 \{c_i, c_j^\dagger\} = \delta_{ij}, \qquad \{c_i, c_j\} = \{c_i^\dagger, c_j^\dagger\} = 0.
 \end{equation}
 
-The second relation is the important one. If we take $i=j$ it gives $(c_i^\dagger)^2 = 0$, which
-means that we cannot create two electrons in the same level. At the same time it imposes the
-antisymmetry of the wave function, so the Pauli exclusion principle is part of the algebra itself
-and we do not need to add it by hand.
+The second relation is the important one. If we take $i=j$ it gives $(c_i^\dagger)^2 = 0$, meaning
+that we cannot create two electrons in the same level. For $i\neq j$ it gives $c_i^\dagger
+c_j^\dagger=-c_j^\dagger c_i^\dagger$, which is the antisymmetry of the wave function when we
+exchange two fermions. So the Pauli exclusion principle is part of the algebra itself, and we do not
+need to add it by hand.
 
 \section{First versus second quantization for the same problem}
 
@@ -230,7 +257,8 @@ matrix elements $t_{ij}$ between orbitals $i,j$. The second-quantized version ha
 multiplied by $c_i^\dagger c_j$. To diagonalize either of them we use the same unitary
 transformation $U$, and we obtain the same eigenvalues. The only formal difference is that in first
 quantization the coefficients that diagonalize the Hamiltonian form a vector, while in second
-quantization they become operators. The physics is the same in both cases.
+quantization they become operators. Each of these operators creates an electron in one eigenstate.
+The physics is the same in both cases.
 
 \section{Where the two formalisms differ and the exponential growth of the many-body problem}
 
@@ -244,15 +272,18 @@ sides of this comparison explicitly.
 
 \input{figures/s01f01_fockspace}
 
-In general, for $L$ sites the single-particle problem is an $L \times L$ matrix, while the
-many-body problem is a $2^L \times 2^L$ matrix, and we need $2^L$ coefficients only to write the
-ground-state wave function. This is the reason why $L \approx 20$ is already close to the practical
-limit of what we can do by brute force. The exact rate of growth depends on the kind of site that we
-have. Spinful fermions have four states per site, which are empty, up, down and doubly occupied.
-Spinless fermions have two, and they are relevant when a single spin species is isolated by strong
-magnetism or a strong field. Pure spin sites, which we will need later in the course for quantum
-magnets and Kondo systems, also give an exponential growth, but with a different underlying
-algebra.
+In general, for $L$ sites the single-particle problem is an $L \times L$ matrix, while the many-body
+problem is a $2^L \times 2^L$ matrix. We need $2^L$ coefficients only to write the ground-state wave
+function. This is the reason why $L \approx 20$ is already close to the practical limit of what we
+can do by brute force. First quantization does not avoid this growth. For $N$ interacting spinless
+electrons it also needs all the $\binom{L}{N}$ states with $N$ electrons, and its small $L\times L$
+matrix is the one of a single particle.
+
+The exact rate of growth depends on the kind of site that we have. Spinful fermions have four states
+per site, which are empty, up, down and doubly occupied. Spinless fermions have two, and they are
+relevant when a single spin species is isolated by strong magnetism or a strong field. Pure spin
+sites, which we need in Session 8 for quantum magnets and Kondo systems, also give an exponential
+growth, but with a different underlying algebra.
 
 \section{A first look at eigenstates in finite tight-binding islands}
 
@@ -270,8 +301,8 @@ and that we can measure in experiments.
 \begin{notebookbox}{\texttt{session1.ipynb}, ``Finite sized chains'' (Core), and ``Density of states of a finite system as a function of the system size'' (Challenge)}
 Diagonalize a finite chain or island, and look at how the spatial profiles of the eigenstates and
 the density of states change when you make the system larger. This is the numerical version of the
-particle-in-a-box argument above, and it is a good place to build intuition for how we approach an
-infinite periodic system, which we treat in session 2, starting from the finite-size case.
+particle-in-a-box argument above. It is also a good place to see how we reach an infinite periodic
+system from the finite-size case, which we do in Session 2.
 \end{notebookbox}
 
 We will use two software tools in all sessions. The first one is
@@ -290,33 +321,43 @@ since an object is in one place and not in another, and a system evolves forward
 usually not backward. So why do the symmetries of the Hamiltonian so often not survive in the
 ground state?
 
-Let us start with an example from daily life, which is a group of colleagues who sit at a
-table for a meal, with bread on both sides of each person. Each person has to choose between the
-bread on the left and the bread on the right. There is of course a ``correct'' answer from
-etiquette, but let us say that nobody knows it. Some people will take the left one and others the
-right one, and once the choice is made, everybody at the table ends up in one of two equally good
-configurations, which are everybody-left or everybody-right. The initial setup, with bread on both
-sides, was perfectly symmetric. The final result is not. This difference,
-a symmetric problem with a solution that is not symmetric, is spontaneous symmetry breaking on a
-small scale.
+Let us start with an example from daily life, which is a group of colleagues who sit at a table for
+a meal, with bread on both sides of each person. Each person has to choose between the bread on the
+left and the bread on the right. There is of course a ``correct'' answer from etiquette, but let us
+say that nobody knows it. When the first person takes the bread on the left, the neighbor on that
+side can only take the left one too, and so on around the table. So everybody ends up in one of two
+equally good configurations, which are everybody-left or everybody-right. The initial setup, with
+bread on both sides, was perfectly symmetric. The final result is not. This difference, a symmetric
+problem with a solution that is not symmetric, is spontaneous symmetry breaking on a small scale.
 
 The same logic, in an exact form, is what happens in a classical Ising ferromagnet. The set of
 ground states of the Hamiltonian is symmetric, since all spins up is as good a solution as all spins
-down. However, if we take a \emph{very} large system, which formally means an infinitely large one,
-or the thermodynamic limit, the system has to choose one of the two, all spins up or all spins down.
-Which one we measure is decided by fluctuations and not by the Hamiltonian, and once it is decided,
-the state that we observe is no longer symmetric, even though the Hamiltonian that produced it was
-always symmetric. The requirement of the thermodynamic limit is essential. Strictly speaking,
-spontaneous symmetry breaking is a statement about infinite systems, and it is a generic feature of
-many-body interactions and correlations, not something that appears for a few particles.
-Figure~\ref{fig:s01:ssb} puts all of this in one picture. It shows a symmetric energy landscape whose
-minima are not symmetric, with a barrier between them that becomes impossible to cross only in the
-thermodynamic limit.
+down. However, let us take a \emph{very} large system, which formally means an infinitely large one.
+This is what is called the thermodynamic limit. The system then has to choose one of the two, all
+spins up or all spins down. Which one we measure is decided by fluctuations and not by the
+Hamiltonian. Once it is decided, the state that we observe is no longer symmetric, even though the
+Hamiltonian that produced it was always symmetric.
+
+The requirement of the thermodynamic limit is essential. Strictly speaking, spontaneous symmetry
+breaking is a statement about infinite systems, and it is a generic feature of many-body
+interactions and correlations, not something that appears for a few particles.
+Figure~\ref{fig:s01:ssb} puts all of this in one picture. It shows the energy as a function of the
+\emph{order parameter}, which is a quantity that is zero in a symmetric state and nonzero once the
+symmetry is broken, such as the magnetization of the ferromagnet. The energy is symmetric and its
+minima are not, and the barrier between them becomes impossible to cross only in the thermodynamic
+limit.
 
 \input{figures/s01f02_ssb}
 
-This gives us a useful way to classify states of matter, according to \emph{which} symmetry they
-break spontaneously.
+In a quantum system the barrier is crossed by tunneling. A finite system tunnels between the two
+minima, so its ground state has the same weight on both of them and it is symmetric. This tunneling
+dies out when the system grows. Let us take for example an Ising chain with a small transverse
+field, which flips the spins one at a time. To go from all spins up to all spins down the field has
+to flip every spin, so the tunneling falls exponentially with the length of the chain. It goes to
+zero only in the thermodynamic limit, where the chain can stay in the state that it chose.
+
+Spontaneous symmetry breaking gives us a useful way to classify states of matter, according to
+\emph{which} symmetry they break.
 
 \begin{itemize}
 \item Broken \textbf{time-reversal symmetry} gives classical magnets. The magnetization is odd under
@@ -324,47 +365,51 @@ break spontaneously.
 \item Broken \textbf{inversion symmetry} gives ferroelectrics. These are materials that
   develop an electric polarization spontaneously, which is the electric analog of a magnetization,
   and in this way they break the inversion symmetry of the underlying crystal.
-\item Broken \textbf{gauge symmetry} gives superconductors. The phase of the pairing order
-  parameter, or equivalently the phase of the creation and annihilation operators, becomes physical
-  once the order appears. Many observable superconducting phenomena, such as the Josephson effect,
-  are direct consequences of fluctuations of this broken phase, and we will discuss this in detail in
-  the session on superconductivity.
+\item Broken \textbf{gauge symmetry} gives superconductors. This symmetry is the freedom to multiply
+  every annihilation operator by the same phase, which changes nothing in an ordinary metal. The
+  phase of the pairing order parameter, or equivalently the phase of the creation and annihilation
+  operators, becomes physical once the order appears. Many observable superconducting phenomena,
+  such as the Josephson effect, are direct consequences of fluctuations of this broken phase, and we
+  discuss them in Session 5.
 \end{itemize}
 
-This classification by symmetry is useful, but it does not capture everything. Topological materials, such as topological insulators and fractional Chern
-insulators, can have \emph{exactly} the same broken or unbroken symmetries as an ordinary trivial
-material and still behave in a completely different way. The reason for this is that they differ in
-their topological classification and not in their symmetry classification. This difference is the
-topic of a full session later in the course. For now, we only keep in mind that the question of
-``which symmetry is broken'' does not give the full description of quantum matter.
+This classification by symmetry is useful, but it does not capture everything. Topological
+materials, such as topological insulators and fractional Chern insulators, can have the same broken
+or unbroken symmetries as an ordinary trivial material and still behave in a completely different
+way. The reason for this is that they differ in their topological classification and not in their
+symmetry classification. This difference is the topic of Session 3. For now, we only keep in mind
+that the question of ``which symmetry is broken'' does not give the full description of quantum
+matter.
 
 Every case of spontaneous symmetry breaking also comes with its own emergent quasiparticle, which is
 the low-energy fluctuation of the order that has formed. The following table lists three cases.
 
 \begin{center}
-\begin{tabular}{|l|l|l|c|c|l|}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|l|l|c|c|p{2.8cm}|}
 \hline
 \textbf{Broken symmetry} & \textbf{Realized in} & \textbf{Quasiparticle} & \textbf{Spin} & \textbf{Charge} & \textbf{Gap} \\
 \hline
-Continuous translational & Crystals & Phonon & 0 & 0 & Gapless (always) \\
-Spin-rotational $SO(3)$ & Magnets & Magnon & 1 & 0 & Gapless (gapped with anisotropy) \\
+Continuous translational & Crystals & Acoustic phonon & 0 & 0 & Gapless (always) \\
+Spin-rotational $SO(3)$ & Magnets & Magnon & 1 & 0 & Gapless (gapped\newline with anisotropy) \\
 Gauge & Superconductors & Higgs mode & 0 & 0 & Gapped \\
 \hline
 \end{tabular}
 \end{center}
 
 Note that magnons and the Higgs mode both have zero charge but very different spin, and that only
-the phonon is gapless in every material. Magnons are gapless when the broken spin-rotational
-symmetry is continuous, and they become gapped when a magnetic anisotropy breaks this symmetry
-explicitly. The Higgs mode, which is an oscillation of the amplitude of the order parameter, is
-always gapped.
+the acoustic phonon is gapless in every material. Magnons are gapless when the broken
+spin-rotational symmetry is continuous. They become gapped when a magnetic anisotropy, which gives a
+lower energy to one direction of the spins, breaks this symmetry explicitly. The Higgs mode, which
+is an oscillation of the amplitude of the order parameter, is always gapped.
 
 Since we cannot run time backward in the lab to check if a material breaks time-reversal symmetry,
 we measure instead quantities that are themselves odd under time reversal. Two of them are
 especially useful. The first one is the \textbf{Hall conductivity}, which is a transverse current
-generated by a longitudinal voltage. The second one is the \textbf{magneto-optical Kerr effect},
-which is a different optical reflection for left-handed and right-handed circularly polarized light.
-A nonzero signal in either of them is direct evidence of broken time-reversal symmetry.
+generated by a longitudinal voltage, in its antisymmetric part $\sigma_{xy}=-\sigma_{yx}$. The
+second one is the \textbf{magneto-optical Kerr effect}, which is a different optical reflection for
+left-handed and right-handed circularly polarized light. A nonzero signal in either of them at zero
+applied magnetic field is direct evidence of broken time-reversal symmetry.
 
 With this we can finally give a precise and formal definition of a magnet, which goes beyond ``the
 object that sticks to your fridge''. A magnet is a many-body state whose wave function is not
@@ -375,13 +420,16 @@ invariant under the time-reversal operator $\hat T$,
 \hat T|\Psi\rangle \neq |\Psi\rangle \;\Rightarrow\; \text{magnetic}.
 \end{equation}
 
+Here equal means equal up to a phase, and the test is for an even number of electrons, since for an
+odd number $\hat T^2=-1$ and no state passes.
+
 The north and south poles of a bar magnet are exchanged under time reversal, since a magnetic pole
 is connected to an orbital angular momentum and angular momenta change sign under $\hat T$. For this
 reason a bar magnet does not pass the invariance test in (1.4), and it is magnetic according to this
 definition. A plain stick that is not magnetic, on the other hand, looks the same under time
 reversal and passes the test.
 
-Let us now build this general picture explicitly, three times.
+In the next sections we build this general picture explicitly, three times.
 
 \section{The general interacting Hamiltonian, and the tool we will use on it}
 
@@ -393,24 +441,28 @@ H = \sum_{ij} t_{ij}\, c_i^\dagger c_j \;+\; \sum_{ijkl} V_{ijkl}\, c_i^\dagger 
 \end{equation}
 
 which is a free part, single-particle and exactly solvable, plus a quartic interaction. The
-interaction itself can come from the plain electrostatic Coulomb repulsion, or from an effective
-interaction mediated by some other quasiparticle, such as phonons, magnons or plasmons, which can
-make the total interaction attractive instead of repulsive. We will treat these interactions in a
-phenomenological way, as given effective models, and we will not derive them microscopically from
-first principles.
+interaction itself can come from the plain electrostatic Coulomb repulsion. It can also be an
+effective interaction mediated by some other quasiparticle, such as phonons, magnons or plasmons,
+and this can make the total interaction attractive instead of repulsive. We will treat these
+interactions in a phenomenological way, as given effective models, and we will not derive them
+microscopically from first principles.
 
 To solve (1.5) exactly is in general impossible, for the exponential reason of Section 1.9.
 \textbf{Mean-field theory} is the tool that still allows us to obtain systematic solutions from it,
-even if they are approximate, and it can predict a wide range of symmetry-broken states. In this
-session we will study three of them, which are the same three cases that we classified in Section
-1.11.
+even if they are approximate, and it can predict a wide range of symmetry-broken states. We can
+think of each electron as moving in the average field of all the others. This field depends on the
+state of the electrons, and the state depends on the field, so we have to find both together.
+
+In this session we will study three symmetry-broken states. Two of them, the magnet and the
+superconductor, are in the classification of Section 1.11. The third one is the charge density wave,
+which breaks the translational symmetry of the lattice.
 
 \begin{enumerate}
 \item \textbf{Broken time-reversal symmetry}, which is magnetism. If we run the movie of the system
    backward, it looks different from the original.
-\item \textbf{Broken (lattice translational) symmetry}, which is the charge density wave. A
-   Hamiltonian that is the same at every site at the start ends up with charge on some sites and
-   not on others.
+\item \textbf{Broken lattice translational symmetry}, which is the charge density wave. A
+   Hamiltonian that is the same at every site at the start ends up with charge on some sites and not
+   on others.
 \item \textbf{Broken gauge symmetry}, which is superconductivity. The system develops an order
    parameter with a physical phase, which the symmetry of the original Hamiltonian does not allow.
 \end{enumerate}
@@ -420,10 +472,9 @@ equation from which each one is developed and the session where it appears again
 
 \input{figures/s01f03_threechannels}
 
-Two of the three cases of this session, which are magnetism and superconductivity, will come back
-later in the course in their own sessions, where we treat them in much more detail. You can think of
-what follows as a first pass, whose goal is to set up the mean-field method itself, and not as the
-final discussion of either of them.
+Two of the three cases of this session come back in their own sessions, where we treat them in much
+more detail. Superconductivity is the topic of Session 5, and magnetism of Session 6. What follows
+is a first pass, whose goal is to set up the mean-field method itself.
 
 \section{Worked example 1, the charge density wave}
 
@@ -436,37 +487,48 @@ H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) + V\sum_n c_n^\dagge
 
 In this form, every site is equivalent because of translational symmetry. The quartic term is the
 difficult one, so mean-field theory factorizes it. We replace one pair of operators by its
-expectation value, and we keep the rest as it is. This is an \emph{uncontrolled} approximation, and
-a more rigorous way exists with a path integral and a saddle-point approximation, but it is the
-practical method that we will use in the whole course. As a result, the interaction term becomes a
-single-particle onsite energy that depends on the position. Nothing forces the expectation value
-$\langle c_n^\dagger c_n\rangle$ to be the same at every site, so even if the bare Hamiltonian (1.6)
-is translationally symmetric, the mean-field solution does not have to be. This difference, a
-symmetric Hamiltonian with an asymmetric ground state, \emph{is} the charge density wave, and it is
-the same difference that Section 1.11 described in the abstract.
+expectation value, and we keep the rest as it is. This is an \emph{uncontrolled} approximation,
+meaning that no small parameter tells us how good it is, but it is the practical method that we will
+use in the whole course. As a result, the interaction term becomes a single-particle onsite energy
+that depends on the position. With $n_n=c_n^\dagger c_n$, site $n$ has the onsite energy $V(\langle
+n_{n-1}\rangle+\langle n_{n+1}\rangle)$, and this is what is called the Hartree mean field. The same
+interaction also gives a Fock term, which changes the hopping, and we leave it out.
 
-More rigorously, mean-field theory is a variational search over single-particle product
-states, where we minimize $\langle H\rangle$ with respect to the bilinear expectation values $\langle
-c_i^\dagger c_j\rangle$ that define the mean-field Hamiltonian. Since the Hamiltonian depends on
-these expectation values and the expectation values depend on the Hamiltonian, we solve the problem
+We take half filling, which is one electron for every two sites. Why does the charge then alternate?
+An electron raises the onsite energy of its two neighbors, so the other electrons avoid these two
+sites and prefer the next ones. Nothing forces the expectation value $\langle c_n^\dagger
+c_n\rangle$ to be the same at every site, so even if the bare Hamiltonian (1.6) is translationally
+symmetric, the mean-field solution does not have to be. This difference, a symmetric Hamiltonian
+with an asymmetric ground state, \emph{is} the charge density wave, and it is the same difference
+that Section 1.11 described in the abstract.
+
+More formally, mean-field theory is a variational search over single-particle product states, where
+we minimize $\langle H\rangle$ with respect to the bilinear expectation values $\langle c_i^\dagger
+c_j\rangle$ that define the mean-field Hamiltonian. Since the Hamiltonian depends on these
+expectation values and the expectation values depend on the Hamiltonian, we solve the problem
 self-consistently. We guess a Hamiltonian, we compute the expectation values that it gives, we build
 a new Hamiltonian from them, and we repeat until the process converges. Figure~\ref{fig:s01:mfloop}
-shows this loop, and every worked example below and every notebook box in this chapter uses it.
+shows this loop, and the worked examples below and their notebook boxes use it.
 
 \input{figures/s01f05_selfconsistency}
 
-Numerically, at $V=0$ the spectrum is gapless, which is a metal. When $V$
-grows, a gap opens in the single-particle spectrum and becomes larger, and at the same time the
-charge imbalance between even and odd sites grows from zero toward its maximal value, where it is
-fully polarized. Figure~\ref{fig:s01:cdw} shows the two limits in real space, together with the
-spectrum of each one.
+Numerically, at $V=0$ the spectrum is gapless, which is a metal. When $V$ grows, a gap opens in the
+single-particle spectrum and becomes larger. At the same time the charge imbalance, which is the
+difference between the charges of the even and the odd sites, grows from zero toward its maximal
+value $1$, where it is fully polarized. In the infinite chain the imbalance is not zero for any
+$V>0$, so in mean field there is no threshold, but at small $V$ it is exponentially small. At $V=3t$
+the Hartree imbalance is $0.89$, and the gap is $5.35\,t$. Figure~\ref{fig:s01:cdw} shows the two
+limits in real space, together with the spectrum of each one.
 
 \input{figures/s01f04_cdw}
 
 \begin{notebookbox}{\texttt{session1.ipynb}, ``Symmetry breaking in the spinless fermionic chain'' (Core), and ``Gap opening in a spinless interacting model'' (Challenge)}
-Run the self-consistency loop of Section 1.13 yourself. Start from an unbiased guess, iterate, and
-look at how the charge imbalance on each site grows with $V$, together with the opening of the gap
-in the spectrum and in the density of states.
+Run the self-consistency loop of Section 1.13 yourself. Both cells start the loop from the guess
+\texttt{mf="CDW"}, which picks one of the two charge patterns. The Hamiltonian itself keeps the
+symmetry, since the cells set the external imbalance \texttt{cdw = 0}. Iterate, and look at how the
+charge imbalance on each site grows with $V$, together with the opening of the gap in the spectrum
+and in the density of states. Both cells also keep the Fock term, so at $V=3t$ the imbalance is
+$0.70$ and not the Hartree value $0.89$ of the text.
 \end{notebookbox}
 
 \section{Worked example 2, magnetism}
@@ -482,35 +544,49 @@ The sign of $U$ alone decides the physics. An attractive $U<0$ drives supercondu
 discuss in Section 1.15, and a repulsive $U>0$ drives magnetism, which is the topic of this section.
 
 The mean-field decoupling is done in the same way as before, but now we apply it separately to
-$\langle c_{\uparrow}^\dagger c_\uparrow\rangle$ and $\langle c_\downarrow^\dagger
-c_\downarrow\rangle$, and we obtain a bilinear Hamiltonian with onsite energies that depend on the
-spin. Let us define the magnetization
+$\langle c_{\uparrow}^\dagger c_\uparrow\rangle$ and
+$\langle c_\downarrow^\dagger c_\downarrow\rangle$. We obtain a bilinear Hamiltonian with onsite
+energies that depend on the spin. Each spin feels the density of the other one. For a repulsive $U$
+a site with more spin up costs more energy to an electron of spin down, so the spin down avoids this
+site and the imbalance grows. Let us define the magnetization of a site
 
 \begin{equation}
 m = \langle c_\uparrow^\dagger c_\uparrow\rangle - \langle c_\downarrow^\dagger c_\downarrow\rangle.
 \end{equation}
 
-Self-consistency gives $m=0$ automatically for $U<0$, and a finite $m$ for $U>0$, which is a real
-magnetic solution.
+Self-consistency gives $m=0$ automatically for $U<0$, and in the half-filled chain a finite $m$ for
+$U>0$, which is a real magnetic solution. This moment changes sign from site to site, so the
+solution is an antiferromagnet. Why do the moments of neighboring sites point in opposite
+directions? An electron can hop to the next site only if its spin is opposite to the spin that is
+already there. The electrons lower their energy when they can hop, so opposite neighbors are
+favored.
 
-Let us say precisely \emph{which} symmetry is broken here, using the formal definition in (1.4).
+Let us now say \emph{which} symmetry is broken here, using the formal definition in (1.4).
 Time-reversal symmetry reverses the direction of time and, together with it, every angular momentum
 in the system, including the spin. On the fermionic operators this means that it exchanges
 $c_\uparrow^\dagger c_\uparrow \leftrightarrow c_\downarrow^\dagger c_\downarrow$. Since $m$ in
-(1.8) changes sign under this exchange, a nonzero $m$ means that the ground state does not pass the
-invariance test in (1.4), so it is a magnet by definition. More generally, this is a breaking of the
-\emph{continuous} spin-rotational symmetry, and this continuous symmetry breaking is what gives rise
-to the gapless magnon excitations that appear in the table of Section 1.11. We will study them in
-detail in a later session, and in this session we only need the mean-field ground state itself.
+(1.8) changes sign under this exchange, a state with a nonzero $m$ does not pass the invariance test
+in (1.4). So the ground state is a magnet by definition. More generally, this is a breaking of the
+\emph{continuous} spin-rotational symmetry, and the breaking of a continuous symmetry is what gives
+rise to the gapless magnon excitations that appear in the table of Section 1.11. We will study them
+in detail in Session 6, and in this session we only need the mean-field ground state itself.
 
-Numerically, when we increase $U$ a \textbf{Mott gap} opens in the spectrum, which grows linearly
-with $U$ at large $U$ and is associated with the formation of a real local moment on every site.
+Numerically, when we increase $U$ a \textbf{Mott gap} opens in the spectrum. It grows linearly with
+$U$ at large $U$, and it comes with the formation of a real local moment on every site. In the
+half-filled chain the gap is $Um$, with $m$ the size of the moment, so it approaches $U$ when $m$
+goes to $1$. At $U=3t$ the moment is $0.62$ and the gap is $1.86\,t$.
+
+How good is mean field? We can compare it with the exact solution of the smallest interacting
+system, the Hubbard dimer, which is two sites with two electrons. At large $U$ the mean-field energy
+is $-2t^2/U$, half of the exact $-4t^2/U$. Mean field also gives a magnetic moment for $U>2t$, while
+the exact ground state is a singlet with $m=0$ for every $U$. In a system this small the broken
+symmetry comes from the approximation, as Section 1.11 explains.
 
 \begin{notebookbox}{\texttt{session1.ipynb}, ``The interacting Hubbard dimer'' (Core), ``Magnetic order driven by interactions in a chain'' (Core), ``Gap opening of the Hubbard model in a chain'' (Challenge), and ``Gap opening in the Hubbard model on the honeycomb lattice'' (Challenge)}
 Start with the two-site case, the dimer, to see how the self-consistency loop converges in a small
 system that you can check by hand. Then go to the extended chain and finally to the honeycomb
-lattice, which uses the same finite-island geometries of Section 1.10 but now with interactions, and
-look at how the Mott gap opens and grows with $U$.
+lattice, which is the lattice of the islands of Section 1.10, now infinite and with interactions.
+Look at how the Mott gap opens and grows with $U$.
 \end{notebookbox}
 
 \section{Worked example 3, superconductivity and broken gauge symmetry}
@@ -523,12 +599,14 @@ also take an expectation value of two creation operators, or of two annihilation
 \Delta = \langle c_i c_j\rangle.
 \end{equation}
 
+For the onsite term of (1.7) the two operators have opposite spins, $\Delta=\langle
+c_{i\downarrow}c_{i\uparrow}\rangle$, since $c_{i\uparrow}c_{i\uparrow}=0$.
+
 This anomalous term, which is called a ``pairing'' term, looks qualitatively different from all the
 terms that we wrote so far, but it is a valid mean-field term. In the self-consistent solution,
 $\Delta$ is zero for repulsive interactions and can become nonzero for attractive ones, and this is
-the superconducting order parameter. This worked example is only in the slides, and there is no
-notebook section for it in this session. The pairing formalism, which is the Bogoliubov-de Gennes
-formalism that we need to solve it numerically, is left for the session on superconductivity.
+the superconducting order parameter. The notebook of this session has no section on this example. To
+solve it numerically we need the Bogoliubov-de Gennes formalism, which we build in Session 5.
 
 Why does this order break gauge symmetry? A gauge transformation acts on the operators as
 
@@ -536,48 +614,47 @@ Why does this order break gauge symmetry? A gauge transformation acts on the ope
 c \to c\, e^{i\varphi}, \qquad c^\dagger \to c^\dagger e^{-i\varphi}.
 \end{equation}
 
-Any term built from one creation operator and one annihilation operator, $c^\dagger c$, is invariant
-under (1.10), since the two phases cancel. However, the pairing term in (1.9) is built from
-\emph{two} annihilation operators, or two creation operators, so under the same transformation it
-gets a phase $e^{2i\varphi}$, or $e^{-2i\varphi}$, which does not cancel. For this reason a
-superconductor with $\Delta \neq 0$ breaks the gauge symmetry of the Hamiltonian spontaneously, which
-is the ``broken gauge symmetry'' case in the classification of Section 1.11. This is directly
-connected to the puzzle of Section 1.5 about a fluctuating number of electrons. To break gauge
-symmetry and to lose a fixed number of particles are, physically, the same statement. A mean-field
-superconductor does not have a fixed number of electrons, only a fixed parity.
+In a term with one creation operator and one annihilation operator, $c^\dagger c$, the two phases
+cancel. In the pairing term of (1.9), with \emph{two} annihilation operators, they add, so $\Delta$
+gets the phase $e^{2i\varphi}$. The Hamiltonian (1.7) has as many creation as annihilation operators
+in each term, so it has the symmetry. A state with $\Delta \neq 0$ breaks it spontaneously, which is
+the case of broken gauge symmetry in the classification of Section 1.11.
+
+This is directly connected to the puzzle of Section 1.5 about a fluctuating number of electrons. To
+break gauge symmetry and to lose a fixed number of particles are, physically, the same statement.
+The pairing term creates or destroys two electrons at a time, so in a mean-field superconductor the
+number of electrons is not fixed, and only its parity is.
 
 \section{Closing summary}
 
 \begin{itemize}
 \item Quantum materials realize a very large range of phenomena, such as topological order,
   fractionalization and correlated superconductivity, that no single atom shows on its own. The
-  central question of this course is to understand how these phenomena emerge from electrons in a
-  lattice.
-\item \textbf{Second quantization} is the language that allows us to treat in the same way systems
-  with a fixed number of particles, which are single-particle systems, and systems with a
-  fluctuating number of particles, which are many-body systems. It is built from creation and
+  central question of this course is how these phenomena emerge from electrons in a lattice.
+\item \textbf{Second quantization} is a language that treats in the same way systems with a fixed
+  number of particles and systems where this number fluctuates. It is built from creation and
   annihilation operators that satisfy the anticommutation relations (1.3).
-\item The many-body Hilbert space grows as $2^L$, as we saw in Section 1.9, and for this reason
-  interacting problems need a systematic approximation and not brute-force diagonalization.
+\item The many-body Hilbert space grows as $2^L$ for spinless fermions and as $4^L$ with spin, as we
+  saw in Section 1.9. For this reason interacting problems need a systematic approximation and not
+  brute-force diagonalization.
 \item \textbf{Spontaneous symmetry breaking} is the general phenomenon where a symmetric Hamiltonian
   gives an asymmetric ground state in the thermodynamic limit. We can classify states of matter by
-  the symmetry that they break, which is time-reversal for magnets, inversion for ferroelectrics
-  and gauge for superconductors, and each case has its own emergent quasiparticle. A magnet has the
-  precise and formal definition given in (1.4). Topological materials show that this
-  classification does not cover all cases.
+  the symmetry that they break, which is time reversal for magnets, inversion for ferroelectrics and
+  gauge symmetry for superconductors. Each case has its own emergent quasiparticle. A magnet has the
+  formal definition of (1.4). Topological materials show that this classification does not cover all
+  cases.
 \item \textbf{Mean-field theory} gives the practical method. We factorize the interacting
   Hamiltonian (1.5) by taking an expectation value of part of the quartic term, and then we solve
   the resulting single-particle problem self-consistently.
 \item The same procedure, applied to three different interaction channels, gives three different
-  symmetry-broken states. These are a charge density wave from (1.6), with broken translational
-  symmetry, a magnet from (1.7)-(1.8), with broken time-reversal symmetry, and a superconductor from
-  (1.9)-(1.10), with broken gauge symmetry. Magnetism and superconductivity each have a full session
-  later in the course, and the versions of this session are a first pass.
+  symmetry-broken states. The first is a charge density wave from (1.6), with broken translational
+  symmetry. The second is a magnet from (1.7) and (1.8), with broken time-reversal symmetry. The
+  third is a superconductor from (1.9) and (1.10), with broken gauge symmetry. Superconductivity has
+  its own full session in Session 5 and magnetism in Session 6, and the versions of this session are
+  a first pass.
 \end{itemize}
 
-In the next session we leave interactions aside for some time, and we go back to the
-single-particle part of the Hamiltonian of this session. We will see how \emph{symmetry}, and in
-particular translational symmetry, allows us to diagonalize it exactly, without any approximation,
-using Bloch's theorem. The general framework of symmetry breaking that we built in Section 1.11 will
-not be discussed again there, so it is useful to keep it from here and not to expect a summary of
-it later.
+In the next session we leave interactions aside for some time, and we go back to the single-particle
+part of the Hamiltonian of this session. We will see how \emph{symmetry}, and in particular
+translational symmetry, allows us to diagonalize it exactly, without any approximation, using
+Bloch's theorem.

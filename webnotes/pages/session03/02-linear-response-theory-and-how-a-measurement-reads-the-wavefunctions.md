@@ -2,11 +2,11 @@
 
 How can a measurement tell us something about the wavefunctions of a material? We will now see that the response to a small perturbation is fixed by the states and the energies of the unperturbed system. The result that we need is the first-order formula [(3.1)](#eq-3-1), and the rest of the session is built on it.
 
-To see why a bulk band structure can have an invariant at all, we need a tool that connects the wavefunctions of a Hamiltonian to something that we can measure. This tool is linear response theory, and the idea behind it is very general. We perturb the system at a position $x$ and time $t$, and then we measure an observable, such as the charge, the current, the magnetization or the heat, at another position $x'$ and time $t'$. Linear response theory tells us that this measured response depends only on the electronic structure of the unperturbed material.
+To see why a bulk band structure can have an invariant at all, we need a tool that connects the wavefunctions of a Hamiltonian to something that we can measure. This tool is linear response theory. We perturb the system at a position $x$ and time $t$, and then we measure an observable, such as the charge, the current, the magnetization or the heat, at another position $x'$ and time $t'$. When the perturbation is small, this response depends only on the electronic structure of the unperturbed material.
 
 Before we specialize to the Hall conductivity, let us look at two examples. Let us put an impurity in a two-dimensional metal and look at how the electron density, or the local density of states, is modulated around it. Linear response theory shows that this modulation pattern, which is called the Friedel oscillation, directly contains the Fermi wavelength of the electron gas, and this is what scanning tunneling microscopy uses in practice.
 
-In a similar way, when we scatter neutrons on a magnetic material, the magnetic moment of the neutron couples to the local moments in the sample. The resulting scattering pattern gives both the magnetic structure and its excitations, in particular magnons, which we build in Section [6.13](#sec-6-13). It is useful to keep both examples in mind as the general result of the formalism that we build next.
+In a similar way, when we scatter neutrons on a magnetic material, the magnetic moment of the neutron couples to the local moments in the sample. The resulting scattering pattern gives both the magnetic structure and its excitations, in particular magnons, which we build in Section [6.13](#sec-6-13). In both examples a small perturbation reads a property that the material already has without it.
 
 ![The origin of the Friedel oscillation, which is the response of a metal to an impurity. In (a) the vector $2k_F$ connects the two Fermi points of a chain. In (b) the static response has its peak at this vector, so the density around the impurity oscillates with the wavevector $2k_F$. We derive this response in Section [9.4](#sec-9-4).](figures/s09f01_nesting.svg){panel="ab" alt="A one-dimensional band with its two Fermi points and the static response function with a logarithmic peak at twice the Fermi wavevector."}
 
@@ -54,7 +54,7 @@ The last step is the component of $|n^{(1)}\rangle$ along $|n\rangle$ itself, wh
 The denominator also says when the result can be used. The correction is small only if $\lambda|\langle m|V|n\rangle|$ is much smaller than $|\varepsilon_n-\varepsilon_m|$ for every $m$. The problem at the end of this page checks [(3.1)](#eq-3-1) against an exact solution for two levels.
 :::
 
-Everything that we do in the rest of this session, which is the Hall conductivity, the Berry curvature and the Chern number, comes directly from putting [(3.1)](#eq-3-1) into the definition of some observable.
+To obtain the response of an observable, we take its expectation value in the state [(3.1)](#eq-3-1) and we keep the terms that are linear in $\lambda$. In Section [3.4](#sec-3-4) we do this for the current, and the Hall conductivity, the Berry curvature and the Chern number come out of it.
 
 ::: quiz
 A perturbation $\lambda V$ mixes the state $|m\rangle$ into the state $|n\rangle$. The amplitude to first order is $\lambda\alpha_m$, with
@@ -71,10 +71,9 @@ Here $\varepsilon_n$ and $\varepsilon_m$ are the energies of the two states with
 
     This is false. The energy difference $\varepsilon_n-\varepsilon_m$ is in the denominator of $\alpha_m$. For the same $V$, a distance ten times smaller gives an amplitude ten times larger.
 
-- [x] It grows, and the expansion stops being valid once the amplitude is of order one.
+- [x] It grows, until the expansion is no longer valid.
 
     This is true. The amplitude goes as $1/(\varepsilon_n-\varepsilon_m)$. With $\lambda|\langle m|V|n\rangle|=0.1$ it reaches $1$ at a distance $0.1$, where the first-order result cannot be trusted. For two levels at this distance the amplitude in the normalized exact ground state is $0.53$.
-
 :::
 
 ::: quiz
@@ -88,14 +87,13 @@ where $\varepsilon_n$ and $\varepsilon_m$ are the unperturbed energies. What is 
 
     This is false. The distance between the two levels is $2\Delta$ and not $\Delta$. For $\lambda v=0.2$ and $\Delta=1$ this option gives $-0.2$, and the normalized ground state of the exact diagonalization has $-0.099$.
 
-- [x] $-\dfrac{\lambda v}{2\Delta}$
-
-    This is true. The ground state has $\varepsilon_n=-\Delta$ and the upper level has $\varepsilon_m=+\Delta$, so the denominator is $-2\Delta$. For $\lambda v=0.2$ and $\Delta=1$ this gives $-0.1$, and the value in the normalized exact ground state is $-0.099$.
-
 - [ ] $\left(\dfrac{\lambda v}{2\Delta}\right)^2$
 
     This is false. This is the probability to find the system in the upper level, which is of second order in $\lambda$. For $\lambda v=0.2$ and $\Delta=1$ it is $0.01$, while the amplitude is $-0.1$.
 
+- [x] $-\dfrac{\lambda v}{2\Delta}$
+
+    This is true. The ground state has $\varepsilon_n=-\Delta$ and the upper level has $\varepsilon_m=+\Delta$, so the denominator is $-2\Delta$. For $\lambda v=0.2$ and $\Delta=1$ this gives $-0.1$, and the value in the normalized exact ground state is $-0.099$.
 :::
 
 :::: problem

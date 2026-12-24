@@ -6,7 +6,9 @@ Does any repulsive $U>0$ give magnetism, or is there a threshold? We will now se
 This is the magnetization $m$ of one site of Section [6.3](#sec-6-3), and the density of states $g(\omega)$ of Section [2.9](#sec-2-9). It counts the states per unit of energy and per unit length, area or volume, for one band and one spin. For a lattice with one site in a cell of unit size it is the density of states per site and per spin.
 :::
 
-We write the mean-field bands as $E_\sigma(\mathbf{k}) = E(\mathbf{k}) - \sigma\, \tfrac{U}{2}m$ for $\sigma=\pm1$, meaning spin up and down, where $m$ is the self-consistent magnetization of [(6.2)](#eq-6-2). At zero temperature, the self-consistency condition is
+You can think of the self-consistency as a loop. A small magnetization $m$ splits the two spins by $Um$, this splitting moves electrons from one spin to the other, and these electrons give a new magnetization. If the new one is larger than the one that we put in, the magnet grows by itself.
+
+Let us write this loop as an equation. The mean-field bands are $E_\sigma(\mathbf{k}) = E(\mathbf{k}) - \sigma\, \tfrac{U}{2}m$ for $\sigma=\pm1$, meaning spin up and down, where $m$ is the self-consistent magnetization of [(6.2)](#eq-6-2). With the Fermi function $n_F$ at zero temperature, which is one for the filled states and zero for the empty ones, the self-consistency condition is
 
 $$m = \sum_{\mathbf k}\Big[n_F\big(E(\mathbf k)-\tfrac{U}{2}m\big) - n_F\big(E(\mathbf k)+\tfrac{U}{2}m\big)\Big].$$
 
@@ -38,13 +40,13 @@ $$m\simeq U\,m\,\frac1N\sum_{\mathbf k}\delta\big(E(\mathbf k)-E_F\big)=U\,m\,D(
 The total density does not change at this order, since one spin gains what the other loses, so $E_F$ stays where it is. The slope of the right-hand side at $m=0$ is $UD(E_F)$. When this slope is above one, a small $m$ gives back a larger one, so the state with $m=0$ is unstable, which is [(6.3)](#eq-6-3). The expansion holds only for small $m$, when $Um/2$ is small against the energy over which $D(E)$ changes around $E_F$. So it tells us when the state with $m=0$ becomes unstable, and not how large $m$ is above the threshold.
 :::
 
-This condition is called the Stoner criterion. Here $D(E_F)$ is the density of states $g(\omega)$ of [(2.16)](#eq-2-16) at $\omega=E_F$. In Session 9 the same criterion comes back as the divergence of the spin response, $U\chi_0(q,0)=1$ in [(9.8)](#eq-9-8), which at $q=0$ is the condition that we have here. Below the threshold a small magnetization dies away, so the state with $m=0$ is stable against it. Above the threshold the nonmagnetic solution becomes unstable, and a finite $m$ appears spontaneously.
+This condition is called the Stoner criterion. Here $D(E_F)$ is the density of states $g(\omega)$ of [(2.16)](#eq-2-16) at $\omega=E_F$. Below the threshold a small magnetization dies away, so the state with $m=0$ is stable against it. Above the threshold the nonmagnetic solution becomes unstable, and a finite $m$ appears spontaneously.
 
 This is the reason why some metals with a sizable Coulomb repulsion, such as aluminum or lead, stay nonmagnetic. Their density of states at the Fermi level is too small for the product in [(6.3)](#eq-6-3) to reach one. Iron and cobalt, on the other hand, have a large density of states from their narrow $d$ bands together with a sizable effective $U$, so they are clearly above the threshold.
 
-In the numerics we see what [(6.3)](#eq-6-3) predicts. The self-consistent magnetization of the chain stays at zero below a critical $U$, and it is finite above it. In mean field it does not grow continuously, since the uniform chain jumps to the full moment. At $n=0.2$ it jumps from $m=0$ to $m=0.2$ at $U=1.93t$, just below the value $1.94t$ of [(6.3)](#eq-6-3). The cell of the notebook can end at a moment between $0$ and $0.2$. At $U=1.8t$ its title shows $0.13$, for a state above $m=0$ in energy that the finite k-mesh keeps, while it shows $0$ at $1.2t$ and $0.2$ at $2.4t$. Figure [6.1](#fig:s06:stoner) shows why a nontrivial solution of the self-consistency condition only exists above the threshold, for a model of $f(m)$ where the magnetization grows continuously.
+Figure [6.1](#fig:s06:stoner) shows why a nontrivial solution only exists above the threshold, for a model of $f(m)$ where the magnetization grows continuously. In the numerics of the chain we see the threshold too. The self-consistent magnetization stays at zero below a critical $U$, and it is finite above it. In mean field it does not grow continuously, since the uniform chain jumps to the full moment. At $n=0.2$ it jumps from $m=0$ to $m=0.2$ at $U=1.93t$, just below the value $1.94t$ of [(6.3)](#eq-6-3). Close to this value the cell of the notebook can end at a moment between $0$ and $0.2$, for a state above $m=0$ in energy that the finite k-mesh keeps.
 
-![A graphical reading of the Stoner criterion [(6.3)](#eq-6-3). (a) The self-consistency condition $m=f(m)$, where $f$ is the right-hand side of the zero-temperature gap equation, drawn here with the shape $\tanh$ for two values of the slope. It is an odd function that saturates once the bands are fully polarized, and its slope at the origin is $U D(E_F)$. If this slope is below one, the only crossing with $y=m$ is the trivial solution $m=0$. Once the slope is above one, a pair of nontrivial solutions $\pm m_0$ appears and the nonmagnetic state becomes unstable. (b) The resulting order parameter, which stays at zero until $U D(E_F)$ reaches one and then grows continuously. For this reason, whether a metal becomes magnetic is not decided by $U$ alone but by the *product* of $U$ with the density of states at the Fermi level. This is why aluminium and lead stay nonmagnetic even with a sizeable Coulomb repulsion, while the narrow $d$ bands of iron and cobalt are clearly above the threshold.](figures/s06f01_stoner.svg){#fig:s06:stoner number="6.1"}
+![A graphical reading of the Stoner criterion [(6.3)](#eq-6-3). (a) The self-consistency condition $m=f(m)$, where $f$ is the right-hand side of the condition above, drawn here with the shape $\tanh$ for two values of the slope. It saturates once the bands are fully polarized, and its slope at the origin is $U D(E_F)$. If this slope is below one, the only crossing with $y=m$ is $m=0$. If it is above one, a pair of solutions $\pm m_0$ appears. (b) The resulting order parameter, which stays at zero until $U D(E_F)$ reaches one and then grows continuously.](figures/s06f01_stoner.svg){#fig:s06:stoner number="6.1"}
 
 ::: lab
 In twisted bilayer graphene the two sheets are stacked at a small twist angle, and the resulting flat superlattice minibands are expected to enhance the interaction between the electrons strongly. The article presents evidence that near three-quarters filling of the conduction miniband the enhanced interaction drives the bilayer into a ferromagnetic state. The probe is the anomalous Hall resistance, which shows a ferromagnetic hysteresis and is as large as $10.4$ k$\Omega$. The measurement is in [this article](https://www.science.org/doi/10.1126/science.aaw3780). The abstract does not name the Stoner criterion, and our reading is that the flat minibands give a large $D(E_F)$, so that $UD(E_F)$ reaches one.
@@ -57,6 +59,10 @@ $$f(m)=\tanh(s\,m),\qquad s=U\,D(E_F),$$
 
 whose slope at $m=0$ is $s$. Each picture shows $f(m)$ and the dashed line $y=m$. Which one gives a magnetized solution?
 
+- [x] ![A curve f(m) that starts above the dashed diagonal for positive m and meets it again before m equal to one.](figures/web/session06/g2_quiz_stoner_high.svg)
+
+    This is true. The slope at $m=0$ is $UD(E_F)=1.5$, above one, so the curve starts above the line $y=m$. It saturates, so it has to come back under the line, and it crosses it at $m_0=\pm0.86$, which are the magnetized solutions.
+
 - [ ] ![A curve f(m) through the origin with a small slope, which stays under the dashed diagonal for positive m.](figures/web/session06/g2_quiz_stoner_low.svg)
 
     This is false. The slope at $m=0$ is $UD(E_F)=0.5$, below one. The curve stays under the line $y=m$ for $m>0$, for instance $f(0.5)=0.24$, so the only crossing is $m=0$.
@@ -64,10 +70,6 @@ whose slope at $m=0$ is $s$. Each picture shows $f(m)$ and the dashed line $y=m$
 - [ ] ![A curve f(m) that starts along the dashed diagonal at the origin and then bends below it.](figures/web/session06/g2_quiz_stoner_none.svg)
 
     This is false. The slope at $m=0$ is one, the threshold itself, where the linear term does not decide. For this $f$ the next term bends the curve down, with $f(0.5)=0.46$, so it touches the line $y=m$ only at $m=0$.
-
-- [x] ![A curve f(m) that starts above the dashed diagonal for positive m and meets it again before m equal to one.](figures/web/session06/g2_quiz_stoner_high.svg)
-
-    This is true. The slope at $m=0$ is $UD(E_F)=1.5$, above one, so the curve starts above the line $y=m$. It saturates, so it has to come back under the line, and it crosses it at $m_0=\pm0.86$, which are the magnetized solutions.
 :::
 
 ::: quiz
@@ -77,6 +79,10 @@ $$U\,D(E_F)\geq1.$$
 
 How large must $U$ be for magnetism?
 
+- [x] Very small, since only the product counts.
+
+    This is true. When $D(E_F)$ is large, a small $U$ reaches the threshold $UD(E_F)=1$, and this is why flat bands are good places to look for magnetism.
+
 - [ ] Larger than $4t$, which is the bandwidth of the chain.
 
     This is false. Take a flat band of width $W=0.1t$, with $D(E_F)\approx10/t$. Then $U=0.1t$ already gives $UD(E_F)=1$, which is far below $4t$.
@@ -84,10 +90,6 @@ How large must $U$ be for magnetism?
 - [ ] Magnetism is impossible, since the bands do not disperse.
 
     This is false. The criterion has no condition on the dispersion. When $W\to0$ we get $D(E_F)\to\infty$, so any $U>0$ gives $UD(E_F)>1$ and magnetism appears.
-
-- [x] Very small, since $U D(E_F)$ is already above one.
-
-    This is true. When $D(E_F)$ is large, a small $U$ reaches the threshold $UD(E_F)=1$, and this is why flat bands are good places to look for magnetism.
 :::
 
 ::: notebookbox
@@ -106,7 +108,7 @@ The flat bands of Section [2.11b](#sec-2-11b) are the clearest case of this. The
 
 ![The bands of the Lieb lattice with the flat band at $\epsilon=0$. When the Fermi level sits in a flat band, $UD(E_F)$ is above one for any $U>0$.](figures/s02f05_flatbands.svg){panel="b" alt="Two dispersive bands and a flat band at zero energy, along a path through the Brillouin zone of the Lieb lattice."}
 
-One important consequence ends this section and starts the next one. From [(6.3)](#eq-6-3), magnetism in general needs $U D(E_F) \gtrsim 1$, and for a reasonable bandwidth this usually means that $U$ has to be comparable to $t$ or larger, and not smaller. However, mean-field theory itself is only reliable for $U \ll t$, as we saw in Section [6.3](#sec-6-3). So the regime where magnetism appears is, in general, the same regime where the method that we have been using stops working. We need a different approach for $U \gg t$, and we construct it in the rest of this session.
+One important consequence ends this section and starts the next one. From [(6.3)](#eq-6-3), a uniform magnetization needs $U D(E_F) \gtrsim 1$, and for a reasonable bandwidth this usually means that $U$ has to be comparable to $t$ or larger. However, mean-field theory itself is only reliable for $U \ll t$, as we saw in Section [6.3](#sec-6-3). So the regime where this magnetism appears is the same regime where the method that we have been using stops working. We need a different approach for $U \gg t$, and we construct it in the rest of this session.
 
 ::: {.widget name="stoner"}
 Move the interaction $U$. We use a half-filled band with a semicircular density of states, for which $D(E_F)=1/\pi t$, so that the threshold of [(6.3)](#eq-6-3) is $U=\pi t$. Below it the curve $f(m)$ starts under the diagonal, and the only solution is $m=0$. Above it the curve starts over the diagonal, and a magnetized solution appears. The magnetization rises steeply because this density of states is flat close to $E_F$.
@@ -118,7 +120,7 @@ Let us look again at the half-filled chain of Section [6.4](#sec-6-4), but now w
 
 This saturation tells us something physical, which is that in the large-$U$ limit the electrons stop moving completely. If an electron hops onto a neighboring site that is already occupied, this costs an energy $U$. When $U\gg t$ this cost is too large, so each site keeps its one localized electron, and only its spin can still fluctuate. For this reason, in this limit perturbation theory should *not* be organized around the kinetic term, as mean field does implicitly, but around the localized state. We take the interacting and localized configuration as the ground state at zeroth order, and we treat the hopping as a small perturbation on top of it. We see in [](#sch:s06:moment_vs_U) how the chain gets there. The moment on a site grows with $U$ and goes to one, and the fraction of doubly occupied sites goes to zero.
 
-![The moment $|m|$ on a site of the half-filled chain and the weight of double occupancy $4\langle n_\uparrow n_\downarrow\rangle=1-m^2$, from the mean-field antiferromagnet of the chain, computed with pyqula, with $U$ in units of $t$. The moment is $0.77$ at $U=4t$ and $0.98$ at $U=16t$. The curve starts at $U=t$, where the moment is $0.03$, since at smaller $U$ the gap is too small for the mesh of $400$ cells of the calculation. Look at the double occupancy, which goes to zero, meaning that the electrons stop moving as $U$ grows.](figures/web/session06/moment_vs_U.svg){#sch:s06:moment_vs_U alt="The moment on a site rising from close to zero at U equal to t towards one as U grows, and the double occupancy falling from close to one towards zero." script="g2_chain_moment.py"}
+![The moment $|m|$ on a site of the half-filled chain and the weight of double occupancy $4\langle n_\uparrow n_\downarrow\rangle=1-m^2$, from the mean-field antiferromagnet, with $U$ in units of $t$. The moment is $0.77$ at $U=4t$ and $0.98$ at $U=16t$. The curves start at $U=t$, since below it the gap is too small for the k-mesh. Look at the double occupancy, which goes to zero, meaning that the electrons stop moving as $U$ grows.](figures/web/session06/moment_vs_U.svg){#sch:s06:moment_vs_U alt="The moment on a site rising from close to zero at U equal to t towards one as U grows, and the double occupancy falling from close to one towards zero." script="g2_chain_moment.py"}
 
 ::: quiz
 The half-filled chain at $U=16t$ has the moment $|m|=0.984$ on every site. In mean field the double occupancy is a product of the two densities,
@@ -127,13 +129,13 @@ $$\langle n_\uparrow n_\downarrow\rangle=\langle n_\uparrow\rangle\langle n_\dow
 
 What is $4\langle n_\uparrow n_\downarrow\rangle$?
 
-- [x] $0.03$
-
-    This is true. The product gives $4\langle n_\uparrow n_\downarrow\rangle=(1+m)(1-m)=1-m^2$, and $1-0.984^2=0.03$. This is $3$ percent of the value $1$ at $U=0$, where the two spins are independent, so the electrons almost stop moving.
-
 - [ ] $0.97$
 
     This is false. This is $m^2$, and not $1-m^2$. At $U=0$ we have $m=0$, the two spins are independent and $4\langle n_\uparrow n_\downarrow\rangle=1$, while $m^2$ would give $0$.
+
+- [x] $0.03$
+
+    This is true. The product gives $4\langle n_\uparrow n_\downarrow\rangle=(1+m)(1-m)=1-m^2$, and $1-0.984^2=0.03$. This is $3$ percent of the value $1$ at $U=0$, where the two spins are independent, so the electrons almost stop moving.
 
 - [ ] $0.016$
 
@@ -152,7 +154,7 @@ so the slope at $m=0$ is $U/W$. By [(6.3)](#eq-6-3) the paramagnet is unstable w
 
 $$U_c=W.$$
 
-For $W=4t$ this is $U_c=4t$. The threshold depends on the band only through $D(E_F)$, so a narrower band with the same number of states has a smaller threshold. The chain has the same width $4t$, but its density of states is largest at the band edges and lowest at the center, where $D(0)=1/(2\pi t)$ is below $1/W$. So the half-filled chain is unstable towards a uniform magnetization only above $2\pi t$, about $6.3t$, and not above $4t$. The saturated ferromagnet, a solution from $4t$ on, is already lower than the paramagnet from $16t/\pi$, about $5.1t$, so in mean field the uniform chain jumps to the full moment before this instability. In a calculation we only need the density of states at the Fermi level to check the criterion. With pyqula it is what `h.get_dos(nk=2000, delta=0.02)` gives for the spinful Hamiltonian, divided by 2 for the two spins and by the number of sites of the cell. The k-mesh has to resolve the broadening `delta`. With the default `nk` and `delta` the value on the chain can be off by up to $18$ percent close to the center of the band, above or below, depending on the energy.
+For $W=4t$ this is $U_c=4t$. The threshold depends on the band only through $D(E_F)$, so a narrower band with the same number of states has a smaller threshold. The chain has the same width $4t$, but its density of states is largest at the band edges and lowest at the center, where $D(0)=1/(2\pi t)$ is below $1/W$. So the half-filled chain is unstable towards a uniform magnetization only above $2\pi t$, about $6.3t$, and not above $4t$. The saturated ferromagnet, a solution from $4t$ on, is already lower than the paramagnet from $16t/\pi$, about $5.1t$, so in mean field the uniform chain jumps to the full moment before this instability. In a calculation we only need the density of states at the Fermi level to check the criterion. With pyqula it is what `h.get_dos(nk=2000, delta=0.02)` gives for the spinful Hamiltonian, divided by 2 for the two spins and by the number of sites of the cell. The k-mesh has to resolve the broadening `delta`. With the default `nk` and `delta` the value on the chain can be off by up to $18$ percent close to the center of the band.
 :::
 ::::
 

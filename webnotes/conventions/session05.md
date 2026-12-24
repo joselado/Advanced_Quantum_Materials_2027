@@ -274,8 +274,8 @@ it. The check is `webnotes/checks/session05/conventions.py`, which prints one li
   $\Delta_0(\sin k_x+i\sin k_y)$ times the identity breaks particle-hole symmetry, while its smallest energy is still
   0.50 at $\mu=-2$ and $\Delta_0=0.5$. A triplet with its d-vector along $z$ enters as $\Delta(\mathbf k)\sigma_z$, so
   the two blocks carry $+\Delta(\mathbf k)$ and $-\Delta(\mathbf k)$, and it keeps the symmetry and has $C=+2$ there.
-- (5.10) is used for its symmetry only. Its sign and its one half are not those of (5.4), and the prime of its sum is
-  not defined on the page. With the sum over the whole zone, the s-wave $\Delta$ of (5.4) is
+- (5.10) is used for its symmetry only. Its sign and its one half are not those of (5.4), and since
+  2026-12-24 its sum is over the whole zone, without the prime of the old text. With the sum over the whole zone, the s-wave $\Delta$ of (5.4) is
   $\Delta_{\uparrow\downarrow}=-\Delta$ and $\Delta_{\downarrow\uparrow}=+\Delta$, as operators on rings of 3 and 4
   sites to $10^{-16}$. With the sum over half of the zone the same algebra gives $-2\Delta$. A page takes amplitudes
   from (5.4) and (5.7), and not from (5.10).
@@ -318,10 +318,10 @@ carried over.
   around $X$. On a pocket of radius 0.3 it is $1.955\Delta_0$, and $1.876\Delta_0$ for a radius 0.5, so $E$ is slightly
   below $2\Delta_0$. The quiz is web-only, and since 2026-11-22 it says "$E$ is close to $2\Delta_0$ there".
 - (5.10) in Section 5.11 has the opposite sign of (5.4), $\Delta_{\uparrow\downarrow}=-\Delta$ with the sum over the
-  whole zone, and the prime is not defined, as the bullet on (5.10) above says. Since 2026-11-22 the page says "We use
-  (5.10) only for its symmetry, since its overall sign is the opposite of the one of (5.4)." The prime stays undefined, since
+  whole zone, and the prime was taken out on 2026-12-24, as the bullet on (5.10) above says. Since 2026-11-22 the page says "We use
+  (5.10) only for its symmetry, since its overall sign is the opposite of the one of (5.4)." A prime with the usual meaning would be wrong, since
   with the sum over half of the zone an even $\Delta_{\mathbf k,\uparrow\uparrow}$ gives an operator that is not zero,
-  which would contradict the fold of the page, where the sum runs over the whole zone.
+  which would contradict (5.11) and the fold of the page, where the sum runs over the whole zone.
 - Before 2026-11-22 Section 5.14 said "where the sign is set by the chirality, $p_x + ip_y$ or $p_x - ip_y$", as the
   `.tex` still does. The sign is set by the chirality together with the side of the Fermi surface. The same $p_x+ip_y$
   gives $-2$ with the pocket of empty states of the notebook and $+2$ with a pocket of filled states, and $p_x-ip_y$ gives

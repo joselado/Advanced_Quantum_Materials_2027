@@ -92,6 +92,7 @@
     a { color: inherit; text-decoration: none; }
   }
 
+  :root { color-scheme: light dark; }   /* the scroll bar of a wide equation follows the dark mode */
   /* a page of the notes: the list of the sections of the session at the left, the text in a column of 728 px, about
      85 characters. At 680 px 19 of the 997 display equations scrolled sideways, at 728 px 8, at the old 828 px 4. */
   .withside { display: grid; grid-template-columns: 240px minmax(0, 728px); gap: 0 40px; margin-top: 22px; }
@@ -126,6 +127,7 @@
   .toc ol { list-style: none; padding-left: 0; }
   .toc li { margin: 5px 0; display: grid; grid-template-columns: 3.6em 1fr; }
   .toc .n { color: var(--muted); }
+  .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
@@ -165,17 +167,17 @@
   <p class="crumb">Page 3 of 12 of this session</p>
 <h1 id="sec-1-3"><span class="num">1.3</span> Emergent quasiparticles and what the lattice gives us</h1>
 <p>How can a lattice of identical atoms give rise to so many different kinds of collective behavior? This is the puzzle that motivates everything that follows. In this section we arrive at a list of the emergent quasiparticles that we will look for, with the vortex of a superconductor drawn as a winding of its phase.</p>
-<p>The phenomenology of the materials of Section <a href="02-a-tour-of-the-quantum-materials-we-will-meet.html#sec-1-2">1.2</a> is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. Some of the emergent quasiparticles that we will meet are the following.</p>
+<p>The phenomenology of the materials of Section <a href="02-a-tour-of-the-quantum-materials-we-will-meet.html#sec-1-2">1.2</a> is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. You can think of a quasiparticle as a collective motion of many atoms or electrons that behaves as a single particle, with its own energy, spin and charge. Some of the emergent quasiparticles that we will meet are the following.</p>
 <ul>
 <li><p><strong>Phonons.</strong> These are lattice vibrations, and they are the simplest quasiparticle of all, since they exist also in classical physics.</p></li>
-<li><p><strong>Magnons.</strong> These are spin-1 excitations of a magnetically ordered state, which are small precessions of the local moment that carry energy and spin through the material. Note that magnons can propagate also in a Mott insulator, where charge cannot propagate, so a magnetic insulator can still carry spin and heat.</p></li>
+<li><p><strong>Magnons.</strong> These are spin-1 excitations of a magnetically ordered state, which are small precessions of the local moment that carry energy and spin through the material. Note that magnons can propagate also in a Mott insulator, which is insulating because its electrons repel each other. Charge cannot propagate there, but a magnetic insulator can still carry spin and heat.</p></li>
 <li><p><strong>Spinons.</strong> These are spin-1/2 excitations without charge that live in quantum magnets, where time-reversal symmetry is <em>not</em> broken. In some sense a spinon is only the spin part of an electron, without its charge part, and this is an example of electron fractionalization that is called spin-charge separation.</p></li>
 <li><p><strong>Dirac fermions.</strong> These are electrons with a linear dispersion that look massless. They do not come from interactions but from the geometry of the lattice, as in the honeycomb lattice of graphene.</p></li>
 <li><p><strong>Vortices.</strong> These are topological defects in the phase of a superconductor, and they are dynamical quasiparticles themselves. The same superconducting phase gives rise to flux quantization and to the Josephson effect. These two effects were the basis of some of our most precise measurements of the ratio between Planck’s constant and the electron charge, and now both constants have exact values in SI units.</p></li>
 </ul>
 <figure id="sch:s01:vortex_phase" class="schematic">
 <img src="../figures/web/session01/vortex_phase.svg" loading="lazy" alt="Two square grids of arrows with the axes x over xi and y over xi. In the first all arrows point to the right. In the second the arrows point away from a central point, which is marked by a small circle inside a larger red loop, so they turn once around it, and they shrink close to it." />
-<figcaption><strong>Schematic 1.4.</strong> The phase of the superconducting order parameter <span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span>, drawn at each point as an arrow in the complex plane, with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="math inline">\(\theta\)</span>. The positions <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are in units of the coherence length <span class="math inline">\(\xi\)</span>. On the left the phase is the same everywhere. On the right there is one vortex, where <span class="math inline">\(\theta\)</span> is the polar angle around the core and the amplitude is drawn as <span class="math inline">\(\tanh(r/\xi)\)</span>, with <span class="math inline">\(r\)</span> the distance from the core. The amplitude goes to zero at the core, and along the red loop, of radius <span class="math inline">\(2.2\,\xi\)</span>, the phase winds by <span class="math inline">\(2\pi\)</span>. No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.</figcaption>
+<figcaption><strong>Schematic 1.4.</strong> The phase of the superconducting order parameter <span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span>, drawn at each point as an arrow with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="math inline">\(\theta\)</span>. The positions are in units of the coherence length <span class="math inline">\(\xi\)</span>. On the left the phase is the same everywhere. On the right there is one vortex. The amplitude goes to zero at its core, and along the red loop the phase winds by <span class="math inline">\(2\pi\)</span>. No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.</figcaption>
 </figure>
 <p>Two more emergent particles belong to this list. The first are Majorana fermions, which we meet in <a href="../session5/index.html">Session 5</a> in connection with chiral superconductors. The second are anyons, which belong to the fractional quantum Hall effect of <a href="../session4/index.html">Session 4</a>, and we mention them here only so that the name is familiar.</p>
 <figure class="again">
@@ -188,7 +190,7 @@ In the lab
 </div>
 <p>Magnons carry spin through yttrium iron garnet, YIG, which is a magnetic insulator where the large band gap does not allow the electrons to move. The magnons are excited and detected fully electrically, and they carry spin angular momentum through YIG over distances as large as <span class="math inline">\(40\)</span> μm. In a thin film of <span class="math inline">\(200\)</span> nm at room temperature, the magnon spin diffusion length is <span class="math inline">\(9.4\pm0.6\)</span> μm. The measurement is in <a href="https://www.nature.com/articles/nphys3465">this article</a>.</p>
 </div>
-<div class="quiz" data-correct="B" data-fb="1">
+<div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
@@ -197,18 +199,18 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Zero, since the two spins of the singlet cancel.</li>
 <li>One half, which is half of the spin of a magnon.</li>
+<li>Zero, since the two spins of the singlet cancel.</li>
 <li>One, the same as a magnon.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
-<li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Breaking a singlet creates a triplet excitation with total spin <span class="math inline">\(1\)</span>. Two sites with spin zero would give a total spin of zero, so they cannot account for it.</p></li>
-<li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
+<li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Each unpaired site holds one electron, so its spin is <span class="math inline">\(1/2\)</span>. The two of them together give the spin <span class="math inline">\(1\)</span> of the magnon, which is why a spinon is a fraction of a magnon.</p></li>
+<li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
+<p>This is false. Breaking a singlet creates a triplet excitation with total spin <span class="math inline">\(1\)</span>. Two sites with spin zero would give a total spin of zero, so they cannot account for it.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. A site with one electron has only <span class="math inline">\(S_z=\pm 1/2\)</span>, so spin one cannot sit there. Two spinons of spin one would also give a total spin of up to <span class="math inline">\(2\)</span>, more than the excitation that we created.</p></li>
 </ul>

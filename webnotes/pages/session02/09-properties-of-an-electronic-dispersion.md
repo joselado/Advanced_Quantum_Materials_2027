@@ -6,7 +6,7 @@ Once we have a band $E(\mathbf{k})$, what else can we read from it? We will now 
 These are the bands of the chain of Section [2.5](#sec-2-5) and of the square lattice of Section [2.8](#sec-2-8), with the hopping $-t$ between first neighbors and $t>0$. The phases are $\varphi=ka$, the crystal momentum times the lattice constant $a$, one for each direction.
 :::
 
-Once we have a dispersion $E(\mathbf{k})$, from [(2.8)](#eq-2-8), [(2.13)](#eq-2-13), [(2.14)](#eq-2-14) or from a more complicated model, several quantities that we derive from it have a direct physical meaning. The first of them is the **density of states**, which counts how many states there are at the energy $\omega$.
+The first quantity is the **density of states**, which counts how many states there are at the energy $\omega$. You can think of a histogram. We take all the momenta of the Brillouin zone (BZ), and we count how many of them have an energy close to $\omega$.
 
 ::: key
 The density of states of a band $E(\mathbf{k})$ in $d$ dimensions is
@@ -16,7 +16,7 @@ $$g(\omega) = \int_{\text{BZ}} \frac{d^dk}{(2\pi)^d}\; \delta\!\left(\omega-E(\m
 It counts the states per unit of energy and per unit length, area or volume, for one band and one spin. The group velocity [(2.17)](#eq-2-17) and the effective mass [(2.18)](#eq-2-18) below are the slope and the curvature of the same band.
 :::
 
-The density of states controls how strongly a material responds to interactions. A large or divergent density of states means that even a weak interaction can drive an instability toward magnetism, a charge density wave or superconductivity, which are the three cases of Session 1. In Session 6 and in Session 9 its value at the Fermi level is written $D(E_F)$, and in Section [6.6](#sec-6-6) it gives the Stoner criterion for magnetism. A vanishing density of states means that a weak interaction can hardly have any effect, and only an interaction above a finite strength can drive such an instability.
+The density of states controls how strongly a material responds to interactions. A large or divergent density of states means that even a weak interaction can drive an instability toward magnetism, a charge density wave or superconductivity, which are the three cases of Session 1. A vanishing density of states means that a weak interaction can hardly have any effect, and only an interaction above a finite strength can drive such an instability.
 
 The **group velocity**,
 
@@ -29,11 +29,11 @@ The **effective mass**,
 $$\left(\frac{1}{m^\ast}\right)_{ij} = \frac{1}{\hbar^2}\,
 \frac{\partial^2 E(\mathbf{k})}{\partial k_i\,\partial k_j}, \tag{2.18}$$
 
-is the curvature of the dispersion. For an isotropic parabolic band it is also the mass that is measured in transport and cyclotron-resonance experiments, since the bare electron mass cannot be observed directly inside a solid. For an anisotropic parabolic band, with the masses $m_1$ and $m_2$ along its two main axes, transport along one axis measures the mass of that axis, and cyclotron resonance measures $\sqrt{m_1m_2}$. Depending on the band, $m^\ast$ can go from nearly zero to very large values. For a Dirac dispersion, as we will see in Section [2.11](#sec-2-11), it is formally not defined at the point where the bands touch.
+is the curvature of the dispersion. A band with a strong curvature gives a light electron, which is easy to accelerate, and an almost flat band gives a heavy one. For an isotropic parabolic band it is also the mass that is measured in transport and cyclotron-resonance experiments, since the bare electron mass cannot be observed directly inside a solid. For an anisotropic parabolic band, with the masses $m_1$ and $m_2$ along its two main axes, transport along one axis measures the mass of that axis, and cyclotron resonance measures $\sqrt{m_1m_2}$. Depending on the band, $m^\ast$ can go from nearly zero to very large values. For a Dirac dispersion, as we will see in Section [2.11](#sec-2-11), it is formally not defined at the point where the bands touch.
 
 For the chain band of [(2.8)](#eq-2-8) we can draw the three quantities one next to the other, in [](#sch:s02:cos_velocity_mass). The size of the velocity is largest in the middle of the band, where the effective mass changes sign.
 
-![The chain band [(2.8)](#eq-2-8), its group velocity and its inverse effective mass, computed with pyqula for $t=1$ and in units of $\hbar=a=1$. The velocity and the inverse mass are the first and the second derivative of the band. Each vertical axis names its quantity with its unit, $t$ for the energy, $ta/\hbar$ for the velocity and $ta^2/\hbar^2$ for the inverse mass. The velocity $2t\sin\varphi$ is zero at the band edges, and its size is largest at $\varphi=\pm\pi/2$, the red dots. The inverse mass $2t\cos\varphi$ is positive at the bottom of the band, in light blue, negative at the top, in red, and it changes sign at $\varphi=\pm\pi/2$, which is the inflection point of the band.](figures/web/session02/cos_velocity_mass.svg){#sch:s02:cos_velocity_mass alt="Three curves against the phase, with ticks at minus two, zero and two. The cosine band, its slope, which is largest in size at plus and minus pi over two, and its curvature, which is positive at the bottom and negative at the top." script="g3_chain_velocity_mass.py"}
+![The chain band [(2.8)](#eq-2-8) in (a), its group velocity in (b) and its inverse effective mass in (c), in the units written on each axis. The velocity and the inverse mass are the first and the second derivative of the band. The velocity is zero at the band edges, and its size is largest at the red dots. The inverse mass is positive at the bottom of the band, in light blue, and negative at the top, in red. Look at the dashed lines, where it changes sign.](figures/web/session02/cos_velocity_mass.svg){#sch:s02:cos_velocity_mass alt="Three curves against the phase, with ticks at minus two, zero and two. The cosine band, its slope, which is largest in size at plus and minus pi over two, and its curvature, which is positive at the bottom and negative at the top." script="g3_chain_velocity_mass.py"}
 
 Finally, the **Fermi surface** is the set of $\mathbf{k}$-points that have the same energy as the highest occupied state. Its shape controls which electronic instabilities are favoured and how a material responds to an external magnetic field, and it is one of the quantities that ARPES (Section [2.12](#sec-2-12)) can map directly.
 
@@ -41,9 +41,9 @@ For the square lattice of [(2.14)](#eq-2-14) at half filling the Fermi surface i
 
 ![The Fermi surface of the square lattice at half filling, drawn in Session 9. The surface is a square, and the red vectors of the shift $Q=(\pi,\pi)$ join each flat piece to the opposite one.](figures/s09f01_nesting.svg){panel="c" alt="A square Fermi surface in the Brillouin zone with red arrows joining opposite flat pieces."}
 
-Half filling, at zero energy, is also where the density of states of the square lattice has its peak, as [](#sch:s02:g3_square_dos) shows. The corners of the square Fermi surface are the points $X=(\pi,0)$ and $(0,\pi)$, which are saddle points of the band. There the velocity [(2.17)](#eq-2-17) vanishes, as it also does at $\Gamma$ and $M$. What makes $X$ different is that the band curves up along one direction and down along the other. So the energy stays close to zero along the two lines that cross at $X$, and a whole region around $X$ has nearly the same energy.
+Half filling, at zero energy, is also where the density of states of the square lattice has its peak, as [](#sch:s02:g3_square_dos) shows. The corners of the square Fermi surface are the points $X=(\pi,0)$ and $(0,\pi)$, which are saddle points of the band. There the velocity [(2.17)](#eq-2-17) vanishes, as it also does at $\Gamma$ and $M$. What makes $X$ different is that the band curves up along one direction and down along the other. So the energy stays close to zero along the two lines that cross at $X$, and a whole region around $X$ has nearly the same energy. This gives a peak that diverges as a logarithm. At the two band edges the density of states jumps from zero to a finite value, since there the band is close to a parabola, as Section [2.10](#sec-2-10) shows.
 
-![The density of states [(2.16)](#eq-2-16) of the square lattice [(2.14)](#eq-2-14), per site and for one spin, in units of $1/t$, computed with pyqula for $t=1$. Each state is a Lorentzian of half width $0.05\,t$, on a mesh of 300 by 300 momenta, and the grey line is the same density of states with no broadening. Look at the peak at zero energy, the energy of the square Fermi surface at half filling. It comes from the saddle points $X$, where the velocity vanishes, and with no broadening it diverges as a logarithm, while here it stops at $0.29/t$. At the band edges $\pm4t$ the grey line jumps to $1/4\pi t=0.08/t$, the constant density of states $|m^\ast|/2\pi\hbar^2$ of a parabolic band, and the broadening rounds this step. The mass of this parabolic band is $\hbar^2/2ta^2$ at the bottom and $-\hbar^2/2ta^2$ at the top.](figures/web/session02/g3_square_dos.svg){#sch:s02:g3_square_dos alt="The density of states against the energy, from minus four to four, with a sharp peak at zero energy, rounded steps at the two band edges, and a thin grey line with no broadening." script="g3_square_dos.py"}
+![The density of states [(2.16)](#eq-2-16) of the square lattice [(2.14)](#eq-2-14), per site and for one spin, in units of $1/t$. The blue line has a small broadening of the levels, and the grey line has none. Look at the peak at zero energy, the energy of the square Fermi surface at half filling. The grey peak diverges, while the blue one stops at $0.29/t$. At the band edges $\pm4t$ the grey line jumps to $1/4\pi t=0.08/t$, the constant density of states of a parabolic band, and the broadening rounds this step.](figures/web/session02/g3_square_dos.svg){#sch:s02:g3_square_dos alt="The density of states against the energy, from minus four to four, with a sharp peak at zero energy, rounded steps at the two band edges, and a thin grey line with no broadening." script="g3_square_dos.py"}
 
 ::: quiz
 For the band $\epsilon_\varphi=-2t\cos\varphi$, where is the size of the group velocity largest?
@@ -52,13 +52,13 @@ For the band $\epsilon_\varphi=-2t\cos\varphi$, where is the size of the group v
 
     This is false. The velocity is proportional to $2t\sin\varphi$, which is zero at $\varphi=0$. The bottom of the band is flat, and the electron there is at rest.
 
-- [x] At $\varphi=\pm\pi/2$.
-
-    This is true. The velocity is the slope of the band, which is proportional to $2t\sin\varphi$. It vanishes at the band edges and its size is largest in the middle of the band.
-
 - [ ] It is the same everywhere.
 
     This is false. A constant velocity needs a linear band, such as a Dirac cone. For the cosine band the slope is $0$ at $\varphi=0$ and $2t$ at $\varphi=\pi/2$, in units of the lattice constant over $\hbar$.
+
+- [x] At $\varphi=\pm\pi/2$.
+
+    This is true. The velocity is the slope of the band, which is proportional to $2t\sin\varphi$. It vanishes at the band edges and its size is largest in the middle of the band.
 
 The velocity is zero at the extrema of the band, and its size is largest where the band crosses the middle.
 :::
@@ -70,13 +70,13 @@ $$\epsilon(k) \approx -2t + ta^2k^2.$$
 
 What is its effective mass $m^\ast$?
 
-- [x] $m^\ast=\hbar^2/2ta^2$
-
-    This is true. The curvature is $\partial^2\epsilon/\partial k^2=2ta^2$, and the inverse mass is the curvature divided by $\hbar^2$, so $1/m^\ast=2ta^2/\hbar^2$. Close to the bottom it is the band of a free electron, $\hbar^2k^2/2m^\ast$, shifted by $-2t$, with $\hbar^2/2m^\ast=ta^2$.
-
 - [ ] $m^\ast=\hbar^2/ta^2$
 
     This is false. Take $t=a=\hbar=1$. The band is $-2+k^2$, with the curvature $2$, so $1/m^\ast=2$ and $m^\ast=1/2$, and not $1$. The factor $2$ comes from the second derivative of $k^2$.
+
+- [x] $m^\ast=\hbar^2/2ta^2$
+
+    This is true. The curvature is $\partial^2\epsilon/\partial k^2=2ta^2$, and the inverse mass is the curvature divided by $\hbar^2$, so $1/m^\ast=2ta^2/\hbar^2$. Close to the bottom it is the band of a free electron, $\hbar^2k^2/2m^\ast$, shifted by $-2t$, with $\hbar^2/2m^\ast=ta^2$.
 
 - [ ] $m^\ast=-\hbar^2/2ta^2$
 
@@ -96,13 +96,13 @@ Each map shows its Fermi surface at one energy, as dark lines over the zone. The
 
     This is false. This is the surface at $\epsilon=-3t$, a small circle around $\Gamma$. Since $\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)$, the shift by $\mathbf Q$ takes it to the contour at $+3t$, a circle around $M=(\pi,\pi)$, which has no point in common with it.
 
-- [ ] ![A color map of reciprocal space with the first zone as a dashed square. A dark closed line around the center of the zone, between a circle and a square, and parts of the same line at the edges of the picture.](figures/web/session02/g3_quiz_fermi_mid.svg)
-
-    This is false. This is the surface at $\epsilon=-t$. The shift by $\mathbf Q$ takes it to the contour at $+t$, since $\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)$. For example, the point $(2\pi/3,0)$ is on the surface, and the shifted point $(5\pi/3,\pi)$ has the energy $+t$.
-
 - [x] ![A color map of reciprocal space with the first zone as a dashed square. A dark square with its corners at the middles of the edges of the zone, lines that continue into the next zones, and wide dark spots at the corners of the square.](figures/web/session02/g3_quiz_fermi_half.svg)
 
     This is true. This is the surface at $\epsilon=0$, which is half filling, the square $|\varphi_x|+|\varphi_y|=\pi$. Since $\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)$, the shift by $\mathbf Q$ maps the line $\epsilon=0$ onto itself, and each flat side lands on the opposite side.
+
+- [ ] ![A color map of reciprocal space with the first zone as a dashed square. A dark closed line around the center of the zone, between a circle and a square, and parts of the same line at the edges of the picture.](figures/web/session02/g3_quiz_fermi_mid.svg)
+
+    This is false. This is the surface at $\epsilon=-t$. The shift by $\mathbf Q$ takes it to the contour at $+t$, since $\epsilon(\mathbf k+\mathbf Q)=-\epsilon(\mathbf k)$. For example, the point $(2\pi/3,0)$ is on the surface, and the shifted point $(5\pi/3,\pi)$ has the energy $+t$.
 
 Perfect nesting makes the response of the metal diverge. For the square lattice the shift by $\mathbf Q$ nests the Fermi surface perfectly only at $\epsilon=0$.
 :::
@@ -182,7 +182,7 @@ A two-dimensional Dirac cone has $E=\hbar v_F|\mathbf q|$. How does the density 
 
     This is false. A constant density of states in two dimensions belongs to a parabolic band $E=\hbar^2q^2/2m$, where $q\,dq=m\,dE/\hbar^2$. For the cone $q\,dq\propto E\,dE$, so the density depends on $E$.
 
-- [x] It grows linearly with $|E|$, so it vanishes at the tip.
+- [x] It grows linearly with $|E|$.
 
     This is true. In two dimensions the number of states in a ring of radius $q$ grows as $q\,dq$. With $E\propto q$ this gives a density of states proportional to $|E|$, which vanishes at the tip.
 
