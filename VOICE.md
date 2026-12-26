@@ -356,7 +356,7 @@ https://www.nature.com/articles/nature17151
 The one-line intro is one sentence, no period, starting "We will now see how ...", "Let us now
 look at ...", "Let us now address ...", "Here we will show how ...", "First, we will show ...",
 "We will start with ...", "Before we considered ... We will now see that ...", "So far we have
-focused on ... Let us now address ...". Session 2 uses `### Exercise` instead of `### Quiz`.
+focused on ... Let us now address ...".
 
 **Explanatory paragraph** (between the intro and the code cell; these were rewritten on
 2026-09-14 in this register and are not lecturer-written). One paragraph of 40 to 100 words, no

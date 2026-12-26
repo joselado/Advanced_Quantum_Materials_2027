@@ -70,8 +70,8 @@ checks that the installation works.
 pip install --upgrade pyqula
 ```
 
-Sessions 7 and 8 also use [dmrgpy](https://github.com/joselado/dmrgpy). Recordings of the solutions of the notebooks,
-from the previous edition of the course, are on YouTube for
+Sessions 7 and 8 also use [dmrgpy](https://github.com/joselado/dmrgpy), which is installed with
+`pip install dmrgpy`. Recordings of the solutions of the notebooks, from the previous edition of the course, are on YouTube for
 [session 1](https://youtu.be/EOhNyXA3rX8), [session 2](https://youtu.be/W_7ETh7WpGE),
 [session 3](https://youtu.be/4WkBHhOfWwE) and [session 5](https://youtu.be/qZcwsdk6Y3U).
 

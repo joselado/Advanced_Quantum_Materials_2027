@@ -265,10 +265,11 @@ MPS, and its line below says so.
 ## The notebook cells, run on fewer points
 
 - The cell "Energy of the Heisenberg model as a function of the system size" calls `sc.gs_energy(mode="DMRG")` for
-  $N=2$, 6, ..., 38, so it runs DMRG, while its text says exact diagonalization. The box of Section 7.3 says that the
+  $N=2$, 6, ..., 38, so it runs DMRG, and its text says so since 2026-12-26. The box of Section 7.3 says that the
   cell runs DMRG since 2026-11-22.
 - The cell "The role of the bond dimension in tensor networks" gives on 20 sites the fluctuation per site
-  $5.4\times10^{-4}$, $6.1\times10^{-5}$ and $3.1\times10^{-6}$ at `maxm` 3, 11 and 23, while the energy per site is
+  $2.3\times10^{-2}$, $9.7\times10^{-4}$ and $3.5\times10^{-5}$ at `maxm` 3, 11 and 23, computed with `(h*h)*wf`, since
+  `h*(h*wf)` truncates `h*wf` to `maxm` and gives a value that is roughly 45 times too small at `maxm` 3. The energy per site is
   $-0.434118$ at 11 and $-0.434124$ at 23. In the range of the cell the energy saturates and the fluctuation does not.
 - The cell "Entanglement entropy of the ground state" has 20 sites. With `maxm=20` the cut after 10 sites, the center,
   has 0.6346, and the cuts after 9 and 11 sites, the bond numbers 8 and 10 of its plot, have the largest value

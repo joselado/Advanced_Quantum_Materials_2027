@@ -1054,9 +1054,9 @@ def main():
         sc, h = spin_chain(20, maxm=M)
         wf = quiet(sc.get_gs, mode="DMRG")
         e = wf.dot(h * wf).real
-        flu[M] = np.sqrt(abs(wf.dot(h * (h * wf)).real - e ** 2)) / 20
+        flu[M] = np.sqrt(abs(wf.dot((h * h) * wf).real - e ** 2)) / 20
         en[M] = e / 20
-    check('the cell on the role of the bond dimension', flu[3] > flu[11] > flu[23] and flu[23] < 1e-5
+    check('the cell on the role of the bond dimension', flu[3] > flu[11] > flu[23] and flu[23] < 1e-4
           and abs(en[11] - en[23]) < 2e-5,
           '20 sites, the fluctuation per site is %.1e, %.1e, %.1e at maxm = 3, 11, 23 and the energy per site %.6f, '
           '%.6f, %.6f' % (flu[3], flu[11], flu[23], en[3], en[11], en[23]))
