@@ -26,6 +26,7 @@ yt = [(0, '$0$'), (0.1, '$0.1$'), (0.2, '$0.2$'), (0.3, '$0.3$')]
 for ax, w, col, ttl in ((axs[0], w1, style.ACCENT, r'(a) $\mu=t$, topological, $E\approx 0$'),
                         (axs[1], w2, style.BROKEN, r'(b) $\mu=2.5t$, trivial, $E=%.2ft$' % e2)):
     kc.draw_weight(ax, w, (0, 0.38), yt, color=col, lw=2.2)
+    ax.yaxis.labelpad = 6                           # the name of the axis stays clear of the numbers
     ax.text(0.5, 1.02, ttl, transform=ax.transAxes, ha='center', va='bottom', fontsize=10.5)
 axs[0].set_xlabel('')
 axs[0].tick_params(labelbottom=True)

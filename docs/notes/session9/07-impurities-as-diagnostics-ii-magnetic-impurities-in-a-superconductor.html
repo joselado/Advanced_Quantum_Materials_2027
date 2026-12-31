@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -174,26 +177,26 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[E(\mathbf k) = \pm\sqrt{\varepsilon(\mathbf k)^2 + |\Delta(\mathbf k)|^2}. \tag{5.9}\]</span></p>
 </div>
-<p>These are the quasiparticle energies of the Bogoliubov-de Gennes Hamiltonian of Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>. Here <span class="math inline">\(\varepsilon(\mathbf k)\)</span> is the band measured from the Fermi level and <span class="math inline">\(\Delta(\mathbf k)\)</span> is the pairing. For a uniform <span class="math inline">\(\Delta\)</span> there is no state with <span class="math inline">\(|E|&lt;|\Delta|\)</span>, and this gap is where a bound state can appear.</p>
+<p>These are the quasiparticle energies of the Bogoliubov-de Gennes Hamiltonian of Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>. Here <span class="math inline">\(\varepsilon(\mathbf k)\)</span> is the band measured from the Fermi level and <span class="math inline">\(\Delta(\mathbf k)\)</span> is the pairing. For a uniform <span class="math inline">\(\Delta\)</span> there is no state with <span class="nobr"><span class="math inline">\(|E|&lt;|\Delta|\)</span>,</span> and this gap is where a bound state can appear.</p>
 </div>
-<p>For single-particle excitations a superconductor is an insulator in the bulk. There is a finite gap <span class="math inline">\(\Delta\)</span>, so there is no Fermi surface that can give oscillations of the Friedel type. The interesting physics is instead the difference between magnetic and non-magnetic impurities.</p>
-<p>Let us remember that an s-wave Cooper pair binds one spin-up electron and one spin-down electron. A <strong>non-magnetic</strong> impurity, which is an ordinary local potential, does not distinguish spin up from spin down. So it does not break time-reversal symmetry, and it cannot lower the energy needed to break a Cooper pair. In practice, the density of states of a conventional s-wave superconductor is almost the same with and without a non-magnetic impurity, including the gap. Panel (a) of Figure <a href="#fig:s09:ysr">9.3</a> shows the two spectra on top of each other.</p>
+<p>For single-particle excitations a superconductor is an insulator in the bulk. There is a finite gap <span class="nobr"><span class="math inline">\(\Delta\)</span>,</span> so there is no Fermi surface that can give oscillations of the Friedel type. The interesting physics is instead the difference between magnetic and non-magnetic impurities.</p>
+<p>Let us remember that an s-wave Cooper pair binds one spin-up electron and one spin-down electron. A <strong>non-magnetic</strong> impurity, which is an ordinary local potential, does not distinguish spin up from spin down. So it does not break time-reversal symmetry, and it cannot lower the energy needed to break a Cooper pair. In practice, the density of states of a conventional s-wave superconductor is almost the same with and without a non-magnetic impurity, including the gap. Panel (a) of Figure <a href="#fig:s09:ysr">9.3</a> shows the two spectra on top of each other.</p>
 <p>A <strong>magnetic</strong> impurity couples with strength <span class="math inline">\(J\)</span> to the local spin, so it distinguishes up from down, and it <em>does</em> break time-reversal symmetry. This lowers the energy needed to break one Cooper pair and gives a real bound state inside the gap. In the approximation of a classical spin, this is the <strong>Yu-Shiba-Rusinov</strong> problem.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
-<p>With <span class="math inline">\(\alpha \equiv \pi
-\nu_0 J S\)</span>, where <span class="math inline">\(\nu_0\)</span> is the density of states of the normal state at the Fermi level and <span class="math inline">\(S\)</span> is the impurity spin, the energy of the bound state in the gap is</p>
+<p>With <span class="nobr"><span class="math inline">\(\alpha \equiv \pi
+\nu_0 J S\)</span>,</span> where <span class="math inline">\(\nu_0\)</span> is the density of states of the normal state at the Fermi level and <span class="math inline">\(S\)</span> is the impurity spin, the energy of the bound state in the gap is</p>
 <p><span id="eq-9-10" class="eq"><span class="math display">\[E_b(J) = \Delta\, \frac{1-\alpha^2}{1+\alpha^2}. \tag{9.10}\]</span></span></p>
-<p>Here <span class="math inline">\(\nu_0\)</span> is counted per spin, and <span class="math inline">\(JS\)</span> is the exchange energy on the impurity site, <span class="math inline">\(+JS\)</span> for one spin and <span class="math inline">\(-JS\)</span> for the other. The bound state starts at the gap edge for <span class="math inline">\(\alpha=0\)</span> and crosses zero energy at <span class="math inline">\(\alpha=1\)</span>. This crossing is a change of the ground state, and not only a level that moves.</p>
+<p>Here <span class="math inline">\(\nu_0\)</span> is counted per spin, and <span class="math inline">\(JS\)</span> is the exchange energy on the impurity site, <span class="math inline">\(+JS\)</span> for one spin and <span class="math inline">\(-JS\)</span> for the other. The bound state starts at the gap edge for <span class="math inline">\(\alpha=0\)</span> and crosses zero energy at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>.</span> This crossing is a change of the ground state, and not only a level that moves.</p>
 </div>
-<p>Equation <a href="#eq-9-10">(9.10)</a> gives the curve of panel (b) of Figure <a href="#fig:s09:ysr">9.3</a>, as a function of <span class="math inline">\(J\)</span>. At <span class="math inline">\(J=0\)</span> (<span class="math inline">\(\alpha=0\)</span>), <span class="math inline">\(E_b = \Delta\)</span>, which is at the gap edge, meaning that there is no real bound state yet. As <span class="math inline">\(J\)</span> increases, <span class="math inline">\(E_b\)</span> moves down through the gap, and it crosses zero energy at <span class="math inline">\(\alpha = 1\)</span>.</p>
-<p>What does this crossing mean? The energy <span class="math inline">\(E_b\)</span> is what it costs to add one quasiparticle to the bound state. For <span class="math inline">\(\alpha&lt;1\)</span> this cost is positive, so in the ground state the bound state is empty. Every Cooper pair is intact, the total electron spin is <span class="math inline">\(S_{\rm
-tot}=0\)</span>, and the impurity spin is not screened. For <span class="math inline">\(\alpha&gt;1\)</span> the cost is negative, so the ground state has one quasiparticle bound to the impurity. It has <span class="math inline">\(S_{\rm tot}=1/2\)</span>, and it partially screens the impurity spin. The fermion parity, which tells whether the number of electrons is even or odd, is then different on the two sides, so the crossing is a real quantum phase transition. A superconductor with a single magnetic impurity that we can tune is a minimal, exactly solvable model of such a transition, driven only by a local perturbation.</p>
+<p>Equation <a href="#eq-9-10">(9.10)</a> gives the curve of panel (b) of Figure <a href="#fig:s09:ysr">9.3</a>, as a function of <span class="nobr"><span class="math inline">\(J\)</span>.</span> At <span class="math inline">\(J=0\)</span> <span class="nobr">(<span class="math inline">\(\alpha=0\)</span>),</span> <span class="nobr"><span class="math inline">\(E_b = \Delta\)</span>,</span> which is at the gap edge, meaning that there is no real bound state yet. As <span class="math inline">\(J\)</span> increases, <span class="math inline">\(E_b\)</span> moves down through the gap, and it crosses zero energy at <span class="nobr"><span class="math inline">\(\alpha = 1\)</span>.</span></p>
+<p>What does this crossing mean? The energy <span class="math inline">\(E_b\)</span> is what it costs to add one quasiparticle to the bound state. For <span class="math inline">\(\alpha&lt;1\)</span> this cost is positive, so in the ground state the bound state is empty. Every Cooper pair is intact, the total electron spin is <span class="nobr"><span class="math inline">\(S_{\rm
+tot}=0\)</span>,</span> and the impurity spin is not screened. For <span class="math inline">\(\alpha&gt;1\)</span> the cost is negative, so the ground state has one quasiparticle bound to the impurity. It has <span class="nobr"><span class="math inline">\(S_{\rm tot}=1/2\)</span>,</span> and it partially screens the impurity spin. The fermion parity, which tells whether the number of electrons is even or odd, is then different on the two sides, so the crossing is a real quantum phase transition. A superconductor with a single magnetic impurity that we can tune is a minimal, exactly solvable model of such a transition, driven only by a local perturbation.</p>
 <figure id="fig:s09:ysr">
 <img src="../figures/s09f03_ysr.svg" loading="lazy" alt="A magnetic impurity in an s-wave superconductor." />
-<figcaption><strong>Figure 9.3.</strong> A magnetic impurity in an s-wave superconductor. (a) The single-particle density of states. The BCS continuum, with a gap <span class="math inline">\(\Delta\)</span> and coherence peaks at the gap edges, is almost unchanged by a <em>non-magnetic</em> impurity. A <em>magnetic</em> impurity adds a pair of bound states inside the gap at <span class="math inline">\(\pm E_b\)</span>, the red peaks, drawn for <span class="math inline">\(\alpha=0.6\)</span>. (b) The energy of these states, from <a href="#eq-9-10">(9.10)</a>, as a function of <span class="math inline">\(\alpha=\pi\nu_0JS\)</span>. At <span class="math inline">\(\alpha=0\)</span> they are exactly at the gap edges. As the exchange grows they move across the gap and cross at <span class="math inline">\(\alpha=1\)</span>, where the electron spin of the ground state goes from <span class="math inline">\(S_{\rm tot}=0\)</span> to <span class="math inline">\(S_{\rm tot}=1/2\)</span>.</figcaption>
+<figcaption><strong>Figure 9.3.</strong> A magnetic impurity in an s-wave superconductor. (a) The single-particle density of states. The BCS continuum, with a gap <span class="math inline">\(\Delta\)</span> and coherence peaks at the gap edges, is almost unchanged by a <em>non-magnetic</em> impurity. A <em>magnetic</em> impurity adds a pair of bound states inside the gap at <span class="nobr"><span class="math inline">\(\pm E_b\)</span>,</span> the red peaks, drawn for <span class="nobr"><span class="math inline">\(\alpha=0.6\)</span>.</span> (b) The energy of these states, from <a href="#eq-9-10">(9.10)</a>, as a function of <span class="nobr"><span class="math inline">\(\alpha=\pi\nu_0JS\)</span>.</span> At <span class="math inline">\(\alpha=0\)</span> they are exactly at the gap edges. As the exchange grows they move across the gap and cross at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>,</span> where the electron spin of the ground state goes from <span class="math inline">\(S_{\rm tot}=0\)</span> to <span class="nobr"><span class="math inline">\(S_{\rm tot}=1/2\)</span>.</span></figcaption>
 </figure>
 <p>The same path can be computed on a lattice. In <a href="#sch:s09:g5_ysr_dos">Schematic 9.12</a> we take an infinite superconducting chain with one magnetic impurity, and we show the density of states at the impurity and next to it against the exchange. At half filling the bound state follows <a href="#eq-9-10">(9.10)</a> as it moves through the gap. The density of states has peaks at <span class="math inline">\(+E_b\)</span> and <span class="math inline">\(-E_b\)</span> together, so it does not show on which side of zero the bound state is.</p>
 <figure id="sch:s09:g5_ysr_dos" class="schematic has-script">
@@ -201,20 +204,20 @@ tot}=0\)</span>, and the impurity spin is not screened. For <span class="math in
 <div class="script-row">
 <a href="../scripts/session09/g5_ysr_chain.py" class="script-dl" download="g5_ysr_chain.py">Download the pyqula script</a> <span class="script-name"><code>g5_ysr_chain.py</code></span>
 </div>
-<figcaption><strong>Schematic 9.12.</strong> The density of states at and next to one magnetic impurity in an infinite s-wave superconducting chain, against the exchange <span class="math inline">\(JS\)</span> of the impurity, computed with pyqula. The chain is half filled, with the hopping <span class="math inline">\(t\)</span> and the pairing <span class="math inline">\(\Delta=0.2t\)</span>. The color is the density of states in units of its value in the normal state. The red dashed lines are <span class="math inline">\(\pm E_b\)</span> of <a href="#eq-9-10">(9.10)</a>, with <span class="math inline">\(\alpha=JS/2t\)</span>, since <span class="math inline">\(\nu_0=1/(2\pi t)\)</span> per spin at half filling. Look at the two dark lines, which leave the gap edges as <span class="math inline">\(JS\)</span> grows and meet at zero energy at <span class="math inline">\(JS\approx2t\)</span>, which is <span class="math inline">\(\alpha=1\)</span>.</figcaption>
+<figcaption><strong>Schematic 9.12.</strong> The density of states at and next to one magnetic impurity in an infinite s-wave superconducting chain, against the exchange <span class="math inline">\(JS\)</span> of the impurity, computed with pyqula. The chain is half filled, with the hopping <span class="math inline">\(t\)</span> and the pairing <span class="nobr"><span class="math inline">\(\Delta=0.2t\)</span>.</span> The color is the density of states in units of its value in the normal state. The red dashed lines are <span class="math inline">\(\pm E_b\)</span> of <a href="#eq-9-10">(9.10)</a>, with <span class="nobr"><span class="math inline">\(\alpha=JS/2t\)</span>,</span> since <span class="math inline">\(\nu_0=1/(2\pi t)\)</span> per spin at half filling. Look at the two dark lines, which leave the gap edges as <span class="math inline">\(JS\)</span> grows and meet at zero energy at <span class="nobr"><span class="math inline">\(JS\approx2t\)</span>,</span> which is <span class="nobr"><span class="math inline">\(\alpha=1\)</span>.</span></figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>An iron atom in a superconductor is a real case of the classical spin of <a href="#eq-9-10">(9.10)</a>. The arXiv abstract of <a href="https://www.nature.com/articles/nphys3508">this article</a> describes a localized classical spin of an iron atom immersed in a superconducting condensate. In addition to the Shiba bound state on top of the impurity, the measurement shows a star-shaped pattern that extends as far as <span class="math inline">\(12\)</span> nm from the impurity. This large extent is related, in a non-trivial way, to the superconducting coherence length. The arXiv abstract does not name the probe or the superconductor. Our reading is that a map in real space of a bound state is what scanning tunneling spectroscopy gives.</p>
+<p>An iron atom in a superconductor is a real case of the classical spin of <a href="#eq-9-10">(9.10)</a>. The arXiv abstract of <a href="https://www.nature.com/articles/nphys3508">this article</a> describes a localized classical spin of an iron atom immersed in a superconducting condensate. In addition to the Shiba bound state on top of the impurity, the measurement shows a star-shaped pattern that extends as far as <span class="nobr"><span class="math inline">\(12\)</span> </span>nm from the impurity. This large extent is related, in a non-trivial way, to the superconducting coherence length. The arXiv abstract does not name the probe or the superconductor. Our reading is that a map in real space of a bound state is what scanning tunneling spectroscopy gives.</p>
 </div>
 <div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>A magnetic impurity in an s-wave superconductor has the dimensionless exchange <span class="math inline">\(\alpha=\pi\nu_0JS\)</span>. Its bound state stays inside the gap, <span class="math inline">\(|E_b|\leq\Delta\)</span>, and crosses zero at <span class="math inline">\(\alpha=1\)</span>. Which formula gives this energy?</p>
+<p>A magnetic impurity in an s-wave superconductor has the dimensionless exchange <span class="nobr"><span class="math inline">\(\alpha=\pi\nu_0JS\)</span>.</span> Its bound state stays inside the gap, <span class="nobr"><span class="math inline">\(|E_b|\leq\Delta\)</span>,</span> and crosses zero at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>.</span> Which formula gives this energy?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -227,15 +230,15 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. It crosses zero at <span class="math inline">\(\alpha=1\)</span>, but it leaves the gap for <span class="math inline">\(\alpha&gt;\sqrt2\)</span>. At <span class="math inline">\(\alpha=2\)</span> it gives <span class="math inline">\(-3\Delta\)</span>, which is outside the gap.</p></li>
+<p>This is false. It crosses zero at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>,</span> but it leaves the gap for <span class="nobr"><span class="math inline">\(\alpha&gt;\sqrt2\)</span>.</span> At <span class="math inline">\(\alpha=2\)</span> it gives <span class="nobr"><span class="math inline">\(-3\Delta\)</span>,</span> which is outside the gap.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. It stays inside the gap, but it is positive for every <span class="math inline">\(\alpha\)</span>. At <span class="math inline">\(\alpha=1\)</span> it gives <span class="math inline">\(0.5\Delta\)</span>, and not zero.</p></li>
+<p>This is false. It stays inside the gap, but it is positive for every <span class="nobr"><span class="math inline">\(\alpha\)</span>.</span> At <span class="math inline">\(\alpha=1\)</span> it gives <span class="nobr"><span class="math inline">\(0.5\Delta\)</span>,</span> and not zero.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. The numerator vanishes at <span class="math inline">\(\alpha=1\)</span>, and <span class="math inline">\(|1-\alpha^2|\leq1+\alpha^2\)</span> for every <span class="math inline">\(\alpha\)</span>, so the state never leaves the gap. At <span class="math inline">\(\alpha=2\)</span> it gives <span class="math inline">\(-0.6\Delta\)</span>.</p></li>
+<p>This is true. The numerator vanishes at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>,</span> and <span class="math inline">\(|1-\alpha^2|\leq1+\alpha^2\)</span> for every <span class="nobr"><span class="math inline">\(\alpha\)</span>,</span> so the state never leaves the gap. At <span class="math inline">\(\alpha=2\)</span> it gives <span class="nobr"><span class="math inline">\(-0.6\Delta\)</span>.</span></p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>A half-filled chain with <span class="math inline">\(\Delta=0.2t\)</span>, where <span class="math inline">\(\alpha=JS/2t\)</span>, gives its bound state within <span class="math inline">\(0.01\Delta\)</span> of this formula for <span class="math inline">\(JS\)</span> up to <span class="math inline">\(4t\)</span>.</p>
+<p>A half-filled chain with <span class="nobr"><span class="math inline">\(\Delta=0.2t\)</span>,</span> where <span class="nobr"><span class="math inline">\(\alpha=JS/2t\)</span>,</span> gives its bound state within <span class="math inline">\(0.01\Delta\)</span> of this formula for <span class="math inline">\(JS\)</span> up to <span class="nobr"><span class="math inline">\(4t\)</span>.</span></p>
 </div>
 </details>
 </div>
@@ -246,24 +249,24 @@ Question
 <div class="quiz-q">
 <p>A magnetic impurity in an s-wave superconductor binds a state at</p>
 <p><span class="math display">\[E_b = \Delta\,\frac{1-\alpha^2}{1+\alpha^2}.\]</span></p>
-<p>Here <span class="math inline">\(\alpha=\pi\nu_0JS\)</span> is the dimensionless exchange. What is <span class="math inline">\(E_b\)</span> at <span class="math inline">\(\alpha=0.5\)</span>, in units of <span class="math inline">\(\Delta\)</span>?</p>
+<p>Here <span class="math inline">\(\alpha=\pi\nu_0JS\)</span> is the dimensionless exchange. What is <span class="math inline">\(E_b\)</span> at <span class="nobr"><span class="math inline">\(\alpha=0.5\)</span>,</span> in units of <span class="nobr"><span class="math inline">\(\Delta\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(0.6\)</span>, which is <span class="math inline">\((1-\alpha^2)/(1+\alpha^2)\)</span>.</li>
-<li><span class="math inline">\(0.75\)</span>, which is <span class="math inline">\(1-\alpha^2\)</span>.</li>
-<li><span class="math inline">\(0\)</span>, since the state is at the center of the gap.</li>
+<li><span class="nobr"><span class="math inline">\(0.6\)</span>,</span> which is <span class="nobr"><span class="math inline">\((1-\alpha^2)/(1+\alpha^2)\)</span>.</span></li>
+<li><span class="nobr"><span class="math inline">\(0.75\)</span>,</span> which is <span class="nobr"><span class="math inline">\(1-\alpha^2\)</span>.</span></li>
+<li><span class="nobr"><span class="math inline">\(0\)</span>,</span> since the state is at the center of the gap.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. With <span class="math inline">\(\alpha^2=0.25\)</span> the energy is <span class="math inline">\(0.75/1.25=0.6\)</span>. The formula stays between <span class="math inline">\(-\Delta\)</span> and <span class="math inline">\(\Delta\)</span> for every <span class="math inline">\(\alpha\)</span>, for example it gives <span class="math inline">\(-0.6\Delta\)</span> at <span class="math inline">\(\alpha=2\)</span>.</p></li>
+<p>This is true. With <span class="math inline">\(\alpha^2=0.25\)</span> the energy is <span class="nobr"><span class="math inline">\(0.75/1.25=0.6\)</span>.</span> The formula stays between <span class="math inline">\(-\Delta\)</span> and <span class="math inline">\(\Delta\)</span> for every <span class="nobr"><span class="math inline">\(\alpha\)</span>,</span> for example it gives <span class="math inline">\(-0.6\Delta\)</span> at <span class="nobr"><span class="math inline">\(\alpha=2\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. At <span class="math inline">\(\alpha=0.5\)</span> the expression <span class="math inline">\(1-\alpha^2\)</span> gives <span class="math inline">\(0.75\)</span>, but the full formula gives <span class="math inline">\(0.6\)</span>. The wrong form also fails at <span class="math inline">\(\alpha=2\)</span>, where it gives <span class="math inline">\(-3\Delta\)</span>, which is outside the gap.</p></li>
+<p>This is false. At <span class="math inline">\(\alpha=0.5\)</span> the expression <span class="math inline">\(1-\alpha^2\)</span> gives <span class="nobr"><span class="math inline">\(0.75\)</span>,</span> but the full formula gives <span class="nobr"><span class="math inline">\(0.6\)</span>.</span> The wrong form also fails at <span class="nobr"><span class="math inline">\(\alpha=2\)</span>,</span> where it gives <span class="nobr"><span class="math inline">\(-3\Delta\)</span>,</span> which is outside the gap.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The bound state reaches zero only when <span class="math inline">\(1-\alpha^2=0\)</span>, so at <span class="math inline">\(\alpha=1\)</span>. At <span class="math inline">\(\alpha=0.5\)</span> the numerator is <span class="math inline">\(0.75\)</span>, and the energy is <span class="math inline">\(0.6\Delta\)</span>.</p></li>
+<p>This is false. The bound state reaches zero only when <span class="nobr"><span class="math inline">\(1-\alpha^2=0\)</span>,</span> so at <span class="nobr"><span class="math inline">\(\alpha=1\)</span>.</span> At <span class="math inline">\(\alpha=0.5\)</span> the numerator is <span class="nobr"><span class="math inline">\(0.75\)</span>,</span> and the energy is <span class="nobr"><span class="math inline">\(0.6\Delta\)</span>.</span></p></li>
 </ul>
 </div>
 </details>
@@ -286,11 +289,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. At <span class="math inline">\(\alpha=1\)</span> the energy crosses zero, and for <span class="math inline">\(\alpha=1.2\)</span> it is <span class="math inline">\(-0.18\Delta\)</span>, so occupying it lowers the energy. One quasiparticle is bound, which changes the parity, and the total electron spin goes from <span class="math inline">\(0\)</span> to <span class="math inline">\(1/2\)</span>.</p></li>
+<p>This is true. At <span class="math inline">\(\alpha=1\)</span> the energy crosses zero, and for <span class="math inline">\(\alpha=1.2\)</span> it is <span class="nobr"><span class="math inline">\(-0.18\Delta\)</span>,</span> so occupying it lowers the energy. One quasiparticle is bound, which changes the parity, and the total electron spin goes from <span class="math inline">\(0\)</span> to <span class="nobr"><span class="math inline">\(1/2\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. For <span class="math inline">\(\alpha=1.2\)</span> the energy is <span class="math inline">\(-0.44/2.44\,\Delta\approx-0.18\Delta\)</span>, which is negative. The state is now cheaper to fill, so the ground state is not the same.</p></li>
+<p>This is false. For <span class="math inline">\(\alpha=1.2\)</span> the energy is <span class="nobr"><span class="math inline">\(-0.44/2.44\,\Delta\approx-0.18\Delta\)</span>,</span> which is negative. The state is now cheaper to fill, so the ground state is not the same.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The bulk gap stays <span class="math inline">\(\Delta\)</span> for every <span class="math inline">\(\alpha\)</span>. At <span class="math inline">\(\alpha=1.2\)</span> the bound state sits at <span class="math inline">\(-0.18\Delta\)</span>, inside the gap, and the continuum at <span class="math inline">\(\pm\Delta\)</span> has not moved.</p></li>
+<p>This is false. The bulk gap stays <span class="math inline">\(\Delta\)</span> for every <span class="nobr"><span class="math inline">\(\alpha\)</span>.</span> At <span class="math inline">\(\alpha=1.2\)</span> the bound state sits at <span class="nobr"><span class="math inline">\(-0.18\Delta\)</span>,</span> inside the gap, and the continuum at <span class="math inline">\(\pm\Delta\)</span> has not moved.</p></li>
 </ul>
 </div>
 </details>
@@ -299,15 +302,15 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>Use <a href="#eq-9-10">(9.10)</a> to find the value of <span class="math inline">\(\alpha\)</span> where the bound state sits at half the gap, <span class="math inline">\(E_b=\Delta/2\)</span>. Then show that <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(1/\alpha\)</span> give bound states at opposite energies, <span class="math inline">\(E_b(1/\alpha)=-E_b(\alpha)\)</span>.</p>
+<p>Use <a href="#eq-9-10">(9.10)</a> to find the value of <span class="math inline">\(\alpha\)</span> where the bound state sits at half the gap, <span class="nobr"><span class="math inline">\(E_b=\Delta/2\)</span>.</span> Then show that <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(1/\alpha\)</span> give bound states at opposite energies, <span class="nobr"><span class="math inline">\(E_b(1/\alpha)=-E_b(\alpha)\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>We set <span class="math inline">\((1-\alpha^2)/(1+\alpha^2)=1/2\)</span>. This gives <span class="math inline">\(2-2\alpha^2=1+\alpha^2\)</span>, so <span class="math inline">\(\alpha^2=1/3\)</span> and</p>
+<p>We set <span class="nobr"><span class="math inline">\((1-\alpha^2)/(1+\alpha^2)=1/2\)</span>.</span> This gives <span class="nobr"><span class="math inline">\(2-2\alpha^2=1+\alpha^2\)</span>,</span> so <span class="math inline">\(\alpha^2=1/3\)</span> and</p>
 <p><span class="math display">\[\alpha=\frac{1}{\sqrt3}\approx0.58.\]</span></p>
-<p>For the second part we replace <span class="math inline">\(\alpha\)</span> by <span class="math inline">\(1/\alpha\)</span> and multiply the numerator and the denominator by <span class="math inline">\(\alpha^2\)</span>,</p>
+<p>For the second part we replace <span class="math inline">\(\alpha\)</span> by <span class="math inline">\(1/\alpha\)</span> and multiply the numerator and the denominator by <span class="nobr"><span class="math inline">\(\alpha^2\)</span>,</span></p>
 <p><span class="math display">\[E_b(1/\alpha)=\Delta\,\frac{1-\alpha^{-2}}{1+\alpha^{-2}}=\Delta\,\frac{\alpha^2-1}{\alpha^2+1}=-E_b(\alpha).\]</span></p>
-<p>So <span class="math inline">\(\alpha=1/\sqrt3\)</span> and <span class="math inline">\(\alpha=\sqrt3\)</span> give <span class="math inline">\(+\Delta/2\)</span> and <span class="math inline">\(-\Delta/2\)</span>, and the crossing at <span class="math inline">\(\alpha=1\)</span> is the point that this symmetry maps onto itself. The density of states has its peaks at <span class="math inline">\(+E_b\)</span> and <span class="math inline">\(-E_b\)</span> together, so the energy of the peaks alone does not tell whether an impurity is below or above the crossing.</p>
+<p>So <span class="math inline">\(\alpha=1/\sqrt3\)</span> and <span class="math inline">\(\alpha=\sqrt3\)</span> give <span class="math inline">\(+\Delta/2\)</span> and <span class="nobr"><span class="math inline">\(-\Delta/2\)</span>,</span> and the crossing at <span class="math inline">\(\alpha=1\)</span> is the point that this symmetry maps onto itself. The density of states has its peaks at <span class="math inline">\(+E_b\)</span> and <span class="math inline">\(-E_b\)</span> together, so the energy of the peaks alone does not tell whether an impurity is below or above the crossing.</p>
 </div>
 </details>
 </div>
@@ -327,8 +330,8 @@ Notebook <code>session9.ipynb</code>, cell “Single magnetic impurity in a supe
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy in a chiral p-wave superconductor gives an in-gap mode for a reason of topology, and not of magnetism.</li>
-<li>In Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> a magnetic impurity is screened by the spinons of a quantum magnet, in place of the bound quasiparticle here.</li>
+<li>In Section <a href="08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy in a chiral p-wave superconductor gives an in-gap mode for a reason of topology, and not of magnetism.</li>
+<li>In Section <a href="09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> a magnetic impurity is screened by the spinons of a quantum magnet, in place of the bound quasiparticle here.</li>
 </ul>
 </div>
 

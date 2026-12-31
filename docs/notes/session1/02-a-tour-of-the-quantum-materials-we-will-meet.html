@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -168,24 +171,24 @@
 <h1 id="sec-1-2"><span class="num">1.2</span> A tour of the quantum materials we will meet</h1>
 <p>Which materials will the formalism of this session allow us to understand? Let us first give a short preview of them, so that the abstract tools of this session have concrete targets. We arrive at six families of materials, and at a picture of how the filling of the bands tells the first two of them apart.</p>
 <ul>
-<li><p><strong>Insulators</strong>, such as magnesium oxide, sodium chloride or boron nitride, where a finite band gap does not allow electrons to propagate. <em>Topological</em> insulators look the same in the bulk, but they behave in a completely different way at the edge, and <a href="../session3/index.html">Session 3</a> explains this difference.</p></li>
+<li><p><strong>Insulators</strong>, such as magnesium oxide, sodium chloride or boron nitride, where a finite band gap does not allow electrons to propagate. <em>Topological</em> insulators look the same in the bulk, but they behave in a completely different way at the edge, and <a href="../session3/index.html">Session 3</a> explains this difference.</p></li>
 <li><p><strong>Semiconductors</strong>, such as gallium nitride, silicon and gallium arsenide, which have the same single-particle description as insulators but are lightly doped. For this reason they have free carriers, and these carriers are the ones that do the work in electronics and solar cells.</p></li>
-<li><p><strong>Magnets.</strong> Ferromagnets, antiferromagnets and spin spirals are all <em>correlated</em> materials, in the sense that they exist only because electrons repel each other through the Coulomb interaction. A different and more exotic case is the <em>quantum magnet</em>, where there are local moments at every site. These moments are so strongly entangled with each other that the material has no net magnetization at the microscopic level, and every site forms a singlet with its neighbors. We come back to these systems in <a href="../session8/index.html">Session 8</a>.</p></li>
+<li><p><strong>Magnets.</strong> Ferromagnets, antiferromagnets and spin spirals are all <em>correlated</em> materials, in the sense that they exist only because electrons repel each other through the Coulomb interaction. A different and more exotic case is the <em>quantum magnet</em>, where there are local moments at every site. These moments are so strongly entangled with each other that the material has no net magnetization at the microscopic level, and every site forms a singlet with its neighbors. We come back to these systems in <a href="../session8/index.html">Session 8</a>.</p></li>
 <li><p><strong>Dirac and topological matter.</strong> The prototype is graphene, which is a single honeycomb layer of carbon, where electrons propagate with a topologically protected phase that is called a Berry phase. The same family includes quantum spin Hall insulators, which have helical edge states, Chern insulators, which have chiral edge states, and chiral superconductors, which host Majorana excitations.</p></li>
 <li><p><strong>Superconductors.</strong> These go from conventional superconductors mediated by phonons, such as aluminum, to <em>correlated</em> superconductors such as the cuprates and the pnictides, whose mechanism is still one of the biggest open problems in the field.</p></li>
 <li><p><strong>Fractional quantum matter.</strong> Here the fundamental excitations are real fractions of an electron. The fractional quantum Hall state is the best established example, and it has been observed for decades in materials such as gallium arsenide. Fractional Chern insulators are a newer and more accessible way to obtain the same physics, and they are a promising building block for new quantum devices.</p></li>
 </ul>
-<p>The first two items of this list differ only in how the bands of a single electron are filled, and <a href="#sch:s01:filling_bands">Schematic 1.3</a> shows this for an insulator and a doped semiconductor, next to a metal. The states are filled up to the Fermi level <span class="math inline">\(E_F\)</span>. In a metal <span class="math inline">\(E_F\)</span> cuts a band, so there are empty states next to the occupied ones, and the electrons can move. In an insulator <span class="math inline">\(E_F\)</span> lies in the gap, with a full valence band below it and an empty conduction band above it. Doping leaves the bands as they are and moves <span class="math inline">\(E_F\)</span> toward one of them. For the strong doping of the figure <span class="math inline">\(E_F\)</span> is inside the band.</p>
+<p>The first two items of this list differ only in how the bands of a single electron are filled, and <a href="#sch:s01:filling_bands">Schematic 1.3</a> shows this for an insulator and a doped semiconductor, next to a metal. The states are filled up to the Fermi level <span class="nobr"><span class="math inline">\(E_F\)</span>.</span> In a metal <span class="math inline">\(E_F\)</span> cuts a band, so there are empty states next to the occupied ones, and the electrons can move. In an insulator <span class="math inline">\(E_F\)</span> lies in the gap, with a full valence band below it and an empty conduction band above it. Doping leaves the bands as they are and moves <span class="math inline">\(E_F\)</span> toward one of them. For the strong doping of the figure <span class="math inline">\(E_F\)</span> is inside the band.</p>
 <figure id="sch:s01:filling_bands" class="schematic has-script">
 <img src="../figures/web/session01/filling_bands.svg" loading="lazy" alt="Four band structures in a square of two by two, of the energy over t against the momentum k from minus pi to pi, with the Fermi level as a red dashed line. A metal with a half-filled band from minus 2 to 2, an insulator with a gap, an n-doped semiconductor with some electrons at the bottom of the conduction band, and a p-doped semiconductor with some holes at the top of the valence band." />
 <div class="script-row">
 <a href="../scripts/session01/g1_chain_bands.py" class="script-dl" download="g1_chain_bands.py">Download the pyqula script</a> <span class="script-name"><code>g1_chain_bands.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.3.</strong> Four fillings of a band, computed with pyqula. The filled states are blue and the empty ones grey. The red states are the electrons that n-doping adds at the bottom of the conduction band, and the holes that p-doping leaves at the top of the valence band. The metal is the band <span class="math inline">\(-2t\cos k\)</span> of a chain with one site per cell. The other three are the bands <span class="math inline">\(\pm\sqrt{m^2+4t^2\cos^2k}\)</span> of a chain with two sites per cell, with the onsite energies <span class="math inline">\(\pm m\)</span> and <span class="math inline">\(m=0.6\,t\)</span>. The dotted lines are the edges of its Brillouin zone. This doping is much larger than in a real semiconductor, so that the carriers can be seen. Look at where <span class="math inline">\(E_F\)</span> sits with respect to the gap.</figcaption>
+<figcaption><strong>Schematic 1.3.</strong> Four fillings of a band, computed with pyqula. The filled states are blue and the empty ones grey. The red states are the electrons that n-doping adds at the bottom of the conduction band, and the holes that p-doping leaves at the top of the valence band. The metal is the band <span class="math inline">\(-2t\cos k\)</span> of a chain with one site per cell. The other three are the bands <span class="math inline">\(\pm\sqrt{m^2+4t^2\cos^2k}\)</span> of a chain with two sites per cell, with the onsite energies <span class="math inline">\(\pm m\)</span> and <span class="nobr"><span class="math inline">\(m=0.6\,t\)</span>.</span> The dotted lines are the edges of its Brillouin zone. This doping is much larger than in a real semiconductor, so that the carriers can be seen. Look at where <span class="math inline">\(E_F\)</span> sits with respect to the gap.</figcaption>
 </figure>
 <figure class="again panel">
 <img src="../figures/panel/s02f04_dirac_c.svg" loading="lazy" alt="A hexagonal Brillouin zone with a Dirac cone at two of its corners." />
-<figcaption><strong><a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#fig:s02:dirac">Figure 2.5</a>, one panel shown again.</strong> The Dirac cone of graphene. The two bands touch at one point and rise linearly around it, which is why the electrons behave as massless particles. We derive this cone in Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>.</figcaption>
+<figcaption><strong><a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#fig:s02:dirac">Figure 2.5</a>, one panel shown again.</strong> The Dirac cone of graphene. The two bands touch at one point and rise linearly around it, which is why the electrons behave as massless particles. We derive this cone in Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>.</figcaption>
 </figure>
 <div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
@@ -205,10 +208,10 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take a chain with alternating hoppings <span class="math inline">\(t_1=1,t_2=2\)</span> and another with <span class="math inline">\(t_1=2,t_2=1\)</span>. Both have the same bulk bands and the same gap <span class="math inline">\(2\)</span>, but only one has states at the end. The bulk density of states is also identical in the two chains.</p>
+<p>This is false. Take a chain with alternating hoppings <span class="math inline">\(t_1=1,t_2=2\)</span> and another with <span class="nobr"><span class="math inline">\(t_1=2,t_2=1\)</span>.</span> Both have the same bulk bands and the same gap <span class="nobr"><span class="math inline">\(2\)</span>,</span> but only one has states at the end. The bulk density of states is also identical in the two chains.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session01/ssh_pair.svg" loading="lazy" alt="Two chains of six sites with bonds 1, 2, 1, 2, 1 and 2, 1, 2, 1, 2, and their spectra, where only the first has a level at zero energy inside the gap." />
-<figcaption>Two chains with the same bulk gap. In chain A the weak bond is at the ends, and the open chain has two states at <span class="math inline">\(E\approx0\)</span>, inside the gap. The chains are drawn with six sites, and the spectra are for 20 sites. In chain B the strong bond is at the ends, and the gap is empty.</figcaption>
+<figcaption>Two chains with the same bulk gap. In chain A the weak bond is at the ends, and the open chain has two states at <span class="nobr"><span class="math inline">\(E\approx0\)</span>,</span> inside the gap. The chains are drawn with six sites, and the spectra are for 20 sites. In chain B the strong bond is at the ends, and the gap is empty.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. In the Kane-Mele model of graphene, any small spin-orbit coupling opens a topological gap, even though carbon is a light atom. At the same time, an ordinary insulator can be made of heavy atoms.</p></li>
@@ -256,7 +259,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Each picture shows bands and their filling, with <span class="math inline">\(E\)</span> in units of the hopping <span class="math inline">\(t\)</span>. The dashed line is the Fermi level <span class="math inline">\(E_F\)</span>. The filled states are blue and the empty states grey. Which picture shows an n-doped semiconductor?</p>
+<p>Each picture shows bands and their filling, with <span class="math inline">\(E\)</span> in units of the hopping <span class="nobr"><span class="math inline">\(t\)</span>.</span> The dashed line is the Fermi level <span class="nobr"><span class="math inline">\(E_F\)</span>.</span> The filled states are blue and the empty states grey. Which picture shows an n-doped semiconductor?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -269,11 +272,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The gap goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>, and <span class="math inline">\(E_F=0.95\,t\)</span> lies above the bottom of the upper band. The lower band is full, and some electrons sit at the bottom of the conduction band, where they carry a current.</p></li>
+<p>This is true. The gap goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="nobr"><span class="math inline">\(0.6\,t\)</span>,</span> and <span class="math inline">\(E_F=0.95\,t\)</span> lies above the bottom of the upper band. The lower band is full, and some electrons sit at the bottom of the conduction band, where they carry a current.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Here <span class="math inline">\(E_F=0\)</span> lies in the middle of the gap, which goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="math inline">\(0.6\,t\)</span>. The lower band is full and the upper band is empty, so this is an insulator.</p></li>
+<p>This is false. Here <span class="math inline">\(E_F=0\)</span> lies in the middle of the gap, which goes from <span class="math inline">\(-0.6\,t\)</span> to <span class="nobr"><span class="math inline">\(0.6\,t\)</span>.</span> The lower band is full and the upper band is empty, so this is an insulator.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. There is one band, <span class="math inline">\(-2t\cos k\)</span>, and <span class="math inline">\(E_F=0\)</span> cuts it in the middle, so half of its states are filled. There is no gap at all, so this is a metal.</p></li>
+<p>This is false. There is one band, <span class="nobr"><span class="math inline">\(-2t\cos k\)</span>,</span> and <span class="math inline">\(E_F=0\)</span> cuts it in the middle, so half of its states are filled. There is no gap at all, so this is a metal.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -286,10 +289,10 @@ Question
 Where this comes back
 </div>
 <ul>
-<li><a href="../session3/index.html">Session 3</a> explains why the edge of a topological insulator conducts, with the bulk-boundary correspondence of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>. The two chains of the first quiz are the SSH model of Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a>.</li>
-<li>The Berry phase comes back as the Zak phase of the SSH chain in Section <a href="../session3/09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#sec-3-9c">3.9c</a>, and the quantum spin Hall insulator in Section <a href="../session3/11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a>.</li>
-<li>The quantum magnets without order are the spin liquids of <a href="../session8/index.html">Session 8</a>, starting from the frustration of Section <a href="../session8/04-frustration-as-the-route-to-a-quantum-spin-liquid.html#sec-8-4">8.4</a>.</li>
-<li>Chiral superconductors and their Majorana excitations are in Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> and Section <a href="../session5/15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a>, and the fractional quantum Hall state is built in Section <a href="../session4/16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a>.</li>
+<li><a href="../session3/index.html">Session 3</a> explains why the edge of a topological insulator conducts, with the bulk-boundary correspondence of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>. The two chains of the first quiz are the SSH model of Section <a href="../session3/08-three-topological-material-classes.html#sec-3-9">3.9</a>.</li>
+<li>The Berry phase comes back as the Zak phase of the SSH chain in Section <a href="../session3/09c-the-ssh-model-the-bloch-hamiltonian-and-the-zak-phase.html#sec-3-9c">3.9c</a>, and the quantum spin Hall insulator in Section <a href="../session3/11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a>.</li>
+<li>The quantum magnets without order are the spin liquids of <a href="../session8/index.html">Session 8</a>, starting from the frustration of Section <a href="../session8/04-frustration-as-the-route-to-a-quantum-spin-liquid.html#sec-8-4">8.4</a>.</li>
+<li>Chiral superconductors and their Majorana excitations are in Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> and Section <a href="../session5/15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a>, and the fractional quantum Hall state is built in Section <a href="../session4/16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a>.</li>
 </ul>
 </div>
 

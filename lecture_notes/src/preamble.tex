@@ -1,41 +1,167 @@
 % Shared preamble for the Advanced Quantum Materials lecture notes.
 % Included once by main.tex; do not duplicate inside session files.
 
-\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage[a4paper,margin=2.7cm,headheight=15pt]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{dsfont}
 \usepackage{physics}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
-\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont={bf,color=notesblue},labelsep=period,skip=6pt]{caption}
+\usepackage[raggedright]{titlesec}
+\usepackage{titletoc}
+\usepackage{fancyhdr}
+\usepackage[fit]{truncate}
 \usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% --- Colors --------------------------------------------------------------------
+% notesblue and notesred are aqmaccent and aqmbroken of figures_preamble.tex, so that the
+% boxes and the figures share one palette.
+\definecolor{notesblue}{RGB}{31,78,121}
+\definecolor{notesred}{RGB}{168,42,34}
+\definecolor{notesgreen}{RGB}{46,107,79}
+\definecolor{notesgray}{RGB}{95,99,104}
 
 \numberwithin{equation}{chapter}
 \renewcommand{\chaptername}{Session}
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue!45!black,
-  citecolor=blue!45!black,
-  urlcolor=blue!45!black,
+  linkcolor=notesblue,
+  citecolor=notesblue,
+  urlcolor=notesblue,
   pdftitle={Advanced Quantum Materials -- Lecture Notes},
   pdfauthor={Jose Lado}
 }
 
-% Notebook check-in callout: \begin{notebookbox}{<descriptive title>} ... \end{notebookbox}
-\newtcolorbox{notebookbox}[1]{
-  colback=blue!4!white,
-  colframe=blue!45!black,
-  boxrule=0.6pt,
-  arc=1.5pt,
-  left=6pt,right=6pt,top=4pt,bottom=4pt,
-  fonttitle=\bfseries\small,
-  title={Notebook check-in: #1},
-  fontupper=\small
+% --- Headings ------------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\raggedright}
+  {\color{notesblue}\large\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {6pt}
+  {\Huge}
+  [\vspace{8pt}{\color{notesblue}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{22pt}
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright}{\color{notesblue}\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\raggedright}{\color{notesblue}\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 3pt}{7pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+% --- Table of contents ---------------------------------------------------------
+\contentsmargin{2.2em}
+\titlecontents{chapter}[1.8em]{\addvspace{12pt}\bfseries}
+  {\contentslabel{1.8em}}{\hspace*{-1.8em}}{\hfill\contentspage}[\addvspace{2pt}]
+\titlecontents{section}[4.6em]{\small\hyphenpenalty=10000 \emergencystretch=2em }
+  {\contentslabel{2.8em}}{\hspace*{-2.8em}}{\titlerule*[0.7pc]{.}\contentspage}
+\setcounter{tocdepth}{1}
+
+% --- Running heads -------------------------------------------------------------
+\renewcommand{\chaptermark}[1]{\markboth{Session \thechapter}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+% A long title of a section is cut at a word, so that it does not print over the left mark.
+\fancypagestyle{notes}{\fancyhf{}%
+  \fancyhead[L]{\small\color{notesgray}\leftmark}%
+  \fancyhead[R]{\small\color{notesgray}\truncate{0.82\headwidth}{\nouppercase{\rightmark}}}%
+  \fancyfoot[C]{\small\thepage}}
+\fancypagestyle{contents}{\fancyhf{}%
+  \fancyhead[L]{\small\color{notesgray}Contents}%
+  \fancyfoot[C]{\small\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{notesgray!50}\hrule width\headwidth height\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{notes}
+
+% --- References by number ------------------------------------------------------
+% The numbers are written by hand, so that they are the same here and in the web notes. These
+% macros only make them clickable: \eqn{6.3} prints (6.3), \secn{6.3} prints 6.3 and \sesn{6}
+% prints 6. A number that does not exist gives the warning "name{...} has been referenced but
+% does not exist" of pdfTeX at the end of main.log.
+\DeclareRobustCommand{\eqn}[1]{\hyperlink{equation.#1}{(#1)}}
+\DeclareRobustCommand{\secn}[1]{\hyperlink{section.#1}{#1}}
+\DeclareRobustCommand{\subsecn}[1]{\hyperlink{subsection.#1}{#1}}
+\DeclareRobustCommand{\sesn}[1]{\hyperlink{chapter.#1}{#1}}
+
+% --- Boxes ---------------------------------------------------------------------
+\tcbset{
+  notesbox/.style={
+    enhanced, breakable, sharp corners, boxrule=0pt, frame hidden,
+    % The box is wider than the text by its padding, so that a line inside has the width of the page.
+    grow to left by=9pt, grow to right by=9pt, left=9pt, right=9pt, top=6pt, bottom=6pt,
+    lines before break=6,
+    before skip=10pt plus 2pt minus 1pt, after skip=10pt plus 2pt minus 1pt
+  }
+}
+\newcommand{\notesboxhead}[2]{\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}%
+  {\small\bfseries\color{#1}#2}\par\nobreak}
+
+% The main result of a section, around the numbered equation where it appears:
+% \begin{keybox} ... \end{keybox}
+\newtcolorbox{keybox}{
+  notesbox, unbreakable, colback=notesblue!7!white, borderline={0.7pt}{0pt}{notesblue},
+  before upper={\notesboxhead{notesblue}{To remember}}
 }
 
-% Slide-only / transcript-only content markers, used inline in prose as needed.
-\newcommand{\slidesonly}{\textit{(slides-only content, no notebook counterpart)}}
-\newcommand{\transcriptonly}{\textit{(transcript-only content, no slide backing)}}
+% One material, one number and the probe, with a link to the measurement:
+% \begin{labbox} ... \end{labbox}
+\newtcolorbox{labbox}{
+  notesbox, unbreakable, colback=notesgreen!6!white, borderline west={2.5pt}{0pt}{notesgreen},
+  fontupper=\small, before upper={\notesboxhead{notesgreen}{In the lab}}
+}
+
+% Notebook check-in callout: \begin{notebookbox}{<descriptive title>} ... \end{notebookbox}
+\newtcolorbox{notebookbox}[1]{
+  notesbox, colback=notesgray!8!white, borderline west={2.5pt}{0pt}{notesgray},
+  fontupper=\small, before upper={\notesboxhead{black}{\textcolor{notesgray}{Notebook check-in}\quad\mdseries #1}}
+}
+
+% --- Problems ------------------------------------------------------------------
+% The problems are at the end of a session, under \problems, and each solution is in the
+% appendix. In the file of the session the two are written together:
+%   \begin{problem}{<short title>} ... \end{problem}
+%   \begin{solution} ... \end{solution}
+% The solution is written to the file of the solutions and printed by \printsolutions.
+\newcounter{problem}[chapter]
+\renewcommand{\theproblem}{P\thechapter.\arabic{problem}}
+\newcommand{\problems}{%
+  \section*{Problems}%
+  \addcontentsline{toc}{section}{Problems}\markright{Problems}%
+  \noindent Each problem can be done by hand, and its solution is in the appendix.\par\medskip}
+\newenvironment{problem}[1]{%
+  \par\addvspace{10pt}\refstepcounter{problem}\hypertarget{problem.\theproblem}{}%
+  \noindent{\bfseries\color{notesblue}\hyperlink{solution.\theproblem}{\theproblem}\quad}{\bfseries #1.}\enspace\ignorespaces
+}{\par\addvspace{6pt}}
+
+\newcommand{\solutionstext}{}
+\NewDocumentEnvironment{solution}{+b}{%
+  \ifnum\value{problem}=1
+    \xappto\solutionstext{\noexpand\solutionsession{\thechapter}}%
+  \fi
+  \xappto\solutionstext{\noexpand\solutionhead{\theproblem}}%
+  \gappto\solutionstext{#1\par}%
+}{}
+\newcommand{\solutionsession}[1]{\section*{Session #1}\addcontentsline{toc}{section}{Session #1}\markright{Session #1}}
+\newcommand{\solutionhead}[1]{%
+  \par\addvspace{10pt}\hypertarget{solution.#1}{}%
+  \noindent{\bfseries\color{notesblue}\hyperlink{problem.#1}{#1}\quad}\ignorespaces}
+\newcommand{\printsolutions}{%
+  \chapter*{Solutions to the problems}\addcontentsline{toc}{chapter}{Solutions to the problems}%
+  \markboth{Solutions}{}%
+  \solutionstext}
+
+% The concept map of a session, after its introduction: \sessionmap{06}. It has no number, since
+% the numbers of the figures are the same here and in the web notes.
+\newcommand{\sessionmap}[1]{%
+  \begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.74\linewidth]{figures/pdf/s#1_map.pdf}\par\vspace{2pt}
+  {\small\color{notesgray}\parbox{0.86\linewidth}{\centering What we take from before, what we build in this session, and where it comes back.}}
+  \end{figure}}

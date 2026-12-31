@@ -26,7 +26,7 @@ $$E(k=0)=\pm h\pm\Delta .$$
 The gap closes at $h=\Delta$. So a part of the edge where pairing wins, $h<\Delta$, and a part where the magnet wins, $h>\Delta$, are two different phases, and a Majorana zero mode sits at the boundary between them.
 :::
 
-::: {.steps title="The levels of the helical edge at k=0"}
+::: {.steps title="The levels of the helical edge at k = 0"}
 At $k=0$ and $\mu=0$ the edge Hamiltonian is $H=h\,\sigma_x+\Delta\,\tau_x$. Let us take each term alone first. With $\Delta=0$ the magnet gives $h\sigma_x$, whose eigenvalues are $\pm h$, once for the electron and once for the hole. With $h=0$ the pairing gives $\Delta\tau_x$, with the eigenvalues $\pm\Delta$, once for each spin.
 
 The two terms act on different indices, so they commute, $[\sigma_x,\tau_x]=0$, and they have common eigenvectors. On such a vector $\sigma_x=s$ and $\tau_x=s'$, with $s,s'=\pm1$, and the energy is the sum

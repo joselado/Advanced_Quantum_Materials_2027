@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -201,11 +204,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The wave function is <span class="math inline">\(\psi(x)=a\psi_0(x)+b\psi_1(x)\)</span>, and it has one coordinate. The number of electrons is one for both terms.</p></li>
+<p>This is true. The wave function is <span class="nobr"><span class="math inline">\(\psi(x)=a\psi_0(x)+b\psi_1(x)\)</span>,</span> and it has one coordinate. The number of electrons is one for both terms.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The mean number of electrons is <span class="math inline">\(1\)</span>, but one term has no coordinate and the other has two, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>. No single function <span class="math inline">\(\psi(x_1,x_2)\)</span> describes both terms.</p></li>
+<p>This is false. The mean number of electrons is <span class="nobr"><span class="math inline">\(1\)</span>,</span> but one term has no coordinate and the other has two, <span class="math inline">\(x_1\)</span> and <span class="nobr"><span class="math inline">\(x_2\)</span>.</span> No single function <span class="math inline">\(\psi(x_1,x_2)\)</span> describes both terms.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. One term has the coordinate <span class="math inline">\(x\)</span> and the other has <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, so no single function describes both terms. For electrons this is also not a physical state, since it mixes an odd and an even number of fermions.</p></li>
+<p>This is false. One term has the coordinate <span class="math inline">\(x\)</span> and the other has <span class="math inline">\(x_1\)</span> and <span class="nobr"><span class="math inline">\(x_2\)</span>,</span> so no single function describes both terms. For electrons this is also not a physical state, since it mixes an odd and an even number of fermions.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -217,16 +220,16 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>A dot has <span class="math inline">\(L\)</span> levels for spinless electrons, and each level is empty or holds one electron. How many states with <span class="math inline">\(N\)</span> electrons does the dot have, and how many states in total? Compute both numbers for <span class="math inline">\(L=4\)</span>.</p>
+<p>A dot has <span class="math inline">\(L\)</span> levels for spinless electrons, and each level is empty or holds one electron. How many states with <span class="math inline">\(N\)</span> electrons does the dot have, and how many states in total? Compute both numbers for <span class="nobr"><span class="math inline">\(L=4\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
 <p>A state with <span class="math inline">\(N\)</span> electrons is fixed by the set of the <span class="math inline">\(N\)</span> occupied levels. The electrons are identical, so the order in which we pick the levels does not matter, and the number of states is the binomial coefficient</p>
 <p><span class="math display">\[\binom{L}{N}=\frac{L!}{N!\,(L-N)!}.\]</span></p>
-<p>For <span class="math inline">\(L=4\)</span> this gives <span class="math inline">\(1\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(4\)</span> and <span class="math inline">\(1\)</span> states for <span class="math inline">\(N=0,1,2,3,4\)</span>, so there are <span class="math inline">\(6\)</span> states with two electrons. The total is the sum over <span class="math inline">\(N\)</span>,</p>
+<p>For <span class="math inline">\(L=4\)</span> this gives <span class="nobr"><span class="math inline">\(1\)</span>,</span> <span class="nobr"><span class="math inline">\(4\)</span>,</span> <span class="nobr"><span class="math inline">\(6\)</span>,</span> <span class="math inline">\(4\)</span> and <span class="math inline">\(1\)</span> states for <span class="nobr"><span class="math inline">\(N=0,1,2,3,4\)</span>,</span> so there are <span class="math inline">\(6\)</span> states with two electrons. The total is the sum over <span class="nobr"><span class="math inline">\(N\)</span>,</span></p>
 <p><span class="math display">\[\sum_{N=0}^{4}\binom{4}{N}=1+4+6+4+1=16=2^4,\]</span></p>
 <p>since each of the four levels is empty or occupied independently of the others.</p>
-<p>First quantization works inside one of these sets, for instance the <span class="math inline">\(6\)</span> states with <span class="math inline">\(N=2\)</span>, which are the <span class="math inline">\(6\)</span> antisymmetric wave functions <span class="math inline">\(\psi(x_1,x_2)\)</span> that we can build from four levels. Second quantization works with all <span class="math inline">\(16\)</span> states at once and with their superpositions. The total <span class="math inline">\(2^L\)</span> is the dimension of the Fock space, and its exponential growth with <span class="math inline">\(L\)</span> is the subject of Section <a href="08-first-versus-second-quantization-for-the-same-problem.html#sec-1-9">1.9</a>.</p>
+<p>First quantization works inside one of these sets, for instance the <span class="math inline">\(6\)</span> states with <span class="nobr"><span class="math inline">\(N=2\)</span>,</span> which are the <span class="math inline">\(6\)</span> antisymmetric wave functions <span class="math inline">\(\psi(x_1,x_2)\)</span> that we can build from four levels. Second quantization works with all <span class="math inline">\(16\)</span> states at once and with their superpositions. The total <span class="math inline">\(2^L\)</span> is the dimension of the Fock space, and its exponential growth with <span class="math inline">\(L\)</span> is the subject of Section <a href="08-first-versus-second-quantization-for-the-same-problem.html#sec-1-9">1.9</a>.</p>
 </div>
 </details>
 </div>
@@ -236,9 +239,9 @@ Problem
 Where this comes back
 </div>
 <ul>
-<li>The fluctuating number of electrons comes back in Section <a href="../session5/06-why-pairing-does-not-conserve-the-particle-number.html#sec-5-6">5.6</a>, where the pairing term of a superconductor mixes states with <span class="math inline">\(N\)</span> and <span class="math inline">\(N\pm2\)</span> electrons.</li>
-<li>In Section <a href="../session7/01-two-regimes-of-many-body-physics.html#sec-7-2">7.2</a> fermions and spins are two languages for the same physics, and the Jordan-Wigner transformation of Section <a href="../session7/02b-the-jordan-wigner-transformation.html#sec-7-2b">7.2b</a> maps one onto the other.</li>
-<li>In Section <a href="../session10/07-hamiltonian-learning-as-the-inverse-of-the-first-step-of-session-1.html#sec-10-7">10.7</a> the Schrödinger equation of this section is used in the inverse direction, to learn the Hamiltonian from what we measure.</li>
+<li>The fluctuating number of electrons comes back in Section <a href="../session5/06-why-pairing-does-not-conserve-the-particle-number.html#sec-5-6">5.6</a>, where the pairing term of a superconductor mixes states with <span class="math inline">\(N\)</span> and <span class="math inline">\(N\pm2\)</span> electrons.</li>
+<li>In Section <a href="../session7/01-two-regimes-of-many-body-physics.html#sec-7-2">7.2</a> fermions and spins are two languages for the same physics, and the Jordan-Wigner transformation of Section <a href="../session7/02b-the-jordan-wigner-transformation.html#sec-7-2b">7.2b</a> maps one onto the other.</li>
+<li>In Section <a href="../session10/07-hamiltonian-learning-as-the-inverse-of-the-first-step-of-session-1.html#sec-10-7">10.7</a> the Schrödinger equation of this section is used in the inverse direction, to learn the Hamiltonian from what we measure.</li>
 </ul>
 </div>
 

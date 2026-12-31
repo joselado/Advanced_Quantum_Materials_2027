@@ -21,7 +21,7 @@ $$|n(\lambda)\rangle = |n\rangle + \lambda \sum_{m \neq n} \frac{\langle m|V|n\r
 A perturbation mixes $|n\rangle$ with every other state $|m\rangle$, with the matrix element of $V$ divided by the energy difference, so the levels that are close in energy mix the most.
 :::
 
-::: {.steps title="From H(lambda) to the first-order state (9.3)"}
+::: {.steps title="From H(λ) to the first-order state (9.3)"}
 Let us start with the simplest case, which is two levels. We take $H_0=\mathrm{diag}(0,\Delta)$ with $\Delta>0$ and $V=v\sigma_x$, so that $\langle 2|V|1\rangle=v$, and
 
 $$H(\lambda)=\begin{pmatrix}0&\lambda v\\ \lambda v&\Delta\end{pmatrix}.$$

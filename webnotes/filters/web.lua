@@ -557,7 +557,7 @@ local function session_link(n, punct, prefix)
   if target == page then return nil end
   local out = {}
   if prefix ~= '' then out[#out + 1] = pandoc.Str(prefix) end
-  out[#out + 1] = pandoc.Link({ pandoc.Str('Session ' .. n) }, relative(page, target))
+  out[#out + 1] = pandoc.Link({ pandoc.Str('Session\u{a0}' .. n) }, relative(page, target))
   if punct ~= '' then out[#out + 1] = pandoc.Str(punct) end
   return out
 end
@@ -595,6 +595,61 @@ local SessionLinks = {
   Inlines = autolink,
 }
 
+-- What must stay on one line. MathJax makes an inline block of a formula, and the browser may break the line at each side
+-- of it, so a formula stays with the text that touches it, as the numbers of Bi$_2$Te$_3$, the unit of 25.8 k$\Omega$ or
+-- the comma after $\mu$. A number stays with its unit, "$300$ K", and "Section" with its number.
+local UNITS = {}
+for u in ('K mK meV eV keV nm mm cm m T mT GPa V mV A nA Hz kHz GHz THz s ms ns ps fs'):gmatch('%S+') do UNITS[u] = true end
+UNITS['μm'], UNITS['µm'], UNITS['μeV'], UNITS['µeV'], UNITS['Å'] = true, true, true, true, true
+local REFS = { Section = true, Sections = true, Session = true, Figure = true, equation = true }
+
+local function is_math(x) return x and x.t == 'Math' and x.mathtype == 'InlineMath' end
+
+local function touches(a, b)
+  if not a or not b then return false end
+  if is_math(b) then return a.t == 'Str' and not a.text:match('[%-/]$') and not a.text:match('–$') end
+  return is_math(a) and b.t == 'Str'
+end
+
+local function hard_space(a, b)
+  if not a or not b then return false end
+  if a.t == 'Str' and b.t == 'Link' then return REFS[a.text:gsub('^%p+', '')] end
+  if not (b.t == 'Str' and UNITS[(b.text:gsub('%p+$', ''))]) then return false end
+  return is_math(a) and a.text:match('^[%d%s.,\\pm{}^%-=]*%d[%d}]*$') or a.t == 'Str' and a.text:match('^%p?[%d.]*%d$')
+end
+
+local function keep_together(inlines)
+  local out, i, changed = {}, 1, false
+  for k = 2, #inlines - 1 do
+    if (inlines[k].t == 'Space' or inlines[k].t == 'SoftBreak') and hard_space(inlines[k - 1], inlines[k + 1]) then
+      inlines[k] = pandoc.Str('\u{a0}')
+      changed = true
+    end
+  end
+  while i <= #inlines do
+    local j = i
+    while touches(inlines[j], inlines[j + 1]) do j = j + 1 end
+    if j > i then
+      local run = {}
+      for k = i, j do run[#run + 1] = inlines[k] end
+      out[#out + 1] = pandoc.Span(run, pandoc.Attr('', { 'nobr' }))
+      changed = true
+    else
+      out[#out + 1] = inlines[i]
+    end
+    i = j + 1
+  end
+  if changed then return pandoc.Inlines(out) end
+  return nil
+end
+
+local NoBreak = {
+  traverse = 'topdown',
+  Header = function(h) return h, false end,
+  Span = function(s) if s.classes:includes('nobr') then return s, false end end,
+  Inlines = keep_together,
+}
+
 function Div(d)
   if d.classes:includes('comesback') then return ComesBack(d) end
   if d.classes:includes('widget') then return Widget(d) end
@@ -613,5 +668,6 @@ return {
   { Meta = Meta },
   { Div = MarkBlocks },
   SessionLinks,
+  NoBreak,
   { Math = Math, Link = Link, Header = Header, Figure = Figure, Div = Div },
 }

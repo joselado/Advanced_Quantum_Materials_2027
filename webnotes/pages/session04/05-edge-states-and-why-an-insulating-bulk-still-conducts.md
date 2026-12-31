@@ -6,14 +6,14 @@ How can a sample with an insulating bulk carry a quantized Hall current? If the 
 This is the Hall conductance of $N$ filled Landau levels, from Section [4.4](#sec-4-4). Here $C_n$ is the Chern number of the level $n$, and $C_{\text{tot}}$ is the Chern number of all the filled bands together.
 :::
 
-The answer is the same as in the general bulk-boundary argument of Section [3.7](#sec-3-7). The Chern number cannot change while the bulk gap stays open. So at an interface where it changes the gap has to close, and there we find protected, gapless and chiral edge modes, which propagate in only one direction. Here the interface is the boundary between a sample with a Chern number of magnitude $N$ and the vacuum, which has $C=0$, so there are $N$ such modes.
+The answer is the same as in the general bulk-boundary argument of Section [3.7](#sec-3-7). The Chern number cannot change while the bulk gap stays open. So at an interface where it changes the gap has to close, and there we find protected, gapless and chiral edge modes, which propagate in only one direction. Here the interface is the boundary between a sample with a Chern number of magnitude $N$ and the vacuum, which has $C=0$, so the net number of these modes is $N$.
 
 ::: key
-At an interface between two gapped regions with the Chern numbers $C_1$ and $C_2$, the number of chiral modes is
+At an interface between two gapped regions with the Chern numbers $C_1$ and $C_2$, a chiral mode can move one way or the other way. The net number, which is the difference of the two counts, has the size
 
 $$N_{\text{modes}}=|C_1-C_2|.$$
 
-At the edge of a sample with $N$ filled Landau levels the vacuum has $C=0$, so there are $N$ modes. All the modes of one edge move in the same direction, and the states that move the other way sit at the opposite edge. So a local impurity cannot backscatter an electron, and the edge carries the current with no dissipation.
+At the edge of a sample with $N$ filled Landau levels the vacuum has $C=0$, so the net number is $N$. When the levels only bend up towards the wall, there are exactly $N$ modes. Then all the modes of one edge move in the same direction, and the states that move the other way sit at the opposite edge. So a local impurity cannot backscatter an electron, and the edge carries the current with no dissipation.
 :::
 
 Every real sample is finite, so it always has an edge, and the edge states are always there. A voltage between the top edge and the bottom edge of the sample creates an imbalance between the edge electrons that move to the right and the ones that move to the left. This imbalance is the quantized Hall current. Each chiral mode adds $e^2/h$ to the Hall conductance, so $N$ modes give the $Ne^2/h$ of [(4.2)](#eq-4-2).

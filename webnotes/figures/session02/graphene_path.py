@@ -52,6 +52,6 @@ ax.set_yticks([-3, -1, 0, 1, 3]); ax.set_yticklabels([r'$-3$', r'$-1$', '0', '1'
 ax.tick_params(labelsize=10.5, length=2.5)
 ax.spines['left'].set_visible(True)
 ax.set_xlim(0, xt[-1]); ax.set_ylim(-3.4, 3.6)
-style.label(ax, x[iK] + 0.55, 1.75, r'$\pm\hbar v_F|\mathbf{q}|$', color=style.BROKEN, fontsize=10.5, ha='left')
-style.label(ax, 0.35, 2.15, r'$\pm|f(\mathbf{k})|$', color=style.ACCENT, fontsize=10.5, ha='left')
+style.label(ax, x[iK] + 0.24, 1.75, r'$\pm\hbar v_F|\mathbf{q}|$', color=style.BROKEN, fontsize=10.5, ha='left')
+style.label(ax, 1.05, 2.55, r'$\pm|f(\mathbf{k})|$', color=style.ACCENT, fontsize=10.5, ha='left')
 style.save(fig, __file__)

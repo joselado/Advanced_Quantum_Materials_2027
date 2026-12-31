@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -177,14 +180,14 @@
 <div class="script-row">
 <a href="../scripts/session01/g1_two_gaps.py" class="script-dl" download="g1_two_gaps.py">Download the pyqula script</a> <span class="script-name"><code>g1_two_gaps.py</code></span>
 </div>
-<figcaption><strong>Schematic 1.2.</strong> Two gaps that look alike, computed with pyqula for two chains with the hopping <span class="math inline">\(t\)</span>. On the left, the onsite energies <span class="math inline">\(\pm m\)</span> on the two sites of each cell open a gap <span class="math inline">\(2m\)</span>. On the right, an s-wave pairing <span class="math inline">\(\Delta\)</span>, which we put in by hand, opens a gap <span class="math inline">\(2\Delta\)</span> in the half-filled chain. Here <span class="math inline">\(\Delta\)</span> is an energy, the pair amplitude of <a href="14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a> times the attraction, as in <a href="../session5/index.html">Session 5</a>. We take <span class="math inline">\(m=\Delta=0.6\,t\)</span>, so both gaps are <span class="math inline">\(1.2\,t\)</span>. The grey lines are the bands without the gap, and the dotted lines are the edges of the Brillouin zone of the cell with two sites.</figcaption>
+<figcaption><strong>Schematic 1.2.</strong> Two gaps that look alike, computed with pyqula for two chains with the hopping <span class="nobr"><span class="math inline">\(t\)</span>.</span> On the left, the onsite energies <span class="math inline">\(\pm m\)</span> on the two sites of each cell open a gap <span class="nobr"><span class="math inline">\(2m\)</span>.</span> On the right, an s-wave pairing <span class="nobr"><span class="math inline">\(\Delta\)</span>,</span> which we put in by hand, opens a gap <span class="math inline">\(2\Delta\)</span> in the half-filled chain. Here <span class="math inline">\(\Delta\)</span> is an energy, the pair amplitude of <a href="14-worked-example-2-magnetism.html#eq-1-9">(1.9)</a> times the attraction, as in <a href="../session5/index.html">Session 5</a>. We take <span class="nobr"><span class="math inline">\(m=\Delta=0.6\,t\)</span>,</span> so both gaps are <span class="nobr"><span class="math inline">\(1.2\,t\)</span>.</span> The grey lines are the bands without the gap, and the dotted lines are the edges of the Brillouin zone of the cell with two sites.</figcaption>
 </figure>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>Both spectra have a gap of the same size around <span class="math inline">\(E=0\)</span>.</p>
+<p>Both spectra have a gap of the same size around <span class="nobr"><span class="math inline">\(E=0\)</span>.</span></p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session01/gap_two_origins.svg" loading="lazy" alt="Two band structures against the momentum k, with the same gap from minus 0.6 to 0.6 in units of the hopping at k equal to plus and minus pi over 2, one for a semiconductor and one for a superconductor." />
 <figcaption>Left, a chain with two different sites per cell. Right, a superconducting chain.</figcaption>
@@ -202,11 +205,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Both gaps are <span class="math inline">\(1.2\,t\)</span>, so the size does not tell them apart. With only the single-particle hopping, the chain on the right is a metal with no gap at all. We put <span class="math inline">\(\Delta\)</span> in by hand there, while in a real superconductor it is the mean field of the attraction between the electrons.</p></li>
+<p>This is false. Both gaps are <span class="nobr"><span class="math inline">\(1.2\,t\)</span>,</span> so the size does not tell them apart. With only the single-particle hopping, the chain on the right is a metal with no gap at all. We put <span class="math inline">\(\Delta\)</span> in by hand there, while in a real superconductor it is the mean field of the attraction between the electrons.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. The lattice of the semiconductor can be diagonalized one electron at a time, so its gap is a single-particle result. The superconducting gap exists only because many electrons pair together.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. A chain with onsite energies <span class="math inline">\(\pm m\)</span> and hopping <span class="math inline">\(t\)</span> has a gap <span class="math inline">\(2m\)</span> at the zone edge with no interaction at all, which is <span class="math inline">\(1.2\,t\)</span> for <span class="math inline">\(m=0.6\,t\)</span>. In contrast, switching off the attraction between the electrons closes the superconducting gap.</p></li>
+<p>This is false. A chain with onsite energies <span class="math inline">\(\pm m\)</span> and hopping <span class="math inline">\(t\)</span> has a gap <span class="math inline">\(2m\)</span> at the zone edge with no interaction at all, which is <span class="math inline">\(1.2\,t\)</span> for <span class="nobr"><span class="math inline">\(m=0.6\,t\)</span>.</span> In contrast, switching off the attraction between the electrons closes the superconducting gap.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -219,9 +222,9 @@ Question
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a> the Bloch Hamiltonian of a chain with two sites per cell gives a band gap from single-particle physics alone.</li>
-<li>The superconducting gap <span class="math inline">\(2\Delta\)</span> comes from the Bogoliubov-de Gennes Hamiltonian of Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>, and Section <a href="../session5/09-an-example-of-a-gap-that-opens-independently-of-the-dispersion.html#sec-5-9">5.9</a> shows that it opens for any dispersion.</li>
-<li>In Section <a href="../session3/10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a> a gap of the first kind, from a staggered potential on the honeycomb lattice, is compared with a topological gap that a single electron also feels.</li>
+<li>In Section <a href="../session2/07-multi-orbital-band-structures.html#sec-2-7">2.7</a> the Bloch Hamiltonian of a chain with two sites per cell gives a band gap from single-particle physics alone.</li>
+<li>The superconducting gap <span class="math inline">\(2\Delta\)</span> comes from the Bogoliubov-de Gennes Hamiltonian of Section <a href="../session5/08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>, and Section <a href="../session5/09-an-example-of-a-gap-that-opens-independently-of-the-dispersion.html#sec-5-9">5.9</a> shows that it opens for any dispersion.</li>
+<li>In Section <a href="../session3/10-chern-insulators-without-landau-levels-from-a-gapped-dirac-cone.html#sec-3-10">3.10</a> a gap of the first kind, from a staggered potential on the honeycomb lattice, is compared with a topological gap that a single electron also feels.</li>
 </ul>
 </div>
 

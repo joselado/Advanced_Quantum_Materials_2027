@@ -31,7 +31,7 @@ Here $\sigma_x,\sigma_y$ are the Pauli matrices that act on the $A/B$ sublattice
 :::
 
 ::: {.steps title="From the off-diagonal entry (2.19) to the Dirac Hamiltonian (2.20)"}
-We take the frame of [](#sch:s02:graphene_path), with one bond along $x$. The three vectors are $\boldsymbol\delta_1=a(1,0)$, $\boldsymbol\delta_2=a(-\tfrac12,\tfrac{\sqrt3}{2})$ and $\boldsymbol\delta_3=a(-\tfrac12,-\tfrac{\sqrt3}{2})$, and one corner of the Brillouin zone is $\mathbf K=(2\pi/3a,\,2\pi/3\sqrt3a)$. Figure [2.5](#fig:s02:dirac) draws the same lattice turned by $90^\circ$, with $\boldsymbol\delta_1$ along $y$, and the cone is the same. The three phases at $\mathbf K$ are
+We take the frame of [](#sch:s02:graphene_path), with one bond along $x$. The three vectors are $\boldsymbol\delta_1=a(1,0)$, $\boldsymbol\delta_2=a(-\tfrac12,\tfrac{\sqrt3}{2})$ and $\boldsymbol\delta_3=a(-\tfrac12,-\tfrac{\sqrt3}{2})$, and one corner of the Brillouin zone is $\mathbf K=(2\pi/3a,\,2\pi/3\sqrt3a)$. Figure [2.5](#fig:s02:dirac) draws the same lattice turned by $90^\circ$, with $\boldsymbol\delta_1$ along $y$. The labels of $\boldsymbol\delta_2$ and $\boldsymbol\delta_3$ are exchanged there, and the cone is the same. The three phases at $\mathbf K$ are
 
 $$\mathbf K\cdot\boldsymbol\delta_1=\frac{2\pi}{3},\qquad \mathbf K\cdot\boldsymbol\delta_2=0,\qquad \mathbf K\cdot\boldsymbol\delta_3=-\frac{2\pi}{3},$$
 

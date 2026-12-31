@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -174,46 +177,46 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[\Psi_{\mathbf{k}} = \begin{pmatrix} c_{\mathbf{k}\uparrow} \\ c_{\mathbf{k}\downarrow} \\ c_{-\mathbf{k}\downarrow}^\dagger \\ -c_{-\mathbf{k}\uparrow}^\dagger \end{pmatrix}, \tag{5.6}\]</span></p>
 </div>
-<p>This is the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>. It puts the annihilation operators <span class="math inline">\(c_{\mathbf k\sigma}\)</span> and the creation operators <span class="math inline">\(c^\dagger_{-\mathbf k\sigma&#39;}\)</span> in one spinor, so an eigenstate of the BdG Hamiltonian is in general a mixture of an electron and a hole.</p>
+<p>This is the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a>. It puts the annihilation operators <span class="math inline">\(c_{\mathbf k\sigma}\)</span> and the creation operators <span class="math inline">\(c^\dagger_{-\mathbf k\sigma&#39;}\)</span> in one spinor, so an eigenstate of the BdG Hamiltonian is in general a mixture of an electron and a hole.</p>
 </div>
 <p>A <strong>Majorana fermion</strong> is defined algebraically by the condition that its field operator is equal to its own Hermitian conjugate,</p>
 <p><span id="eq-5-16" class="eq"><span class="math display">\[\gamma^\dagger = \gamma, \tag{5.16}\]</span></span></p>
-<p>which means that the creation and the annihilation of the quasiparticle are the same operation, so the particle is its own antiparticle. At first this seems to have no place in an ordinary material, since an ordinary electron is clearly not its own antiparticle (<span class="math inline">\(c^\dagger \ne c\)</span>), and a semiconductor, for example, never hosts anything of this kind.</p>
+<p>which means that the creation and the annihilation of the quasiparticle are the same operation, so the particle is its own antiparticle. At first this seems to have no place in an ordinary material, since an ordinary electron is clearly not its own antiparticle <span class="nobr">(<span class="math inline">\(c^\dagger \ne c\)</span>),</span> and a semiconductor, for example, never hosts anything of this kind.</p>
 <p>However, there is a purely algebraic fact that makes it possible, since <em>any</em> ordinary fermionic operator can be written as a combination of two Hermitian Majorana operators that anticommute with each other.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
-<p>For a fermion operator <span class="math inline">\(c\)</span> with <span class="math inline">\(\{c,c^\dagger\}=1\)</span>, the two operators</p>
+<p>For a fermion operator <span class="math inline">\(c\)</span> with <span class="nobr"><span class="math inline">\(\{c,c^\dagger\}=1\)</span>,</span> the two operators</p>
 <p><span id="eq-5-17" class="eq"><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></span></p>
-<p>are Majorana operators. Each one is Hermitian and squares to one, <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span>, and the two anticommute, <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>. The inverse relation <a href="#eq-5-18">(5.18)</a> writes every electron mode as two Majoranas.</p>
+<p>are Majorana operators. Each one is Hermitian and squares to one, <span class="nobr"><span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span>,</span> and the two anticommute, <span class="nobr"><span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>.</span> The inverse relation <a href="#eq-5-18">(5.18)</a> writes every electron mode as two Majoranas.</p>
 </div>
-<p>You can think of <span class="math inline">\(\gamma_A\)</span> and <span class="math inline">\(\gamma_B\)</span> as the real and the imaginary part of <span class="math inline">\(c\)</span>, up to a factor of two. If we invert <a href="#eq-5-17">(5.17)</a>, we obtain</p>
+<p>You can think of <span class="math inline">\(\gamma_A\)</span> and <span class="math inline">\(\gamma_B\)</span> as the real and the imaginary part of <span class="nobr"><span class="math inline">\(c\)</span>,</span> up to a factor of two. If we invert <a href="#eq-5-17">(5.17)</a>, we obtain</p>
 <p><span id="eq-5-18" class="eq"><span class="math display">\[c = \frac{1}{2}\left(\gamma_A + i\gamma_B\right), \qquad c^\dagger = \frac{1}{2}\left(\gamma_A - i\gamma_B\right). \tag{5.18}\]</span></span></p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the anticommutator of c to the Majorana algebra (5.17) and (5.18)</span></summary>
 <div class="fold-body">
-<p>We use only <span class="math inline">\(\{c,c^\dagger\}=cc^\dagger+c^\dagger c=1\)</span> and <span class="math inline">\(c^2=(c^\dagger)^2=0\)</span>. The simplest relation is the conjugate. Since <span class="math inline">\((c^\dagger)^\dagger=c\)</span>, we have <span class="math inline">\(\gamma_A^\dagger=c^\dagger+c=\gamma_A\)</span> and <span class="math inline">\(\gamma_B^\dagger=i\left(c^\dagger-c\right)=-i\left(c-c^\dagger\right)=\gamma_B\)</span>.</p>
+<p>We use only <span class="math inline">\(\{c,c^\dagger\}=cc^\dagger+c^\dagger c=1\)</span> and <span class="nobr"><span class="math inline">\(c^2=(c^\dagger)^2=0\)</span>.</span> The simplest relation is the conjugate. Since <span class="nobr"><span class="math inline">\((c^\dagger)^\dagger=c\)</span>,</span> we have <span class="math inline">\(\gamma_A^\dagger=c^\dagger+c=\gamma_A\)</span> and <span class="nobr"><span class="math inline">\(\gamma_B^\dagger=i\left(c^\dagger-c\right)=-i\left(c-c^\dagger\right)=\gamma_B\)</span>.</span></p>
 <p>The squares come next,</p>
 <p><span class="math display">\[\gamma_A^2=c^2+cc^\dagger+c^\dagger c+(c^\dagger)^2=1,\qquad \gamma_B^2=-\left(c^2-cc^\dagger-c^\dagger c+(c^\dagger)^2\right)=1.\]</span></p>
 <p>For the anticommutator we need the two products,</p>
 <p><span class="math display">\[\gamma_A\gamma_B=-i\left(c^2-cc^\dagger+c^\dagger c-(c^\dagger)^2\right)=-i\left(c^\dagger c-cc^\dagger\right),\qquad \gamma_B\gamma_A=-i\left(cc^\dagger-c^\dagger c\right),\]</span></p>
-<p>which are opposite, so <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>. With <span class="math inline">\(cc^\dagger=1-c^\dagger c\)</span> the first product also gives <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>, which is <span class="math inline">\(-1\)</span> on the empty mode and <span class="math inline">\(+1\)</span> on the filled mode.</p>
-<p>To invert <a href="#eq-5-17">(5.17)</a> we add and subtract the two operators, <span class="math inline">\(\gamma_A+i\gamma_B=(c+c^\dagger)+(c-c^\dagger)=2c\)</span> and <span class="math inline">\(\gamma_A-i\gamma_B=2c^\dagger\)</span>, which is <a href="#eq-5-18">(5.18)</a>.</p>
+<p>which are opposite, so <span class="nobr"><span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span>.</span> With <span class="math inline">\(cc^\dagger=1-c^\dagger c\)</span> the first product also gives <span class="nobr"><span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>,</span> which is <span class="math inline">\(-1\)</span> on the empty mode and <span class="math inline">\(+1\)</span> on the filled mode.</p>
+<p>To invert <a href="#eq-5-17">(5.17)</a> we add and subtract the two operators, <span class="math inline">\(\gamma_A+i\gamma_B=(c+c^\dagger)+(c-c^\dagger)=2c\)</span> and <span class="nobr"><span class="math inline">\(\gamma_A-i\gamma_B=2c^\dagger\)</span>,</span> which is <a href="#eq-5-18">(5.18)</a>.</p>
 </div>
 </details>
 </div>
-<p>At first this is only a change of variables, a mathematical trick without new physics. Every electron is <em>always</em> made of two Majorana operators that are tightly bound together into an ordinary fermion, and normally there is no way to observe <span class="math inline">\(\gamma_A\)</span> or <span class="math inline">\(\gamma_B\)</span> separately, only their fixed combination <span class="math inline">\(c\)</span>. Superconductors are special because BdG eigenstates are already mixtures of electrons and holes by construction, since the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a> explicitly combines <span class="math inline">\(c_{\mathbf k\sigma}\)</span> with <span class="math inline">\(c_{-\mathbf k\sigma&#39;}^\dagger\)</span>. So in a superconductor, with the right pairing symmetry and the right geometry, the two Majorana components of an electron can become spatially <em>separated</em>, or deconfined. Then they no longer stay together at one site, and the next page builds a chain where this happens.</p>
+<p>At first this is only a change of variables, a mathematical trick without new physics. Every electron is <em>always</em> made of two Majorana operators that are tightly bound together into an ordinary fermion, and normally there is no way to observe <span class="math inline">\(\gamma_A\)</span> or <span class="math inline">\(\gamma_B\)</span> separately, only their fixed combination <span class="nobr"><span class="math inline">\(c\)</span>.</span> Superconductors are special because BdG eigenstates are already mixtures of electrons and holes by construction, since the Nambu spinor of Section <a href="08-the-nambu-spinor-and-the-bogoliubov-de-gennes-hamiltonian.html#sec-5-8">5.8</a> explicitly combines <span class="math inline">\(c_{\mathbf k\sigma}\)</span> with <span class="nobr"><span class="math inline">\(c_{-\mathbf k\sigma&#39;}^\dagger\)</span>.</span> So in a superconductor, with the right pairing symmetry and the right geometry, the two Majorana components of an electron can become spatially <em>separated</em>, or deconfined. Then they no longer stay together at one site, and the next page builds a chain where this happens.</p>
 <figure id="sch:s05:majorana_halves" class="schematic">
 <img src="../figures/web/session05/majorana_halves.svg" loading="lazy" alt="At the top, one electron drawn as a single circle and then as two bound circles. At the bottom, four sites with halves bound across neighboring sites and one free half at each end." />
-<figcaption><strong>Schematic 5.14.</strong> One electron mode and its two Majorana halves. At the top the mode is <span class="math inline">\(\tfrac12(\gamma_A+i\gamma_B)\)</span>, and the halves are bound at one site. At the bottom the halves are bound between neighboring sites, and then one half at each end of the chain stays free, which the stars mark.</figcaption>
+<figcaption><strong>Schematic 5.14.</strong> One electron mode and its two Majorana halves. At the top the mode is <span class="nobr"><span class="math inline">\(\tfrac12(\gamma_A+i\gamma_B)\)</span>,</span> and the halves are bound at one site. At the bottom the halves are bound between neighboring sites, and then one half at each end of the chain stays free, which the stars mark.</figcaption>
 </figure>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>A fermion mode has <span class="math inline">\(\{c,c^\dagger\}=1\)</span> and <span class="math inline">\(c^2=0\)</span>. Which operator is Hermitian and squares to one?</p>
+<p>A fermion mode has <span class="math inline">\(\{c,c^\dagger\}=1\)</span> and <span class="nobr"><span class="math inline">\(c^2=0\)</span>.</span> Which operator is Hermitian and squares to one?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -226,11 +229,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. It is Hermitian, but <span class="math inline">\((c^\dagger c)^2=c^\dagger c\)</span>, which gives <span class="math inline">\(0\)</span> on the empty mode and not <span class="math inline">\(1\)</span>. It is the occupation number, with the eigenvalues <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>.</p></li>
+<p>This is false. It is Hermitian, but <span class="nobr"><span class="math inline">\((c^\dagger c)^2=c^\dagger c\)</span>,</span> which gives <span class="math inline">\(0\)</span> on the empty mode and not <span class="nobr"><span class="math inline">\(1\)</span>.</span> It is the occupation number, with the eigenvalues <span class="math inline">\(0\)</span> and <span class="nobr"><span class="math inline">\(1\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. Its conjugate is <span class="math inline">\(c^\dagger+c\)</span>, which is itself, and its square is <span class="math inline">\(cc^\dagger+c^\dagger c=1\)</span>, since <span class="math inline">\(c^2=0\)</span>. It is the Majorana operator <span class="math inline">\(\gamma_A\)</span>.</p></li>
+<p>This is true. Its conjugate is <span class="nobr"><span class="math inline">\(c^\dagger+c\)</span>,</span> which is itself, and its square is <span class="nobr"><span class="math inline">\(cc^\dagger+c^\dagger c=1\)</span>,</span> since <span class="nobr"><span class="math inline">\(c^2=0\)</span>.</span> It is the Majorana operator <span class="nobr"><span class="math inline">\(\gamma_A\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. Its conjugate is <span class="math inline">\(c^\dagger-c\)</span>, which is minus itself, and its square is <span class="math inline">\(-cc^\dagger-c^\dagger c=-1\)</span>. Multiplied by <span class="math inline">\(i\)</span> or by <span class="math inline">\(-i\)</span> it becomes Hermitian, and <span class="math inline">\(-i(c-c^\dagger)\)</span> is <span class="math inline">\(\gamma_B\)</span>.</p></li>
+<p>This is false. Its conjugate is <span class="nobr"><span class="math inline">\(c^\dagger-c\)</span>,</span> which is minus itself, and its square is <span class="nobr"><span class="math inline">\(-cc^\dagger-c^\dagger c=-1\)</span>.</span> Multiplied by <span class="math inline">\(i\)</span> or by <span class="math inline">\(-i\)</span> it becomes Hermitian, and <span class="math inline">\(-i(c-c^\dagger)\)</span> is <span class="nobr"><span class="math inline">\(\gamma_B\)</span>.</span></p></li>
 </ul>
 </div>
 </details>
@@ -249,7 +252,7 @@ Question
 <ol type="A">
 <li>Each one squares to one, and the two anticommute.</li>
 <li>Each one squares to zero, as the fermion <span class="math inline">\(c\)</span> does.</li>
-<li>They commute, since both are built from the same <span class="math inline">\(c\)</span>.</li>
+<li>They commute, since both are built from the same <span class="nobr"><span class="math inline">\(c\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
@@ -258,9 +261,9 @@ Question
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. Using <span class="math inline">\(\{c,c^\dagger\}=1\)</span> we get <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and <span class="math inline">\(\{\gamma_A,\gamma_B\}=0\)</span> from <a href="#eq-5-17">(5.17)</a>.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. We have <span class="math inline">\(\gamma_A^2=c^2+c^{\dagger2}+cc^\dagger+c^\dagger c=0+0+1=1\)</span>. Applied twice on the empty mode, <span class="math inline">\(\gamma_A|0\rangle=|1\rangle\)</span> and <span class="math inline">\(\gamma_A|1\rangle=|0\rangle\)</span>, which is not zero.</p></li>
+<p>This is false. We have <span class="nobr"><span class="math inline">\(\gamma_A^2=c^2+c^{\dagger2}+cc^\dagger+c^\dagger c=0+0+1=1\)</span>.</span> Applied twice on the empty mode, <span class="math inline">\(\gamma_A|0\rangle=|1\rangle\)</span> and <span class="nobr"><span class="math inline">\(\gamma_A|1\rangle=|0\rangle\)</span>,</span> which is not zero.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The product <span class="math inline">\(\gamma_A\gamma_B\)</span> is <span class="math inline">\(-i\left(c^\dagger c-cc^\dagger\right)\)</span>, and in the other order it is <span class="math inline">\(-i\left(cc^\dagger-c^\dagger c\right)\)</span>. They differ by a sign, so the two operators anticommute.</p></li>
+<p>This is false. The product <span class="math inline">\(\gamma_A\gamma_B\)</span> is <span class="nobr"><span class="math inline">\(-i\left(c^\dagger c-cc^\dagger\right)\)</span>,</span> and in the other order it is <span class="nobr"><span class="math inline">\(-i\left(cc^\dagger-c^\dagger c\right)\)</span>.</span> They differ by a sign, so the two operators anticommute.</p></li>
 </ul>
 </div>
 </details>
@@ -270,7 +273,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>One electron mode <span class="math inline">\(c\)</span> is written with <span class="math inline">\(\gamma_A=c+c^\dagger\)</span> and <span class="math inline">\(\gamma_B=-i(c-c^\dagger)\)</span>. The mode is empty. What is the value of <span class="math inline">\(i\gamma_A\gamma_B\)</span>?</p>
+<p>One electron mode <span class="math inline">\(c\)</span> is written with <span class="math inline">\(\gamma_A=c+c^\dagger\)</span> and <span class="nobr"><span class="math inline">\(\gamma_B=-i(c-c^\dagger)\)</span>.</span> The mode is empty. What is the value of <span class="nobr"><span class="math inline">\(i\gamma_A\gamma_B\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -283,14 +286,14 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The value <span class="math inline">\(+1\)</span> belongs to the filled mode, where <span class="math inline">\(c^\dagger c=1\)</span> gives <span class="math inline">\(2-1=+1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span> and gives <span class="math inline">\(-1\)</span>.</p></li>
+<p>This is false. The value <span class="math inline">\(+1\)</span> belongs to the filled mode, where <span class="math inline">\(c^\dagger c=1\)</span> gives <span class="nobr"><span class="math inline">\(2-1=+1\)</span>.</span> The empty mode has <span class="math inline">\(c^\dagger c=0\)</span> and gives <span class="nobr"><span class="math inline">\(-1\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. Inserting <a href="#eq-5-17">(5.17)</a> gives <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>. The empty mode has <span class="math inline">\(c^\dagger c=0\)</span>, so the value is <span class="math inline">\(-1\)</span>.</p>
+<p>This is true. Inserting <a href="#eq-5-17">(5.17)</a> gives <span class="nobr"><span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>.</span> The empty mode has <span class="nobr"><span class="math inline">\(c^\dagger c=0\)</span>,</span> so the value is <span class="nobr"><span class="math inline">\(-1\)</span>.</span></p>
 <div class="eq-again">
 <p><span class="math display">\[\gamma_A = c + c^\dagger, \qquad \gamma_B = -i\left(c - c^\dagger\right), \tag{5.17}\]</span></p>
 </div></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The operator <span class="math inline">\(i\gamma_A\gamma_B\)</span> squares to one, since <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and they anticommute. Its eigenvalues are therefore <span class="math inline">\(\pm1\)</span>, and zero is never found.</p></li>
+<p>This is false. The operator <span class="math inline">\(i\gamma_A\gamma_B\)</span> squares to one, since <span class="math inline">\(\gamma_A^2=\gamma_B^2=1\)</span> and they anticommute. Its eigenvalues are therefore <span class="nobr"><span class="math inline">\(\pm1\)</span>,</span> and zero is never found.</p></li>
 </ul>
 </div>
 </details>
@@ -301,14 +304,14 @@ Problem
 </div>
 <p>Two Majorana operators <span class="math inline">\(\gamma_A\)</span> and <span class="math inline">\(\gamma_B\)</span> of one fermion mode are coupled by</p>
 <p><span class="math display">\[H=\frac{i\varepsilon}{2}\,\gamma_A\gamma_B,\]</span></p>
-<p>with <span class="math inline">\(\varepsilon&gt;0\)</span>. Use <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span> to find the levels of <span class="math inline">\(H\)</span> and the energy between them. Evaluate them for <span class="math inline">\(\varepsilon=0.2\)</span>.</p>
+<p>with <span class="nobr"><span class="math inline">\(\varepsilon&gt;0\)</span>.</span> Use <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span> to find the levels of <span class="math inline">\(H\)</span> and the energy between them. Evaluate them for <span class="nobr"><span class="math inline">\(\varepsilon=0.2\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>With <span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>, which the steps above derive from <a href="#eq-5-17">(5.17)</a>, the Hamiltonian is</p>
+<p>With <span class="nobr"><span class="math inline">\(i\gamma_A\gamma_B=2c^\dagger c-1\)</span>,</span> which the steps above derive from <a href="#eq-5-17">(5.17)</a>, the Hamiltonian is</p>
 <p><span class="math display">\[H=\frac{\varepsilon}{2}\left(2c^\dagger c-1\right)=\varepsilon\,c^\dagger c-\frac{\varepsilon}{2}.\]</span></p>
-<p>The empty mode has the energy <span class="math inline">\(-\varepsilon/2\)</span> and the filled mode the energy <span class="math inline">\(+\varepsilon/2\)</span>. The two states differ by one electron, so they have opposite parity, and the energy between them is <span class="math inline">\(\varepsilon\)</span>. For <span class="math inline">\(\varepsilon=0.2\)</span> the levels are <span class="math inline">\(-0.1\)</span> and <span class="math inline">\(+0.1\)</span>, and the energy between them is <span class="math inline">\(0.2\)</span>.</p>
-<p>In the Kitaev chain of Section <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#sec-5-16">5.16</a> the two Majoranas sit at the two ends, and <span class="math inline">\(\varepsilon\)</span> comes from the overlap of their tails. It is the lowest positive level of the BdG spectrum of the open chain, which Section <a href="17-topological-zero-modes-with-periodic-and-open-boundaries.html#sec-5-17">5.17</a> computes, and for 8 sites with <span class="math inline">\(\Delta=0.5t\)</span> and <span class="math inline">\(\mu=t\)</span> it is <span class="math inline">\(0.011t\)</span>. So a long chain has two ground states of opposite parity with almost the same energy.</p>
+<p>The empty mode has the energy <span class="math inline">\(-\varepsilon/2\)</span> and the filled mode the energy <span class="nobr"><span class="math inline">\(+\varepsilon/2\)</span>.</span> The two states differ by one electron, so they have opposite parity, and the energy between them is <span class="nobr"><span class="math inline">\(\varepsilon\)</span>.</span> For <span class="math inline">\(\varepsilon=0.2\)</span> the levels are <span class="math inline">\(-0.1\)</span> and <span class="nobr"><span class="math inline">\(+0.1\)</span>,</span> and the energy between them is <span class="nobr"><span class="math inline">\(0.2\)</span>.</span></p>
+<p>In the Kitaev chain of Section <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#sec-5-16">5.16</a> the two Majoranas sit at the two ends, and <span class="math inline">\(\varepsilon\)</span> comes from the overlap of their tails. It is the lowest positive level of the BdG spectrum of the open chain, which Section <a href="17-topological-zero-modes-with-periodic-and-open-boundaries.html#sec-5-17">5.17</a> computes, and for 8 sites with <span class="math inline">\(\Delta=0.5t\)</span> and <span class="math inline">\(\mu=t\)</span> it is <span class="nobr"><span class="math inline">\(0.011t\)</span>.</span> So a long chain has two ground states of opposite parity with almost the same energy.</p>
 </div>
 </details>
 </div>
@@ -324,9 +327,9 @@ Notebook <code>session5.ipynb</code>, cell “Majorana modes in a spin triplet s
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#sec-5-16">5.16</a> the Kitaev chain binds the Majorana halves of neighboring sites, and one half stays free at each end.</li>
-<li>In Section <a href="19-topological-quantum-computing-with-majoranas.html#sec-5-19">5.19</a> four Majoranas make two ordinary fermion modes, which is the basis of a topological qubit.</li>
-<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy in a topological superconductor, the class that hosts these Majorana modes, gives a bound state inside the gap.</li>
+<li>In Section <a href="16-the-kitaev-chain-as-the-minimal-model-with-isolated-majoranas.html#sec-5-16">5.16</a> the Kitaev chain binds the Majorana halves of neighboring sites, and one half stays free at each end.</li>
+<li>In Section <a href="19-topological-quantum-computing-with-majoranas.html#sec-5-19">5.19</a> four Majoranas make two ordinary fermion modes, which is the basis of a topological qubit.</li>
+<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy in a topological superconductor, the class that hosts these Majorana modes, gives a bound state inside the gap.</li>
 </ul>
 </div>
 

@@ -1,7 +1,7 @@
 """Session 4, Section 4.11. The lowest Landau levels of the square lattice with flux phi = 1/q per plaquette."""
 META = dict(
     id="landaufan", title="Landau levels on the lattice",
-    params=[dict(name="q", label="plaquettes per flux quantum q (flux 1/q)", min=6, max=40, step=1, value=16, fmt=0)],
+    params=[dict(name="q", label="plaquettes per flux quantum *q*, for the flux phi=1/*q*", min=6, max=40, step=1, value=16, fmt=0)],
     packages=["numpy"], pyqula=False,
 )
 
@@ -25,14 +25,14 @@ def compute(p):
     series = [dict(x=ky, y=bands[:, j], kind="line", color=0, label="lattice" if j == 0 else None) for j in range(nlev)]
     for j in range(nlev):
         series.append(dict(x=[0, 2 * np.pi], y=[-4 + wc * (j + 0.5)] * 2, kind="dash", color=4,
-                           label="(n+1/2) hbar omega_c" if j == 0 else None))
+                           label="continuum, -4*t*+(*n*+\u00bd)hbar omega_c" if j == 0 else None))
     width0 = bands[:, 0].max() - bands[:, 0].min()
     mean = bands.mean(axis=0)
-    text = ("q=%d, flux %.3f per plaquette. The first spacing is %.3f t and the continuum value hbar omega_c = 4 pi phi t is %.3f t. "
-            "The lowest level is flat as a function of ky, with a width of %.1e t, which is the degeneracy of the Landau level."
+    text = ("q=%d, flux %.3f per plaquette. The first spacing is %.3f *t* and the continuum value hbar omega_c=4pi\u03c6*t* is %.3f *t*. "
+            "The lowest level is flat as a function of *k*_y, with a width of %.1e *t*, which is the degeneracy of the Landau level."
             % (q, phi, mean[1] - mean[0], wc, width0))
     return dict(
-        panels=[dict(title="Lowest six bands, kx=0", xlabel="ky", ylabel="energy (units of t)", xlim=[0, 2 * np.pi],
+        panels=[dict(title="Lowest six bands, *k*_x=0", xlabel="quasi-momentum *k*_y", ylabel="energy in units of *t*", xlim=[0, 2 * np.pi],
                      xticks=[[0, "0"], [np.pi, "pi"], [2 * np.pi, "2pi"]],
                      ylim=[-4.05, -4 + wc * 6.2], series=series)],
         text=text,

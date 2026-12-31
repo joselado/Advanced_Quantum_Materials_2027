@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -169,10 +172,10 @@
 <p>Why does a superconductor have a mean-field description, while the fractional quantum Hall state needs exact methods? We will now see that interacting matter splits into weakly and strongly correlated matter. The superconductor comes from an attractive interaction, and it is on the weak side.</p>
 <p>Every interacting Hamiltonian that we consider in this course has the same general form,</p>
 <p><span class="math display">\[H = \sum_{ij} t_{ij}\, c_i^\dagger c_j \;+\; \sum_{ijkl} V_{ijkl}\, c_i^\dagger c_j^\dagger c_k c_l,\]</span></p>
-<p>which is a free bilinear part plus a quartic interaction, and it is equation <a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#eq-1-5">(1.5)</a> of <a href="../session1/index.html">Session 1</a>. When mean-field theory can turn the quartic term into a good effective bilinear Hamiltonian, we call the resulting state <em>weakly correlated matter</em>. This includes magnets, charge density waves and superconductors, which are all the states that we built in <a href="../session1/index.html">Session 1</a>. When no single-particle mean-field Hamiltonian of this kind describes the physics, we have <em>strongly correlated matter</em>, and we need exact or numerical solutions instead. The fractional quantum Hall state of Section <a href="../session4/16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a> is our main example of this harder case.</p>
+<p>which is a free bilinear part plus a quartic interaction, and it is equation <a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#eq-1-5">(1.5)</a> of <a href="../session1/index.html">Session 1</a>. When mean-field theory can turn the quartic term into a good effective bilinear Hamiltonian, we call the resulting state <em>weakly correlated matter</em>. This includes magnets, charge density waves and superconductors, which are all the states that we built in <a href="../session1/index.html">Session 1</a>. When no single-particle mean-field Hamiltonian of this kind describes the physics, we have <em>strongly correlated matter</em>, and we need exact or numerical solutions instead. The fractional quantum Hall state of Section <a href="../session4/16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a> is our main example of this harder case.</p>
 <figure class="again">
 <img src="../figures/s01f03_threechannels.svg" loading="lazy" alt="A generic interacting Hamiltonian on the left, and three ordered states on the right, a charge density wave, a magnet and a superconductor." />
-<figcaption><strong><a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#fig:s01:channels">Figure 1.3</a>, shown again.</strong> The three weakly correlated states of <a href="../session1/index.html">Session 1</a>. Each one is a mean-field decoupling of the same quartic interaction, and the superconductor on the right is the one of this session.</figcaption>
+<figcaption><strong><a href="../session1/12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#fig:s01:channels">Figure 1.3</a>, shown again.</strong> The three weakly correlated states of <a href="../session1/index.html">Session 1</a>. Each one is a mean-field decoupling of the same quartic interaction, and the superconductor on the right is the one of this session.</figcaption>
 </figure>
 <p>Note that superconductors and the fractional quantum Hall state are at opposite ends of this classification, even though both of them in the end host fractional excitations. A superconductor has a mean-field description, comes from an <em>attractive</em> interaction, is destroyed by a magnetic field and, as we will see soon, hosts Majorana states. The fractional quantum Hall state has no mean-field description, comes from strong <em>repulsive</em> interactions, usually needs a strong magnetic field and hosts excitations with fractional charge.</p>
 <p>What separates the two is how much one average of two operators says about the interaction. In a superconductor the average of the pair of operators <span class="math inline">\(\langle c_\downarrow c_\uparrow\rangle\)</span> is enough. In the fractional quantum Hall state the electrons fill only a part of a flat Landau level, where all the orbitals have the same energy, so the interaction alone decides the state. Roughly speaking, both states have excitations that are a fraction of an electron, so very different microscopic physics can lead to the same phenomenon, which is emergent fractionalization.</p>
@@ -220,7 +223,7 @@ H_{\text{MF}} = &amp;-t\sum_{n\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma}+\t
 Question
 </div>
 <div class="quiz-q">
-<p>The onsite interaction is <span class="math inline">\(U n_\uparrow n_\downarrow\)</span>, with <span class="math inline">\(n_\sigma=c_\sigma^\dagger c_\sigma\)</span>. Mean-field theory keeps one expectation value in each term. Which term gives a superconductor?</p>
+<p>The onsite interaction is <span class="nobr"><span class="math inline">\(U n_\uparrow n_\downarrow\)</span>,</span> with <span class="nobr"><span class="math inline">\(n_\sigma=c_\sigma^\dagger c_\sigma\)</span>.</span> Mean-field theory keeps one expectation value in each term. Which term gives a superconductor?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -233,7 +236,7 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The term has one creation and one annihilation operator, so it keeps the number of electrons. On one site with <span class="math inline">\(U=2\)</span> and <span class="math inline">\(\langle c_\uparrow^\dagger c_\uparrow\rangle=0.8\)</span> it only moves the spin-down level up by <span class="math inline">\(1.6\)</span>, and <span class="math inline">\(\langle c_\downarrow c_\uparrow\rangle\)</span> stays zero. This channel gives a charge density wave or a magnet.</p></li>
+<p>This is false. The term has one creation and one annihilation operator, so it keeps the number of electrons. On one site with <span class="math inline">\(U=2\)</span> and <span class="math inline">\(\langle c_\uparrow^\dagger c_\uparrow\rangle=0.8\)</span> it only moves the spin-down level up by <span class="nobr"><span class="math inline">\(1.6\)</span>,</span> and <span class="math inline">\(\langle c_\downarrow c_\uparrow\rangle\)</span> stays zero. This channel gives a charge density wave or a magnet.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The term flips a spin and keeps the number of electrons, so <span class="math inline">\(\langle c_\downarrow c_\uparrow\rangle\)</span> stays zero. This channel gives a magnet with its moment in the <span class="math inline">\(xy\)</span> plane.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
@@ -250,9 +253,9 @@ Question
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="../session6/02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a> the same quartic term, decoupled in the density channel with <span class="math inline">\(U&gt;0\)</span>, gives the magnets of <a href="../session6/index.html">Session 6</a>.</li>
-<li>In Section <a href="../session7/01-two-regimes-of-many-body-physics.html#sec-7-1">7.1</a> the same division into weakly and strongly correlated matter opens the study of tensor networks, which are made for the strongly correlated side.</li>
-<li>In Section <a href="../session8/09-the-mean-field-spinon-hamiltonian-and-its-dispersion-classes.html#sec-8-9">8.9</a> a quantum spin liquid, which has no mean-field description in terms of electrons, gets one in terms of spinons.</li>
+<li>In Section <a href="../session6/02-a-recap-of-symmetry-breaking-and-the-mean-field-philosophy.html#sec-6-3">6.3</a> the same quartic term, decoupled in the density channel with <span class="nobr"><span class="math inline">\(U&gt;0\)</span>,</span> gives the magnets of <a href="../session6/index.html">Session 6</a>.</li>
+<li>In Section <a href="../session7/01-two-regimes-of-many-body-physics.html#sec-7-1">7.1</a> the same division into weakly and strongly correlated matter opens the study of tensor networks, which are made for the strongly correlated side.</li>
+<li>In Section <a href="../session8/09-the-mean-field-spinon-hamiltonian-and-its-dispersion-classes.html#sec-8-9">8.9</a> a quantum spin liquid, which has no mean-field description in terms of electrons, gets one in terms of spinons.</li>
 </ul>
 </div>
 

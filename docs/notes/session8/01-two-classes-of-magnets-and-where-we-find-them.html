@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,17 +169,17 @@
   <article>
   <p class="crumb">Page 1 of 11 of this session</p>
 <h1 id="sec-8-1"><span class="num">8.1</span> Two classes of magnets and where we find them</h1>
-<p>Which magnets does mean-field theory miss, and what are their excitations? We will now see that magnets fall into two classes, classical magnets that break time-reversal symmetry and quantum magnets that do not. The excitation of an ordered magnet is the magnon, with spin <span class="math inline">\(1\)</span>, and the excitation of a quantum spin liquid is the spinon, with spin <span class="math inline">\(1/2\)</span>.</p>
-<p>In this session, we put every magnetic material into one of two classes, as in Section <a href="../session6/01-two-classes-of-magnets-and-their-excitations.html#sec-6-1">6.1</a>. <strong>Classical magnets</strong> break time-reversal symmetry, and examples are conventional ferromagnets, antiferromagnets and spin spirals. For the electrons, these magnets can be described with mean-field theory, in the same way as we did in Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-14">1.14</a> and Section <a href="../session6/04-exchange-splitting-and-antiferromagnetic-order-in-numerical-mean-field-theory.html#sec-6-4">6.4</a>. Most magnetic materials in nature are of this type, for example iron, copper oxide, or any material with a well-defined Néel temperature.</p>
+<p>Which magnets does mean-field theory miss, and what are their excitations? We will now see that magnets fall into two classes, classical magnets that break time-reversal symmetry and quantum magnets that do not. The excitation of an ordered magnet is the magnon, with spin <span class="nobr"><span class="math inline">\(1\)</span>,</span> and the excitation of a quantum spin liquid is the spinon, with spin <span class="nobr"><span class="math inline">\(1/2\)</span>.</span></p>
+<p>In this session, we put every magnetic material into one of two classes, as in Section <a href="../session6/01-two-classes-of-magnets-and-their-excitations.html#sec-6-1">6.1</a>. <strong>Classical magnets</strong> break time-reversal symmetry, and examples are conventional ferromagnets, antiferromagnets and spin spirals. For the electrons, these magnets can be described with mean-field theory, in the same way as we did in Section <a href="../session1/14-worked-example-2-magnetism.html#sec-1-14">1.14</a> and Section <a href="../session6/04-exchange-splitting-and-antiferromagnetic-order-in-numerical-mean-field-theory.html#sec-6-4">6.4</a>. Most magnetic materials in nature are of this type, for example iron, copper oxide, or any material with a well-defined Néel temperature.</p>
 <p><strong>Quantum magnets</strong> are the opposite case. They cannot be described with mean-field theory in terms of electrons, and their ground states are entangled. This entanglement is not a small detail, since it gives rise to excitations that do not exist in a symmetry-broken magnet. In this session we will study two physical realizations of quantum magnetism, which are quite different from each other.</p>
 <ul>
 <li><p><strong>Quantum spin liquids (QSLs)</strong>, which are the first class that we build in detail. The main candidate material is herbertsmithite, a compound where the magnetic ions form a kagome lattice of spin-<span class="math inline">\(1/2\)</span> sites.</p></li>
-<li><p><strong>Heavy-fermion Kondo insulators</strong>, which are often rare-earth compounds, and the standard example is samarium hexaboride (SmB<span class="math inline">\(_6\)</span>). We build the theory for this class in the second half of the session.</p></li>
+<li><p><strong>Heavy-fermion Kondo insulators</strong>, which are often rare-earth compounds, and the standard example is samarium hexaboride <span class="nobr">(SmB<span class="math inline">\(_6\)</span>).</span> We build the theory for this class in the second half of the session.</p></li>
 </ul>
 <h1 class="sec-next" id="sec-8-2"><span class="num">8.2</span> Two emergent excitations, magnons and spinons</h1>
-<p>What can we excite in each of these two classes of magnets? In a magnet that is made of local moments, the strong repulsion between electrons freezes the charge on the magnetic sites, so there only the spin can fluctuate. In a symmetry-broken magnet, the collective excitation of the spins is the <strong>magnon</strong> of Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, which has spin <span class="math inline">\(1\)</span> and no charge. In a quantum magnet, the excitation is of a different kind. It is the <strong>spinon</strong>, which has spin <span class="math inline">\(1/2\)</span> and also no charge. It is useful to think of a spinon as the spin half of an electron. If we take this picture one step further, we obtain the standard language of fractionalization for a QSL. In this language the electron splits into a <strong>chargon</strong>, which has the charge, and a <strong>spinon</strong>, which has the spin.</p>
-<p>There is a simple argument with pictures that shows why the spin of the two excitations differs by a factor of two. Let us take a ferromagnet, where the ground state has all spins up, <span class="math inline">\(|{\uparrow\uparrow\uparrow\cdots}\rangle\)</span>. If we flip one spin to build an excited state, <span class="math inline">\(S^z_\text{tot}\)</span> of the excited state differs from the one of the ground state by one. When this flip is spread over the lattice with a nonzero momentum, the total spin also differs by <span class="math inline">\(\Delta S = 1\)</span>, and this is a magnon.</p>
-<p>Let us now take a quantum spin liquid, where the ground state is a collection of singlets everywhere and no spin points in a specific direction. If we build an excited state by leaving one spin without a partner, instead of putting it in a singlet, the difference in total spin is <span class="math inline">\(\Delta S = 1/2\)</span>, and in this picture this is a spinon. When we break one singlet we leave two such spins, so spinons are created in pairs, and Section <a href="06-the-resonating-valence-bond-wavefunction-as-the-qsl-ground-state.html#sec-8-6">8.6</a> shows when the two can separate. A real spinon is more subtle than an unpaired spin, but this picture is the right first intuition. Figure <a href="#fig:s08:magnonspinon">8.1</a> shows the two counting arguments next to each other.</p>
+<p>What can we excite in each of these two classes of magnets? In a magnet that is made of local moments, the strong repulsion between electrons freezes the charge on the magnetic sites, so there only the spin can fluctuate. In a symmetry-broken magnet, the collective excitation of the spins is the <strong>magnon</strong> of Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, which has spin <span class="math inline">\(1\)</span> and no charge. In a quantum magnet, the excitation is of a different kind. It is the <strong>spinon</strong>, which has spin <span class="math inline">\(1/2\)</span> and also no charge. It is useful to think of a spinon as the spin half of an electron. If we take this picture one step further, we obtain the standard language of fractionalization for a QSL. In this language the electron splits into a <strong>chargon</strong>, which has the charge, and a <strong>spinon</strong>, which has the spin.</p>
+<p>There is a simple argument with pictures that shows why the spin of the two excitations differs by a factor of two. Let us take a ferromagnet, where the ground state has all spins up, <span class="nobr"><span class="math inline">\(|{\uparrow\uparrow\uparrow\cdots}\rangle\)</span>.</span> If we flip one spin to build an excited state, <span class="math inline">\(S^z_\text{tot}\)</span> of the excited state differs from the one of the ground state by one. When this flip is spread over the lattice with a nonzero momentum, the total spin also differs by <span class="nobr"><span class="math inline">\(\Delta S = 1\)</span>,</span> and this is a magnon.</p>
+<p>Let us now take a quantum spin liquid, where the ground state is a collection of singlets everywhere and no spin points in a specific direction. If we build an excited state by leaving one spin without a partner, instead of putting it in a singlet, the difference in total spin is <span class="nobr"><span class="math inline">\(\Delta S = 1/2\)</span>,</span> and in this picture this is a spinon. When we break one singlet we leave two such spins, so spinons are created in pairs, and Section <a href="06-the-resonating-valence-bond-wavefunction-as-the-qsl-ground-state.html#sec-8-6">8.6</a> shows when the two can separate. A real spinon is more subtle than an unpaired spin, but this picture is the right first intuition. Figure <a href="#fig:s08:magnonspinon">8.1</a> shows the two counting arguments next to each other.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -187,40 +190,40 @@ To remember
 </div>
 <figure id="fig:s08:magnonspinon">
 <img src="../figures/s08f01_magnon_spinon.svg" loading="lazy" alt="Why the two kinds of magnet have excitations whose spin differs by a factor of two." />
-<figcaption><strong>Figure 8.1.</strong> Why the two kinds of magnet have excitations whose spin differs by a factor of two. (a) In a symmetry-broken magnet every site has a definite spin, shown with arrows. Flipping one changes <span class="math inline">\(S^z_\text{tot}\)</span> by one, and the magnon of <a href="../session6/index.html">Session 6</a> built from this flip has <span class="math inline">\(\Delta S=1\)</span>. The single flipped spin drawn here, next to the ghost of its old direction, only does this counting. (b) In a quantum magnet the sites are paired into singlets <a href="03-two-minimal-dimers-a-classical-order-parameter-and-a-quantum-singlet.html#eq-8-3">(8.3)</a>, drawn as capsules, so <span class="math inline">\(\langle\mathbf S_i\rangle=0\)</span> everywhere. Look at the two <em>unpaired</em> sites that a broken pair leaves, drawn as open balls. Each one of them is a spinon with <span class="math inline">\(S=1/2\)</span>.</figcaption>
+<figcaption><strong>Figure 8.1.</strong> Why the two kinds of magnet have excitations whose spin differs by a factor of two. (a) In a symmetry-broken magnet every site has a definite spin, shown with arrows. Flipping one changes <span class="math inline">\(S^z_\text{tot}\)</span> by one, and the magnon of <a href="../session6/index.html">Session 6</a> built from this flip has <span class="nobr"><span class="math inline">\(\Delta S=1\)</span>.</span> The single flipped spin drawn here, next to the ghost of its old direction, only does this counting. (b) In a quantum magnet the sites are paired into singlets <a href="03-two-minimal-dimers-a-classical-order-parameter-and-a-quantum-singlet.html#eq-8-3">(8.3)</a>, drawn as capsules, so <span class="math inline">\(\langle\mathbf S_i\rangle=0\)</span> everywhere. Look at the two <em>unpaired</em> sites that a broken pair leaves, drawn as open balls. Each one of them is a spinon with <span class="nobr"><span class="math inline">\(S=1/2\)</span>.</span></figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>The spin-1/2 Heisenberg antiferromagnetic chain is one of the simplest quantum many-body systems, and its exact ground state is a singlet of all the spins of the chain. Its elementary excitations are spinons, fractional spin-1/2 quasiparticles that neutron scattering creates and detects in pairs. With inelastic neutron scattering on a compound that realizes this chain, and an absolute normalization of the data, the measurement accounts for the full spectral weight to within <span class="math inline">\(99(8)\%\)</span>. Theory predicts that the states of two spinons hold only <span class="math inline">\(71\%\)</span> of this weight, so the rest comes from states with more spinons. The measurement is in <a href="https://www.nature.com/articles/nphys2652">this article</a>.</p>
-<p>In our reading, this is the counting of this page seen in a measurement. The neutron couples to one spin operator, so from the singlet ground state it reaches states with <span class="math inline">\(S_\text{tot}=1\)</span>, which two spinons can form and one spinon cannot. The two spinons share the energy and the momentum of the neutron in many ways, which gives a broad continuum and not the sharp line of a single magnon.</p>
+<p>The spin-1/2 Heisenberg antiferromagnetic chain is one of the simplest quantum many-body systems, and its exact ground state is a singlet of all the spins of the chain. Its elementary excitations are spinons, fractional spin-1/2 quasiparticles that neutron scattering creates and detects in pairs. With inelastic neutron scattering on a compound that realizes this chain, and an absolute normalization of the data, the measurement accounts for the full spectral weight to within <span class="nobr"><span class="math inline">\(99(8)\%\)</span>.</span> Theory predicts that the states of two spinons hold only <span class="math inline">\(71\%\)</span> of this weight, so the rest comes from states with more spinons. The measurement is in <a href="https://www.nature.com/articles/nphys2652">this article</a>.</p>
+<p>In our reading, this is the counting of this page seen in a measurement. The neutron couples to one spin operator, so from the singlet ground state it reaches states with <span class="nobr"><span class="math inline">\(S_\text{tot}=1\)</span>,</span> which two spinons can form and one spinon cannot. The two spinons share the energy and the momentum of the neutron in many ways, which gives a broad continuum and not the sharp line of a single magnon.</p>
 </div>
 <div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>A quantum spin liquid has an even number of spin-1/2 sites. Its ground state has <span class="math inline">\(S_\text{tot}=0\)</span>. Can the lowest excited state contain a single spinon?</p>
+<p>A quantum spin liquid has an even number of spin-1/2 sites. Its ground state has <span class="nobr"><span class="math inline">\(S_\text{tot}=0\)</span>.</span> Can the lowest excited state contain a single spinon?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Yes, since the spinon has spin <span class="math inline">\(1/2\)</span> and the ground state has spin <span class="math inline">\(0\)</span>.</li>
+<li>Yes, since the spinon has spin <span class="math inline">\(1/2\)</span> and the ground state has spin <span class="nobr"><span class="math inline">\(0\)</span>.</span></li>
 <li>Yes, but only if a magnetic field is applied.</li>
-<li>No, since the total spin would then be <span class="math inline">\(1/2\)</span>.</li>
+<li>No, since the total spin would then be <span class="nobr"><span class="math inline">\(1/2\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Take four spin-1/2 sites. The total spin can be <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> and never <span class="math inline">\(1/2\)</span>, so the state with one spinon does not exist.</p>
+<p>This is false. Take four spin-1/2 sites. The total spin can be <span class="nobr"><span class="math inline">\(0\)</span>,</span> <span class="math inline">\(1\)</span> or <span class="math inline">\(2\)</span> and never <span class="nobr"><span class="math inline">\(1/2\)</span>,</span> so the state with one spinon does not exist.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session08/total_spin_ladder.svg" loading="lazy" alt="Dots for the allowed total spin of two to seven spins one half, whole numbers for even numbers of sites and half numbers for odd ones, each with its multiplicity." />
 <figcaption>The total spins that <span class="math inline">\(N\)</span> spin-<span class="math inline">\(1/2\)</span> sites can have, with the number of times each one appears. Even <span class="math inline">\(N\)</span> gives an integer spin and odd <span class="math inline">\(N\)</span> gives a half-integer spin.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. A field changes the energies but not the possible values of the total spin. With four sites in a field, <span class="math inline">\(S^z_\text{tot}\)</span> is still an integer, from <span class="math inline">\(-2\)</span> to <span class="math inline">\(2\)</span>.</p></li>
+<p>This is false. A field changes the energies but not the possible values of the total spin. With four sites in a field, <span class="math inline">\(S^z_\text{tot}\)</span> is still an integer, from <span class="math inline">\(-2\)</span> to <span class="nobr"><span class="math inline">\(2\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
 <p>This is true. The total spin of an even number of spin-1/2 particles is an integer. A spinon with <span class="math inline">\(S=1/2\)</span> must then come together with a second one, and this is why spinons are created in pairs.</p></li>
 </ul>
@@ -232,11 +235,11 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>A magnon has spin <span class="math inline">\(1\)</span>. What does this tell us about its relation to spinons?</p>
+<p>A magnon has spin <span class="nobr"><span class="math inline">\(1\)</span>.</span> What does this tell us about its relation to spinons?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>A magnon is a single spinon with spin <span class="math inline">\(1\)</span>.</li>
+<li>A magnon is a single spinon with spin <span class="nobr"><span class="math inline">\(1\)</span>.</span></li>
 <li>A magnon is not related to spinons, which carry no spin.</li>
 <li>A magnon is like a bound pair of spinons.</li>
 </ol>
@@ -245,11 +248,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. A site of a singlet covering without its partner changes the total spin by <span class="math inline">\(1/2\)</span>, so a spinon has spin <span class="math inline">\(1/2\)</span>. A single spinon cannot have spin <span class="math inline">\(1\)</span>.</p></li>
+<p>This is false. A site of a singlet covering without its partner changes the total spin by <span class="nobr"><span class="math inline">\(1/2\)</span>,</span> so a spinon has spin <span class="nobr"><span class="math inline">\(1/2\)</span>.</span> A single spinon cannot have spin <span class="nobr"><span class="math inline">\(1\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. A spinon is the spin half of an electron. It carries spin <span class="math inline">\(1/2\)</span> and no charge, so it is neutral but not spinless.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. Two spin-1/2 excitations can add up to spin <span class="math inline">\(1\)</span>, as in the triplet of the dimer. The magnon of a symmetry-broken magnet is then the bound version of what a quantum spin liquid can split into two free parts.</p></li>
+<p>This is true. Two spin-1/2 excitations can add up to spin <span class="nobr"><span class="math inline">\(1\)</span>,</span> as in the triplet of the dimer. The magnon of a symmetry-broken magnet is then the bound version of what a quantum spin liquid can split into two free parts.</p></li>
 </ul>
 </div>
 </details>
@@ -259,7 +262,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Each chain has six spin-1/2 sites. A capsule is a singlet with <span class="math inline">\(S=0\)</span>, and an arrow is a free spin. Which state has <span class="math inline">\(S_\text{tot}=1\)</span>?</p>
+<p>Each chain has six spin-1/2 sites. A capsule is a singlet with <span class="nobr"><span class="math inline">\(S=0\)</span>,</span> and an arrow is a free spin. Which state has <span class="nobr"><span class="math inline">\(S_\text{tot}=1\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -272,11 +275,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The two singlets have <span class="math inline">\(S=0\)</span>. The two free spins both point up, so they are in the triplet state <span class="math inline">\(|{\uparrow\uparrow}\rangle\)</span> with <span class="math inline">\(S=1\)</span>, and the whole chain has <span class="math inline">\(S_\text{tot}=1\)</span>. These are two spinons, which together have the spin of one magnon.</p></li>
+<p>This is true. The two singlets have <span class="nobr"><span class="math inline">\(S=0\)</span>.</span> The two free spins both point up, so they are in the triplet state <span class="math inline">\(|{\uparrow\uparrow}\rangle\)</span> with <span class="nobr"><span class="math inline">\(S=1\)</span>,</span> and the whole chain has <span class="nobr"><span class="math inline">\(S_\text{tot}=1\)</span>.</span> These are two spinons, which together have the spin of one magnon.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Every site is in a singlet, and each singlet has <span class="math inline">\(S=0\)</span>, so the total spin is <span class="math inline">\(0\)</span>. This state has no spinon.</p></li>
+<p>This is false. Every site is in a singlet, and each singlet has <span class="nobr"><span class="math inline">\(S=0\)</span>,</span> so the total spin is <span class="nobr"><span class="math inline">\(0\)</span>.</span> This state has no spinon.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. Five spins up and one spin down give <span class="math inline">\(S^z_\text{tot}=2\)</span>, and the total spin is never smaller than <span class="math inline">\(|S^z_\text{tot}|\)</span>, so it is at least <span class="math inline">\(2\)</span>. When the flip is spread over the chain with a nonzero momentum, it is the magnon of a ferromagnet, with <span class="math inline">\(S_\text{tot}=2\)</span>, one less than the <span class="math inline">\(S_\text{tot}=3\)</span> of the state with all spins up.</p></li>
+<p>This is false. Five spins up and one spin down give <span class="nobr"><span class="math inline">\(S^z_\text{tot}=2\)</span>,</span> and the total spin is never smaller than <span class="nobr"><span class="math inline">\(|S^z_\text{tot}|\)</span>,</span> so it is at least <span class="nobr"><span class="math inline">\(2\)</span>.</span> When the flip is spread over the chain with a nonzero momentum, it is the magnon of a ferromagnet, with <span class="nobr"><span class="math inline">\(S_\text{tot}=2\)</span>,</span> one less than the <span class="math inline">\(S_\text{tot}=3\)</span> of the state with all spins up.</p></li>
 </ul>
 </div>
 </details>
@@ -285,12 +288,12 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>Three spin-1/2 sites have <span class="math inline">\(2^3=8\)</span> states. Find the possible values of their total spin <span class="math inline">\(S\)</span>, and how many times each value appears. Then show that an even number of spin-1/2 sites always has an integer total spin.</p>
+<p>Three spin-1/2 sites have <span class="math inline">\(2^3=8\)</span> states. Find the possible values of their total spin <span class="nobr"><span class="math inline">\(S\)</span>,</span> and how many times each value appears. Then show that an even number of spin-1/2 sites always has an integer total spin.</p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>We add the spins one at a time. Two spins one half give <span class="math inline">\(S=0\)</span> once and <span class="math inline">\(S=1\)</span> once, the singlet and the triplet, with <span class="math inline">\(1+3=4\)</span> states. A third spin one half added to <span class="math inline">\(S=0\)</span> gives <span class="math inline">\(S=1/2\)</span>. Added to <span class="math inline">\(S=1\)</span> it gives <span class="math inline">\(S=1/2\)</span> or <span class="math inline">\(S=3/2\)</span>, since the total spin goes from <span class="math inline">\(|1-\tfrac12|\)</span> to <span class="math inline">\(1+\tfrac12\)</span> in steps of one. So three sites have <span class="math inline">\(S=1/2\)</span> twice and <span class="math inline">\(S=3/2\)</span> once. A value <span class="math inline">\(S\)</span> has <span class="math inline">\(2S+1\)</span> states, so we count <span class="math inline">\(2\cdot2+4=8\)</span>, which is all the states.</p>
-<p>Each new spin one half changes the total spin by <span class="math inline">\(\pm\tfrac12\)</span>. One site has <span class="math inline">\(S=1/2\)</span>, two sites have an integer <span class="math inline">\(S\)</span>, three sites have a half-integer <span class="math inline">\(S\)</span> again, and so on. So an even number of sites always has an integer total spin.</p>
+<p>We add the spins one at a time. Two spins one half give <span class="math inline">\(S=0\)</span> once and <span class="math inline">\(S=1\)</span> once, the singlet and the triplet, with <span class="math inline">\(1+3=4\)</span> states. A third spin one half added to <span class="math inline">\(S=0\)</span> gives <span class="nobr"><span class="math inline">\(S=1/2\)</span>.</span> Added to <span class="math inline">\(S=1\)</span> it gives <span class="math inline">\(S=1/2\)</span> or <span class="nobr"><span class="math inline">\(S=3/2\)</span>,</span> since the total spin goes from <span class="math inline">\(|1-\tfrac12|\)</span> to <span class="math inline">\(1+\tfrac12\)</span> in steps of one. So three sites have <span class="math inline">\(S=1/2\)</span> twice and <span class="math inline">\(S=3/2\)</span> once. A value <span class="math inline">\(S\)</span> has <span class="math inline">\(2S+1\)</span> states, so we count <span class="nobr"><span class="math inline">\(2\cdot2+4=8\)</span>,</span> which is all the states.</p>
+<p>Each new spin one half changes the total spin by <span class="nobr"><span class="math inline">\(\pm\tfrac12\)</span>.</span> One site has <span class="nobr"><span class="math inline">\(S=1/2\)</span>,</span> two sites have an integer <span class="nobr"><span class="math inline">\(S\)</span>,</span> three sites have a half-integer <span class="math inline">\(S\)</span> again, and so on. So an even number of sites always has an integer total spin.</p>
 <p>This is why a chain with an even number of sites has no state with a single spinon, since its total spin would be a half-integer. In a measurement the spinons appear in pairs, as in the neutron scattering of the lab box of this page.</p>
 </div>
 </details>
@@ -301,9 +304,9 @@ Problem
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#sec-8-8">8.8</a> the spinon is written in a formal way as an Abrikosov fermion, with spin <span class="math inline">\(1/2\)</span> and no charge.</li>
-<li>In Section <a href="13-electronic-structure-of-the-kondo-lattice-and-the-kondo-insulator.html#sec-8-13">8.13</a> the second class, the Kondo insulator SmB<span class="math inline">\(_6\)</span>, comes from a gap that a hybridization opens.</li>
-<li>In Section <a href="../session9/09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> spinons screen a magnetic impurity in a quantum magnet.</li>
+<li>In Section <a href="07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#sec-8-8">8.8</a> the spinon is written in a formal way as an Abrikosov fermion, with spin <span class="math inline">\(1/2\)</span> and no charge.</li>
+<li>In Section <a href="13-electronic-structure-of-the-kondo-lattice-and-the-kondo-insulator.html#sec-8-13">8.13</a> the second class, the Kondo insulator <span class="nobr">SmB<span class="math inline">\(_6\)</span>,</span> comes from a gap that a hybridization opens.</li>
+<li>In Section <a href="../session9/09-impurities-as-diagnostics-iv-screening-in-quantum-magnets.html#sec-9-9">9.9</a> spinons screen a magnetic impurity in a quantum magnet.</li>
 </ul>
 </div>
 

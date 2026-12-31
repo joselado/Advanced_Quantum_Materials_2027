@@ -1,10 +1,10 @@
 \chapter{Machine Learning Quantum Materials}
 
-In session 9 we used the response to a perturbation as a diagnostic tool, and we applied it to
-almost every class of system of the course. In this session we ask what happens when machine learning meets
-the many-body physics of the course, in both directions. In some cases a machine-learning
-architecture is the right tool for a hard many-body problem. In other cases a many-body technique
-that we already know is the right architecture for a machine-learning problem.
+In Session~\sesn{9} we used the response to a perturbation as a diagnostic tool, and we applied it
+to almost every class of system of the course. In this session we ask what happens when machine
+learning meets the many-body physics of the course, in both directions. In some cases a
+machine-learning architecture is the right tool for a hard many-body problem. In other cases a
+many-body technique that we already know is the right architecture for a machine-learning problem.
 
 First we build neural network quantum states, where a network takes the place of the exponentially
 many coefficients of a wavefunction and is trained with the variational energy as the loss. The same
@@ -13,15 +13,17 @@ networks as classifiers of images, and we see how machine learning enters densit
 After that we classify phases with a network, first for the Ising model and then for the Ising gauge
 theory, which has no local order parameter.
 
-At the end we see Hamiltonian learning, where the course comes back to its starting point. Session 1
-started by saying that, if we have a Hamiltonian, we can integrate the Schr\"odinger equation
-forward in time and obtain observables. Here we start from the observables and ask for the
-Hamiltonian.
+At the end we see Hamiltonian learning, where the course comes back to its starting point.
+Session~\sesn{1} started by saying that, if we have a Hamiltonian, we can integrate the
+Schr\"odinger equation forward in time and obtain observables. Here we start from the observables
+and ask for the Hamiltonian.
 
 There is one practical difference with all the sessions before. \textbf{There is no companion
 Jupyter notebook for this topic}, since the \texttt{jupyter-notebooks/} folder stops at
 \texttt{session9.ipynb}. For this reason these notes have no notebook boxes, and we study the
 derivations directly on the page.
+
+\sessionmap{10}
 
 \section{Machine learning and many-body physics in two directions}
 
@@ -38,20 +40,20 @@ This is to combine machine learning with the condensed-matter methods that we al
 density functional theory, phase classification and the extraction of Hamiltonians. Together they
 solve problems that are hard for each of the two approaches alone.
 
-We start with neural networks and how they learn. The quantum states of Section 10.3, the phases of
-Section 10.6 and the Hamiltonians of Section 10.7 then follow the first direction. The tensor
-networks of Section 10.4 follow the second one, and Section 10.5 puts a network inside density
-functional theory.
+We start with neural networks and how they learn. The quantum states of Section~\secn{10.3}, the
+phases of Section~\secn{10.6} and the Hamiltonians of Section~\secn{10.7} then follow the first
+direction. The tensor networks of Section~\secn{10.4} follow the second one, and Section~\secn{10.5}
+puts a network inside density functional theory.
 
 \section{Neural networks as function approximators}
 
 Machine learning is a large field, and we should say clearly which part of it we use in this
 session. There are three broad types of task. \textbf{Supervised learning} maps labeled inputs to
 outputs, and the standard example is image classification. This is the type that we will use most in
-this session. The neural network quantum states of Section 10.3 are an exception, since they need no
-labels. \textbf{Generative learning} models a probability distribution directly, so that one can
-\emph{sample} new instances from it. For instance, a generative adversarial network that is trained
-on photographs of cats can produce realistic images of cats that never existed.
+this session. The neural network quantum states of Section~\secn{10.3} are an exception, since they
+need no labels. \textbf{Generative learning} models a probability distribution directly, so that one
+can \emph{sample} new instances from it. For instance, a generative adversarial network that is
+trained on photographs of cats can produce realistic images of cats that never existed.
 \textbf{Reinforcement learning} trains an agent to choose the actions that maximize a cumulative
 reward, given the state of its environment. We will not develop the last two types further.
 
@@ -72,29 +74,30 @@ function that we want. In practice, we define a \textbf{loss function} $\mathcal
 measures how far the output of the network is from the desired one, and we minimize it. You can
 think of the loss as a landscape over the values of $\theta$. The gradient points uphill, so each
 update is a step downhill. The gradient $\partial \mathcal{L}/\partial\theta$ is usually computed
-with backpropagation, which is an efficient and exact way to apply the chain rule, and the update is
-what is called gradient descent,
+with backpropagation, which is an efficient and exact way to apply the chain rule.
 
+\begin{keybox}
+The loss of a network and the update of its parameters, which is called gradient descent, are
 \begin{equation}
 \mathcal{L}(\theta) = \sum_n \left\| f_\theta(x_n) - y_n \right\|^2, \qquad \theta \;\longrightarrow\; \theta - \eta\, \nabla_\theta \mathcal{L}(\theta),
 \end{equation}
-
 where $\{(x_n, y_n)\}$ is a set of labeled training examples and $\eta$ is the learning rate, which
 sets how long the step is. Every use of a network in this session is a choice of the input $x_n$,
 the output $f_\theta(x_n)$ with its label $y_n$ when there is one, and the loss. The training
-is gradient descent, except for the tensor network of Section 10.4.
+is gradient descent, except for the tensor network of Section~\secn{10.4}.
+\end{keybox}
 
 The concrete example that we keep in mind is the classification of images of cats and dogs, since we
 will use the same architecture two more times in this session. An image is an $N\times N$ matrix of
 pixel values. We flatten it into the input layer of the network. The output layer has only two
 nodes, with the target $(1,0)$ for a cat and $(0,1)$ for a dog. This is called a one-hot label,
 since the entry of the right class is one and the others are zero. We train on a labeled set of
-images by minimizing (10.1), with $f_\theta$ the output of the network and $y_n$ the one-hot label.
-Once the network is trained, it classifies new images that have no label.
+images by minimizing \eqn{10.1}, with $f_\theta$ the output of the network and $y_n$ the one-hot
+label. Once the network is trained, it classifies new images that have no label.
 
 This template can be used in many cases, since nothing in it depends on the input being a
 photograph. It only needs the input to be an array of numbers with a categorical label. We will see
-the same structure, an input matrix and a one-hot output, again in Section 10.6, where a spin
+the same structure, an input matrix and a one-hot output, again in Section~\secn{10.6}, where a spin
 configuration takes the place of the photograph. Figure~\ref{fig:s10:template} shows the template
 once, and the four later constructions of this session use it without change except for the choice
 of input, output and loss.
@@ -106,17 +109,15 @@ of input, output and loss.
 In this section a neural network takes the place of the exponentially many coefficients of a
 many-body wavefunction. A state that is given by a network in this way is called a neural network
 quantum state (NNQS). It is one more family in the hierarchy of variational many-body states that
-this course has been building since the matrix product states of session 7. We will see what the
-network computes, which loss function is used to train it, and how it is related to the ans\"atze
-that we already know.
+this course has been building since the matrix product states of Session~\sesn{7}. We will see what
+the network computes, which loss function is used to train it, and how it is related to the
+ans\"atze that we already know.
 
 We start from a difficulty that we have met before, most recently in the discussion of
-entanglement growth in session 7. A wavefunction for $L$ spins,
-
+entanglement growth in Session~\sesn{7}. A wavefunction for $L$ spins,
 \begin{equation}
 |\psi\rangle = \sum_{s_1,\dots,s_L} C(s_1,\dots,s_L)\, |s_1,\dots,s_L\rangle,
 \end{equation}
-
 is given by $2^L$ coefficients, and it is not possible to store them explicitly once $L$ is much
 bigger than 30 or 40. The idea of an NNQS is to not store $C(s_1,\dots,s_L)$, and instead to
 \emph{generate} it. We build a neural network $C_\theta$ that takes a spin configuration
@@ -126,46 +127,81 @@ numbers, or in an equivalent way the modulus and phase.
 
 You can think of the wavefunction as a function of the configuration, and a network is a flexible
 function with parameters. So we store only its weights and biases, and we compute a coefficient when
-we need it. This is the same idea as the matrix product state of Section 10.4 below, where a compact
-generator takes the place of exponentially many numbers. Here, however, the generator is built from
-the parameters of a neural network and not from a chain of matrices.
+we need it. This is the same idea as the matrix product state of Section~\secn{10.4} below, where a
+compact generator takes the place of exponentially many numbers. Here, however, the generator is
+built from the parameters of a neural network and not from a chain of matrices.
 
 The question is then how to find the right $\theta$ for the ground state, and here the methods of
-Section 10.2 appear again with almost no change. The variational principle tells us that
+Section~\secn{10.2} appear again with almost no change.
 
+\begin{keybox}
+The variational principle tells us that, for every set of parameters $\theta$ of the network,
 \begin{equation}
 E[\theta] \;=\; \frac{\langle \psi_\theta | H | \psi_\theta\rangle}{\langle \psi_\theta|\psi_\theta\rangle} \;=\; \frac{\sum_{s,s'} C_\theta^*(s)\, H_{s s'}\, C_\theta(s')}{\sum_s |C_\theta(s)|^2} \;\geq\; E_0,
 \end{equation}
+with $H_{ss'}=\langle s|H|s'\rangle$. The variational energy is the loss of the network, and it is
+equal to the ground-state energy $E_0$ only when $|\psi_\theta\rangle$ is a ground state.
+\end{keybox}
 
-where the equality holds only when $|\psi_\theta\rangle$ is a ground state. At best the training
-reaches the best state that the ansatz can give, and its energy is above $E_0$ unless the ansatz
-contains a ground state. The energy (10.3) takes the place of the squared error of (10.1), meaning
-that the quantity that the network is trained to minimize is the energy of the system. Note that it
-needs no labels $y_n$, since the Hamiltonian itself tells how good a state is.
+At best the training reaches the best state that the ansatz can give, and its energy is above $E_0$
+unless the ansatz contains a ground state. The energy \eqn{10.3} takes the place of the squared
+error of \eqn{10.1}. Note that it needs no labels $y_n$, since the Hamiltonian itself tells how good
+a state is.
 
-To compute (10.3) without a sum over all the $2^L$ configurations, we write it as an average over
+To compute \eqn{10.3} without a sum over all the $2^L$ configurations, we write it as an average over
 the configurations. An average does not need all of them, since a finite number of samples already
 estimates it, with an error that decreases as we take more samples. So we draw $s$ from the Born
 distribution $p(s) = |C_\theta(s)|^2/\sum_{s'}|C_\theta(s')|^2$, which is the probability to find
 $s$ in a measurement. Then we average a number that each configuration gives, which is its
 \emph{local energy},
-
 \begin{equation}
 E_{\rm loc}(s) = \sum_{s'} H_{s s'}\, \frac{C_\theta(s')}{C_\theta(s)}, \qquad E[\theta] = \big\langle E_{\rm loc}(s)\big\rangle_{s\sim p},
 \end{equation}
+where the local energy only needs $H$ between the configurations that are connected by the
+Hamiltonian, which is usually sparse, and not the full $2^L\times 2^L$ matrix.
 
-where the local energy only needs $H$ between the configurations that are connected by the Hamiltonian,
-which is usually sparse, and not the full $2^L\times 2^L$ matrix. The training is then done in the
-same way as in (10.1). We compute the energy and its gradient with respect to a real parameter
+Let us see why the average of the local energy is the energy. We take the numerator of \eqn{10.3},
+and in the term of each $s$ with $C_\theta(s)\neq0$ we multiply and divide by $C_\theta(s)$,
+\begin{equation*}
+\sum_{s,s'}C_\theta^*(s)\,H_{ss'}\,C_\theta(s')=\sum_s|C_\theta(s)|^2\sum_{s'}H_{ss'}\frac{C_\theta(s')}{C_\theta(s)}=\sum_s|C_\theta(s)|^2\,E_{\rm loc}(s).
+\end{equation*}
+
+Dividing by $\sum_s|C_\theta(s)|^2$ gives $E[\theta]=\sum_sp(s)\,E_{\rm loc}(s)$, which is the
+average of $E_{\rm loc}$ over $p$. So we can replace the sum over $s$ by an average over
+configurations drawn from $p(s)$, while the sum over $s'$ inside $E_{\rm loc}$ stays.
+
+The training is then done in the
+same way as in \eqn{10.1}. We compute the energy and its gradient with respect to a real parameter
 $\theta_k$ of the network,
-
 \begin{equation}
 \frac{\partial E}{\partial \theta_k} = 2\,\mathrm{Re}\Big[\big\langle E_{\rm loc}(s)\, O_k^*(s)\big\rangle - \big\langle E_{\rm loc}(s)\big\rangle\big\langle O_k^*(s)\big\rangle\Big], \qquad O_k(s) \equiv \frac{\partial \ln C_\theta(s)}{\partial \theta_k},
 \end{equation}
-
 and we update $\theta_k \to \theta_k - \eta\, \partial E/\partial\theta_k$ many times, with a
 learning rate $\eta$ as in any other training of a neural network, until the gradient vanishes and
-the energy has converged to its variational minimum. You can read (10.5) as a correlation. $O_k(s)$
+the energy has converged to its variational minimum.
+
+Where does \eqn{10.5} come from? We take the simplest case first, one real parameter $\theta$ and a
+real $C_\theta(s)$. We write $\partial_\theta C_\theta(s)=O(s)\,C_\theta(s)$, and we call $N$ the
+numerator and $Z=\sum_sC_\theta(s)^2$ the denominator of \eqn{10.3}. For a real Hamiltonian, such as
+the one of the Heisenberg chain, $H_{ss'}=H_{s's}$, so the two terms of $\partial_\theta N$ are
+equal, and
+\begin{equation*}
+\frac{\partial_\theta N}{Z}=\frac{2}{Z}\sum_sO(s)\,C_\theta(s)\sum_{s'}H_{ss'}C_\theta(s')=2\,\langle E_{\rm loc}\,O\rangle,\qquad \frac{\partial_\theta Z}{Z}=2\,\langle O\rangle.
+\end{equation*}
+
+The rule of the derivative of a ratio,
+$\partial_\theta(N/Z)=\partial_\theta N/Z-(N/Z)\,\partial_\theta Z/Z$, then gives
+\begin{equation*}
+\frac{\partial E}{\partial\theta}=2\Big(\langle E_{\rm loc}\,O\rangle-\langle E_{\rm loc}\rangle\langle O\rangle\Big).
+\end{equation*}
+
+For a complex $C_\theta(s)$ the derivative of $C_\theta^*(s)$ is $O_k^*(s)\,C_\theta^*(s)$. Since $H$
+is Hermitian, the two terms of the derivative of the numerator are complex conjugates of each other,
+and their sum is $2Z\,\mathrm{Re}\,\langle E_{\rm loc}\,O_k^*\rangle$. In the same way
+$\partial_\theta Z/Z=2\,\mathrm{Re}\,\langle O_k^*\rangle$, and since
+$\langle E_{\rm loc}\rangle=E[\theta]$ is real, we get \eqn{10.5}.
+
+You can read \eqn{10.5} as a correlation. $O_k(s)$
 is the relative change of the coefficient of $s$ with $\theta_k$, and the gradient is given by its
 covariance with the local energy. So a step moves weight, on average, toward the configurations with
 a local energy below the mean.
@@ -173,17 +209,17 @@ a local energy below the mean.
 We should now say clearly how NNQS is related to the other variational ans\"atze of this course, and
 we can think of them as a set of nested regions. The full many-body Hilbert space is one region, and
 inside it there is a smaller region with all the states that an NNQS with a given architecture can
-reach. Projected entangled pair states, which we met in Section 7.11, are inside this NNQS region,
-and the matrix product states of Section 7.4 are inside the PEPS region. The parameterizations of
-gapped one-dimensional systems are in the innermost region, since a matrix product state is a
-particular and highly structured choice of network.
+reach. Projected entangled pair states, which we met in Section~\secn{7.11}, are inside this NNQS
+region, and the matrix product states of Section~\secn{7.4} are inside the PEPS region. The
+parameterizations of gapped one-dimensional systems are in the innermost region, since a matrix
+product state is a particular and highly structured choice of network.
 
 NNQS is therefore the most expressive of the variational families of this course when the network is
 large enough, because it imposes the least structure on how the coefficients depend on the
 configuration. This picture organizes the session and is not a theorem. Expressiveness also has a
 cost, because the order is the opposite one for how easy each family is to optimize.
 
-Equation (10.3) is the loss function, and (10.4) and (10.5) are the training procedure.
+Equation \eqn{10.3} is the loss function, and \eqn{10.4} and \eqn{10.5} are the training procedure.
 Figure~\ref{fig:s10:nnqs} shows all three parts, which are what the network computes, how the
 sampled estimate of the energy is built, and the nested picture.
 
@@ -221,24 +257,24 @@ machine-learning architecture to solve a many-body problem, we treat the many-bo
 itself as a big-data problem. Then we use a many-body compression technique, which is tensor
 networks, as a machine-learning architecture.
 
-Let us recall the matrix product state (MPS) ansatz, which we already know from session 7. Instead
-of storing all the $2^L$ coefficients of (10.2) independently, we assume that they factorize into a
-product of matrices, one for each site,
-
+Let us recall the matrix product state (MPS) ansatz, which we already know from Session~\sesn{7}.
+Instead of storing all the $2^L$ coefficients of \eqn{10.2} independently, we assume that they
+factorize into a product of matrices, one for each site,
 \begin{equation}
 C(s_1,\dots,s_L) = \mathrm{Tr}\left[A^{s_1} A^{s_2}\cdots A^{s_L}\right],
 \end{equation}
-
 where for each physical value of $s_i$, for example spin up or spin down, there is a different
 $D\times D$ matrix $A^{s_i}$. The size $D$ of the matrices, which is called the \emph{bond
 dimension}, is a free parameter that we choose. You can think of the matrix index as what one site
-passes on to the next one, so $D$ limits how much entanglement the state can have. The number of
-free parameters in (10.6) is $L \times d \times D^2$, with $d$ the dimension of the local Hilbert
-space, so it is linear in the system size and not exponential. This is the same compression idea as
-the NNQS of Section 10.3, but the parameters are matrix elements instead of network weights.
+passes on to the next one, so $D$ limits how much entanglement the state can have.
 
-Equation (10.6) is the periodic form, closed with a trace. The open form (7.5) of Section 7.4 has a
-vector in place of a matrix on the first and on the last site.
+The number of
+free parameters in \eqn{10.6} is $L \times d \times D^2$, with $d$ the dimension of the local Hilbert
+space, so it is linear in the system size and not exponential. This is the same compression idea as
+the NNQS of Section~\secn{10.3}, but the parameters are matrix elements instead of network weights.
+
+Equation \eqn{10.6} is the periodic form, closed with a trace. The open form \eqn{7.5} of
+Section~\secn{7.4} has a vector in place of a matrix on the first and on the last site.
 
 The same compression can be generalized beyond the one-dimensional geometry of the MPS. A \emph{tree
 tensor network} puts the same matrices in a tree instead of a chain. The \emph{multiscale
@@ -250,26 +286,37 @@ problems, while two-dimensional problems are often still hard. However, if we on
 function of a high-dimensional input with an efficient parameterization, as in machine learning, the
 difference between the architectures matters much less, and any of them can be used.
 
-So the architectures that we built in session 7 to compress ground-state wavefunctions are used here
-without change as function approximators. This approach is called quantum-many-body-inspired machine
-learning, and a clear example of it is image classification with tensor networks. We map each pixel
-of an image with $N$ pixels to a two-dimensional vector, for example white $\to$ spin up and black
-$\to$ some other reference direction. Then we take the tensor product of all the $N$ pixel vectors,
-which gives a single vector in a $2^N$-dimensional space. This is the same exponentially large space
-where a many-body wavefunction with $N$ spins lives, and an image is like a product state in it,
-with one spin for each pixel.
+So the architectures that we built in Session~\sesn{7} to compress ground-state wavefunctions are
+used here without change as function approximators. This approach is called
+quantum-many-body-inspired machine learning, and a clear example of it is image classification with
+tensor networks. We map each pixel of an image with $N$ pixels to a two-dimensional vector, for
+example white $\to$ spin up and black $\to$ some other reference direction. Then we take the tensor
+product of all the $N$ pixel vectors, which gives a single vector in a $2^N$-dimensional space. This
+is the same exponentially large space where a many-body wavefunction with $N$ spins lives, and an
+image is like a product state in it, with one spin for each pixel.
 
 The classification task then becomes the search for a \emph{linear} operator on this
-$2^N$-dimensional space that maps each image to its one-hot label. Such a map is linear in the big
-vector, but not in the pixels themselves, since each component of this vector is a product over all
-the pixels. The operator has as many components for each label as a wavefunction of $N$ spins, so we
-compress it in the same way, with a tensor network. Here a tree tensor network works well.
+$2^N$-dimensional space that maps each image to its one-hot label.
+
+\begin{keybox}
+The classifier gives for the label $\ell$ the output
+\begin{equation*}
+f_\ell(x)=W_\ell\cdot\big(\varphi(x_1)\otimes\varphi(x_2)\otimes\cdots\otimes\varphi(x_N)\big),
+\end{equation*}
+with $\varphi(x_i)$ the two-dimensional vector of the pixel $i$ and $W_\ell$ a vector of the
+$2^N$-dimensional space. A tensor network writes $W_\ell$ with few numbers.
+\end{keybox}
+
+The map is linear in the big vector, but not in the pixels themselves, since each component of this
+vector is a product over all the pixels. The operator has as many components for each label as a
+wavefunction of $N$ spins, so we compress it in the same way, with a tensor network. Here a tree
+tensor network works well.
 
 We apply the tree to the tensor-product image, and then a final small tensor that projects down to
 two output numbers. This gives the same structure as the classification of cats and dogs in Section
-10.2, with a function that is built from matrices instead of layers of nodes. Now the worked example
-is purse versus shirt, and the tensor product of the pixels takes the place of the flattened input
-matrix. Figure~\ref{fig:s10:tnml} shows the four geometries as tensor diagrams, and then the
+\secn{10.2}, with a function that is built from matrices instead of layers of nodes. Now the worked
+example is purse versus shirt, and the tensor product of the pixels takes the place of the flattened
+input matrix. Figure~\ref{fig:s10:tnml} shows the four geometries as tensor diagrams, and then the
 classifier built from one of them.
 
 \input{figures/s10f03_tnml}
@@ -278,21 +325,24 @@ This is not a toy result. The Fashion-MNIST dataset is a standard benchmark of i
 with ten labels. On it a tree tensor-network classifier of this kind reaches \textbf{95.38\%
 accuracy on the training set and 88.97\% on the test set}, in
 \href{https://arxiv.org/abs/1801.00315}{arXiv 1801.00315}. This is comparable with conventional
-neural network architectures on the same task. The general point is the same as in Section 10.3, in
-the other direction. A variational architecture that was built to compress many-body wavefunctions
-is, in mathematical terms, one more kind of neural network, and we can use it directly as one.
+neural network architectures on the same task. The general point is the same as in
+Section~\secn{10.3}, in the other direction. A variational architecture that was built to compress
+many-body wavefunctions is, in mathematical terms, one more kind of neural network, and we can use
+it directly as one.
 
 \section{Machine learning in density functional theory}
 
-We now turn to a different problem, and to a much older method of condensed matter, which is
-density functional theory (DFT). The motivation is the same as in Section 10.3, but now for real
+We now turn to a different problem, and to a much older method of condensed matter, which is density
+functional theory (DFT). The motivation is the same as in Section~\secn{10.3}, but now for real
 materials instead of lattice models. Let us take the Hamiltonian of a material,
-
 \begin{equation*}
 H = \sum_i \left(-\frac{\hbar^2\nabla_i^2}{2m}\right) + \sum_i v_{\rm ext}(\mathbf{r}_i) + \frac{1}{2}\sum_{i\neq j} \frac{e^2}{|\mathbf{r}_i - \mathbf{r}_j|},
 \end{equation*}
-
-with $v_{\rm ext}$ the potential of the nuclei. For a realistic number of electrons, it is not possible to obtain the many-body ground state $\psi_0(\mathbf{r}_1,\dots,\mathbf{r}_N)$ directly. DFT avoids this problem by asking a smaller question. It does not ask for the full wavefunction, but for the ground-state electronic density $n(\mathbf{r}) = N\int |\psi_0|^2\, d^3r_2\cdots d^3r_N$, which has a much lower dimension.
+with $v_{\rm ext}$ the potential of the nuclei. For a realistic number of electrons, it is not
+possible to obtain the many-body ground state $\psi_0(\mathbf{r}_1,\dots,\mathbf{r}_N)$ directly.
+DFT avoids this problem by asking a smaller question. It does not ask for the full wavefunction, but
+for the ground-state electronic density $n(\mathbf{r}) = N\int |\psi_0|^2\, d^3r_2\cdots d^3r_N$,
+which has a much lower dimension.
 
 The \textbf{Hohenberg-Kohn theorem} is what makes this approach exact and not only convenient. For a
 given external potential $v_{\rm ext}(\mathbf{r})$ with a non-degenerate ground state, the
@@ -301,35 +351,39 @@ additive constant. Therefore it also determines the full Hamiltonian and the ful
 wavefunction. The arrow $\psi_0 \to n$ is trivial, since it is an integral. The arrow $n \to \psi_0$
 is the nontrivial content of the theorem, and the theorem says that this arrow is \emph{guaranteed
 to exist}. As a result, the ground-state energy is a functional of the density alone,
-
 \begin{equation}
 E[n] = F[n] + \int d^3r\, v_{\rm ext}(\mathbf{r})\, n(\mathbf{r}),
 \end{equation}
-
 where only the second term depends on the material. Here $F[n] = T[n] + V_{ee}[n]$ is the sum of the
 kinetic energy and of the interaction energy of the electrons. It is called a \emph{universal}
 functional, since it does not depend on $v_{\rm ext}$, and its exact form is unknown.
 
-The \textbf{Kohn-Sham construction} makes (10.7) useful in practice. We introduce a fictitious
+The \textbf{Kohn-Sham construction} makes \eqn{10.7} useful in practice. We introduce a fictitious
 system of non-interacting electrons, which is chosen so that it has the \emph{same} density
 $n(\mathbf{r})$ as the real interacting system. The reason for this step is that non-interacting
 electrons are solved by the diagonalization of a single-particle Hamiltonian, as in all the band
-structures of this course. These electrons move in an effective potential $v_{\rm eff}(\mathbf{r})$,
-which depends on the density itself, and their Hamiltonian is
+structures of this course.
 
+\begin{keybox}
+The electrons of the Kohn-Sham construction move in an effective potential $v_{\rm eff}(\mathbf{r})$,
+which depends on the density itself, and their Hamiltonian is
 \begin{equation}
 H_{\rm KS} = -\frac{\hbar^2\nabla^2}{2m} + v_{\rm eff}(\mathbf{r}), \qquad v_{\rm eff}(\mathbf{r}) = v_{\rm ext}(\mathbf{r}) + \underbrace{e^2\!\int\! d^3r'\, \frac{n(\mathbf{r}')}{|\mathbf{r}-\mathbf{r}'|}}_{\text{Hartree (mean-field) term}} + \underbrace{\frac{\delta E_{\rm xc}[n]}{\delta n(\mathbf{r})}}_{v_{\rm xc}(\mathbf{r})}.
 \end{equation}
+Since $v_{\rm eff}$ depends on $n$, we find $n$ in a self-consistent loop, and each iteration
+of the loop diagonalizes $H_{\rm KS}$. A learned $v_{\rm xc}$ keeps this step, and a learned map
+$v_{\rm ext}\mapsto n$ removes it.
+\end{keybox}
 
 The first part of $v_{\rm eff}$ is the external potential of the nuclei. The second part, the
 Hartree term, is a mean-field decoupling of the interaction, with the same structure as the
-mean-field theory of session 1. Here it is applied to the Coulomb interaction instead of a Hubbard
-term on a lattice. The last part, the exchange-correlation potential $v_{\rm xc}$, is defined so
-that it contains everything that the mean-field approximation misses, and it is as unknown as $F[n]$
-was.
+mean-field theory of Session~\sesn{1}. Here it is applied to the Coulomb interaction instead of a
+Hubbard term on a lattice. The last part, the exchange-correlation potential $v_{\rm xc}$, is
+defined so that it contains everything that the mean-field approximation misses, and it is as
+unknown as $F[n]$ was.
 
 In practice one uses an approximation for $E_{\rm xc}[n]$, such as LDA, GGA, meta-GGA and further
-refinements, and solves (10.8) self-consistently. We start from a guess for the density, build
+refinements, and solves \eqn{10.8} self-consistently. We start from a guess for the density, build
 $H_{\rm KS}$ and diagonalize it to obtain the Kohn-Sham orbitals. Then we compute the density again
 from these orbitals, and we repeat until convergence.
 
@@ -367,66 +421,73 @@ tight-binding and mean-field library and not a DFT code.
 \section{Phase classification with local order parameters and topological order}
 
 This section reviews how the whole course tells phases apart, seen from the point of view of machine
-learning. In this course we have used two quite different tools to distinguish phases. Sessions 1, 5
-and 6 used a \textbf{local order parameter}, which is a quantity built from a simple local
-expectation value that is zero in one phase and nonzero in the other. Examples are the charge
-imbalance for the charge density wave, the magnetization for the magnet and the pairing amplitude
-for the superconductor.
+learning. In this course we have used two quite different tools to distinguish phases.
+Sessions~\sesn{1}, \sesn{5} and \sesn{6} used a \textbf{local order parameter}, which is a quantity
+built from a simple local expectation value that is zero in one phase and nonzero in the other.
+Examples are the charge imbalance for the charge density wave, the magnetization for the magnet and
+the pairing amplitude for the superconductor.
 
-Sessions 3 and 4 instead used a \textbf{topological invariant}, such as the Chern number or the Zak
-phase. The reason is that the phases there are \emph{not} distinguished by any local quantity at
-all, and the difference can only be seen in a non-local way. In this session the same contrast gives
-an easy and a hard worked example of machine learning.
+Sessions~\sesn{3} and \sesn{4} instead used a \textbf{topological invariant}, such as the Chern
+number or the Zak phase. The reason is that the phases there are \emph{not} distinguished by any
+local quantity at all, and the difference can only be seen in a non-local way. In this session the
+same contrast gives an easy and a hard worked example of machine learning.
 
 \textbf{The easy case, the Ising model.} Let us take classical Ising spins $\sigma_i = \pm 1$ on a
 square lattice, with the standard nearest-neighbor Hamiltonian and a local order parameter,
-
 \begin{equation}
 H_{\rm Ising} = -J\sum_{\langle i,j\rangle} \sigma_i \sigma_j, \qquad m = \frac{1}{N}\sum_i \sigma_i,
 \end{equation}
-
 where the sum runs over the pairs $\langle i,j\rangle$ of first neighbors and $N$ is the number of
 spins. This model has ferromagnetic order ($|m|>0$) below a critical temperature $T_c$ and is
-disordered ($m\to 0$) above it. If we only have a single snapshot of the spin configuration, at some
-unknown temperature, we can see the phase even by eye. We sum the spins and check whether the result
-is close to $\pm N$ or close to $0$. So a network is not needed for this model. This is what makes
-it a clean test case for machine learning, since we know the answer and we can check what the
-network learns. Note that here $J>0$ favors parallel spins, while in the Heisenberg model (6.5) of
-session 6 a positive $J$ is antiferromagnetic.
+disordered ($m\to 0$) above it.
 
-We train the same cat-versus-dog architecture of Section 10.2 on labeled snapshots below and above
-$T_c$, where the input is the $L\times L$ spin snapshot and the output is a one-hot label for
+If we only have a single snapshot of the spin configuration, at some unknown temperature, we can see
+the phase even by eye. We sum the spins and check whether the result is close to $\pm N$ or close to
+$0$. So a network is not needed for this model. This is what makes it a clean test case for machine
+learning, since we know the answer and we can check what the network learns. Note that here $J>0$
+favors parallel spins, while in the Heisenberg model \eqn{6.5} of Session~\sesn{6} a positive $J$ is
+antiferromagnetic.
+
+We train the same cat-versus-dog architecture of Section~\secn{10.2} on labeled snapshots below and
+above $T_c$, where the input is the $L\times L$ spin snapshot and the output is a one-hot label for
 ordered or disordered. The classifier then gives a transition that becomes sharper as the system
 size grows, for sizes from $L = 10$ up to $L = 60$, and this reproduces what we already know
 analytically.
 
 \textbf{The hard case, the Ising gauge theory.} Now we replace the coupling between pairs with a
 \textbf{plaquette} interaction, which is the product of the four spins around each elementary square
-of the lattice,
+of the lattice. Note that here the spins live on the \emph{links} of the lattice, which are its
+bonds, and not on its sites.
 
+\begin{keybox}
+The energy of the Ising gauge theory is
 \begin{equation}
 H_{\rm IGT} = -J\sum_{p} \prod_{i \in \partial p} \sigma_i,
 \end{equation}
-
 where the sum runs over the plaquettes $p$ and the product runs over the four spins on the four
-bonds around that plaquette. Note that here the spins live on the \emph{links} of the lattice and
-not on its sites. At zero temperature the ground state satisfies $\prod_{i\in\partial p}\sigma_i =
+bonds around that plaquette. Only the plaquette products enter the energy. A flip of the four bonds
+at a vertex keeps every product, so $\langle\sigma_i\rangle=0$ at every temperature and $|m|$ is of
+order $1/\sqrt N$ in both regimes, with $N$ the number of bond spins.
+\end{keybox}
+
+At zero temperature the ground state satisfies $\prod_{i\in\partial p}\sigma_i =
 +1$ on \emph{every} plaquette, but this constraint is satisfied by a macroscopic number of different
 spin configurations. For instance, if we flip the four spins on the bonds that meet at a single
 vertex, every plaquette product stays the same. The reason is that each of the four plaquettes that
 touch this vertex contains exactly two of these four bonds, and every other plaquette contains none
 of them. This local gauge transformation is what gives the model its name.
 
-The same flip changes the sign of each of these four spins and does not change the energy. As a
-result, the average of every single spin is zero at every temperature.
+The same flip changes the sign of each of these four spins. So for any bond, the flip at one of its
+two vertices gives every configuration a partner of the same energy with the opposite spin on this
+bond, and the average of every single spin is zero.
 
 At infinite temperature, instead, plaquettes with product $+1$ and $-1$ appear with equal
 probability. Both the ordered configurations, which satisfy the constraint, and the disordered ones
 can look, one by one, like a featureless $50/50$ mix of up and down spins. As a result, the naive
-order parameter (10.9), which worked perfectly for the Ising model, is \emph{useless} here. The
+order parameter \eqn{10.9}, which worked perfectly for the Ising model, is \emph{useless} here. The
 reason is that no quantity of a single spin can distinguish the two regimes. This is the same
-obstruction that forced sessions 3 and 4 to leave local order parameters and to use Chern numbers
-and Zak phases.
+obstruction that forced Sessions~\sesn{3} and \sesn{4} to leave local order parameters and to use
+Chern numbers and Zak phases.
 
 A convolutional neural network, trained on labeled configurations at low $T$ and high $T$ with the
 same supervised architecture as before, succeeds where the magnetization fails. In practice, the
@@ -440,7 +501,7 @@ separated by a \textbf{size-dependent crossover}. This crossover moves to lower 
 lattice grows. The reason is that a larger lattice has more plaquettes, so already at a lower
 temperature it is likely that some of them have the product $-1$, which a classifier can detect. As
 a result, there is no sharp $T_c$ that the crossover converges to, unlike the true Ising transition
-of (10.9).
+of \eqn{10.9}.
 
 What makes the machine-learning result useful is that the network has seen only one system size
 during training. It still captures this crossover correctly for \emph{other} sizes and temperatures,
@@ -453,12 +514,12 @@ real space, which is where the difference between them can be seen.
 \section{Hamiltonian learning as the inverse of the first step of session 1}
 
 We come at the end to the part of this session that closes the loop of the course, since it runs the
-first step of session 1 in reverse. Let us go back to Section 1.4. Every quantum mechanical system
-is described by the Schr\"odinger equation. If we have a Hamiltonian and an initial state, we can
-integrate forward in time and obtain, in principle, every observable of the system. Examples are the
-density, the magnetization and the response functions. This forward arrow, Hamiltonian $\to$
-observable, is what almost this entire course has been built to compute, one physical setting at a
-time.
+first step of Session~\sesn{1} in reverse. Let us go back to Section~\secn{1.4}. Every quantum
+mechanical system is described by the Schr\"odinger equation. If we have a Hamiltonian and an
+initial state, we can integrate forward in time and obtain, in principle, every observable of the
+system. Examples are the density, the magnetization and the response functions. This forward arrow,
+Hamiltonian $\to$ observable, is what almost this entire course has been built to compute, one
+physical setting at a time.
 
 However, this is not the arrow that an experimentalist can use. A real measurement never gives us
 the Hamiltonian. It gives an observable directly, such as a density, a conductivity, an ARPES
@@ -472,11 +533,9 @@ amplitudes and many-body interaction strengths. The second part is a set of hidd
 that one does \emph{not} want to fit. Examples are smaller parameters, disorder realizations,
 artifacts of the computational method that generated the training data, and plain randomness. The
 forward direction is the map
-
 \begin{equation}
 \mathcal{O} = \mathcal{O}\big[H(\lambda,\mu)\big],
 \end{equation}
-
 and Hamiltonian learning asks for the inverse map, $\mathcal{O} \mapsto \lambda$, where we
 marginalize over $\mu$, meaning that we average over its possible values instead of trying to fit
 it. In general this is a difficult inverse problem, since many different $\lambda$ can be compatible
@@ -486,16 +545,34 @@ The practical strategy is to use theory to compensate for the lack of experiment
 the observable $\mathcal{O}$ from many different and \emph{known} Hamiltonians $H(\lambda_n)$ that
 cover the range of parameters of physical interest. These are the same forward calculations, such as
 the density, the magnetization and the spectroscopy, that we learned to compute directly in the
-earlier sessions. Then we train a neural network $\mathcal{N}_\theta$ on this synthetic data to
-invert (10.11), and we do this by minimizing
+earlier sessions. Then we train a neural network $\mathcal{N}_\theta$ on this synthetic data.
 
+\begin{keybox}
+The network $\mathcal{N}_\theta$ that inverts \eqn{10.11} is trained by minimizing
 \begin{equation}
 \mathcal{L}(\theta) = \sum_n \left\| \mathcal{N}_\theta\big(\mathcal{O}[H(\lambda_n)]\big) - \lambda_n \right\|^2.
 \end{equation}
+The pairs of an observable and its $\lambda_n$ are simulated, so every pair has its answer. The
+trained network is then applied to a measured observable, and the hidden variables $\mu$ must be
+covered by the training set.
+\end{keybox}
 
-The training set must also cover the hidden variables $\mu$. When several Hamiltonians of the
-training set give the same observable, the squared loss of a flexible network is smallest when it
-gives the average of their $\lambda$. This is how the average over $\mu$ is done in practice.
+What does the network give when two Hamiltonians have the same observable? The simplest case is one
+observable $\mathcal
+O$ that appears twice in the training set, once with the label $\lambda_a$ and once with
+$\lambda_b$. This happens when two Hamiltonians with different $\lambda$, and in general also
+different hidden variables $\mu$, give the same observable. The network has one output $y=\mathcal N_\theta(\mathcal
+O)$ for both pairs, so their two terms in \eqn{10.12} are $(y-\lambda_a)^2+(y-\lambda_b)^2$. The
+derivative with respect to $y$ vanishes when
+\begin{equation*}
+2(y-\lambda_a)+2(y-\lambda_b)=0, \qquad y=\frac{\lambda_a+\lambda_b}{2},
+\end{equation*}
+meaning that the best output is the average of the two labels. For $\lambda_a\neq\lambda_b$ the
+loss is not zero there, since one output cannot match two different labels.
+
+With more pairs that share the observable, the best output is in the same way the average of all
+their labels. So a flexible network gives the average of $\lambda$ over the $\lambda$ and $\mu$ of
+the training set that give this observable. This is how the average over $\mu$ is done in practice.
 
 Once the network is trained on simulated pairs, where the answer $\lambda_n$ is known by
 construction, the same network is applied to a real experimental observable $\mathcal{O}_{\rm exp}$.
@@ -508,9 +585,9 @@ on real data, together with the forward arrow that the two stages invert.
 
 \input{figures/s10f06_hamiltonianlearning}
 
-This is the mirror image of the starting point of session 1. In nine sessions we built more and more
-sophisticated ways to go from a Hamiltonian to an observable. These are mean-field decoupling,
-Bloch's theorem, topological invariants, Landau levels, Nambu spinors, magnon spectra,
+This is the mirror image of the starting point of Session~\sesn{1}. In nine sessions we built more
+and more sophisticated ways to go from a Hamiltonian to an observable. These are mean-field
+decoupling, Bloch's theorem, topological invariants, Landau levels, Nambu spinors, magnon spectra,
 tensor-network ground states, parton constructions and response functions. Hamiltonian learning does
 not leave any of these behind. Instead, it uses the same forward methods, run many times on
 synthetic data, as the training set to learn how to run the process in reverse. In this sense, the
@@ -518,49 +595,278 @@ first method of the course and its final method are the same method, applied in 
 
 \section{Closing summary}
 
+In this session we combined machine learning with the many-body methods of the course, and what we
+found is the following.
+
 \begin{itemize}
 \item A deep neural network is a parametric function that is trained by minimizing a loss function
-  with gradient descent, equation (10.1). Every other construction in this session is a specific
+  with gradient descent, equation \eqn{10.1}. Every other construction in this session is a specific
   choice of input, output and loss built on top of this one template.
 \item \textbf{Neural network quantum states} replace the explicit storage of the $2^L$ coefficients
-  of a wavefunction with a network $C_\theta(s)$, equation (10.2). This network is trained by using
-  the variational energy as the loss function, equations (10.3) to (10.5). For a network that is
-  large enough, NNQS is above the matrix product states of Section 7.4 and the PEPS of Section 7.11
+  of a wavefunction with a network $C_\theta(s)$, equation \eqn{10.2}. This network is trained by using
+  the variational energy as the loss function, equations \eqn{10.3} to \eqn{10.5}. For a network that is
+  large enough, NNQS is above the matrix product states of Section~\secn{7.4} and the PEPS of Section~\secn{7.11}
   in the variational hierarchy. It imposes the least structure of all the ans\"atze of this course.
   The same ansatz, fitted by maximum likelihood instead of energy minimization, approximates a
   measured state in quantum state tomography with far fewer parameters than $2^L$, when the counts
   are taken in more than one basis.
-\item \textbf{Tensor networks}, built from the matrix product state ansatz (10.6) and its
+\item \textbf{Tensor networks}, built from the matrix product state ansatz \eqn{10.6} and its
   generalizations to trees, MERA and PEPS, can be used in the reverse direction as machine-learning
   architectures. For image classification on Fashion-MNIST, this reaches 95.38\% training accuracy
   and 88.97\% test accuracy, which is comparable with conventional neural networks.
-\item \textbf{Density functional theory} is based on the Hohenberg-Kohn functional (10.7) and the
-  Kohn-Sham self-consistency loop (10.8). Machine learning enters in two ways. It can learn the
-  unknown exchange-correlation part of (10.8), and then the self-consistency loop stays the same. Or
+\item \textbf{Density functional theory} is based on the Hohenberg-Kohn functional \eqn{10.7} and the
+  Kohn-Sham self-consistency loop \eqn{10.8}. Machine learning enters in two ways. It can learn the
+  unknown exchange-correlation part of \eqn{10.8}, and then the self-consistency loop stays the same. Or
   it can learn the whole map from potential to density directly, and then the self-consistency loop
   is removed completely.
 \item \textbf{Phase classification} uses one more time the split of this course between local order
-  parameters and topological order. The Ising model (10.9) is the easy case, which can be detected
-  locally and follows the logic of sessions 1, 5 and 6. The Ising gauge theory (10.10) is the hard
+  parameters and topological order. The Ising model \eqn{10.9} is the easy case, which can be detected
+  locally and follows the logic of Sessions~\sesn{1}, \sesn{5} and \sesn{6}. The Ising gauge theory \eqn{10.10} is the hard
   case, where no local order parameter distinguishes the low-temperature and high-temperature
-  regimes. These are separated only by a crossover, and the case follows the logic of sessions 3 and
-  4. A trained network succeeds where the naive order parameter fails.
+  regimes. These are separated only by a crossover, and the case follows the logic of Sessions~\sesn{3} and
+  \sesn{4}. A trained network succeeds where the naive order parameter fails.
 \item \textbf{Hamiltonian learning} treats the inference of a Hamiltonian from measured observables,
-  equation (10.11), as the inverse of the first step of session 1. We train a network on synthetic
-  forward data, equation (10.12), and apply it to real experimental observables, and in this way we
+  equation \eqn{10.11}, as the inverse of the first step of Session~\sesn{1}. We train a network on synthetic
+  forward data, equation \eqn{10.12}, and apply it to real experimental observables, and in this way we
   close the loop in practice and not only in principle.
 \end{itemize}
 
-We started this course by asking how a small number of identical atoms, arranged in a lattice, can
-give rise to a phenomenology as rich as the one that we studied in ten sessions. This includes
-charge density waves, magnets, superconductors, topological insulators, fractional excitations, spin
-liquids and more, and none of it can be seen in a single atom alone. To answer this question we went
-through second quantization and mean-field theory, and through Bloch's theorem and topological
-invariants. Then came the Nambu spinors, the magnon spectra, the tensor networks and the parton
-constructions. At the end we used the response to a perturbation as a diagnostic of the ground states.
+After this session we can do the following.
+\begin{itemize}[nosep,topsep=4pt]
+\item Write a use of a network as a choice of input, output and loss (Section~\secn{10.2}).
+\item Write the variational energy as an average of the local energy (Section~\secn{10.3}).
+\item Say what a tomography in one basis cannot give (Section~\subsecn{10.3.1}).
+\item Compare the memory of a wavefunction and of a matrix product state (Section~\secn{10.4}).
+\item Say which use of a network in DFT removes the diagonalization (Section~\secn{10.5}).
+\item Tell a local order parameter from the products of a gauge theory (Section~\secn{10.6}).
+\item Build a training set that covers the hidden variables (Section~\secn{10.7}).
+\end{itemize}
+
+\medskip We started this course by asking how a small number of identical atoms, arranged in a
+lattice, can give rise to a phenomenology as rich as the one that we studied in ten sessions. This
+includes charge density waves, magnets, superconductors, topological insulators, fractional
+excitations, spin liquids and more, and none of it can be seen in a single atom alone. To answer
+this question we went through second quantization and mean-field theory, and through Bloch's theorem
+and topological invariants. Then came the Nambu spinors, the magnon spectra, the tensor networks and
+the parton constructions. At the end we used the response to a perturbation as a diagnostic of the
+ground states.
 
 This session closed the arc in two ways. First, it showed that a neural network can take the place
 of the many-body wavefunction itself. Second, it showed that all the forward methods of the course,
 with a Hamiltonian as input and an observable as output, can be run backward to infer the
 Hamiltonians of real materials. This is a good place to end the course, since it gives us a general
 method to ask the question again, for the next quantum material that we want to understand.
+
+\problems
+
+\begin{problem}{The learning rate of gradient descent}
+We run gradient descent \eqn{10.1} on the loss $\mathcal L=a\theta^2/2$ of one parameter
+$\theta$, with the curvature $a>0$, from $\theta_0$. Show that after $n$ steps
+$\theta_n=(1-\eta a)^n\theta_0$. For which learning rates $\eta$ does $\theta_n$ go to the
+minimum, and which $\eta$ reaches it in one step? Give the numbers for $a=4$.
+\end{problem}
+\begin{solution}
+The gradient is $\partial\mathcal L/\partial\theta=a\theta$, so one step of \eqn{10.1} gives
+\begin{equation*}
+\theta\;\longrightarrow\;\theta-\eta a\theta=(1-\eta a)\,\theta,
+\end{equation*}
+and after $n$ steps $\theta_n=(1-\eta a)^n\theta_0$. This goes to zero only when
+$|1-\eta a|<1$, meaning that
+\begin{equation*}
+0<\eta<\frac{2}{a}.
+\end{equation*}
+
+For $\eta=1/a$ the factor is zero, and the first step lands on the minimum. For $1/a<\eta<2/a$
+the factor is negative, so $\theta_n$ changes sign at every step and still goes to zero. For
+$\eta>2/a$ it grows in size at every step and changes sign, which is the divergence of a learning
+rate that is too large.
+
+For $a=4$ the limit is $\eta=0.5$, and one step is enough at $\eta=0.25$. At $\eta=0.5$ the
+factor is $-1$, so $\theta$ jumps between $\theta_0$ and $-\theta_0$. At $\eta=0.6$ the
+factor is $-1.4$, so $|\theta|$ grows by the factor $1.4$ at every step.
+
+With many parameters the loss near a minimum is, to second order, a sum of such terms, one for each
+principal direction of the matrix of second derivatives, with its own curvature $a_i$. The same
+$\eta$ has to work for all of them, so the most curved direction, with the largest $a_i$, sets
+the largest learning rate $2/a_{\max}$. When the smallest curvature is much smaller than the
+largest one, the flat directions then shrink only by the factor $1-\eta a_i$, close to one, at
+every step, and the training is slow along them.
+\end{solution}
+
+\begin{problem}{A variational state of two spins}
+The two-site Heisenberg model is $H=J\,\mathbf S_1\cdot\mathbf S_2$, with $J>0$ and
+$\mathbf S=\boldsymbol\sigma/2$. Take the trial state
+$|\psi(\alpha)\rangle=\cos\alpha\,|{\uparrow\downarrow}\rangle+\sin\alpha\,|{\downarrow\uparrow}\rangle$,
+with one real parameter $\alpha$. Compute its energy $E(\alpha)$, and show that it is never
+below the ground-state energy $E_0$.
+\end{problem}
+\begin{solution}
+We write $\mathbf S_1\cdot\mathbf S_2=S^z_1S^z_2+\tfrac12\big(S^+_1S^-_2+S^-_1S^+_2\big)$. On an
+antiparallel pair the first term gives $-1/4$, and the second one swaps the two spins with the
+factor $1/2$, so
+\begin{equation*}
+H|{\uparrow\downarrow}\rangle=J\Big(-\tfrac14|{\uparrow\downarrow}\rangle+\tfrac12|{\downarrow\uparrow}\rangle\Big),\qquad H|{\downarrow\uparrow}\rangle=J\Big(-\tfrac14|{\downarrow\uparrow}\rangle+\tfrac12|{\uparrow\downarrow}\rangle\Big).
+\end{equation*}
+
+The state is normalized, so
+\begin{equation*}
+E(\alpha)=\langle\psi(\alpha)|H|\psi(\alpha)\rangle=J\Big(-\tfrac14+\cos\alpha\sin\alpha\Big)=J\Big(-\tfrac14+\tfrac12\sin2\alpha\Big).
+\end{equation*}
+
+The smallest value is $-3J/4$ at $\alpha=-\pi/4$, where the state is the singlet
+$(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2$ of \eqn{7.3}. The largest value
+is $J/4$ at $\alpha=\pi/4$, where the state is the triplet state
+$(|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle)/\sqrt2$. The eigenvalues of $H$ are
+$-3J/4$ for the singlet and $J/4$ for the three triplet states, so $E_0=-3J/4$, and
+$E(\alpha)\geq E_0$ for every $\alpha$.
+
+The distance above the bound is
+$E(\alpha)-E_0=J\,\big(1-|\langle\Psi|\psi(\alpha)\rangle|^2\big)$, with $|\Psi\rangle$ the
+singlet, meaning that it is $J$ times the weight of the state outside the singlet. In a
+calculation with a network on this model, an energy below $-3J/4$ is a bug, and the distance above
+it tells how far the network is from the singlet.
+\end{solution}
+
+\begin{problem}{The local energy of an eigenstate}
+Show that the local energy $E_{\rm loc}(s)$ is the same number for every $s$ with $C(s)\neq0$
+when the state is an eigenstate of $H$, so that the sampled energy has no statistical error. Check
+it on the singlet $(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2$ of
+$H=J\,\mathbf S_1\cdot\mathbf S_2$, with $\mathbf S=\boldsymbol\sigma/2$, and compare with the
+state $(2|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt5$.
+\end{problem}
+\begin{solution}
+If $H|\psi\rangle=E|\psi\rangle$, we take the component of this equation on the configuration $s$,
+which is $\sum_{s'}H_{ss'}C(s')=E\,C(s)$. Dividing by $C(s)$ gives $E_{\rm loc}(s)=E$ for every $s$
+with $C(s)\neq0$. Every sample then gives the same number $E$, so the average over any number of
+samples is $E$ with no spread.
+
+For two spins the elements of $H$ are
+$H_{\uparrow\downarrow,\uparrow\downarrow}=H_{\downarrow\uparrow,\downarrow\uparrow}=-J/4$ and
+$H_{\uparrow\downarrow,\downarrow\uparrow}=J/2$. For the singlet,
+$C(\downarrow\uparrow)/C(\uparrow\downarrow)=-1$, so
+\begin{equation*}
+E_{\rm loc}(\uparrow\downarrow)=-\frac J4+\frac J2\,(-1)=-\frac{3J}4,\qquad E_{\rm loc}(\downarrow\uparrow)=-\frac J4+\frac J2\,(-1)=-\frac{3J}4.
+\end{equation*}
+
+For the state $(2|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt5$ the two ratios are
+$-1/2$ and $-2$, which give $E_{\rm loc}(\uparrow\downarrow)=-J/2$ and
+$E_{\rm loc}(\downarrow\uparrow)=-5J/4$. With the weights $p=4/5$ and $1/5$ the average is
+$-0.65J$, which is the energy of this state, and the spread of the samples around it is $0.3J$.
+
+In a calculation, the spread of $E_{\rm loc}$ over the samples is zero at an eigenstate. A spread
+that stays finite therefore tells that the network has not reached an eigenstate yet, and it does so
+with the same samples that give the energy.
+\end{solution}
+
+\begin{problem}{The magnetization of random spins}
+Take $N$ independent spins $\sigma_i=\pm1$, each up or down with probability $1/2$, which is the
+Ising model at infinite temperature. Show that the magnetization $m=\frac1N\sum_i\sigma_i$ has
+$\langle m\rangle=0$ and $\langle m^2\rangle=1/N$. What is the typical $|m|$ of one snapshot for
+$N=64^2=4096$, and how does it compare with $|m|\approx0.99$, the value of the Ising model on the
+square lattice at $k_BT=1.5J$?
+\end{problem}
+\begin{solution}
+Each spin has $\langle\sigma_i\rangle=\tfrac12(+1)+\tfrac12(-1)=0$, so
+$\langle m\rangle=\frac1N\sum_i\langle\sigma_i\rangle=0$. For the square we write
+\begin{equation*}
+\langle m^2\rangle=\frac{1}{N^2}\sum_{i,j}\langle\sigma_i\sigma_j\rangle.
+\end{equation*}
+For $i\neq j$ the two spins are independent, so
+$\langle\sigma_i\sigma_j\rangle=\langle\sigma_i\rangle\langle\sigma_j\rangle=0$. For $i=j$ we have
+$\sigma_i^2=1$. Only the $N$ terms with $i=j$ are left, and $\langle m^2\rangle=N/N^2=1/N$.
+
+The typical size of $m$ is then $\sqrt{\langle m^2\rangle}=1/\sqrt N$, which is $1/64\approx0.016$
+for $N=4096$. The ordered value $0.99$ is more than $60$ times larger, so far from $T_c$ one snapshot is enough to
+tell the phase of a large lattice. The fluctuations of $m$ go down as $1/\sqrt N$, while the ordered
+value stays close to one, so the two regimes separate more and more as the lattice grows.
+\end{solution}
+
+\begin{problem}{Screening by the Hartree term on two sites}
+The Hartree term screens an external potential, and we can see it on the smallest lattice. Take two
+sites joined by the hopping $-t$, with $t>0$, and two electrons of opposite spin in the lowest
+orbital. The external potential has $v_{\rm ext}(1)-v_{\rm ext}(2)=\Delta$, and the Kohn-Sham
+potential is $v_{\rm eff}(i)=v_{\rm ext}(i)+U\,n(i)$, with $n(i)$ the total density on site
+$i$. Find $n(1)-n(2)$ to first order in $\Delta$, without $U$ and with it.
+\end{problem}
+\begin{solution}
+We write $\delta=v_{\rm eff}(1)-v_{\rm eff}(2)$ and take $\sigma_z=+1$ on site $1$. Up to a
+constant, the Kohn-Sham Hamiltonian is
+\begin{equation*}
+H_{\rm KS}=-t\,\sigma_x+\frac{\delta}{2}\,\sigma_z,
+\end{equation*}
+which is a spin one half in a field. Its lowest orbital has
+$\langle\sigma_z\rangle=-(\delta/2)/\sqrt{t^2+\delta^2/4}$, and both electrons are in it, so
+\begin{equation*}
+n(1)-n(2)=2\langle\sigma_z\rangle\approx-\frac{\delta}{t}\qquad\text{for } |\delta|\ll t.
+\end{equation*}
+
+Without $U$ we have $\delta=\Delta$ and $n(1)-n(2)=-\Delta/t$, meaning that the electrons move
+to the site of lower potential. With $U$ the difference of the densities enters the potential,
+$\delta=\Delta+U\,[n(1)-n(2)]$, and the self-consistent solution of $n(1)-n(2)=-\delta/t$ is
+\begin{equation*}
+n(1)-n(2)=-\frac{\Delta}{t+U}.
+\end{equation*}
+
+For $U=2t$ this is a third of the value without $U$. The electrons that move to the lower site
+raise its energy, so the difference of potential that they feel is reduced from $\Delta$ to
+$\Delta\,t/(t+U)$.
+
+The same equation tells why the loop has to mix the densities at $U=2t$. On the two sites, a loop
+that takes the new density as it is multiplies the error by $-U/t=-2$ at each step, so it does not
+converge. Mixing $30\%$ of the new density into the old one gives the factor $0.7-0.3\,U/t=0.1$.
+\end{solution}
+
+\begin{problem}{The thermal average of one plaquette}
+Take one plaquette with four bond spins $\sigma_1,\dots,\sigma_4=\pm1$ and the energy
+$H=-J\sigma_1\sigma_2\sigma_3\sigma_4$, with $J>0$. Compute the thermal average
+$\langle\sigma_1\sigma_2\sigma_3\sigma_4\rangle$ at the temperature $T$, and give its value at
+$k_BT=0.2J$, $J$ and $5J$.
+\end{problem}
+\begin{solution}
+We write $P=\sigma_1\sigma_2\sigma_3\sigma_4$, which is $\pm1$. Of the $2^4=16$
+configurations, $8$ have an even number of spins at $-1$ and $P=+1$, and the other $8$ have
+$P=-1$. With $\beta=1/k_BT$ the partition function is $Z=8e^{\beta J}+8e^{-\beta J}$, and
+\begin{equation*}
+\langle P\rangle=\frac{8e^{\beta J}-8e^{-\beta J}}{8e^{\beta J}+8e^{-\beta J}}=\tanh\frac{J}{k_BT}.
+\end{equation*}
+
+This gives $0.9999$ at $k_BT=0.2J$, $0.76$ at $k_BT=J$ and $0.197$ at $k_BT=5J$. On an
+open lattice of $2\times2$ plaquettes a sum over the $2^{12}$ configurations gives the same
+value for every plaquette. The reason is that there the four plaquette products take all their
+$2^4$ sets of values, each one in the same number of configurations.
+
+The value is smooth in $T$, with no jump and no kink, and on an open lattice it is the same for
+every size, so the gauge theory has no transition at a finite temperature. It is also a check of a
+Monte Carlo code. The fraction of plaquettes at $-1$ is $(1-\langle P\rangle)/2$, which is
+$0.40$ at $k_BT=5J$.
+\end{solution}
+
+\begin{problem}{What a density of states cannot tell}
+The band of a chain with a first-neighbor hopping $t$ and a second-neighbor hopping $t_2$ is
+$\epsilon_k=-2t\cos k-2t_2\cos2k$. Show that the chains with $t$ and $-t$ have the same
+density of states, while the chains with $t_2$ and $-t_2$ do not.
+\end{problem}
+\begin{solution}
+We shift the momentum by $\pi$. Since $\cos(k+\pi)=-\cos k$ and $\cos(2k+2\pi)=\cos2k$,
+\begin{equation*}
+\epsilon_{k+\pi}(t,t_2)=2t\cos k-2t_2\cos2k=\epsilon_k(-t,t_2).
+\end{equation*}
+
+The shift maps the Brillouin zone onto itself, so the chains with $t$ and $-t$ have the same set
+of energies and the same density of states $D(E)$. For $t_2=0$ this is the band from $-2|t|$
+to $2|t|$, of width $4|t|$ for both signs. What changes is the momentum of each level, which a
+probe that resolves the momentum, such as ARPES, can see. For $t_2=0$, and in general for
+$t_2\geq-|t|/4$, the band minimum is at $k=0$ for $t>0$ and at $k=\pi$ for $t<0$.
+
+For the second-neighbor hopping the same identity gives
+\begin{equation*}
+\epsilon_k(t,-t_2)=-2t\cos k+2t_2\cos2k=-\epsilon_{k+\pi}(t,t_2),
+\end{equation*}
+so $t_2\to-t_2$ maps the set of energies to minus itself, and $D(E)$ to $D(-E)$. For
+$t\neq0$ and $t_2\neq0$ the two are different. For $t=1$ and $t_2=0.2$ the band goes from
+$-2.4$ to $1.6$, and for $t_2=-0.2$ it goes from $-1.6$ to $2.4$.
+
+So the density of states changes with $t_2$ and with its sign, which is why a network can learn
+$t_2$ from it. On the infinite chain the sign of $t$ only moves each level in momentum. So no
+density of states, and no network trained on one, can give it.
+\end{solution}

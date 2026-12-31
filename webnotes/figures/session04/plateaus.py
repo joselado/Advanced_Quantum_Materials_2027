@@ -34,5 +34,5 @@ fr = [r'$\frac{1}{4}$', r'$\frac{1}{3}$', r'$\frac{1}{2}$', '1']
 ax.set_xticks([0, 1 / 4, 1 / 3, 1 / 2, 1]); ax.set_xticklabels(['0'] + fr)
 ax.set_yticks([1 / 4, 1 / 3, 1 / 2, 1]); ax.set_yticklabels(['$1/4$', '$1/3$', '$1/2$', '1'])
 ax.tick_params(length=2.5, width=0.6)
-style.label(ax, 1.38, 1.27, 'classical,\n$R_{xy}\\propto B$', fontsize=8.5, color=style.MUTED)
+style.label(ax, 1.08, 1.27, 'classical,\n$R_{xy}\\propto B$', fontsize=8.5, color=style.MUTED)
 style.save(fig, __file__)

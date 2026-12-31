@@ -1,13 +1,13 @@
 \chapter{Symmetries, Tight-Binding Band Structure Theory, and Effective Models}
 
-From Session 1 we need two things. The first is the language of second quantization, with the
-hopping term (1.2). The second is the mean-field method of Section 1.12, which turns an interacting,
+From Session~\sesn{1} we need two things. The first is the language of second quantization, with the
+hopping term \eqn{1.2}. The second is the mean-field method of Section~\secn{1.12}, which turns an interacting,
 quartic Hamiltonian into an effective single-particle one. Here we leave the interactions aside, and
 we ask how we solve such a single-particle Hamiltonian.
 
 For a few sites we can diagonalize a matrix directly, but a real material has of order $10^{23}$
 sites, and no computer can diagonalize a matrix of this size. The answer is again symmetry, but now
-with a different role than in Session 1. There we used it to classify which symmetry a ground state
+with a different role than in Session~\sesn{1}. There we used it to classify which symmetry a ground state
 breaks. Here the ground state \emph{shares} the symmetry of the Hamiltonian, and we use the symmetry
 to simplify the diagonalization. It turns an infinite-dimensional problem into infinitely many
 finite-dimensional problems that are easy to solve, and for a periodic system this is what is called
@@ -19,17 +19,16 @@ Once we have a band, we will read from it the density of states, the velocity an
 will derive the Dirac cone of graphene and the flat bands of the Lieb and kagome lattices. At the
 end we will see how angle-resolved photoemission (ARPES) measures a band structure.
 
+\sessionmap{02}
+
 \section{Motivation and recap}
 
-Let us recall the single-particle part of the Hamiltonian (1.5) of Session 1, written in
+Can we find the eigenstates of a Hamiltonian without diagonalizing it? Let us recall the single-particle part of the Hamiltonian \eqn{1.5} of Session~\sesn{1}, written in
 second-quantized, tight-binding form,
-
 \begin{equation*}H = \sum_{ij} t_{ij}\, c_i^\dagger c_j,\end{equation*}
-
 where $t_{ij}$ are the hopping matrix elements between sites $i$ and $j$. In this language, to solve
 a quantum material means to diagonalize this Hamiltonian, which is to find the unitary transformation
 that brings it into the diagonal form
-
 \begin{equation*}H = \sum_n \epsilon_n\, \Psi_n^\dagger \Psi_n, \qquad \Psi_n^\dagger = \sum_i a_{n,i}\, c_i^\dagger.\end{equation*}
 
 Here $\epsilon_n$ is the energy of the eigenstate $n$, and $a_{n,i}$ is its amplitude on the site
@@ -76,28 +75,24 @@ since it is mapped to a different state.
 The symmetry operators of this session are unitary. In physical terms, a symmetry is only a change
 of labels of our reference frame, for example a rotation of the axes. Any such change of labels must
 keep the norm of every state in the Hilbert space. In equations,
-
 \begin{equation}S^\dagger S = S S^\dagger = \mathds{1}, \qquad S^\dagger = S^{-1}.\end{equation}
 
 A direct consequence is that all the eigenvalues of $S$ have unit modulus, since $\langle\psi|S^\dagger
 S|\psi\rangle = \langle\psi|\psi\rangle$ gives $|\lambda|^2=1$ for any eigenvalue $\lambda$. So a
 symmetry eigenvalue can always be written as a pure phase,
-
 \begin{equation}S|\psi\rangle = e^{i\varphi}|\psi\rangle, \qquad \varphi \in (-\pi,\pi].\end{equation}
 
 Before we include a Hamiltonian, let us look at two small examples. We take a wavefunction with
 real, staggered values $(+1,-1,+1,-1)$ on four sites on a ring. We apply a $90^\circ$ rotation that
 moves the amplitude of each site to the previous site, in a cyclic way. The transformed wavefunction
 is $(-1,+1,-1,+1)$, which is $-1$ times the original. So this state is an eigenstate of the rotation
-with eigenvalue $-1$, that is $\varphi=\pi$ in (2.2). Now we take a complex wavefunction
+with eigenvalue $-1$, that is $\varphi=\pi$ in \eqn{2.2}. Now we take a complex wavefunction
 $(+1,-i,-1,i)$ on the same ring and apply the same rotation. The transformed wavefunction is $-i$
 times the original, so it is an eigenstate with eigenvalue $-i$, that is $\varphi=-\pi/2$.
 
 The next example is less visual but more useful in practice. A two-site tight-binding Hamiltonian
 with a single hopping $t$ between sites 1 and 2,
-
 \begin{equation*}H = t\left(c_1^\dagger c_2 + c_2^\dagger c_1\right),\end{equation*}
-
 has two eigenstates, the symmetric and antisymmetric combinations $c_1^\dagger+c_2^\dagger$ and
 $c_1^\dagger-c_2^\dagger$. Under the mirror symmetry that exchanges sites 1 and 2, the symmetric
 state has eigenvalue $+1$ and the antisymmetric state has eigenvalue $-1$. This means that different
@@ -106,14 +101,18 @@ eigenstates of the same Hamiltonian can have different eigenvalues under the sam
 We now come to the central fact of this session. Let us assume that a Hamiltonian is invariant under
 a symmetry operation, $SHS^{-1} = SHS^\dagger = H$. Here $SHS^\dagger$ is the Hamiltonian written
 with the new labels, so this says that $H$ looks the same after the change of labels. We multiply
-from the right by $S$ and get $SH=HS$, which is the same as the statement
+from the right by $S$ and get $SH=HS$.
 
+\begin{keybox}
+A Hamiltonian $H$ with the symmetry $S$ commutes with it,
 \begin{equation}[H,S] = 0.\end{equation}
 
-From linear algebra we know that two operators that commute have a common eigenbasis. So when (2.3)
-holds for a unitary $S$, as in (2.1), every eigenstate of $H$ can be chosen so that it is also an
-eigenstate of $S$, with an eigenvalue $e^{i\varphi}$ as in (2.2). This is the most important idea of
-this session. We use it because the eigenstates of a symmetry operator are often much easier to find
+For a unitary $S$, as in \eqn{2.1}, every eigenstate of $H$ can then be chosen so that it is
+also an eigenstate of $S$, with an eigenvalue $e^{i\varphi}$ as in \eqn{2.2}.
+\end{keybox}
+
+The reason for this is that two operators that commute have a common eigenbasis, as we know from
+linear algebra. This is the most important idea of this session. We use it because the eigenstates of a symmetry operator are often much easier to find
 than those of the Hamiltonian, since their eigenvalue is a phase. We can think of this phase as a
 label that each eigenstate of $H$ has. In practice, to find all the symmetries of the Hamiltonian is
 the first step to solve it, and the most useful one.
@@ -124,27 +123,33 @@ blocks, one for each eigenvalue, and we diagonalize each block alone.
 
 \section{Exercises where we guess eigenstates from symmetry only}
 
-We will now see with a sequence of small examples how much (2.3) gives us. In each example we add
+We will now see with a sequence of small examples how much \eqn{2.3} gives us. In each example we add
 sites, and at the end we take the infinite limit.
 
 \textbf{Three sites on a ring.} We take a tight-binding Hamiltonian on three sites in a triangle,
-with a symmetry $R$ that rotates the triangle by $120^\circ$. As in Section 2.3, $R$ moves the
+with a symmetry $R$ that rotates the triangle by $120^\circ$. As in Section~\secn{2.3}, $R$ moves the
 amplitude of each site to the previous site, $(R\psi)_j=\psi_{j+1}$ with $\psi_4=\psi_1$. Since
-$R^3=\mathds{1}$, any eigenvalue $\lambda=e^{i\varphi}$ of $R$ must satisfy $\lambda^3=1$, so
+$R^3=\mathds{1}$, any eigenvalue $\lambda=e^{i\varphi}$ of $R$ must satisfy $\lambda^3=1$.
 
+\begin{keybox}
+The eigenvalues $e^{i\varphi_n}$ of the rotation of a ring of three sites have the phases
 \begin{equation}\varphi_n = \frac{2\pi n}{3}, \qquad n=0,1,2.\end{equation}
 
+On a ring of $L$ sites $R^L=\mathds{1}$ gives in the same way $\varphi_n=2\pi n/L$, with
+$n=0,\dots,L-1$. The eigenstates of any Hamiltonian that keeps the rotation, regardless of the
+values of the hopping amplitudes, can be chosen as eigenstates of $R$. These are the $L$ discrete
+Fourier modes, and they have the same modulus on every site.
+\end{keybox}
+
 Two phases that differ by $2\pi$ are the same, so $4\pi/3$ is $-2\pi/3$ in the range $(-\pi,\pi]$ of
-(2.2).
+\eqn{2.2}.
 
 So we know a lot about the eigenstates of $H$ before we write $H$ explicitly. They must have the
 form $\alpha_1c_1^\dagger+\alpha_2c_2^\dagger+\alpha_3c_3^\dagger$. Since $R$ moves each coefficient
 to the previous site and multiplies the whole state by $e^{i\varphi_n}$, each coefficient is
 $e^{i\varphi_n}$ times the one before it, $\alpha_j\propto e^{i\varphi_n j}$. We can think of a wave
 on the ring. Its phase turns by the same angle on every bond, and after one trip around the ring the
-wave comes back to itself. The eigenstates of any Hamiltonian with this rotational symmetry can be
-chosen as the three discrete Fourier modes on the ring, regardless of the values of the hopping
-amplitudes. Figure~\ref{fig:s02:ring} shows the three modes explicitly, and it also shows how the
+wave comes back to itself. Figure~\ref{fig:s02:ring} shows the three modes explicitly, and it also shows how the
 set of allowed phases changes when the ring becomes larger.
 
 \input{figures/s02f01_ringmodes}
@@ -175,8 +180,8 @@ have been measured.
 one-dimensional chain with nearest-neighbor hopping. The relevant symmetry is a translation by one
 site, $T: c_n^\dagger \to c_{n-1}^\dagger$, which shifts a wavefunction $\psi_n$ on the sites to
 $\psi_{n+1}$. We have $[H,T]=0$ for any Hamiltonian whose hoppings depend only on the distance
-between sites and not on the absolute position. By Section 2.3, $H$ and $T$ have a common
-eigenbasis, and by (2.2) the eigenvalue of $T$ in this common eigenbasis is a pure phase
+between sites and not on the absolute position. By Section~\secn{2.3}, $H$ and $T$ have a common
+eigenbasis, and by \eqn{2.2} the eigenvalue of $T$ in this common eigenbasis is a pure phase
 $e^{i\varphi}$. This $\varphi$ is called the \textbf{Bloch phase}. Applied to a system with
 translational symmetry, the statement that $H$ and $T$ have a common eigenbasis \emph{is} Bloch's
 theorem. The relation between this phase and the corresponding energy of the Hamiltonian is what we
@@ -184,43 +189,44 @@ call the \textbf{dispersion relation} of a periodic system.
 
 \section{Bloch's theorem and the first band structure}
 
-Let us now do this fully explicitly for the one-dimensional tight-binding chain,
-
+What is the spectrum of an infinite chain, which no computer can diagonalize as a matrix? Let us now
+do this fully explicitly for the one-dimensional tight-binding chain,
 \begin{equation}H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right).\end{equation}
 
-We take $t>0$ in all of this session, the same sign convention as in (1.6) of Session 1.
+We take $t>0$ in all of this session, the same sign convention as in \eqn{1.6} of Session~\sesn{1}.
 
 Since $[H,T]=0$, we look for eigenstates that are a superposition over all sites that transforms in a
 simple way under translation,
-
 \begin{equation}|\Psi_\varphi\rangle = \sum_n e^{in\varphi}\, c_n^\dagger|0\rangle.\end{equation}
 
 It is cleaner to invert this relation and to define new operators that are labeled by $\varphi$
 instead of by site,
-
 \begin{equation}\Psi_\varphi^\dagger = \frac{1}{\sqrt L}\sum_n e^{in\varphi}\, c_n^\dagger, \qquad
 c_n^\dagger = \frac{1}{\sqrt L}\sum_\varphi e^{-in\varphi}\, \Psi_\varphi^\dagger,\end{equation}
-
 which is an ordinary Fourier transform between real space and the space of Bloch phases. Here we
-close the chain into a ring of $L$ sites, as in Section 2.4, so that $\varphi$ takes the $L$ values
+close the chain into a ring of $L$ sites, as in Section~\secn{2.4}, so that $\varphi$ takes the $L$ values
 $2\pi m/L$, and at the end we take $L\to\infty$. The factor $1/\sqrt L$ makes the transform unitary,
-so $\Psi_\varphi^\dagger|0\rangle$ is the state (2.6) normalized to one, and (2.8) below does not
+so $\Psi_\varphi^\dagger|0\rangle$ is the state \eqn{2.6} normalized to one, and \eqn{2.8} below does not
 change with it.
 
-Now we put (2.7) into (2.5). The operator $c_{n+1}$ is the Hermitian conjugate of $c_{n+1}^\dagger$,
+Now we put \eqn{2.7} into \eqn{2.5}. The operator $c_{n+1}$ is the Hermitian conjugate of $c_{n+1}^\dagger$,
 so its phase has the opposite sign, and we get
-
 \begin{equation*}\sum_n c_n^\dagger c_{n+1} = \frac{1}{L}\sum_{n,\varphi,\varphi'} e^{-in\varphi}\,e^{i\varphi'(n+1)}\,
 \Psi_\varphi^\dagger \Psi_{\varphi'} = \sum_{\varphi,\varphi'} e^{i\varphi'}\,\delta_{\varphi\varphi'}\,
 \Psi_\varphi^\dagger\Psi_{\varphi'} = \sum_\varphi e^{i\varphi}\, \Psi_\varphi^\dagger\Psi_\varphi,\end{equation*}
-
 where the sum over $n$ gave the orthogonality relation
 $\sum_n e^{in(\varphi'-\varphi)} = L\,\delta_{\varphi\varphi'}$, and the factor $L$ cancels the
-$1/L$ of the two normalizations. The Hermitian conjugate term gives the complex conjugate phase, so
+$1/L$ of the two normalizations. The Hermitian conjugate term gives the complex conjugate phase.
 
+\begin{keybox}
+The chain \eqn{2.5} is diagonal in the Bloch phases,
 \begin{equation}H = -t\sum_\varphi \left(e^{i\varphi}+e^{-i\varphi}\right)\Psi_\varphi^\dagger\Psi_\varphi
 = \sum_\varphi \epsilon_\varphi\, \Psi_\varphi^\dagger\Psi_\varphi, \qquad
 \boxed{\epsilon_\varphi = -2t\cos\varphi}.\end{equation}
+
+For $t>0$ the band has its bottom $-2t$ at $\varphi=0$ and its top $2t$ at $\varphi=\pi$,
+so its width is $4t$.
+\end{keybox}
 
 This is our first band structure, and we obtained it without writing down an infinite matrix, and
 without diagonalizing it. We only needed the fact that the eigenstates must have a definite phase
@@ -231,12 +237,12 @@ in the course. Near the bottom of the band ($\varphi=0$), $\epsilon_\varphi \app
 which is a parabola that opens upward. Near the top of the band ($\varphi=\pi$), we write
 $\varphi=\pi+\delta$ and obtain $\epsilon_\varphi\approx 2t-t\delta^2$, which is a parabola that opens
 downward. The two curvatures have \emph{opposite} sign. We define the effective mass in
-Section 2.9. With it, this means that low-energy quasiparticles near the bottom of the band behave like
+Section~\secn{2.9}. With it, this means that low-energy quasiparticles near the bottom of the band behave like
 ordinary electrons with positive mass, while those near the top behave like holes with negative mass.
 
 Near the middle of the band, at $\varphi=\pi/2$ where $\epsilon_\varphi$ crosses zero, the
 dispersion is closer to linear than to quadratic. This is a first sign of the Dirac-like physics
-that we will see in detail in Section 2.11. All of this is shown in Figure~\ref{fig:s02:cosband},
+that we will see in detail in Section~\secn{2.11}. All of this is shown in Figure~\ref{fig:s02:cosband},
 which also shows the density of states of this band, the number of states at each energy. It
 diverges at both band edges, where the slope of the band vanishes and many phases have nearly the
 same energy.
@@ -244,8 +250,8 @@ same energy.
 \input{figures/s02f02_cosband}
 
 \begin{notebookbox}{\texttt{session2.ipynb}, ``One dimensional chain'' (Core)}
-Build the chain of (2.5), diagonalize it numerically, and check that the numerical spectrum follows
-$\epsilon_\varphi=-2t\cos\varphi$ from (2.8) when you scan $\varphi$ across the Brillouin zone. The
+Build the chain of \eqn{2.5}, diagonalize it numerically, and check that the numerical spectrum follows
+$\epsilon_\varphi=-2t\cos\varphi$ from \eqn{2.8} when you scan $\varphi$ across the Brillouin zone. The
 notebook takes the hopping $+1$, which is $t=-1$ here, so its band is $+2\cos\varphi$, with the
 bottom at $\varphi=\pi$. The notebook plots $\varphi$ from $0$ to $2\pi$, so the bottom is still in
 the middle of its plot, and the cell is spinful, so each level comes twice.
@@ -253,17 +259,16 @@ the middle of its plot, and the cell is spinful, so each level comes twice.
 
 A natural extension is to check that the same method also works beyond
 nearest-neighbor hopping. We add a second-neighbor hopping term $-\eta\sum_n(c_n^\dagger
-c_{n+2}+\text{h.c.})$ to (2.5). This term has the same translational symmetry as before, so the
-eigenstates (2.6) do not change at all, and we only need to compute the eigenvalues again. We repeat
+c_{n+2}+\text{h.c.})$ to \eqn{2.5}. This term has the same translational symmetry as before, so the
+eigenstates \eqn{2.6} do not change at all, and we only need to compute the eigenvalues again. We repeat
 the Fourier substitution for the new term, which couples $c_n^\dagger$ with $c_{n+2}$ and so gives a
 phase $e^{\pm2i\varphi}$ instead of $e^{\pm i\varphi}$, and we obtain
-
 \begin{equation}\epsilon_\varphi = -2t\cos\varphi - 2\eta\cos(2\varphi).\end{equation}
 
 \begin{notebookbox}{\texttt{session2.ipynb}, ``One dimensional chain, with longer range hopping'' (Core)}
 Add the second-neighbor hopping $\eta$ to the chain from the previous box, and check that the band
-you compute numerically agrees with (2.9). The cell itself changes the third-neighbor hopping $t_3$,
-in the third place of \texttt{tij}. It is also useful to check the density of states of Section 2.9
+you compute numerically agrees with \eqn{2.9}. The cell itself changes the third-neighbor hopping $t_3$,
+in the third place of \texttt{tij}. It is also useful to check the density of states of Section~\secn{2.9}
 here. The hopping $\eta$ can create a second local extremum in $\epsilon_\varphi$, and with it one
 more Van Hove singularity in the spectrum.
 \end{notebookbox}
@@ -275,25 +280,27 @@ yourself.
 
 \section{The meaning of the phase, which is the quasi-momentum}
 
-Let us stop here and ask what the phase $\varphi$ in (2.2) means physically, and not only formally.
+Let us stop here and ask what the phase $\varphi$ in \eqn{2.2} means physically, and not only formally.
 We go back to the Schrödinger equation in the continuum and ask how a wavefunction translated by the
 lattice constant $a$, $\psi(x+a)$, is related to $\psi(x)$. A Taylor expansion gives
-
 \begin{equation*}\psi(x+a) = \psi(x) + a\,\partial_x\psi(x) + \frac{a^2}{2}\partial_x^2\psi(x) + \cdots
 = e^{a\partial_x}\psi(x) = e^{\frac{i}{\hbar}ap}\,\psi(x),\end{equation*}
-
 where $p=-i\hbar\partial_x$ is the momentum operator. So the translation by $a$ is the operator
 $e^{iap/\hbar}$. If $\psi$ is an eigenstate of this operator with the eigenvalue $e^{i\varphi}$,
-when we compare the two expressions we find
+when we compare the two expressions we find what the phase is.
 
+\begin{keybox}
+The Bloch phase is the crystal momentum $k=p/\hbar$ times the lattice constant,
 \begin{equation}\varphi = \frac{a\,p}{\hbar} = k\,a,\end{equation}
+and a shift of $k$ by $2\pi/a$ changes $\varphi$ by $2\pi$. So $k$ and $k+2\pi/a$ are the
+same state on the lattice, and we keep $k$ in the first Brillouin zone $-\pi/a<k\le\pi/a$.
+\end{keybox}
 
-meaning that the Bloch phase is the crystal momentum $k=p/\hbar$ times the lattice constant. This is
-the reason why $\varphi$ is called the \emph{quasi-momentum}. It is directly related to the momentum
+This is the reason why $\varphi$ is called the \emph{quasi-momentum}. It is directly related to the momentum
 operator of the original Schrödinger equation, only measured in units where the lattice constant is
 absorbed. The word quasi says that it is fixed only up to a multiple of $2\pi$, while a plane wave
-in free space has one momentum. So $k$ and $k+2\pi/a$ are the same state on the lattice, and we take
-the values $\varphi\in(-\pi,\pi]$, which is the first Brillouin zone. This is the circle of
+in free space has one momentum. In terms of the phase, the first Brillouin zone is
+$\varphi\in(-\pi,\pi]$, and this is the circle of
 Figure~\ref{fig:s02:ring}.
 
 So far we have used a basis with one orthogonal orbital per site, without saying where it comes
@@ -304,42 +311,44 @@ local basis with one orbital per site, which we obtain in a systematic way with 
 also called a basis of Wannier states.
 
 In this basis, symmetry alone already gives us the form of the eigenstates, which is
-$\sum_n e^{in\varphi}c_n^\dagger|0\rangle$, the ansatz (2.6). This form holds for a ring of $7$
+$\sum_n e^{in\varphi}c_n^\dagger|0\rangle$, the ansatz \eqn{2.6}. This form holds for a ring of $7$
 sites, for a ring of $11$ sites, and for the infinite chain that we want in order to describe a
 solid. So we can build our intuition on finite rings that become larger and larger, before we take
 the limit $L\to\infty$.
 
 \section{Multi-orbital band structures}
 
-Real unit cells almost never have a single orbital. Graphene has two, one per sublattice, compounds
+How do we get the bands of a lattice with several orbitals per cell? Real unit cells almost never
+have a single orbital. Graphene has two, one per sublattice, compounds
 of transition metals often have several $d$-orbitals per site, and so on. Let $\alpha$ label the
 orbital within a unit cell and $n$ label the unit cell itself. We keep couplings only within a cell
 and to the nearest-neighboring cell, and longer-range couplings work with the same method, only
 with more terms. The most general bilinear Hamiltonian built from these operators is then
-
 \begin{equation}H = \sum_{n,\alpha,\beta} t_{\alpha\beta}\, c_{n,\alpha}^\dagger c_{n,\beta}
 + \sum_{n,\alpha,\beta} \left(\gamma_{\alpha\beta}\, c_{n,\alpha}^\dagger c_{n+1,\beta} + \text{h.c.}\right),
 \end{equation}
-
 where $t_{\alpha\beta}$ are the intracell hoppings and $\gamma_{\alpha\beta}$ are the intercell
 hoppings. The intracell term already contains both directions of each bond, so $t$ is a Hermitian
 matrix, $t_{\alpha\beta}=t_{\beta\alpha}^*$, and the Hermitian conjugate is only added to the
 intercell term.
 
-The symmetry that splits (2.11) into blocks, one for each phase, is the translation by one cell,
+The symmetry that splits \eqn{2.11} into blocks, one for each phase, is the translation by one cell,
 which shifts the unit-cell index $n\to n+1$. It fixes the phase from one cell to the next, but not
 the combination of the orbitals within each cell, which is a unitary rotation among them. The
 corresponding eigenstates are
-
 \begin{equation*}\Psi_{\varphi,\alpha}^\dagger \sim \sum_{n,\beta} e^{in\varphi}\,U_{\alpha\beta}\,c_{n,\beta}^\dagger,\end{equation*}
-
-for some unitary $U$. We put this ansatz into (2.11) and repeat the Fourier argument of Section 2.5
+for some unitary $U$. We put this ansatz into \eqn{2.11} and repeat the Fourier argument of Section~\secn{2.5}
 for each orbital, and we find that the required $U$ is the matrix that diagonalizes the
-\textbf{Bloch Hamiltonian}
+\textbf{Bloch Hamiltonian}.
 
+\begin{keybox}
+For a chain with several orbitals per cell, and with hoppings inside the cell and to the next cell
+only, the bands are the eigenvalues of the Bloch Hamiltonian
 \begin{equation}H(\varphi) = t + \gamma\, e^{i\varphi} + \gamma^\dagger e^{-i\varphi},\end{equation}
+which is a matrix whose size is the number of orbitals per unit cell.
+\end{keybox}
 
-which is a matrix whose size is the number of orbitals per unit cell. Each entry is labeled by the
+Each entry is labeled by the
 pair of orbitals $(\alpha,\beta)$ that it couples. Each intracell hopping $t_{\alpha\beta}$ goes
 into its entry with no phase. Each intercell hopping $\gamma_{\alpha\beta}$ goes in with the phase
 $e^{i\varphi}$, and its conjugate with $e^{-i\varphi}$. We can think of $H(\varphi)$ as the
@@ -351,16 +360,15 @@ matrix. Then we fill its entries with the hoppings and their phases, and we diag
 an intracell hopping between \emph{different} orbitals goes off the diagonal, as the example below
 shows.
 
-A concrete example makes this clear, and it comes back in Session 3. We take a chain with two
+A concrete example makes this clear, and it comes back in Session~\sesn{3}. We take a chain with two
 orbitals per cell, which we call $A$ and $B$. The intracell coupling between $A$ and $B$ is strong,
 of magnitude $1$, and the intercell coupling $\eta$ between $B$ in one cell and $A$ in the next cell
-is weaker. The Bloch Hamiltonian (2.12) is then purely off-diagonal,
-
+is weaker. The Bloch Hamiltonian \eqn{2.12} is then purely off-diagonal,
 \begin{equation}H(\varphi) = \begin{pmatrix} 0 & 1+\eta\,e^{-i\varphi} \\ 1+\eta\,e^{i\varphi} & 0 \end{pmatrix},
 \qquad \epsilon_\pm(\varphi) = \pm\left|1+\eta\,e^{-i\varphi}\right|.\end{equation}
 
 This chain with alternating hoppings is the Su-Schrieffer-Heeger (SSH) chain, and it appears again
-in Session 3, where it becomes a topological insulator. Figure~\ref{fig:s02:recipe} starts from
+in Session~\sesn{3}, where it becomes a topological insulator. Figure~\ref{fig:s02:recipe} starts from
 $\eta=1$, which is the uniform chain described with a unit cell of two sites. The cell is twice as
 long, so the zone is half as wide, and the single band has to fold into two bands to hold the same
 states. A gap opens at the zone edge when $\eta$ moves away from $1$.
@@ -370,37 +378,42 @@ states. A gap opens at the zone edge when $\eta$ moves away from $1$.
 \begin{notebookbox}{\texttt{session2.ipynb}, ``One dimensional chain, band folding'' (Challenge), and ``One dimensional ladder, band folding'' (Challenge)}
 The ``band folding'' section builds the same picture from the other direction. You take a chain with
 a single orbital and describe it again with a larger unit cell, with more than one site per cell.
-You see how the single band of (2.8) folds into several bands, as (2.12) predicts.
+You see how the single band of \eqn{2.8} folds into several bands, as \eqn{2.12} predicts.
 
 The ladder section then works with a real model with two orbitals per cell, in the same spirit as
-(2.13). For the ladder with one cell, \texttt{NS=1} in the first column of the plots, you can check
+\eqn{2.13}. For the ladder with one cell, \texttt{NS=1} in the first column of the plots, you can check
 that the numerical bands are $2\cos\varphi\pm1$, with the hopping $+1$ of the notebook. These are
-not the bands $\epsilon_\pm(\varphi)$ of (2.13), and the reason is the bond to the next cell. In the
-ladder each site hops to its own copy in the next cell, while in (2.13) the site $B$ hops to the
+not the bands $\epsilon_\pm(\varphi)$ of \eqn{2.13}, and the reason is the bond to the next cell. In the
+ladder each site hops to its own copy in the next cell, while in \eqn{2.13} the site $B$ hops to the
 site $A$ of the next cell.
 \end{notebookbox}
 
 \section{Higher-dimensional band structures}
 
-A two-dimensional lattice has two independent translations that commute with each other, $T_x$ and
+What changes in a band structure when the lattice has two or three directions? A two-dimensional
+lattice has two independent translations that commute with each other, $T_x$ and
 $T_y$, so Bloch eigenstates have two independent phases, $\varphi_x$ and $\varphi_y$, one for each
 direction. These phases are related to the crystal momentum along the two lattice vectors as in
-(2.10), once for each direction. The space of allowed pairs $(\varphi_x,\varphi_y)$ is the
-\textbf{Brillouin zone}. Since $\varphi=0$ and $\varphi=2\pi$ give the same translation eigenvalue
+\eqn{2.10}, once for each direction. The space of allowed pairs $(\varphi_x,\varphi_y)$ is the
+\textbf{Brillouin zone}.
+
+Since $\varphi=0$ and $\varphi=2\pi$ give the same translation eigenvalue
 in both directions, the Brillouin zone is not an open square but a periodic one. When we identify
 the left and right edges, and the top and bottom edges, it becomes a torus. In the same way it is a
-circle in the one-dimensional case of Section 2.6. A torus closes on itself and has no edge, and
-this is what makes the topological invariants of Session 3 integers.
+circle in the one-dimensional case of Section~\secn{2.6}. A torus closes on itself and has no edge, and
+this is what makes the topological invariants of Session~\sesn{3} integers.
 
-We now apply the Fourier method of Section 2.5 once for each spatial direction. For a square lattice
-with a single orbital and nearest-neighbor hopping $t$, with the sign convention of (2.5), we obtain
+We now apply the Fourier method of Section~\secn{2.5} once for each spatial direction, with the sign
+convention of \eqn{2.5}.
 
+\begin{keybox}
+For the square lattice with one orbital and the hopping $-t$ between first neighbors, the band is
 \begin{equation}\epsilon(\varphi_x,\varphi_y) = -2t\left(\cos\varphi_x + \cos\varphi_y\right),\end{equation}
-
 so each direction of hopping adds one cosine. The band goes from $-4t$ at $\Gamma=(0,0)$ to $4t$ at
-$M=(\pi,\pi)$, and its width $8t$ is twice the width $4t$ of the chain. When we apply the same
-argument a third time, for a cubic lattice with a single orbital, the band is
+$M=(\pi,\pi)$, and its width $8t$ is twice the width $4t$ of the chain.
+\end{keybox}
 
+When we apply the same argument a third time, for a cubic lattice with a single orbital, the band is
 \begin{equation}\epsilon(\varphi_x,\varphi_y,\varphi_z) = -2t\left(\cos\varphi_x+\cos\varphi_y+\cos\varphi_z\right).
 \end{equation}
 
@@ -408,8 +421,8 @@ The same method extends in a systematic way to four, five or more dimensions, si
 argument depends on being in three-dimensional space.
 
 Before we continue, note that everything above applies far beyond electrons. The same
-Bloch-Hamiltonian method gives the bands of phonons, of the magnons of Session 6, and of the
-Bogoliubov-de Gennes quasiparticles of a superconductor in Session 5. It applies in the same way to
+Bloch-Hamiltonian method gives the bands of phonons, of the magnons of Session~\sesn{6}, and of the
+Bogoliubov-de Gennes quasiparticles of a superconductor in Session~\sesn{5}. It applies in the same way to
 artificial lattices, such as cold atoms trapped in optical lattices. We will focus on electronic
 bands for concreteness.
 
@@ -421,14 +434,12 @@ $H(\mathbf{k})$ that we constructed here.
 
 \section{Properties of an electronic dispersion}
 
-Once we have a dispersion $E(\mathbf{k})$, from (2.8), (2.13), (2.14) or from a more complicated
+Once we have a dispersion $E(\mathbf{k})$, from \eqn{2.8}, \eqn{2.13}, \eqn{2.14} or from a more complicated
 model, several quantities that we derive from it have a direct physical meaning.
 
 The \textbf{density of states},
-
 \begin{equation}g(\omega) = \int_{\text{BZ}} \frac{d^dk}{(2\pi)^d}\; \delta\!\left(\omega-E(\mathbf{k})\right),
 \end{equation}
-
 counts how many states there are at the energy $\omega$. We can think of a histogram. We take all
 the momenta of the Brillouin zone (BZ), and we count how many of them have an energy close to
 $\omega$. The result is per unit of energy and per unit length, area or volume, for one band and one
@@ -436,38 +447,34 @@ spin.
 
 The density of states controls how strongly a material responds to interactions. A large or
 divergent density of states means that even a weak interaction can drive an instability toward
-magnetism, a charge density wave or superconductivity, which are the three cases of Session 1. A
+magnetism, a charge density wave or superconductivity, which are the three cases of Session~\sesn{1}. A
 vanishing density of states means that a weak interaction can hardly have any effect, and only an
 interaction above a finite strength can drive such an instability.
 
 The \textbf{group velocity},
-
 \begin{equation}v(\mathbf{k}) = \frac{1}{\hbar}\nabla_{\mathbf{k}} E(\mathbf{k}),\end{equation}
-
 is the local slope of the dispersion. Where $v(\mathbf{k})=0$, electrons at that $\mathbf{k}$ do not
 move in practice. Where $v(\mathbf{k})$ is large, they propagate quickly through the lattice.
 
 The \textbf{effective mass},
-
 \begin{equation}\left(\frac{1}{m^\ast}\right)_{ij} = \frac{1}{\hbar^2}\,
 \frac{\partial^2 E(\mathbf{k})}{\partial k_i\,\partial k_j},\end{equation}
-
 is the curvature of the dispersion. A band with a strong curvature gives a light electron, which is
 easy to accelerate, and an almost flat band gives a heavy one. For an isotropic parabolic band it is
 also the mass that is measured in transport and cyclotron-resonance experiments, since the bare
 electron mass cannot be observed directly inside a solid. For an anisotropic parabolic band, with
 the masses $m_1$ and $m_2$ along its two main axes, transport along one axis measures the mass of
 that axis, and cyclotron resonance measures $\sqrt{m_1m_2}$. Depending on the band, $m^\ast$ can go
-from nearly zero to very large values. For a Dirac dispersion, as we will see in Section 2.11, it is
+from nearly zero to very large values. For a Dirac dispersion, as we will see in Section~\secn{2.11}, it is
 formally not defined at the point where the bands touch.
 
 Finally, the \textbf{Fermi surface} is the set of $\mathbf{k}$-points that have the same energy as
 the highest occupied state. Its shape controls which electronic instabilities are favored and how a
 material responds to an external magnetic field. It is one of the quantities that ARPES
-(Section 2.12) can map directly.
+(Section~\secn{2.12}) can map directly.
 
 \begin{notebookbox}{\texttt{session2.ipynb}, ``Density of states of the honeycomb lattice'' (Core), and ``Fermi surface of the honeycomb lattice'' (Challenge)}
-Once you have the honeycomb dispersion of Section 2.11, these two sections compute (2.16)
+Once you have the honeycomb dispersion of Section~\secn{2.11}, these two sections compute \eqn{2.16}
 and the Fermi surface directly. Look at how both change when the Fermi level is tuned through the
 Dirac point.
 \end{notebookbox}
@@ -480,7 +487,7 @@ course is built locally from three limiting types.
 \begin{enumerate}
 \item \textbf{Parabolic bands}, $E\propto k^2$, which is the case similar to free electrons, describe
    most semiconductors and conventional metals. They appear essentially from a Taylor expansion near
-   any extremum of a band. We already saw this explicitly near $\varphi=0$ and $\varphi=\pi$ in (2.8),
+   any extremum of a band. We already saw this explicitly near $\varphi=0$ and $\varphi=\pi$ in \eqn{2.8},
    with effective masses of opposite sign at the two extrema.
 \item \textbf{Dirac (linear) dispersions}, $E\propto|k|$, are realized in graphene and in several
    topological materials, such as quantum spin Hall insulators, Chern insulators and other
@@ -488,11 +495,11 @@ course is built locally from three limiting types.
    Berry phase. They also give rise to a phenomenology that is similar to relativistic physics, even
    though the electrons themselves are not relativistic at all.
 \item \textbf{Flat bands}, $E(\mathbf{k})=\text{const}$, may look like the least interesting case,
-   but by (2.16) a flat band gives a \emph{divergent} density of states. As a result, even weak
+   but by \eqn{2.16} a flat band gives a \emph{divergent} density of states. As a result, even weak
    interactions have a very large effect when a flat band is near the Fermi level. The flatness can
    have a nontrivial origin, which is destructive interference in real space and not a hopping set
    to zero. Then the flat band can also have a finite Chern number, which is central to the quantum
-   Hall effect of Session 4 and to moiré materials.
+   Hall effect of Session~\sesn{4} and to moiré materials.
 \end{enumerate}
 
 Figure~\ref{fig:s02:archetypes} shows the three types next to each other, together with the density
@@ -500,25 +507,53 @@ of states of each one, which decides whether interactions can have an effect on 
 
 \input{figures/s02f06_archetypes}
 
+How does the type of the band fix the density of states? Let us count the states in two dimensions,
+for a band that depends only on $k=|\mathbf k|$ and that grows with $k$. The states with an energy
+below $E$ fill a disk of radius $k$, which holds $\pi k^2/(2\pi)^2$ states per unit area, so
+\begin{equation*}
+g(E) = \frac{d}{dE}\,\frac{k^2}{4\pi} = \frac{1}{2\pi}\,k\,\frac{dk}{dE}.
+\end{equation*}
+
+For the parabolic band $E=\hbar^2k^2/2m^\ast$ we have $k\,dk=m^\ast dE/\hbar^2$, so the density of
+states does not depend on $E$. For the upper half of one Dirac cone, $E=\hbar v_Fk$ with the
+velocity $v_F$, we have $k=E/\hbar v_F$ and $dk/dE=1/\hbar v_F$, so it grows linearly with $E$. The
+lower half, $E=-\hbar v_Fk$, decreases with $k$, so there the disk of radius $k$ holds the states
+above $E$. We count these instead, and this gives the same with $|E|$. For a flat band every
+momentum has the energy $E_0$, so the delta function comes out of the integral \eqn{2.16}, and the
+integral of $d^2k/(2\pi)^2$ over the zone is $1/A_c$, one state per unit cell of area $A_c$.
+
+\begin{keybox}
+In two dimensions, per unit area and for one spin, the three types give three different densities of
+states,
+\begin{equation*}
+\begin{aligned}
+g(E) &= \frac{m^\ast}{2\pi\hbar^2} && \text{a parabolic band } E=\frac{\hbar^2k^2}{2m^\ast}, \text{ for } E>0,\\[4pt]
+g(E) &= \frac{|E|}{2\pi\hbar^2v_F^2} && \text{one Dirac cone } E=\pm\hbar v_F|\mathbf k|,\\[4pt]
+g(E) &= \frac{\delta(E-E_0)}{A_c} && \text{one flat band at the energy } E_0.
+\end{aligned}
+\end{equation*}
+
+So the density of states is constant for a parabolic band, it vanishes linearly at the tip of a
+Dirac cone, and it diverges for a flat band.
+\end{keybox}
+
 Next we derive the Dirac case explicitly, since it is the defining feature of graphene and the
-direct link to the topology of Session 3. Then we look at two lattices that realize flat bands. We
-compute such dispersions with \texttt{pyqula}, which we named in Section 2.5, and with its graphical
+direct link to the topology of Session~\sesn{3}. Then we look at two lattices that realize flat bands. We
+compute such dispersions with \texttt{pyqula}, which we named in Section~\secn{2.5}, and with its graphical
 interface \textbf{Quantum Lattice}, which needs no scripting.
 
 \section{The Dirac cone of the honeycomb lattice of graphene, and flat-band lattices}
 
-The honeycomb lattice of graphene has two orbitals per unit cell, one on each of two triangular
+Why do the two bands of graphene touch? The honeycomb lattice of graphene has two orbitals per unit cell, one on each of two triangular
 sublattices, which are usually called $A$ and $B$. The two sublattices sit on an underlying
 triangular Bravais lattice. Nearest-neighbor hopping only connects $A$ with $B$, and never $A$ with
-$A$ or $B$ with $B$, so by the method of Section 2.7 the Bloch Hamiltonian (2.12) is purely
+$A$ or $B$ with $B$, so by the method of Section~\secn{2.7} the Bloch Hamiltonian \eqn{2.12} is purely
 off-diagonal,
-
 \begin{equation}H(\mathbf{k}) = \begin{pmatrix} 0 & f(\mathbf{k}) \\ f^\ast(\mathbf{k}) & 0 \end{pmatrix},
 \qquad f(\mathbf{k}) = t\sum_{j=1}^{3} e^{i\mathbf{k}\cdot\boldsymbol{\delta}_j},\end{equation}
-
 where $\boldsymbol{\delta}_j$, $j=1,2,3$, are the three vectors that connect an $A$ site with its
-nearest $B$ neighbors. When we diagonalize (2.19) we obtain $E_\pm(\mathbf{k})=\pm|f(\mathbf{k})|$.
-With the sign of (2.5) the off-diagonal element would be
+nearest $B$ neighbors. When we diagonalize \eqn{2.19} we obtain $E_\pm(\mathbf{k})=\pm|f(\mathbf{k})|$.
+With the sign of \eqn{2.5} the off-diagonal element would be
 $-t\sum_j e^{i\mathbf{k}\cdot\boldsymbol{\delta}_j}$. We write it with $+t$, since the overall sign
 of $f(\mathbf{k})$ drops out of the bands.
 
@@ -533,48 +568,85 @@ unit vectors at $120^\circ$ from each other, which close a triangle and so sum t
 
 What does the band look like close to these points? At low energies only the momenta near $K$ and
 $K'$ matter, so we write $\mathbf{k}=\mathbf{K}+\mathbf{q}$ for small $\mathbf{q}$ and expand
-$f(\mathbf{k})$ to linear order. The off-diagonal entry then becomes a linear function of
-$\mathbf{q}$. Its real part gives a term with the Pauli matrix $\sigma_x$ and its imaginary part a
-term with $\sigma_y$, and (2.19) reduces to the standard two-dimensional \textbf{Dirac Hamiltonian},
+$f(\mathbf{k})$ to linear order. We take one bond along $x$, so the three vectors are
+$\boldsymbol\delta_1=a(1,0)$, $\boldsymbol\delta_2=a(-\tfrac12,\tfrac{\sqrt3}{2})$ and
+$\boldsymbol\delta_3=a(-\tfrac12,-\tfrac{\sqrt3}{2})$, with $a$ the nearest-neighbor bond length, and
+one corner of the Brillouin zone is $\mathbf K=(2\pi/3a,\,2\pi/3\sqrt3a)$.
+Figure~\ref{fig:s02:dirac} draws the same lattice turned by $90^\circ$, with the labels of $\boldsymbol\delta_2$ and
+$\boldsymbol\delta_3$ exchanged, and the cone is the same.
+The three phases $\mathbf K\cdot\boldsymbol\delta_j$ are $2\pi/3$, $0$ and $-2\pi/3$, so
+\begin{equation*}
+f(\mathbf K)=t\left(e^{2\pi i/3}+1+e^{-2\pi i/3}\right)=t\left(1+2\cos\frac{2\pi}{3}\right)=0.
+\end{equation*}
 
+Next we expand each exponential to first order in $\mathbf q$. The terms of order zero add up to
+$f(\mathbf K)=0$, and what remains is
+\begin{equation*}
+f(\mathbf K+\mathbf q)\approx it\sum_{j=1}^{3}(\mathbf q\cdot\boldsymbol\delta_j)\,e^{i\mathbf K\cdot\boldsymbol\delta_j}
+=\frac{3ta}{2}\,e^{-5\pi i/6}\,(q_x-iq_y).
+\end{equation*}
+
+Its modulus is $\tfrac32\,ta\,|\mathbf q|$ in every direction. The constant phase $e^{-5\pi i/6}$ can
+be removed. We multiply the $B$ orbital by $e^{5\pi i/6}$, which multiplies the off-diagonal entry
+by the same phase and leaves the energies as they are. The entry is then a linear function of
+$\mathbf q$. Its real part gives a term with the Pauli matrix $\sigma_x$ and its imaginary part a
+term with $\sigma_y$.
+
+\begin{keybox}
+Close to the corner $K$ of the Brillouin zone the Bloch Hamiltonian \eqn{2.19} of graphene is the
+two-dimensional \textbf{Dirac Hamiltonian},
 \begin{equation}H(\mathbf{q}) \approx \hbar v_F\left(q_x\sigma_x + q_y\sigma_y\right), \qquad
 v_F = \frac{3ta}{2\hbar},\end{equation}
-
 where $\sigma_x,\sigma_y$ are the Pauli matrices that act on the $A/B$ sublattice space and $a$ is
-the nearest-neighbor bond length. This form holds at $K$ once a constant phase is put on the $B$
-orbital. At $K'$ the $\sigma_y$ term has the opposite sign. When we diagonalize (2.20) we obtain
-
+the nearest-neighbor bond length. Its two energies form a cone,
 \begin{equation}E_\pm(\mathbf{q}) = \pm \hbar v_F |\mathbf{q}|,\end{equation}
+which is what is called the \textbf{Dirac cone}. The hopping $t$ and the bond length $a$ fix the
+velocity $v_F$.
+\end{keybox}
 
-which is a strictly linear dispersion with the shape of a cone around $K$, and the same calculation
-gives the same result around $K'$. This is what is called the \textbf{Dirac cone}. Note that the
-curvature of the cone along the radial direction vanishes. So (2.18) gives an infinite effective
+The form \eqn{2.20} holds at $K$ once the constant phase is put on the $B$ orbital. At $K'$ the same
+steps, with another constant phase, give the $\sigma_y$ term with the opposite sign, and the same
+cone \eqn{2.21}. The dispersion is strictly linear. Note that the
+curvature of the cone along the radial direction vanishes. So \eqn{2.18} gives an infinite effective
 mass in this direction, and at the tip of the cone the effective mass is not defined at all.
+
+\begin{notebookbox}{\texttt{session2.ipynb}, ``Infinite two-dimensional graphene'' (Core)}
+Build the two-dimensional honeycomb Bloch Hamiltonian \eqn{2.19} directly and diagonalize it across the
+Brillouin zone. Zoom in on $K$ and $K'$ and check numerically that the dispersion there is really
+linear, which means that it agrees with \eqn{2.21} once you are close enough to the Dirac point.
+\end{notebookbox}
 
 Graphene is famous because its electrons are massless. This word refers to the Dirac mass term,
 which is the gap, and not to the curvature of the band. The massless cone is the low-energy physics
 of graphene, and of every honeycomb monolayer whose Fermi level sits at $K$ and $K'$. This holds as
-long as no term, such as a sublattice imbalance, opens a gap there. There is more structure at $K$
-and $K'$, which is a Berry phase and with it a topological classification, and we leave it for
-Session 3.
+long as no term, such as a sublattice imbalance, opens a gap there.
 
-\begin{notebookbox}{\texttt{session2.ipynb}, ``Infinite two-dimensional graphene'' (Core)}
-Build the two-dimensional honeycomb Bloch Hamiltonian (2.19) directly and diagonalize it across the
-Brillouin zone. Zoom in on $K$ and $K'$ and check numerically that the dispersion there is really
-linear, which means that it agrees with (2.21) once you are close enough to the Dirac point.
-\end{notebookbox}
+\begin{labbox}
+In graphene the cyclotron mass was measured for carrier densities that vary over
+three orders of magnitude, and these experiments put an upper limit of about $0.1$ meV on a
+possible gap. Our reading is that a mass term added to \eqn{2.20}, if there is one, opens a gap
+smaller than this limit. The same experiments, on suspended graphene, find that the real spectrum is
+not linear, and that at the lowest densities the velocity is three times the value commonly used for
+graphene. The authors attribute this to the electron-electron interaction. Our reading is that the
+cone \eqn{2.21} with a constant $v_F$ is the single-particle picture, which the interactions
+reshape. The measurement is in \href{https://www.nature.com/articles/nphys2049}{this article}.
+\end{labbox}
 
-Two standard lattices realize truly flat bands only from their geometry in real space, and not from
+There is more structure at $K$ and $K'$, which is a Berry phase and with it a topological
+classification, and we leave it for Session~\sesn{3}.
+
+Can a band be flat when every hopping of the lattice is nonzero? Two standard lattices realize truly
+flat bands only from their geometry in real space, and not from
 a fine-tuning of hopping parameters to zero. The \textbf{Lieb lattice} is built from a square lattice
 where one site out of every four is removed in a regular pattern. Its dispersion has two dispersive
-bands, which come from the bands of the square lattice (2.14), and in addition one exactly flat band
+bands, which come from the bands of the square lattice \eqn{2.14}, and in addition one exactly flat band
 at zero energy. Near the corner $M$ of the Brillouin zone the two dispersive bands form a linear,
 Dirac-like cone, and the flat band goes through the tip of this cone.
 
 The \textbf{kagome lattice} is built instead from a triangular lattice where one site out of
 every four is removed. Its dispersion is closer to the one of the honeycomb lattice, with linear
 crossings similar to Dirac cones, and in addition it has a flat band at the edge of the spectrum.
-With the sign convention of (2.5) this flat band is at the top, at $\epsilon=2t$, and it would be at
+With the sign convention of \eqn{2.5} this flat band is at the top, at $\epsilon=2t$, and it would be at
 the bottom for the opposite sign of $t$. In both cases the flat band
 comes from destructive interference between hopping paths in real space. This is a purely geometric
 effect and not an effect of interactions. The physics of strong correlations only enters once
@@ -589,12 +661,22 @@ $H\psi=2t\,\psi$ for any value of $t$. Each site of the hexagon has two neighbor
 the opposite amplitude, and this gives the energy $-t(-1-1)=2t$. An electron in this state cannot
 leave the hexagon, so its velocity is zero, and a band with zero velocity at every momentum is flat.
 The flat band is one band of three, so it puts one third of the states at a single energy, and in
-(2.16) it gives a delta peak.
+\eqn{2.16} it gives a delta peak.
+
+\begin{labbox}
+In the kagome system CoSn, ARPES sees the flat band. The preprint of this article, arXiv 2002.01452,
+describes it as a state with no dispersion along the path from $\Gamma$ to $M$. There its width
+is below $150$ meV, which is an order of magnitude smaller than the width of the Dirac bands that
+come from the same orbitals. In the first-neighbor model of this section the width is zero. Our
+reading is that the $d$ orbitals of CoSn and its longer-range hoppings give the small width that
+is measured. The measurement is in \href{https://www.nature.com/articles/s41467-020-17465-1}{this
+article}.
+\end{labbox}
 
 \section{Measuring band structures with ARPES}
 
 Can we measure a band structure directly? The energy $E(\mathbf{k})$ is clearly physical, but we
-introduced the quasi-momentum $\mathbf{k}$ as a symmetry eigenvalue in Section 2.6, and we need the
+introduced the quasi-momentum $\mathbf{k}$ as a symmetry eigenvalue in Section~\secn{2.6}, and we need the
 \emph{relation} between the two.
 
 The answer is yes, with \textbf{angle-resolved photoemission spectroscopy (ARPES)}. The idea is
@@ -607,44 +689,59 @@ angle and the kinetic energy of the emitted electrons, we map $E(\mathbf{k})$ di
 
 Why do we know the momentum inside, if we only measure outside? The surface keeps the translations
 along itself. So by the symmetry argument of this session the momentum along the surface does not
-change when the electron leaves the material. An electron that leaves with the kinetic energy
-$E_\text{kin}$, at the angle $\theta$ from the normal to the surface, has the momentum along the
-surface
+change when the electron leaves the material.
 
+\begin{keybox}
+An electron that leaves the surface with the kinetic energy $E_\text{kin}$, at the angle
+$\theta$ from the normal, has the momentum along the surface
 \[\hbar k_\parallel=\sqrt{2mE_\text{kin}}\,\sin\theta,\]
-
 and this is also the quasi-momentum along the surface of the state that it left, up to a vector of
-the reciprocal lattice. Here $m$ is the mass of the free electron, and we neglect the small momentum
-of the photon.
+the reciprocal lattice. Here $m$ is the mass of the free electron. The kinetic energy gives the
+energy of the occupied state, $E-E_F=E_\text{kin}+\phi-h\nu$, where $h\nu$ is the photon energy and
+the work function $\phi$ is the energy that an electron at the Fermi level needs to leave the
+material.
+\end{keybox}
+
+We neglect here the small momentum of the photon, which is about $0.1$ nm$^{-1}$ for photons of $20$
+to $25$ eV.
 
 This is how the band structure and the Fermi surface of graphene are measured in practice. The
-measured bands show the Dirac cone of Section 2.11, distorted by the coupling of the electrons to
+measured bands show the Dirac cone of Section~\secn{2.11}, distorted by the coupling of the electrons to
 each other, to phonons and to plasmons.
+
+\begin{labbox}
+The armchair graphene ribbons of this measurement are nine carbon atoms wide and are made on
+Au(111). ARPES, together with scanning tunneling spectroscopy with a Fourier transform, gives their
+band gap of $1.4$ eV and effective masses of about $0.1\,m_e$ for both electrons and holes. Our
+reading is that this mass is the curvature \eqn{2.18} of the measured bands at their edges. The
+measurement is in \href{https://pubs.acs.org/doi/full/10.1021/acsnano.6b06405}{this article}, which
+is also the one given in the notebook \texttt{session2.ipynb}.
+\end{labbox}
 
 \section{Closing summary}
 
 \begin{itemize}
 \item \textbf{Symmetry as a tool to simplify.} When the ground state shares the symmetry of the
-  Hamiltonian, we can use a symmetry operator that commutes with it, $[H,S]=0$ in (2.3). We then find
+  Hamiltonian, we can use a symmetry operator that commutes with it, $[H,S]=0$ in \eqn{2.3}. We then find
   the eigenbasis of $H$ by finding the eigenbasis of $S$ instead, as we did for
-  rings of three and five sites in Section 2.4.
+  rings of three and five sites in Section~\secn{2.4}.
 \item \textbf{Bloch's theorem} is this same idea applied to translational symmetry on an infinite
   lattice. Eigenstates have a definite phase $\varphi$ under translation, which is the quasi-momentum
-  of (2.10). This turns one infinite-dimensional diagonalization into a continuous family of
+  of \eqn{2.10}. This turns one infinite-dimensional diagonalization into a continuous family of
   finite ones, given by the \textbf{Bloch Hamiltonian} $H(\varphi)$.
 \item We derived the band structure of the one-dimensional chain explicitly,
-  $\epsilon_\varphi=-2t\cos\varphi$ in (2.8). We generalized the same method to second-neighbor
-  hopping (2.9), to several orbitals per unit cell with the matrix Bloch Hamiltonian
-  $H(\varphi)=t+\gamma e^{i\varphi}+\gamma^\dagger e^{-i\varphi}$ in (2.12) and (2.13), and to
-  higher spatial dimensions, (2.14) and (2.15).
+  $\epsilon_\varphi=-2t\cos\varphi$ in \eqn{2.8}. We generalized the same method to second-neighbor
+  hopping \eqn{2.9}, to several orbitals per unit cell with the matrix Bloch Hamiltonian
+  $H(\varphi)=t+\gamma e^{i\varphi}+\gamma^\dagger e^{-i\varphi}$ in \eqn{2.12} and \eqn{2.13}, and to
+  higher spatial dimensions, \eqn{2.14} and \eqn{2.15}.
 \item A dispersion $E(\mathbf{k})$ directly determines the measurable properties of a material,
-  which are the density of states (2.16), the group velocity (2.17), the effective mass (2.18) and
+  which are the density of states \eqn{2.16}, the group velocity \eqn{2.17}, the effective mass \eqn{2.18} and
   the Fermi surface. Almost every band structure in this course is built locally from three types,
   which are parabolic, Dirac and flat.
 \item The \textbf{Dirac cone} of the honeycomb lattice of graphene is the most important example of
-  this session. The Dirac Hamiltonian (2.20) holds at $K$, and at $K'$ the $\sigma_y$ term has the
-  opposite sign. The energies $E_\pm=\pm\hbar v_F|\mathbf{q}|$ of (2.21) are the same at both. We
-  derived the cone directly from the vanishing of the off-diagonal Bloch Hamiltonian (2.19) at the
+  this session. The Dirac Hamiltonian \eqn{2.20} holds at $K$, and at $K'$ the $\sigma_y$ term has the
+  opposite sign. The energies $E_\pm=\pm\hbar v_F|\mathbf{q}|$ of \eqn{2.21} are the same at both. We
+  derived the cone directly from the vanishing of the off-diagonal Bloch Hamiltonian \eqn{2.19} at the
   points $K,K'$. The Lieb and kagome lattices realize flat bands with interference in real space,
   and with no fine-tuning.
 \item All of this band-structure method works for electrons, and it generalizes directly to phonons,
@@ -656,7 +753,207 @@ We can read this session as one path. A symmetry gives a phase, each phase has i
 are the bands, and the bands give what we measure. The dispersion relation $E(\mathbf{k})$ alone
 determines many of the electronic properties of a material, before interactions are included again.
 
-In Session 3 we will see what the eigenstates add to the energies. There we take the Dirac cone of
-Section 2.11 and ask what happens when a gap opens in it. The Chern number and the SSH chain (2.13)
-then enter the course in detail. The flat bands come back in Session 4, where the Landau levels are
+In Session~\sesn{3} we will see what the eigenstates add to the energies. There we take the Dirac cone of
+Section~\secn{2.11} and ask what happens when a gap opens in it. The Chern number and the SSH chain \eqn{2.13}
+then enter the course in detail. The flat bands come back in Session~\sesn{4}, where the Landau levels are
 flat too.
+
+After this session we can do the following.
+\begin{itemize}[nosep,topsep=4pt]
+\item Use a symmetry that commutes with $H$ to label its eigenstates by phases (Section~\secn{2.3}).
+\item Find the eigenstates and the energies of a ring without a diagonalization
+  (Section~\secn{2.4}).
+\item Derive the band of a chain, and say where its extrema are (Section~\secn{2.5}).
+\item Say why $k$ is defined only up to $2\pi/a$ (Section~\secn{2.6}).
+\item Write the Bloch Hamiltonian of a lattice with several orbitals per cell (Section~\secn{2.7}).
+\item Tell the three types of bands apart by their density of states (Section~\secn{2.10}).
+\item Derive the Dirac cone of graphene and its velocity (Section~\secn{2.11}).
+\item Turn an emission angle and a kinetic energy into a momentum (Section~\secn{2.12}).
+\end{itemize}
+
+\problems
+
+\begin{problem}{An open chain of three sites}
+An open chain of three sites has the Hamiltonian
+$H=t\,(c_1^\dagger c_2+c_2^\dagger c_3+\text{h.c.})$, and the mirror $M$ exchanges the sites 1
+and 3. Write $M$ as a matrix, check that $[H,M]=0$, and give the mirror eigenvalue of each
+eigenstate of $H$.
+\end{problem}
+\begin{solution}
+In the basis of the sites 1, 2 and 3 the two matrices are
+\begin{equation*}
+H=t\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad M=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.
+\end{equation*}
+
+The product $MHM$ exchanges both the rows and the columns 1 and 3 of $H$, which gives $H$
+back. So $MHM=H$, and since $M^2=\mathds{1}$ this is $MH=HM$. The eigenvalues of $M$ are
+$+1$ and $-1$, again since $M^2=\mathds{1}$. The state with $-1$ is $(1,0,-1)/\sqrt2$, and
+$H$ gives zero on it, so its energy is $0$. The states with $+1$ have the same amplitude on
+the sites 1 and 3. In the basis $(1,0,1)/\sqrt2$ and $(0,1,0)$ of this sector, $H$ is the
+$2\times2$ matrix with $0$ on the diagonal and $\sqrt2\,t$ off the diagonal, with the energies
+$\pm\sqrt2\,t$ and the states $(1,\pm\sqrt2,1)/2$. So the energies are $-\sqrt2\,t$, $0$ and
+$\sqrt2\,t$, with the mirror eigenvalues $+1$, $-1$ and $+1$.
+
+The mirror turned a $3\times3$ problem into a $2\times2$ problem and a $1\times1$ problem. A
+code that uses the symmetries of a Hamiltonian in the same way diagonalizes smaller blocks, and so
+it reaches larger systems.
+\end{solution}
+
+\begin{problem}{A ring of six sites}
+A ring of six sites has the first-neighbor hopping $-t$. Use the rotation to find the six energies
+without writing a matrix. How many different levels are there, and what is the total energy of three
+spinless electrons?
+\end{problem}
+\begin{solution}
+The eigenstates can be chosen as the Fourier modes $\alpha_j=e^{i\varphi_nj}/\sqrt6$, with
+$\varphi_n=2\pi n/6$ and $n=0,\dots,5$. On such a mode the Hamiltonian gives
+\begin{equation*}
+(H\alpha)_j=-t\,(\alpha_{j+1}+\alpha_{j-1})=-t\,(e^{i\varphi_n}+e^{-i\varphi_n})\,\alpha_j=-2t\cos\varphi_n\,\alpha_j,
+\end{equation*}
+so the energy of the mode $n$ is $-2t\cos(\pi n/3)$. This is $-2t$ for $n=0$, $-t$ for
+$n=1$ and $5$, $t$ for $n=2$ and $4$, and $2t$ for $n=3$. So there are four different
+levels, $-2t$, $-t$, $t$ and $2t$, and the two in the middle hold two states each, the modes
+$\varphi$ and $-\varphi$. Three spinless electrons fill the level $-2t$ and the two states at
+$-t$, with the total energy $-2t-t-t=-4t$.
+
+These are the levels of the $\pi$ orbitals of a benzene ring in the simplest tight-binding model.
+Its six $\pi$ electrons, with both spins, fill the levels $-2t$ and $-t$, with the total
+energy $-8t$.
+\end{solution}
+
+\begin{problem}{A chain with a second-neighbor hopping}
+The chain with a second-neighbor hopping $\eta$ has the band \eqn{2.9}. We take $t>0$ and
+$\eta\ge0$. Find above which $\eta$ the point $\varphi=\pi$ becomes a local
+minimum. Then find the width of the band below this value, and for $\eta=0.5\,t$.
+\end{problem}
+\begin{solution}
+The point $\varphi=\pi$ is an extremum for every $\eta$, since the derivative vanishes there,
+\begin{equation*}
+\epsilon'_\varphi = 2t\sin\varphi + 4\eta\sin(2\varphi) = 2\sin\varphi\,\left(t+4\eta\cos\varphi\right).
+\end{equation*}
+
+It is a minimum when the second derivative is positive,
+\begin{equation*}
+\epsilon''_\pi = 2t\cos\pi + 8\eta\cos(2\pi) = -2t+8\eta > 0,
+\end{equation*}
+meaning that $\eta>t/4$. Below this value the factor $t+4\eta\cos\varphi$ has no zero, so the
+only extrema are the bottom $-2t-2\eta$ at $\varphi=0$ and the top $2t-2\eta$ at
+$\varphi=\pi$. The width is then $4t$, as for $\eta=0$, since the second-neighbor term moves
+both ends by the same $-2\eta$.
+
+Above $t/4$ the factor vanishes at $\cos\varphi=-t/4\eta$, where the two new maxima sit, with
+the energy $2\eta+t^2/4\eta$. For $\eta=0.5\,t$ this is $\cos\varphi=-1/2$ and the energy
+$1.5\,t$, and the bottom is $-3t$, so the width is $4.5\,t$.
+
+Each extremum of the band is a point where the velocity vanishes, so it gives a Van Hove singularity
+in the density of states of Section~\secn{2.9}. A measurement of the density of states, such as the
+tunneling conductance of STM, shows it as a peak.
+\end{solution}
+
+\begin{problem}{A chain with a staggered onsite energy}
+A chain has two sites $A$ and $B$ per cell and the same hopping $-t$ on every bond. The onsite
+energy is $+\Delta$ on $A$ and $-\Delta$ on $B$. Write its Bloch Hamiltonian $H(\varphi)$,
+find its two bands, and find the gap at $\varphi=\pi$.
+\end{problem}
+\begin{solution}
+The cell has two orbitals, so $H(\varphi)$ is a $2\times2$ matrix, and the onsite energies go on
+its diagonal. The bond inside the cell gives $-t$ in the entry $(A,B)$ with no phase. The bond
+from $B$ to $A$ of the next cell is $\gamma_{BA}=-t$, which enters the entry $(A,B)$ as
+$-t\,e^{-i\varphi}$, as in \eqn{2.13}. So
+\begin{equation*}
+H(\varphi) = \begin{pmatrix} \Delta & -t\left(1+e^{-i\varphi}\right) \\ -t\left(1+e^{i\varphi}\right) & -\Delta \end{pmatrix}.
+\end{equation*}
+
+The matrix has zero trace, so its eigenvalues are $\pm\sqrt{-\det H(\varphi)}$. With
+$|1+e^{-i\varphi}|^2 = 2+2\cos\varphi$ this gives
+\begin{equation*}
+\epsilon_\pm(\varphi) = \pm\sqrt{\Delta^2 + 2t^2\left(1+\cos\varphi\right)}.
+\end{equation*}
+
+At $\varphi=\pi$ the hopping term vanishes and $\epsilon_\pm=\pm|\Delta|$, so the gap is
+$2|\Delta|$. At $\varphi=0$ the bands are $\pm\sqrt{\Delta^2+4t^2}$. For $\Delta=0$ they are
+$\pm2t|\cos(\varphi/2)|$, the band of the uniform chain folded into the zone of the cell of two
+sites, and they touch at $\varphi=\pi$.
+
+So a staggered onsite energy opens a gap $2|\Delta|$ at the zone edge. For $\Delta\neq0$, with
+one spinless electron per cell, which is half filling, the lower band is full and the chain is an
+insulator. In Session~\sesn{3} a staggered potential of the same kind opens the gap of the honeycomb
+lattice at its Dirac points.
+\end{solution}
+
+\begin{problem}{The density of states of a chain}
+Compute the density of states \eqn{2.16} of the chain band $\epsilon_\varphi=-2t\cos\varphi$, per
+site, with $a=1$ so that $\varphi=k$. Where does it diverge, and what is its value in the middle
+of the band?
+\end{problem}
+\begin{solution}
+For an energy $\omega$ between $-2t$ and $2t$ there are two phases in the zone with
+$-2t\cos\varphi=\omega$, which are $\pm\varphi_0$. Close to each of them the delta function of
+\eqn{2.16} gives $\delta(\varphi\mp\varphi_0)/|\partial_\varphi\epsilon|$, with the same slope
+$|\partial_\varphi\epsilon|=2t\sin\varphi_0$ at both. So
+\begin{equation*}
+g(\omega)=\frac{1}{2\pi}\,\frac{2}{2t\sin\varphi_0}=\frac{1}{\pi\sqrt{4t^2-\omega^2}},
+\end{equation*}
+where we used $2t\sin\varphi_0=\sqrt{4t^2-\omega^2}$, since $2t\cos\varphi_0=-\omega$. Its
+integral from $-2t$ to $2t$ is $1$, which is one state per site. In the middle of the band it
+is $g(0)=1/2\pi t\approx0.16/t$. At the band edges $\omega\to\pm2t$ it diverges as an inverse
+square root, since there the velocity $2t\sin\varphi_0$ vanishes and many phases have nearly the
+same energy.
+
+So in one dimension a band edge is where the density of states is largest. A Fermi level close to it
+is where a weak interaction has the largest effect, as we said in Section~\secn{2.9} for a large density of states.
+\end{solution}
+
+\begin{problem}{The bands of the Lieb lattice}
+The Lieb lattice has three sites per cell. A corner site $C$ has four neighbors, and two edge
+sites, $X$ between two corners along $x$ and $Y$ between two corners along $y$, have two
+neighbors each. We take the hopping $-t$ and the bond length $1$, so the lattice constant is
+$2$. Write the Bloch Hamiltonian, and find its energies at $\Gamma=(0,0)$ and at the corner
+$M=(\pi/2,\pi/2)$ of the Brillouin zone.
+\end{problem}
+\begin{solution}
+We put each orbital at its position in the cell, with $C$ at the origin, $X$ at $(1,0)$ and
+$Y$ at $(0,1)$. The corner $C$ is bonded to the site $X$ of its own cell, at $(1,0)$, and
+to the site $X$ of the cell before it along $x$, at $(-1,0)$. Its entry with $X$ is then
+$-t\,(e^{ik_x}+e^{-ik_x})=-2t\cos k_x$, and in the same way its entry with $Y$ is
+$-2t\cos k_y$. The sites $X$ and $Y$ are not bonded, so
+\begin{equation*}
+H(\mathbf k)=-2t\begin{pmatrix}0&\cos k_x&\cos k_y\\ \cos k_x&0&0\\ \cos k_y&0&0\end{pmatrix}.
+\end{equation*}
+
+The vector $(0,\cos k_y,-\cos k_x)$ has the energy $0$ at every $\mathbf k$, which is the flat
+band. The other two energies are
+\begin{equation*}
+\epsilon_\pm(\mathbf k)=\pm2t\sqrt{\cos^2k_x+\cos^2k_y}.
+\end{equation*}
+
+At $\Gamma$ this gives $\pm2\sqrt2\,t\approx\pm2.83\,t$ and $0$. At $M$ both cosines vanish,
+so all three energies are $0$, and the two dispersive bands touch the flat band there, as panel
+(b) of Figure~\ref{fig:s02:flatbands} shows. In a calculation, these energies at $\Gamma$ and at
+$M$ are a quick test that a code has the right lattice and the right size of the hopping. They do
+not test its sign, since the Lieb bands are the same for $t$ and $-t$. The kagome flat band, at
+$+2t$ or at $-2t$, does test the sign.
+\end{solution}
+
+\begin{problem}{The angle of an ARPES experiment}
+In an ARPES experiment the electrons have $E_\text{kin}=20$ eV, and the crystal has the lattice
+constant $a=0.4$ nm along the surface. At which angle $\theta$ do we reach the edge of the
+Brillouin zone, $k_\parallel=\pi/a$? At which angle for $E_\text{kin}=80$ eV? Use
+$\hbar^2/2m=3.81$ eV Å$^2$.
+\end{problem}
+\begin{solution}
+The edge of the zone is at $\pi/a=\pi/0.4$ nm$^{-1}=7.85$ nm$^{-1}$. For $20$ eV the size of
+the momentum is $\sqrt{20/3.81}$ Å$^{-1}=22.9$ nm$^{-1}$, so
+\begin{equation*}
+\sin\theta=\frac{7.85}{22.9}=0.343,\qquad \theta\approx20^\circ.
+\end{equation*}
+
+For $80$ eV the momentum is twice as large, $45.8$ nm$^{-1}$, since it grows as
+$\sqrt{E_\text{kin}}$. Then $\sin\theta=0.171$ and $\theta\approx9.9^\circ$.
+
+So a higher kinetic energy covers more of the Brillouin zone for the same range of angles. In an
+experiment the photon energy sets the kinetic energy, and it decides which part of the zone a given
+range of angles maps. At $80$ eV the photon has about $0.4$ nm$^{-1}$, five percent of
+$\pi/a$, so the second angle holds to about half a degree.
+\end{solution}
+

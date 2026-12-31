@@ -171,6 +171,10 @@ they do not move when the file is edited.
 - A reference is a link to an anchor, `[(2.8)](#eq-2-8)`, `Section [2.11](#sec-2-11)`. The build points it
   to the page that holds the anchor, also in another session. If the session of the anchor is not built yet,
   the text stays without the link and `check.py` lists it as pending.
+- The filter keeps a formula on one line with the text that touches it, such as the comma after it or a unit, and
+  keeps the word Section, Session, Figure or equation with its number. Nothing is written in the page for this.
+- The index of a session shows under each section the question that opens it, also for a section that shares its page
+  with an earlier one. A section that does not open with a question shows only its title.
 - The box `notebookbox` is a fenced div as converted. The blocks `quiz`, `tryit`, `comesback`, `key`, `recall`, `steps`,
   `problem` and `lab`, the schematics, the figures shown again and the merge and split of pages are described in the next sections. The block `widget` is described in
   `widgets/README.md`.

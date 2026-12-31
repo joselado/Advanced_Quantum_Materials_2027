@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,7 +169,7 @@
   <article>
   <p class="crumb">Page 10 of 12 of this session</p>
 <h1 id="sec-7-10"><span class="num">7.10</span> The variational principle and DMRG for the ground state</h1>
-<p>How do we find the best matrix product state without searching a space of size <span class="math inline">\(2^L\)</span>? We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.</p>
+<p>How do we find the best matrix product state without searching a space of size <span class="nobr"><span class="math inline">\(2^L\)</span>?</span> We will now see that we can minimize the energy one tensor at a time, and that each step is a small eigenvalue problem. With these updates of one tensor the energy never goes up, and the sweep that they form is what is called DMRG.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -174,7 +177,7 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[C(s_1,s_2,\dots,s_L) \;\approx\; M^{s_1}_{1}\, M^{s_2}_{2}\, \cdots\, M^{s_L}_{L}, \tag{7.5}\]</span></p>
 </div>
-<p>This is the matrix product state of Section <a href="04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a>. Each <span class="math inline">\(M^{s_i}_i\)</span> is a <span class="math inline">\(\chi\times \chi\)</span> matrix for each value of the spin <span class="math inline">\(s_i\)</span>, and <span class="math inline">\(\chi\)</span> is the bond dimension. These matrices are the variational parameters of this page.</p>
+<p>This is the matrix product state of Section <a href="04-the-matrix-product-state-ansatz.html#sec-7-4">7.4</a>. Each <span class="math inline">\(M^{s_i}_i\)</span> is a <span class="math inline">\(\chi\times \chi\)</span> matrix for each value of the spin <span class="nobr"><span class="math inline">\(s_i\)</span>,</span> and <span class="math inline">\(\chi\)</span> is the bond dimension. These matrices are the variational parameters of this page.</p>
 </div>
 <p>An ansatz is only useful if we can optimize it. We take the MPS matrices <span class="math inline">\(\{M_i^{s_i}\}\)</span> as variational parameters and minimize the Rayleigh quotient <a href="#eq-7-11">(7.11)</a>.</p>
 <div class="keybox">
@@ -183,24 +186,24 @@ To remember
 </div>
 <p>The energy of a state <span class="math inline">\(|\Psi\rangle\)</span> is the Rayleigh quotient</p>
 <p><span id="eq-7-11" class="eq"><span class="math display">\[E[\Psi] = \frac{\langle \Psi | H | \Psi \rangle}{\langle \Psi | \Psi \rangle}, \tag{7.11}\]</span></span></p>
-<p>and <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, where <span class="math inline">\(E_0\)</span> is the energy of the ground state. An update of one tensor that minimizes <span class="math inline">\(E\)</span> over that tensor cannot raise <span class="math inline">\(E\)</span>, since the old tensor is one of the candidates.</p>
+<p>and <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, where <span class="math inline">\(E_0\)</span> is the energy of the ground state. An update of one tensor that minimizes <span class="math inline">\(E\)</span> over that tensor cannot raise <span class="nobr"><span class="math inline">\(E\)</span>,</span> since the old tensor is one of the candidates.</p>
 </div>
-<p>To change all the tensors at once is a hard problem, so we change only one of them, for example the one of site <span class="math inline">\(k\)</span>. Each tensor appears once in the bra layer and once in the ket layer. So with the other tensors fixed, the numerator and the denominator of the energy are quadratic forms in this tensor, and they are linear in its bra copy alone. In the diagrams, the derivative with respect to the bra copy then corresponds to erasing that tensor from the diagram.</p>
-<p>When we erase the bra tensor of site <span class="math inline">\(k\)</span> from both the numerator and the denominator, what is left is a generalized eigenvalue problem for that single tensor. It becomes an ordinary one when the other tensors are chosen orthonormal. You can think of the rest of the chain as an effective Hamiltonian for this one tensor. Its ground eigenvector is the locally optimal replacement for <span class="math inline">\(M_k^{s_k}\)</span>. Figure <a href="#fig:s07:dmrg">7.5</a> shows this erasure and the sweep that follows from it.</p>
+<p>To change all the tensors at once is a hard problem, so we change only one of them, for example the one of site <span class="nobr"><span class="math inline">\(k\)</span>.</span> Each tensor appears once in the bra layer and once in the ket layer. So with the other tensors fixed, the numerator and the denominator of the energy are quadratic forms in this tensor, and they are linear in its bra copy alone. In the diagrams, the derivative with respect to the bra copy then corresponds to erasing that tensor from the diagram.</p>
+<p>When we erase the bra tensor of site <span class="math inline">\(k\)</span> from both the numerator and the denominator, what is left is a generalized eigenvalue problem for that single tensor. It becomes an ordinary one when the other tensors are chosen orthonormal. You can think of the rest of the chain as an effective Hamiltonian for this one tensor. Its ground eigenvector is the locally optimal replacement for <span class="nobr"><span class="math inline">\(M_k^{s_k}\)</span>.</span> Figure <a href="#fig:s07:dmrg">7.5</a> shows this erasure and the sweep that follows from it.</p>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Rayleigh quotient (7.11) to the local eigenvalue problem</span></summary>
 <div class="fold-body">
-<p>We fix every tensor except the one of site <span class="math inline">\(k\)</span>, and we write that tensor as a vector <span class="math inline">\(A\)</span>, which has <span class="math inline">\(2\chi^2\)</span> numbers at a bulk site of a spin-1/2 chain. The state is linear in <span class="math inline">\(A\)</span>,</p>
+<p>We fix every tensor except the one of site <span class="nobr"><span class="math inline">\(k\)</span>,</span> and we write that tensor as a vector <span class="nobr"><span class="math inline">\(A\)</span>,</span> which has <span class="math inline">\(2\chi^2\)</span> numbers at a bulk site of a spin-1/2 chain. The state is linear in <span class="nobr"><span class="math inline">\(A\)</span>,</span></p>
 <p><span class="math display">\[|\Psi\rangle=\sum_j A_j\,|\phi_j\rangle,\]</span></p>
-<p>where <span class="math inline">\(|\phi_j\rangle\)</span> is the network with the tensor of site <span class="math inline">\(k\)</span> replaced by the unit vector number <span class="math inline">\(j\)</span>. Then</p>
+<p>where <span class="math inline">\(|\phi_j\rangle\)</span> is the network with the tensor of site <span class="math inline">\(k\)</span> replaced by the unit vector number <span class="nobr"><span class="math inline">\(j\)</span>.</span> Then</p>
 <p><span class="math display">\[\langle\Psi|H|\Psi\rangle=A^\dagger H_\text{eff}A,\qquad \langle\Psi|\Psi\rangle=A^\dagger N A,\]</span></p>
-<p>with <span class="math inline">\((H_\text{eff})_{ij}=\langle\phi_i|H|\phi_j\rangle\)</span> and <span class="math inline">\(N_{ij}=\langle\phi_i|\phi_j\rangle\)</span>, two matrices of size <span class="math inline">\(2\chi^2\times2\chi^2\)</span>. So the energy is</p>
+<p>with <span class="math inline">\((H_\text{eff})_{ij}=\langle\phi_i|H|\phi_j\rangle\)</span> and <span class="nobr"><span class="math inline">\(N_{ij}=\langle\phi_i|\phi_j\rangle\)</span>,</span> two matrices of size <span class="nobr"><span class="math inline">\(2\chi^2\times2\chi^2\)</span>.</span> So the energy is</p>
 <p><span class="math display">\[E=\frac{A^\dagger H_\text{eff}A}{A^\dagger NA}.\]</span></p>
-<p>The simplest case is a tensor that is the whole state. Then the <span class="math inline">\(|\phi_j\rangle\)</span> are the basis states, <span class="math inline">\(H_\text{eff}=H\)</span> and <span class="math inline">\(N=1\)</span>, and what follows is the Schrödinger equation.</p>
-<p>We take the derivative with respect to <span class="math inline">\(A^\dagger\)</span>, with <span class="math inline">\(A\)</span> held fixed, and set it to zero,</p>
+<p>The simplest case is a tensor that is the whole state. Then the <span class="math inline">\(|\phi_j\rangle\)</span> are the basis states, <span class="math inline">\(H_\text{eff}=H\)</span> and <span class="nobr"><span class="math inline">\(N=1\)</span>,</span> and what follows is the Schrödinger equation.</p>
+<p>We take the derivative with respect to <span class="nobr"><span class="math inline">\(A^\dagger\)</span>,</span> with <span class="math inline">\(A\)</span> held fixed, and set it to zero,</p>
 <p><span class="math display">\[\frac{H_\text{eff}A}{A^\dagger NA}-\frac{(A^\dagger H_\text{eff}A)\,NA}{(A^\dagger NA)^2}=0,
 \qquad\text{so}\qquad H_\text{eff}A=E\,NA.\]</span></p>
-<p>This is the generalized eigenvalue problem of the text, and its lowest eigenvalue is the lowest energy that this tensor can give. When the tensors on the left of <span class="math inline">\(k\)</span> and on the right of <span class="math inline">\(k\)</span> are chosen orthonormal, the states <span class="math inline">\(|\phi_j\rangle\)</span> are orthonormal, so <span class="math inline">\(N=1\)</span> and the problem is the ordinary eigenvalue problem <span class="math inline">\(H_\text{eff}A=EA\)</span>. The old tensor is one of the vectors <span class="math inline">\(A\)</span>, so the new lowest energy is at most the old one.</p>
+<p>This is the generalized eigenvalue problem of the text, and its lowest eigenvalue is the lowest energy that this tensor can give. When the tensors on the left of <span class="math inline">\(k\)</span> and on the right of <span class="math inline">\(k\)</span> are chosen orthonormal, the states <span class="math inline">\(|\phi_j\rangle\)</span> are orthonormal, so <span class="math inline">\(N=1\)</span> and the problem is the ordinary eigenvalue problem <span class="nobr"><span class="math inline">\(H_\text{eff}A=EA\)</span>.</span> The old tensor is one of the vectors <span class="nobr"><span class="math inline">\(A\)</span>,</span> so the new lowest energy is at most the old one.</p>
 </div>
 </details>
 </div>
@@ -208,11 +211,11 @@ To remember
 <img src="../figures/s07f05_dmrg.svg" loading="lazy" alt="How DMRG turns an exponentially large minimization into a sequence of small ones." />
 <figcaption><strong>Figure 7.5.</strong> How DMRG turns an exponentially large minimization into a sequence of small ones. (a) The numerator of the Rayleigh quotient <a href="#eq-7-11">(7.11)</a> is a closed network, made of the bra MPS, the Hamiltonian as an MPO and the ket MPS. It has no free legs, so it is a number. (b) The derivative with respect to the bra tensor at site <span class="math inline">\(k\)</span> removes it. Look at the three open legs in red, which are the two virtual bonds and the physical index of the tensor <span class="math inline">\(M_k^{s_k}\)</span> that we want to find. (c) We solve this small problem, move one site along, solve again, and sweep back and forth.</figcaption>
 </figure>
-<p>This suggests an iterative algorithm. We fix every tensor except the one of site <span class="math inline">\(1\)</span>, solve the local eigenvalue problem there, and update <span class="math inline">\(M_1^{s_1}\)</span> with the resulting eigenvector. Then we move to site <span class="math inline">\(2\)</span>, fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the <strong>density matrix renormalization group (DMRG)</strong> algorithm. At every step we optimize only one tensor, which is a small linear-algebra problem, and we never build an object of size <span class="math inline">\(2^L\)</span>. In a small chain we can follow the energy after every update, which is what <a href="#sch:s07:dmrg_sweeps">Schematic 7.12</a> does.</p>
+<p>This suggests an iterative algorithm. We fix every tensor except the one of site <span class="nobr"><span class="math inline">\(1\)</span>,</span> solve the local eigenvalue problem there, and update <span class="math inline">\(M_1^{s_1}\)</span> with the resulting eigenvector. Then we move to site <span class="nobr"><span class="math inline">\(2\)</span>,</span> fix everything else, solve the local eigenvalue problem there, and update. We continue sweeping through the chain, site by site, until the energy stops decreasing. This sweeping procedure is the <strong>density matrix renormalization group (DMRG)</strong> algorithm. At every step we optimize only one tensor, which is a small linear-algebra problem, and we never build an object of size <span class="nobr"><span class="math inline">\(2^L\)</span>.</span> In a small chain we can follow the energy after every update, which is what <a href="#sch:s07:dmrg_sweeps">Schematic 7.12</a> does.</p>
 <p>The default of <code>dmrgpy</code> is the two-site update, which changes two neighboring tensors at once. It truncates the bond after each step, so there <span class="math inline">\(E\)</span> can go up a little.</p>
 <figure id="sch:s07:dmrg_sweeps" class="schematic">
 <img src="../figures/web/session07/dmrg_sweeps.svg" loading="lazy" alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels." />
-<figcaption><strong>Schematic 7.12.</strong> The error <span class="math inline">\(E-E_0\)</span> of the energy after every one-site update, for an open Heisenberg chain <span class="math inline">\(J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}\)</span> with 10 sites and one random start. One sweep is 18 updates. After three sweeps the error is <span class="math inline">\(0.2\)</span>, <span class="math inline">\(6\times10^{-3}\)</span> and <span class="math inline">\(1.5\times10^{-5}\)</span> in units of <span class="math inline">\(J\)</span> for <span class="math inline">\(\chi=2\)</span>, <span class="math inline">\(4\)</span> and <span class="math inline">\(8\)</span>. Look at how no curve ever goes up, and how each one stops at a level set by <span class="math inline">\(\chi\)</span>.</figcaption>
+<figcaption><strong>Schematic 7.12.</strong> The error <span class="math inline">\(E-E_0\)</span> of the energy after every one-site update, for an open Heisenberg chain <span class="math inline">\(J\sum_i\mathbf S_i\cdot\mathbf S_{i+1}\)</span> with 10 sites and one random start. One sweep is 18 updates. After three sweeps the error is <span class="nobr"><span class="math inline">\(0.2\)</span>,</span> <span class="math inline">\(6\times10^{-3}\)</span> and <span class="math inline">\(1.5\times10^{-5}\)</span> in units of <span class="math inline">\(J\)</span> for <span class="nobr"><span class="math inline">\(\chi=2\)</span>,</span> <span class="math inline">\(4\)</span> and <span class="nobr"><span class="math inline">\(8\)</span>.</span> Look at how no curve ever goes up, and how each one stops at a level set by <span class="nobr"><span class="math inline">\(\chi\)</span>.</span></figcaption>
 </figure>
 <div class="quiz quiz-pics" data-correct="A" data-fb="1">
 <div class="quiz-label">
@@ -221,7 +224,7 @@ Question
 <div class="quiz-q">
 <p>DMRG minimizes the energy one tensor at a time,</p>
 <p><span class="math display">\[E[\Psi]=\frac{\langle\Psi|H|\Psi\rangle}{\langle\Psi|\Psi\rangle}\ge E_0.\]</span></p>
-<p>Each picture shows <span class="math inline">\(E\)</span> after every update of three sweeps. The dashed line is the exact ground state energy <span class="math inline">\(E_0\)</span>. Which picture can come from DMRG?</p>
+<p>Each picture shows <span class="math inline">\(E\)</span> after every update of three sweeps. The dashed line is the exact ground state energy <span class="nobr"><span class="math inline">\(E_0\)</span>.</span> Which picture can come from DMRG?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -234,15 +237,15 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. This is the sweep computed for an open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span>. The energy goes down or stays the same at every update, and after three sweeps it is <span class="math inline">\(6\times10^{-3}J\)</span> above <span class="math inline">\(E_0\)</span>, which on this scale is on the line.</p></li>
+<p>This is true. This is the sweep computed for an open Heisenberg chain of 10 sites with <span class="nobr"><span class="math inline">\(\chi=4\)</span>.</span> The energy goes down or stays the same at every update, and after three sweeps it is <span class="math inline">\(6\times10^{-3}J\)</span> above <span class="nobr"><span class="math inline">\(E_0\)</span>,</span> which on this scale is on the line.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This curve was changed by hand at one update, where the energy goes up by <span class="math inline">\(1.5J\)</span>. In an update of one tensor the old tensor is one of the candidates of the local minimization, so <span class="math inline">\(E_\text{new}\le E_\text{old}\)</span> at every step. A two-site update truncates after each step and can raise the energy, but in the open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span> only by about <span class="math inline">\(10^{-4}J\)</span>.</p>
+<p>This is false. This curve was changed by hand at one update, where the energy goes up by <span class="nobr"><span class="math inline">\(1.5J\)</span>.</span> In an update of one tensor the old tensor is one of the candidates of the local minimization, so <span class="math inline">\(E_\text{new}\le E_\text{old}\)</span> at every step. A two-site update truncates after each step and can raise the energy, but in the open Heisenberg chain of 10 sites with <span class="math inline">\(\chi=4\)</span> only by about <span class="nobr"><span class="math inline">\(10^{-4}J\)</span>.</span></p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session07/dmrg_sweeps.svg" loading="lazy" alt="The error of the energy against the number of updates on a logarithmic scale, three curves for bond dimensions 2, 4 and 8, which only go down and stop at different levels." />
 <figcaption>The energy error after each update of a sweep never goes up, for three bond dimensions.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. This is the computed sweep shifted down by hand by <span class="math inline">\(0.5J\)</span>, so its last points are below <span class="math inline">\(E_0\)</span>. The Rayleigh quotient of every state is at least <span class="math inline">\(E_0\)</span>, so no sweep can cross the dashed line.</p></li>
+<p>This is false. This is the computed sweep shifted down by hand by <span class="nobr"><span class="math inline">\(0.5J\)</span>,</span> so its last points are below <span class="nobr"><span class="math inline">\(E_0\)</span>.</span> The Rayleigh quotient of every state is at least <span class="nobr"><span class="math inline">\(E_0\)</span>,</span> so no sweep can cross the dashed line.</p></li>
 </ul>
 </div>
 </details>
@@ -256,20 +259,20 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(2^L\)</span>.</li>
-<li><span class="math inline">\(2\chi\)</span>.</li>
-<li><span class="math inline">\(2\chi^2\)</span>.</li>
+<li><span class="nobr"><span class="math inline">\(2^L\)</span>.</span></li>
+<li><span class="nobr"><span class="math inline">\(2\chi\)</span>.</span></li>
+<li><span class="nobr"><span class="math inline">\(2\chi^2\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This is the exact diagonalization, which needs <span class="math inline">\(2^{40}\approx10^{12}\)</span> numbers for <span class="math inline">\(L=40\)</span>. For <span class="math inline">\(\chi=100\)</span> the local problem has only <span class="math inline">\(2\chi^2=2\times10^4\)</span> numbers.</p></li>
+<p>This is false. This is the exact diagonalization, which needs <span class="math inline">\(2^{40}\approx10^{12}\)</span> numbers for <span class="nobr"><span class="math inline">\(L=40\)</span>.</span> For <span class="math inline">\(\chi=100\)</span> the local problem has only <span class="math inline">\(2\chi^2=2\times10^4\)</span> numbers.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. This is the size at the end of the chain, where the tensor has one bond and one physical leg. At a bulk site there are two bonds, so for <span class="math inline">\(\chi=100\)</span> the size is <span class="math inline">\(2\times10^4\)</span> and not <span class="math inline">\(200\)</span>.</p></li>
+<p>This is false. This is the size at the end of the chain, where the tensor has one bond and one physical leg. At a bulk site there are two bonds, so for <span class="math inline">\(\chi=100\)</span> the size is <span class="math inline">\(2\times10^4\)</span> and not <span class="nobr"><span class="math inline">\(200\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. The open legs of the erased tensor are two virtual bonds of dimension <span class="math inline">\(\chi\)</span> and one physical index of dimension <span class="math inline">\(2\)</span>. The matrix acts on these <span class="math inline">\(2\chi^2\)</span> numbers, and <span class="math inline">\(L\)</span> does not appear.</p></li>
+<p>This is true. The open legs of the erased tensor are two virtual bonds of dimension <span class="math inline">\(\chi\)</span> and one physical index of dimension <span class="nobr"><span class="math inline">\(2\)</span>.</span> The matrix acts on these <span class="math inline">\(2\chi^2\)</span> numbers, and <span class="math inline">\(L\)</span> does not appear.</p></li>
 </ul>
 </div>
 </details>
@@ -278,21 +281,21 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>Show that <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, by writing <span class="math inline">\(|\Psi\rangle\)</span> in the eigenstates <span class="math inline">\(|n\rangle\)</span> of <span class="math inline">\(H\)</span>, with <span class="math inline">\(H|n\rangle=E_n|n\rangle\)</span>. Then take a system with two levels, <span class="math inline">\(E_0=-1\)</span> and <span class="math inline">\(E_1=0\)</span>, and compute <span class="math inline">\(E[\Psi]\)</span> for <span class="math inline">\(|\Psi\rangle=(|0\rangle+|1\rangle)/\sqrt2\)</span>.</p>
+<p>Show that <span class="math inline">\(E[\Psi]\ge E_0\)</span> for every state, by writing <span class="math inline">\(|\Psi\rangle\)</span> in the eigenstates <span class="math inline">\(|n\rangle\)</span> of <span class="nobr"><span class="math inline">\(H\)</span>,</span> with <span class="nobr"><span class="math inline">\(H|n\rangle=E_n|n\rangle\)</span>.</span> Then take a system with two levels, <span class="math inline">\(E_0=-1\)</span> and <span class="nobr"><span class="math inline">\(E_1=0\)</span>,</span> and compute <span class="math inline">\(E[\Psi]\)</span> for <span class="nobr"><span class="math inline">\(|\Psi\rangle=(|0\rangle+|1\rangle)/\sqrt2\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>We write <span class="math inline">\(|\Psi\rangle=\sum_nc_n|n\rangle\)</span>. The eigenstates are orthonormal, so <span class="math inline">\(\langle\Psi|\Psi\rangle=\sum_n|c_n|^2\)</span> and <span class="math inline">\(\langle\Psi|H|\Psi\rangle=\sum_n|c_n|^2E_n\)</span>. Then</p>
+<p>We write <span class="nobr"><span class="math inline">\(|\Psi\rangle=\sum_nc_n|n\rangle\)</span>.</span> The eigenstates are orthonormal, so <span class="math inline">\(\langle\Psi|\Psi\rangle=\sum_n|c_n|^2\)</span> and <span class="nobr"><span class="math inline">\(\langle\Psi|H|\Psi\rangle=\sum_n|c_n|^2E_n\)</span>.</span> Then</p>
 <p><span class="math display">\[E[\Psi]-E_0=\frac{\sum_n|c_n|^2\,(E_n-E_0)}{\sum_n|c_n|^2}\ge0,\]</span></p>
-<p>since every <span class="math inline">\(E_n-E_0\ge0\)</span> and every <span class="math inline">\(|c_n|^2\ge0\)</span>. The equality holds only when <span class="math inline">\(c_n=0\)</span> for every level above <span class="math inline">\(E_0\)</span>, meaning that <span class="math inline">\(|\Psi\rangle\)</span> is a ground state.</p>
-<p>For the two levels <span class="math inline">\(c_0=c_1=1/\sqrt2\)</span>, so <span class="math inline">\(E[\Psi]=\tfrac12(-1)+\tfrac12\cdot0=-0.5\)</span>, which is <span class="math inline">\(0.5\)</span> above <span class="math inline">\(E_0\)</span>. The error of the energy is the weight of the excited levels times their energy above <span class="math inline">\(E_0\)</span>. For this reason a variational calculation gives the energy with a smaller error than the state, since an amplitude <span class="math inline">\(\delta\)</span> in the excited level gives an error of order <span class="math inline">\(\delta^2\)</span> in the energy.</p>
+<p>since every <span class="math inline">\(E_n-E_0\ge0\)</span> and every <span class="nobr"><span class="math inline">\(|c_n|^2\ge0\)</span>.</span> The equality holds only when <span class="math inline">\(c_n=0\)</span> for every level above <span class="nobr"><span class="math inline">\(E_0\)</span>,</span> meaning that <span class="math inline">\(|\Psi\rangle\)</span> is a ground state.</p>
+<p>For the two levels <span class="nobr"><span class="math inline">\(c_0=c_1=1/\sqrt2\)</span>,</span> so <span class="nobr"><span class="math inline">\(E[\Psi]=\tfrac12(-1)+\tfrac12\cdot0=-0.5\)</span>,</span> which is <span class="math inline">\(0.5\)</span> above <span class="nobr"><span class="math inline">\(E_0\)</span>.</span> The error of the energy is the weight of the excited levels times their energy above <span class="nobr"><span class="math inline">\(E_0\)</span>.</span> For this reason a variational calculation gives the energy with a smaller error than the state, since an amplitude <span class="math inline">\(\delta\)</span> in the excited level gives an error of order <span class="math inline">\(\delta^2\)</span> in the energy.</p>
 </div>
 </details>
 </div>
 </div>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session7.ipynb"><code>session7.ipynb</code></a>, “Low energy excitations of a Heisenberg model” (Core)</p>
-<p>In this exercise you look at the matrix elements between the DMRG ground state and the first excited state of a Heisenberg chain. The excited state is what the sweeping procedure of Section <a href="#sec-7-10">7.10</a> finds one level above the state that minimizes <a href="#eq-7-11">(7.11)</a>.</p>
+<p>In this exercise you look at the matrix elements between the DMRG ground state and the first excited state of a Heisenberg chain. The excited state is what the sweeping procedure of Section <a href="#sec-7-10">7.10</a> finds one level above the state that minimizes <a href="#eq-7-11">(7.11)</a>.</p>
 </div>
 <div class="tryit">
 <p><strong>Try it.</strong> Plot the matrix element between the ground state and the first excited state along the chain, for <code>L=20</code> and for <code>L=12</code>. Is the excitation localized on a few sites or spread over the chain? Then set <code>Bz=0</code> and see whether the profile changes.</p>
@@ -305,8 +308,8 @@ Notebook <code>session7.ipynb</code>, cell “Low energy excitations of a Heisen
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="11-mera-and-peps-beyond-mps.html#sec-7-11">7.11</a> PEPS have no simple analogue of this local eigenvalue problem, since the contraction of a 2D network is itself hard.</li>
-<li>In Section <a href="../session10/03-neural-network-quantum-states.html#sec-10-3">10.3</a> neural network quantum states are trained by minimizing the same variational energy, written as <a href="../session10/03-neural-network-quantum-states.html#eq-10-3">(10.3)</a>.</li>
+<li>In Section <a href="11-mera-and-peps-beyond-mps.html#sec-7-11">7.11</a> PEPS have no simple analogue of this local eigenvalue problem, since the contraction of a 2D network is itself hard.</li>
+<li>In Section <a href="../session10/03-neural-network-quantum-states.html#sec-10-3">10.3</a> neural network quantum states are trained by minimizing the same variational energy, written as <a href="../session10/03-neural-network-quantum-states.html#eq-10-3">(10.3)</a>.</li>
 </ul>
 </div>
 

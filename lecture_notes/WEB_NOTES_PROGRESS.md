@@ -308,3 +308,29 @@ Result, the live path works, so every widget has the button "Run live in the bro
   build with `--math`, 171 pages and 17014 math fragments with 0 errors, `lint.py` with 0 hits, `layout.py` with 0
   findings on the 136 pages, and `build.py --verify` on the ten sessions with pyqula at 5ac054c2. There 140 of 142
   runs were OK, and the two others failed only by rounding with three threads. Their bounds are corrected and both pass.
+- 2026-12-31, a polish of the look and of the pedagogical value, mostly of the PDF. The lecturer asked "polish the
+  lectures notes, and make them look more professional, and add any tweaks that improve their pedagogical value".
+  PDF: a new title page, a page "About these notes", running heads, headings and a contents page in one palette, and
+  every number of an equation, a section or a session is a link (`\eqn`, `\secn`, `\subsecn`, `\sesn` of
+  `preamble.tex`). The checked material of the web is now also in the PDF, which are the concept map of each session
+  (`figures/session_maps.py` draws them from the scripts of the web), 89 boxes "To remember", 26 boxes "In the lab",
+  the short derivations, a checklist at the end of each session, and 70 problems with their solutions in an appendix.
+  The PDF goes from 154 to 212 pages. A script compared the numbered equations, the titles and the figures with the
+  text before, and they are the same.
+  Web: the index of a session shows the question of every section that opens with one, the widgets have readable labels
+  with the same numbers, a formula or a unit is not split from its text at the end of a line, and twelve schematics and
+  the titles of eight folds are corrected.
+  Three checkers read the physics, and their findings on the new text are applied. Three old statements changed their
+  meaning, which are the net number of edge modes in 3.7 and 4.5 and the condition on the band in 5.9. On 2027-01-01
+  the lecturer chose the wording of three old sentences, in the PDF and on the web. The Josephson effect of 1.11 is a
+  consequence "of this phase", the fixed parity of 5.6 holds "if the ground state is not degenerate", and
+  herbertsmithite in the introduction of Session 7 shows "no order down to 50 mK". The lecturer also asked to carry the
+  corrections of the PDF to the web, which are in 2.11, 4.5, 4.14, 5.6, 5.9, 6.10, 8.4 and at (9.4).
+  The gate is the private build with `--math`, 171 pages and 17021 math fragments with 0 errors, `lint.py` with 0 hits,
+  `layout.py` with 0 findings on the 136 pages, and the button "Run live in the browser" of the ten widgets pressed in
+  Chrome. `build.py --verify` gives 113 of 124 OK with pyqula at b217ed96. The 11 others fail in the same way on
+  e2052ee, so this pass did not cause them. Ten of them pass with pyqula at 5ac054c2, so they need a repair for the
+  changes of pyqula since then. The last one, `checks/session07/conventions.py`, fails with both versions in its DMRG
+  part (the scan of the notebook at Bx=0.30), and its cause is not known.
+  The build to `docs/notes/` and the commit are of 2027-01-01, on the word of the lecturer, and the push is left to the
+  lecturer. After the push the zip of the web notes has to be made again (`webnotes/README.md`).

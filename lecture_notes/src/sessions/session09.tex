@@ -2,22 +2,24 @@
 
 Up to now every session has followed the same procedure. We take a many-body Hamiltonian, we solve
 it in a controlled or approximate way, and we read the resulting ground state. The last ones were
-the quantum spin liquids and the Kondo lattices of session 8. In this session we \emph{probe} the
-ground states that we already have. We take a quantum material, which can be a metal, a
+the quantum spin liquids and the Kondo lattices of Session~\sesn{8}. In this session we \emph{probe}
+the ground states that we already have. We take a quantum material, which can be a metal, a
 superconductor, a topological insulator or a quantum magnet, we disturb it a little, and we look at
 how it responds. The response is computed only from the undisturbed ground state, and it tells us a
 lot about that ground state.
 
 First we build linear response and the Lindhard function of a Fermi sea, and we see that it diverges
 at a nesting vector. Then we sum the interaction with the random phase approximation, which gives
-the plasmon and the Stoner instability. In this way the magnetism of sessions 1 and 6 appears as an
-\emph{instability} of the paramagnetic response, and we do not have to impose a mean-field ansatz by
-hand.
+the plasmon and the Stoner instability. In this way the magnetism of Sessions~\sesn{1} and \sesn{6}
+appears as an \emph{instability} of the paramagnetic response, and we do not have to impose a
+mean-field ansatz by hand.
 
 After that we use single impurities as diagnostics in a metal, a superconductor, topological matter
 and a quantum magnet. They give Friedel oscillations, Yu-Shiba-Rusinov bound states, vacancy modes,
 and a decay law that separates gapped from gapless states. At the end we put many impurities
 together, which gives Anderson localization.
+
+\sessionmap{09}
 
 \section{Response functions as a probe of the ground state}
 
@@ -27,7 +29,7 @@ perturbation at position $x$ and time $t$. Then we measure some observable at an
 and at a later time $t'$. What connects the two is the \textbf{response function}, which is a
 property of the unperturbed material. Once we know it completely, we know how the material reacts to
 a perturbation applied at any place and at any time. We met a first version of this idea in Section
-3.2, and in Section 3.4 linear response gave the Hall conductivity.
+\secn{3.2}, and in Section~\secn{3.4} linear response gave the Hall conductivity.
 
 This point of view does not depend on the observable that we choose, and the same formalism
 describes the following cases.
@@ -46,7 +48,7 @@ describes the following cases.
 There are also two different ways to do this experiment in the lab, and we will use both in this
 session. The first way is a real physical perturbation. If we replace one atom of a metal by an atom
 of a different element, we have created a real, localized impurity. As we will see in detail in
-Section 9.6, the \textbf{Friedel oscillations} that appear in the electronic density show us
+Section~\secn{9.6}, the \textbf{Friedel oscillations} that appear in the electronic density show us
 directly the Fermi surface of the material.
 
 In the second way, the measurement itself is the perturbation. We send a neutron, whose magnetic
@@ -57,8 +59,11 @@ same.
 
 Finally, a simplification makes almost everything below possible to compute. When the unperturbed
 Hamiltonian has translational symmetry in space and does not depend on time, the response function
-can only depend on $x'-x$ and $t'-t$. To first order in a perturbation $f(x,t)$, the change of an
-observable $A$ is then
+can only depend on $x'-x$ and $t'-t$.
+
+\begin{keybox}
+To first order in a perturbation $f(x,t)$, the change of an observable $A$ in a material that is
+clean and does not change in time is
 \[
 \delta A(x',t')=\int dx\,dt\;\chi(x'-x,\,t'-t)\,f(x,t),
 \]
@@ -66,23 +71,27 @@ which after a Fourier transform to reciprocal space and frequency, $(q,\omega)$,
 \[
 \delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega).
 \]
-You can think of a perturbation as a sum of waves. Each wave gives a response with its own
-wavevector and frequency, so we can study them one by one. In a crystal a perturbation at $q$ can
-also give a response at $q+G$, with $G$ a reciprocal lattice vector. This is the language that we
-will use for almost all the rest of this session.
+So a perturbation at one $(q,\omega)$ gives a response at the same $(q,\omega)$ only. In a
+crystal it can also give one at $q+G$, with $G$ a reciprocal lattice vector.
+\end{keybox}
+
+You can think of a perturbation as a sum of waves. Since each wave responds alone, we can study them
+one by one. This is the language that we will use for almost all the rest of this session.
 
 \section{The response of a classical magnet as a first example}
 
 Can a measurement far above any ordering temperature tell us which order a magnet will develop when
 we cool it down? Before we use any quantum many-body method, let us answer this in a model that we
 can solve in closed form. It is a classical Ising magnet at finite temperature, treated with the
-mean-field method of Section 1.12.
+mean-field method of Section~\secn{1.12}.
 
 The relevant response is the \textbf{magnetic susceptibility}, $\chi = \partial M/\partial H$, which
 is the linear-response coefficient that relates an applied field $H$ to the magnetization $M$ that
-it induces. At high temperature we find three different behaviors, which depend on the sign and the
-strength of the exchange coupling.
+it induces.
 
+\begin{keybox}
+At high temperature we find three different behaviors, which depend on the sign and the
+strength of the exchange coupling.
 \begin{equation}
 \chi(T) \;\propto\;
 \begin{cases}
@@ -91,16 +100,19 @@ strength of the exchange coupling.
 \dfrac{1}{T + T_c} & \text{antiferromagnet, apparent divergence at a negative temperature.}
 \end{cases}
 \end{equation}
+The line $1/\chi(T)$ crosses zero at $T_c$ for a ferromagnet and at $-T_c$ for an
+antiferromagnet, so its intercept gives the sign of the exchange.
+\end{keybox}
 
 Let us see where the three cases come from. We take Ising spins with the exchange $J$, where $J>0$
 favors parallel spins, and we measure $H$ and $T$ in the same unit. A free spin has the
-magnetization $M=\tanh(H/T)\approx H/T$, which is the paramagnet of (9.1). With the exchange, the
+magnetization $M=\tanh(H/T)\approx H/T$, which is the paramagnet of \eqn{9.1}. With the exchange, the
 $z$ neighbors of each spin add the exchange field $zJM$ to the applied field, so that
 $M\approx(H+zJM)/T$. We solve for $M$ and we get $\chi=1/(T-zJ)$. For $J>0$ this is the ferromagnet
 with $T_c=zJ$, and for $J<0$ on a bipartite lattice it is the antiferromagnet with $T_c=z|J|$.
 
-The physical picture behind (9.1) is important, because we will find it again in a fully quantum
-form in Section 9.5. In the paramagnetic regime the thermal fluctuations dominate, and the
+The physical picture behind \eqn{9.1} is important, because we will find it again in a fully quantum
+form in Section~\secn{9.5}. In the paramagnetic regime the thermal fluctuations dominate, and the
 susceptibility stays finite at any $T>0$, since nothing in the system tends to order. In the
 ferromagnetic case the exchange field of the neighbors \emph{reinforces} the applied field, so as
 $T\to T_c^+$ the system becomes polarized more and more easily, and $\chi$ really diverges at the
@@ -113,20 +125,18 @@ below absolute zero. It never reaches it, but the sign alone already tells us th
 to antiferromagnetic order.
 
 In experiments this is a practical diagnostic. We plot $\chi^{-1}(T)$ in the disordered phase, and
-we look at where the straight line extrapolates to zero. A positive temperature means that the
-system is close to a ferromagnet, and a negative one that it is close to an antiferromagnet. This is
-the model for the whole session. \textbf{The response of the disordered and uniform state, computed
-without ever solving for the ordered state itself, already contains the information about which
-ordered state is coming.}
+the temperature where the straight line extrapolates to zero tells us which of the two orders is
+close. This is the model for the whole session. \textbf{The response of the disordered and uniform
+state, computed without ever solving for the ordered state itself, already contains the information
+about which ordered state is coming.}
 
 \section{Linear response and perturbation theory in detail}
 
-In Section 9.2 the response was the derivative $\chi=\partial M/\partial H$ of a classical magnet.
-Let us now build the quantum version of this idea. We split the full Hamiltonian into an unperturbed
-part $H_0$, which can be a metal, a superconductor, a quantum magnet or any system that we study,
-and a perturbation $V$. We also add a coupling constant $\lambda$ that helps us keep track of the
-orders, and at the end we will set it to one.
-
+In Section~\secn{9.2} the response was the derivative $\chi=\partial M/\partial H$ of a classical
+magnet. Let us now build the quantum version of this idea. We split the full Hamiltonian into an
+unperturbed part $H_0$, which can be a metal, a superconductor, a quantum magnet or any system that
+we study, and a perturbation $V$. We also add a coupling constant $\lambda$ that helps us keep track
+of the orders, and at the end we will set it to one.
 \begin{equation}
 H(\lambda) = H_0 + \lambda V, \qquad \lambda = 0 \;\text{(pristine)}, \quad \lambda = 1\;\text{(full
 perturbation)}.
@@ -135,29 +145,30 @@ perturbation)}.
 Every observable of the system, such as an energy, a density or a magnetization, becomes a function
 of $\lambda$. If this function has a Taylor expansion around $\lambda=0$, and later we will see when
 this fails, then for any observable $A$ we have
-
 \begin{equation*}
 A(\lambda) = A^{(0)} + \lambda\, \chi_A + O(\lambda^2), \qquad \chi_A \equiv \left.\frac{\partial
 A}{\partial \lambda}\right|_{\lambda=0},
 \end{equation*}
-
 and by definition $\chi_A$, the first-order coefficient, \emph{is} the response function of this
 session. To compute $\chi_A$ we first need the perturbed wavefunctions. We take an unperturbed
 eigenstate $|n\rangle$ of $H_0$, with energy $E_n^{(0)}$, and we expand the perturbed state in the
-full basis $\{|m\rangle\}$ of $H_0$. Rayleigh-Schrödinger perturbation theory then gives, to first
-order in $\lambda$ and when no other level has the energy $E_n^{(0)}$,
+full basis $\{|m\rangle\}$ of $H_0$.
 
+\begin{keybox}
+Rayleigh-Schrödinger perturbation theory gives, to first
+order in $\lambda$ and when no other level has the energy $E_n^{(0)}$,
 \begin{equation}
 |n(\lambda)\rangle = |n\rangle + \lambda \sum_{m \neq n} \frac{\langle m|V|n\rangle}{E_n^{(0)} -
 E_m^{(0)}} \, |m\rangle + O(\lambda^2).
 \end{equation}
+A perturbation mixes $|n\rangle$ with every other state $|m\rangle$, with the matrix element of
+$V$ divided by the energy difference, so the levels that are close in energy mix the most.
+\end{keybox}
 
-We will use (9.3) for the response of the Fermi sea and of a weak impurity in the rest of this
-session. A perturbation mixes a state $|n\rangle$ with every other state $|m\rangle$. The weight of
-the mixing is the matrix element of $V$ between the two states, divided by their energy difference.
-So states that are close in energy mix strongly, and states that are far apart in energy almost do
-not mix. The simplest case is two levels with the energies $0$ and $\Delta$ and the matrix element
-$v$, where the lower level takes in the upper one with the coefficient $-\lambda v/\Delta$.
+We will use \eqn{9.3} for the response of the Fermi sea and of a weak impurity in the rest of this
+session. The simplest case is two levels with the energies $0$ and $\Delta$ and the matrix element
+$v$, where the lower level takes in the upper one with the coefficient $-\lambda v/\Delta$. When
+$\Delta$ is much larger than $\lambda v$ the two levels almost do not mix.
 
 Once we have the perturbed states, the value of any observable follows to first order in $\lambda$,
 and its response is
@@ -165,10 +176,10 @@ and its response is
 \chi_A=2\,\mathrm{Re}\sum_{m\neq n}\frac{\langle n|A|m\rangle\langle m|V|n\rangle}{E_n^{(0)}-E_m^{(0)}}.
 \]
 
-\textbf{When does this break down?} The construction in (9.3) assumes that $A(\lambda)$ is an
+\textbf{When does this break down?} The construction in \eqn{9.3} assumes that $A(\lambda)$ is an
 analytic function of $\lambda$ close to $\lambda=0$, and this assumption is not always true. Three
 quantum states are known to be non-perturbative in this sense, and they mark the limit of everything
-that we derive below. We met the same three cases in Section 3.3.
+that we derive below. We met the same three cases in Section~\secn{3.3}.
 
 \begin{itemize}
 \item \textbf{An impurity in a metal, the orthogonality catastrophe.} In the thermodynamic limit,
@@ -176,9 +187,9 @@ that we derive below. We met the same three cases in Section 3.3.
   without it. This happens for any strength of the impurity potential, even a very weak one.
 \item \textbf{A quantum spin in a metal, the Kondo effect.} The Kondo temperature that emerges is
   non-perturbative in the Kondo coupling. It has an essential singularity in the coupling constant
-  and not a power series, and Section 8.11 treats the Kondo impurity.
+  and not a power series, and Section~\secn{8.11} treats the Kondo impurity.
 \item \textbf{Superconductivity in the BCS limit.} In the same way, the superconducting gap of
-  session 5 is non-perturbative in the attractive coupling constant.
+  Session~\sesn{5} is non-perturbative in the attractive coupling constant.
 \end{itemize}
 
 For the response of the Fermi sea in the next section we stay in the regime where perturbation
@@ -186,61 +197,85 @@ theory \emph{does} work.
 
 \section{The Fermi sea and the Lindhard function}
 
-To make (9.3) concrete, let us take the case that we will use for most of this session, which is a
-non-interacting electronic Hamiltonian in diagonal form,
-$H_0 = \sum_k \varepsilon(k)\, c_k^\dagger c_k$. Its many-body ground state is the Fermi sea, where
-every single-particle state below the Fermi energy is filled and every state above it is empty. The
-occupation $\langle c_k^\dagger c_k\rangle = n_F(\varepsilon(k))$ is the Fermi-Dirac function, which
-at $T=0$ is $1$ for the occupied states and $0$ for the empty ones. The set of $k$-points at the
-Fermi energy defines the \textbf{Fermi surface}. This surface will be the most important geometric
-object in everything that follows, because a small perturbation can only change the states that are
-close to it.
+Which states of a Fermi sea respond to a weak local potential? To make \eqn{9.3} concrete, let us
+take the case that we will use for most of this session, which is a non-interacting electronic
+Hamiltonian in diagonal form, $H_0 = \sum_k \varepsilon(k)\, c_k^\dagger c_k$. Its many-body ground
+state is the Fermi sea, where every single-particle state below the Fermi energy is filled and every
+state above it is empty. The occupation $\langle c_k^\dagger c_k\rangle = n_F(\varepsilon(k))$ is
+the Fermi-Dirac function, which at $T=0$ is $1$ for the occupied states and $0$ for the empty ones.
+The set of $k$-points at the Fermi energy defines the \textbf{Fermi surface}. This surface will be
+the most important geometric object in everything that follows, because a small perturbation can
+only change the states that are close to it.
 
-Now we use (9.3) with a perturbation that has a clear physical meaning, which is a shift of the
+Now we use \eqn{9.3} with a perturbation that has a clear physical meaning, which is a shift of the
 onsite energy at one point of the material. The observable that we follow is the change in the local
-electronic density, $n(x) - n_0(x)$. We use translational symmetry, we Fourier transform to
-$q$-space, and we insert the perturbed wavefunctions (9.3) into the density operator. After some
-algebra, where each term comes from a matrix element $\langle k+q|V|k\rangle$ divided by the energy
-denominator $\varepsilon(k)-\varepsilon(k+q)$, with the same structure as (9.3), we obtain the
-\textbf{static Lindhard function},
+electronic density, $n(x) - n_0(x)$. With translational symmetry we can take the potential one
+wavevector $q$ at a time.
 
+The single-particle states are the plane waves $|k\rangle$ with the energies $\varepsilon(k)$. A
+potential with the wavevector $q$ couples $|k\rangle$ only to $|k+q\rangle$ and
+$|k-q\rangle$, and we write its matrix element as $v_q=\langle k+q|V|k\rangle$. By \eqn{9.3} the
+state $|k\rangle$ takes in $|k+q\rangle$ with the coefficient
+\begin{equation*}
+a=\frac{v_q}{\varepsilon(k)-\varepsilon(k+q)},
+\end{equation*}
+and the state $|k+q\rangle$ takes in $|k\rangle$ with
+$b=v_q^*/(\varepsilon(k+q)-\varepsilon(k))$, so that $b=-a^*$.
+
+Let us start with the simplest case, a pair where both states are filled. To first order, the
+density of the state $|k\rangle+a|k+q\rangle$ has the modulation $a\,e^{iqx}$ plus its complex
+conjugate, and the density of $|k+q\rangle+b|k\rangle$ has $b^*e^{iqx}$ plus its complex
+conjugate. Since $b^*=-a$, the two cancel, and a filled pair does not change the density. The
+mixing only rotates the filled states among themselves. An empty pair has no electron, so it does
+not change the density either.
+
+So only the pairs with one filled and one empty state respond. When $k$ is filled and $k+q$ is
+empty, the pair gives the modulation $a$, which is $-v_q$ divided by
+$\varepsilon(k+q)-\varepsilon(k)$. In the opposite case it gives $b^*=-a$, and the difference of the
+two occupations takes care of this sign.
+
+\begin{keybox}
+The sum over all the pairs gives the \textbf{static Lindhard function} of a Fermi sea,
 \begin{equation}
 \chi_0(q) = \frac{1}{N} \sum_k \frac{n_F(\varepsilon(k)) - n_F(\varepsilon(k+q))}{\varepsilon(k+q) -
 \varepsilon(k)}.
 \end{equation}
+Only the pairs where one of the states $k$ and $k+q$ is filled and the other is empty
+contribute. At $q\to0$ and $T=0$ it is the density of states at the Fermi level, $D(E_F)$.
+\end{keybox}
 
-The density then changes by $\delta n(q)=-\chi_0(q)\,v_q$, with $v_q=\langle k+q|V|k\rangle$ the
-matrix element of the potential. With the density as the observable $A$, this is the response
-$\chi_A=\partial A/\partial\lambda$ of Section 9.3, so $\chi_A=-\chi_0(q)\,v_q$, and $\chi_0$ is the
-response to the local chemical potential $-v_q$. The minus sign comes from the denominator
-$\varepsilon(k)-\varepsilon(k+q)$ of the mixing (9.3), which is minus the one of (9.4), and it means
-that a higher onsite energy pushes the electrons away. Like (9.4), this counts one spin. For spinful
-electrons each spin responds in the same way, and the total density changes by $-2\chi_0(q)\,v_q$.
+The density then changes by $\delta n(q)=-\chi_0(q)\,v_q$. With the density as the observable $A$,
+this is the response $\chi_A=\partial A/\partial\lambda$ of Section~\secn{9.3}, so
+$\chi_A=-\chi_0(q)\,v_q$, and $\chi_0$ is the response to the local chemical potential $-v_q$. The
+minus sign comes from the denominator $\varepsilon(k)-\varepsilon(k+q)$ of the mixing \eqn{9.3},
+which is minus the one of \eqn{9.4}, and it means that a higher onsite energy pushes the electrons
+away. Like \eqn{9.4}, this counts one spin. For spinful electrons each spin responds in the same
+way, and the total density changes by $-2\chi_0(q)\,v_q$.
 
-A term of (9.4) is different from zero only when $k$ is occupied and $k+q$ is unoccupied, or the
-opposite. If both are occupied or both are empty, the numerator vanishes. You can think of the
-response as electrons that the potential moves between $k$ and $k+q$. An electron can move only from
-a filled state to an empty one, so each pair needs one state on each side of the Fermi surface.
+The function $n_F$ falls with the energy, so the numerator and the denominator of \eqn{9.4} have the
+same sign for every pair that contributes. No term is negative, and $\chi_0(q)$ is positive. You can think of the response as
+electrons that the potential moves between $k$ and $k+q$. An electron can move only from a filled
+state to an empty one, so each pair needs one state on each side of the Fermi surface.
 
-Let us check (9.4) in the limit $q\to0$. The two energies get close, and the numerator becomes
+Let us check \eqn{9.4} in the limit $q\to0$. The two energies get close, and the numerator becomes
 $-n_F'(\varepsilon(k))\,\big(\varepsilon(k+q)-\varepsilon(k)\big)$, so that
 $\chi_0(q\to 0) \to -\sum_k n_F'(\varepsilon(k))/N$. At $T=0$ this is exactly $D(E_F)$, the density
 of states per site at the Fermi level, which is a positive and finite number, as expected.
 
-\textbf{Instabilities and nesting.} Equation (9.4) has a strong feature in one dimension. If there
-is a wavevector $q^\star$ that connects an occupied state at $k$ to an empty state at $k+q^\star$
-with the \emph{same} energy, the denominator in (9.4) vanishes for that term, and $\chi_0(q^\star)$
-diverges. For a generic 1D band the Fermi surface is only the two points $\pm k_F$, and the single
-nesting vector that connects them is $q^\star = 2k_F$ (figure~\ref{fig:s09:nesting}a,b). When we sum
-(9.4) over the whole band we obtain a logarithmic divergence, $\chi_0(2k_F) \sim \ln(W/T)$, where
-$W$ is a cutoff given by the bandwidth.
+\textbf{Instabilities and nesting.} Equation \eqn{9.4} has a strong feature in one dimension. If
+there is a wavevector $q^\star$ that connects an occupied state at $k$ to an empty state at
+$k+q^\star$ with the \emph{same} energy, the denominator in \eqn{9.4} vanishes for that term, and
+$\chi_0(q^\star)$ diverges. For a generic 1D band the Fermi surface is only the two points $\pm
+k_F$, and the single nesting vector that connects them is $q^\star = 2k_F$
+(figure~\ref{fig:s09:nesting}a,b). When we sum \eqn{9.4} over the whole band we obtain a logarithmic
+divergence, $\chi_0(2k_F) \sim \ln(W/T)$, where $W$ is a cutoff given by the bandwidth.
 
 To see where the logarithm comes from, we write $k=-k_F+p$ with a small $p$, and we call $v_F$ the
 Fermi velocity. Measured from the Fermi level, the two energies of the pair are $-v_Fp$ and $+v_Fp$,
 so its energy denominator is $2v_Fp$. The temperature cuts this $1/p$ at $|p|\sim T/v_F$, and the
 sum over $p$ gives the logarithm. This divergence is the Peierls instability, which drives
 one-dimensional metals into a charge density wave with the period $\pi/k_F$. At half filling this
-period is two sites, as in the order that we found with mean field in Section 1.13.
+period is two sites, as in the order that we found with mean field in Section~\secn{1.13}.
 
 If a response function diverges, an arbitrarily weak perturbation at that wavevector gives an
 arbitrarily large change of the ground state. This means that the ground state that we started from
@@ -250,13 +285,11 @@ phase of matter, we look for the wavevector where the response function of the o
 Everything above can be generalized directly to finite frequency. If we repeat the derivation with a
 perturbation that depends on time as $\propto e^{-i\omega t}$, we obtain the retarded
 \textbf{dynamical Lindhard function},
-
 \begin{equation}
 \chi_0(q,\omega) = \frac{1}{N} \sum_k \frac{n_F(\varepsilon(k)) -
 n_F(\varepsilon(k+q))}{\varepsilon(k+q) - \varepsilon(k) - \hbar\omega - i0^+},
 \end{equation}
-
-which becomes (9.4) at $\omega = 0$. At $\omega\neq0$ the same pairs, one filled and one empty
+which becomes \eqn{9.4} at $\omega = 0$. At $\omega\neq0$ the same pairs, one filled and one empty
 state, absorb the energy $\hbar\omega=\varepsilon(k+q)-\varepsilon(k)$. Together they build the
 \emph{particle-hole continuum}, the region of the $(q,\omega)$ plane where
 $\mathrm{Im}\,\chi_0(q,\omega)$ is different from zero. This imaginary part measures how much energy
@@ -274,8 +307,8 @@ gives the Fermi surface.
 
 At half filling the Fermi surface is a square made of straight lines, and the dispersion gives
 $\varepsilon(k+Q) = -\varepsilon(k)$ for $Q=(\pi,\pi)$. This is a \emph{perfect} nesting condition,
-since one vector joins every point of an edge to a point of the opposite edge. Equation (9.4) then
-diverges at $q=(\pi,\pi)$, which signals a strong instability there.
+since one vector joins every point of an edge to a point of the opposite edge. Equation \eqn{9.4}
+then diverges at $q=(\pi,\pi)$, which signals a strong instability there.
 
 In two dimensions, with no saddle point of the band at the Fermi level, the divergence needs a
 $q^\star$ that maps whole segments of the Fermi surface onto each other, which is nesting. A saddle
@@ -289,31 +322,29 @@ that $Q=(\pi,\pi)$ nests all at once.
 
 \begin{notebookbox}{\texttt{session9.ipynb}, ``The charge-charge response function'' (Challenge)}
 Plot $\mathrm{Im}\,\chi_0(q,\omega)$ for a band structure and a chemical potential $\mu$ that you
-can change, as in (9.5). Look at how the divergence follows the Fermi surface when you change $\mu$,
-and try to predict from the band structure alone at which $q$-vector the instability will appear,
-before you run the calculation.
+can change, as in \eqn{9.5}. Look at how the divergence follows the Fermi surface when you change
+$\mu$, and try to predict from the band structure alone at which $q$-vector the instability will
+appear, before you run the calculation.
 \end{notebookbox}
 
 \section{Interactions as a perturbation, with RPA, plasmons and the Stoner instability}
 
-So far the perturbation has been an external impurity. However, we can also treat the
-electron-electron interaction \emph{itself} as the perturbation. We take the non-interacting
+What happens to the response of a metal when its electrons interact with each other? So far the
+perturbation has been an external impurity. However, we can also treat the electron-electron
+interaction \emph{itself} as the perturbation. We take the non-interacting
 response $\chi_0$ as input, and we ask for the response $\chi$ of the full interacting system.
 
 \textbf{From $\chi_0$ to $\chi$ with the random phase approximation.} Let us take a contact
-interaction of the Hubbard type of (1.7), with strength $U$, which couples the densities of the two
-spins. You can think of the response as a chain of events. The probe changes the density, the
+interaction of the Hubbard type of \eqn{1.7}, with strength $U$, which couples the densities of the
+two spins. You can think of the response as a chain of events. The probe changes the density, the
 changed density acts on the electrons as a new potential of strength $U$, and this potential changes
 the density again. So the response is $\chi_0$, plus $\chi_0$ followed by one interaction event and
 another $\chi_0$, and so on. We can include all these terms at once with the self-consistent
 equation that the full response must satisfy,
-
 \begin{equation*}
 \chi(q,\omega) = \chi_0(q,\omega) - \chi_0(q,\omega)\, U\, \chi(q,\omega),
 \end{equation*}
-
 and its algebraic solution gives the \textbf{random phase approximation (RPA)},
-
 \begin{equation}
 \chi(q,\omega) = \frac{\chi_0(q,\omega)}{1 + U\,\chi_0(q,\omega)}.
 \end{equation}
@@ -326,98 +357,144 @@ adds one more factor $-U\chi_0$, which gives
 \[
 \chi=\chi_0-\chi_0U\chi_0+\chi_0U\chi_0U\chi_0-\dots
 \]
-This is a geometric series, and (9.6) is its sum for $|U\chi_0|<1$. Beyond this range (9.6) is the
-solution of the self-consistent equation. In this way it includes physics that no finite order in
-$U$ can give, which is a real pole. A pole at $\omega=0$ is a phase transition, and a pole at a
-finite frequency, such as the plasmon, is a collective mode.
+This is a geometric series, and \eqn{9.6} is its sum for $|U\chi_0|<1$. Beyond this range \eqn{9.6}
+is the solution of the self-consistent equation. In this way it includes physics that no finite
+order in $U$ can give, which is a real pole. A pole at $\omega=0$ is a phase transition, and a pole
+at a finite frequency, such as the plasmon, is a collective mode.
 
-\textbf{Two different sources of divergence.} The interacting response (9.6) can diverge for two
+\textbf{Two different sources of divergence.} The interacting response \eqn{9.6} can diverge for two
 different reasons, and they correspond to two different excitations.
 
-\emph{From $\chi_0$ itself}, as in Section 9.4. This is an electron-hole excitation, which is a
-single-particle process that moves one electron from an occupied state to an empty state. In the
+\emph{From $\chi_0$ itself}, as in Section~\secn{9.4}. This is an electron-hole excitation, which is
+a single-particle process that moves one electron from an occupied state to an empty state. In the
 three-dimensional electron gas these pairs exist down to zero energy for $q<2k_F$, since both states
 can sit at the Fermi surface.
 
 \emph{From the RPA denominator}, $1+U\chi_0=0$, which is a new collective phenomenon that comes from
 the interaction. For a long-range Coulomb interaction, $U \to 2v(q)$, which depends strongly on $q$
-and diverges as $q\to0$. The pole of (9.6) as a function of $\omega$ at fixed $q$ then defines a new
-quasiparticle, the \textbf{plasmon}, which is a collective charge oscillation of the whole electron
-gas. Its dispersion depends on the dimensionality of the system. For the three-dimensional electron
-gas it has, at long wavelength, the form
-
+and diverges as $q\to0$. The pole of \eqn{9.6} as a function of $\omega$ at fixed $q$ then defines a
+new quasiparticle, the \textbf{plasmon}, which is a collective charge oscillation of the whole
+electron gas. Its dispersion depends on the dimensionality of the system. For the three-dimensional
+electron gas it has, at long wavelength, the form
 \begin{equation}
 \omega_{\rm pl}(q)^2 = \omega_p^2 + \tfrac{3}{5} v_F^2\, q^2 + O(q^4),
 \end{equation}
-
 where $\omega_p$ is the classical plasma frequency. The plasmon has a finite frequency even at
 $q=0$, where the energy of the particle-hole pairs goes to zero. You can think of all the electrons
 shifted together against the positive background. The charge that appears at the two ends pulls them
-back, and the electron gas oscillates as a whole at $\omega_p$. Figure~\ref{fig:s09:plasmon} shows
+back, and the electron gas oscillates as a whole at $\omega_p$.
+
+Where does the frequency $\omega_p$ come from? Let us take the simplest case, $q\to0$ at a fixed
+frequency $\omega$. Then $\hbar\omega$ is
+far above every pair energy $\Delta_k=\varepsilon(k+q)-\varepsilon(k)$, which is at most about
+$\hbar v_Fq$, and each term of \eqn{9.5} can be expanded in powers of $\Delta_k/\hbar\omega$,
+\begin{equation*}
+\frac{1}{\Delta_k-\hbar\omega}=-\frac{1}{\hbar\omega}-\frac{\Delta_k}{(\hbar\omega)^2}-\dots
+\end{equation*}
+The first term gives zero, since the sum of $n_F(\varepsilon(k))-n_F(\varepsilon(k+q))$ over $k$
+vanishes. In the second term we shift $k\to k-q$ in the part with $n_F(\varepsilon(k+q))$, and
+we get
+\begin{equation*}
+\chi_0(q,\omega)\approx-\frac{1}{N(\hbar\omega)^2}\sum_k n_F(\varepsilon(k))\big[\varepsilon(k+q)+\varepsilon(k-q)-2\varepsilon(k)\big].
+\end{equation*}
+
+For free electrons, $\varepsilon(k)=\hbar^2k^2/2m$, the bracket is $\hbar^2q^2/m$ for every
+$k$. For the electron gas the sum $\frac1N\sum_k$ becomes an integral over $k$ per unit
+volume, so it counts the electrons of one spin per unit volume, and
+\begin{equation*}
+\chi_0(q,\omega)\approx-\frac{n_\sigma q^2}{m\omega^2},
+\end{equation*}
+with $n_\sigma=n/2$ the density of one spin. So above the continuum $\chi_0$ is negative. The
+Coulomb interaction $v(q)=4\pi e^2/q^2$, in Gaussian units, couples to the total density, so the
+plasmon is the zero of $1+2v(q)\chi_0$, which is at
+\begin{equation*}
+\omega^2=\frac{2v(q)\,n_\sigma q^2}{m}=\frac{4\pi ne^2}{m}=\omega_p^2.
+\end{equation*}
+This is the classical plasma frequency. Figure~\ref{fig:s09:plasmon} shows
 both kinds of divergence in the same $(q,\omega)$ plane, with the window at small $q$ where the
 plasmon exists and no single-particle excitation exists.
 
 \input{figures/s09f02_plasmon}
 
 \textbf{The Stoner criterion as an instability of the response function.} Now we use the same RPA
-logic in the \emph{spin} channel of an interaction of Hubbard type. Then $\chi_0$ in (9.6) becomes
-the non-interacting spin susceptibility. The sign is the opposite of the density channel, because
-$U n_\uparrow n_\downarrow = \tfrac{U}{4}(n^2 - m^2)$ is repulsive for the density
+logic in the \emph{spin} channel of an interaction of Hubbard type. Then $\chi_0$ in \eqn{9.6}
+becomes the non-interacting spin susceptibility. The sign is the opposite of the density channel,
+because $U n_\uparrow n_\downarrow = \tfrac{U}{4}(n^2 - m^2)$ is repulsive for the density
 $n=n_\uparrow+n_\downarrow$ and attractive for the magnetization $m=n_\uparrow-n_\downarrow$. So the
-same $U$ screens the charge response and enhances the spin response, and the denominator of (9.6)
-becomes $1-U\chi_0$.
+same $U$ screens the charge response and enhances the spin response, and the denominator of
+\eqn{9.6} becomes $1-U\chi_0$.
 
 Let us see this in the simplest case, a uniform field $h$ that enters the Hamiltonian as
 $-h\sum_i m_i$. In mean field each electron feels the field $h+\tfrac U2\langle m\rangle$, which is
 the external field plus the exchange field of the magnetization that it induces, as for the
-classical magnet of Section 9.2. The two spins respond with opposite signs, so
+classical magnet of Section~\secn{9.2}. The two spins respond with opposite signs, so
 \[
 \langle m\rangle=2\chi_0\left(h+\frac U2\,\langle m\rangle\right),\qquad \langle m\rangle=\frac{2\chi_0\,h}{1-U\chi_0}.
 \]
 A field that changes from site to site with the wavevector $q$ gives the same with $\chi_0(q,0)$.
-The interacting spin response then diverges when
 
+\begin{keybox}
+The interacting spin response diverges when
 \begin{equation}
 U\, \chi_0(q,0) = 1.
 \end{equation}
+As $U$ grows, the paramagnet becomes unstable first at the $q$ where $\chi_0(q,0)$ is largest.
+A maximum at $q=0$ gives a ferromagnet, and a maximum at $Q=(\pi,\pi)$ gives an antiferromagnet.
+\end{keybox}
 
-At $q=0$ we use the limit $q\to0$ of (9.4), $\chi_0(0,0) = D(E_F)$, so (9.8) becomes
+At $q=0$ we use the limit $q\to0$ of \eqn{9.4}, $\chi_0(0,0) = D(E_F)$, so \eqn{9.8} becomes
 $U\,D(E_F) = 1$. This is the \textbf{Stoner criterion} for itinerant ferromagnetism, the same as
-(6.3) of session 6. You can think of it as a competition. A magnetization gains interaction energy,
-but it costs kinetic energy, and the cost is small when many states sit at the Fermi level.
+\eqn{6.3} of Session~\sesn{6}. You can think of it as a competition. A magnetization gains
+interaction energy, but it costs kinetic energy, and the cost is small when many states sit at the
+Fermi level.
 
-However, (9.8) is more general than the special case $q=0$. For a Fermi surface with strong nesting,
-such as the half-filled square lattice of Section 9.4, $\chi_0(q,0)$ has its \emph{maximum} at the
-nesting vector $Q=(\pi,\pi)$. As we cool down, $\chi_0(\pi,\pi)$ grows as the square of a logarithm,
-$\ln^2(1/T)$, while $\chi_0(0,0)$ grows only as $\ln(1/T)$. The threshold (9.8) is then reached
-first at $Q=(\pi,\pi)$. As a result, the system develops a \emph{staggered} antiferromagnetic
-instability, at a smaller value of $U$ than the simple Stoner estimate predicts.
+However, \eqn{9.8} is more general than the special case $q=0$. For a Fermi surface with strong
+nesting, such as the half-filled square lattice of Section~\secn{9.4}, $\chi_0(q,0)$ has its
+\emph{maximum} at the nesting vector $Q=(\pi,\pi)$. As we cool down, $\chi_0(\pi,\pi)$ grows as the
+square of a logarithm, $\ln^2(1/T)$, while $\chi_0(0,0)$ grows only as $\ln(1/T)$. The threshold
+\eqn{9.8} is then reached first at $Q=(\pi,\pi)$. As a result, the system develops a
+\emph{staggered} antiferromagnetic instability, at a smaller value of $U$ than the simple Stoner
+estimate predicts.
 
-Let us compare this with the magnetism of Sections 1.14 and 6.6. There we applied mean-field theory
-directly to the \emph{ordered} state of the Hubbard model (1.7), and we solved self-consistently for
-a non-zero magnetization $m$. Here we have obtained the \emph{same physics}, with the same threshold
-$U\,D(E_F)=1$ and the same preference for antiferromagnetism at half filling, without any ordered
-ansatz. We only asked when the response of the \emph{paramagnetic} state diverges, which is the same
-logic as the classical susceptibility of Section 9.2. So we reach the same instability from two
-sides, from the state where the symmetry is broken and from the symmetric state that becomes
-unstable.
+\begin{labbox}
+Neutron diffraction measurements on single crystals of Cr$_{1-x}$V$_x$ show that the ordering
+moment and the Néel temperature are continuously suppressed as $x$ approaches $0.037$, a
+proposed quantum critical point. At $x_c=0.037$ the authors find elastic scattering at four
+incommensurate wavevectors $Q=(1\pm\delta_{1,2},0,0)\,2\pi/a$, which correspond to two spin
+density waves with Néel temperatures of $19$ K and $300$ K. They write that tuning Cr to this
+point does not suppress the antiferromagnetism, but gives a new spin order due to a new nesting of
+the Fermi surface of Cr. The measurement is in \href{https://arxiv.org/abs/0807.3586}{this article}.
+Our reading is that \eqn{9.8} is met first at a nesting vector of the Fermi surface of Cr, which is
+neither $q=0$ nor a commensurate vector. So the order is a spin density wave with an
+incommensurate period, and not the ferromagnet of $q=0$ or the staggered order at $(\pi,\pi)$ of
+the square lattice of Section~\secn{9.4}.
+\end{labbox}
+
+Let us compare this with the magnetism of Sections~\secn{1.14} and \secn{6.6}. There we applied
+mean-field theory directly to the \emph{ordered} state of the Hubbard model \eqn{1.7}, and we solved
+self-consistently for a non-zero magnetization $m$. Here we have obtained the \emph{same physics},
+with the same threshold $U\,D(E_F)=1$ and the same preference for antiferromagnetism at half
+filling, without any ordered ansatz. We only asked when the response of the \emph{paramagnetic}
+state diverges, which is the same logic as the classical susceptibility of Section~\secn{9.2}. So we
+reach the same instability from two sides, from the state where the symmetry is broken and from the
+symmetric state that becomes unstable.
 
 The same method, applied to different response channels and to different signs of the interaction,
 classifies a whole family of instabilities, which the table below lists. We have worked out the
-first line, magnetism. The other two lines are the charge density wave of Section 1.13, where the
-repulsion is between neighboring sites, and the superconductivity of session 5, with the attractive
-interaction of Section 5.4.
+first line, magnetism. The other two lines are the charge density wave of Section~\secn{1.13}, where
+the repulsion is between neighboring sites, and the superconductivity of Session~\sesn{5}, with the
+attractive interaction of Section~\secn{5.4}.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
-\hline
+\toprule
 Instability & Response channel & Interaction sign \\
-\hline
+\midrule
 Magnetism & spin response & repulsive \\
 Dimerization / charge density wave & charge response & repulsive between neighbors \\
 Superconductivity & electron-electron scattering & attractive \\
-\hline
+\bottomrule
 \end{tabular}
 \end{center}
 
@@ -426,9 +503,10 @@ The same notebook section that we used above for nesting is extended, in its sec
 interacting case. You add a Hubbard interaction $U$ to the chain of \texttt{geometry.bichain()},
 which has two sites in its cell and equal hoppings. You solve it in mean field from an
 antiferromagnetic starting guess, and you look at what happens to the response as $U$ increases.
-This is the version of equation (9.8) on the scale of a notebook. At half filling $\chi_0$ of this
-chain diverges at $q=\pi$ as $T\to0$, so in mean field it orders at any $U>0$. At small $U$ the gap
-is then set by the k-mesh of the cell, \texttt{nk = 100}, and it becomes smaller as the mesh grows.
+This is the version of equation \eqn{9.8} on the scale of a notebook. At half filling $\chi_0$ of
+this chain diverges at $q=\pi$ as $T\to0$, so in mean field it orders at any $U>0$. At small $U$ the
+gap is then set by the k-mesh of the cell, \texttt{nk = 100}, and it becomes smaller as the mesh
+grows.
 \end{notebookbox}
 
 \section{Impurities as diagnostics I, Friedel oscillations in a metal}
@@ -439,41 +517,45 @@ which are metals, superconductors, topological matter and quantum magnets. The l
 all of them. We perturb the system locally, and we obtain the nature of the ground state from how
 the effect of the perturbation decays in space.
 
-Let us start with a metal, where an impurity is a shift of the onsite energy of one site. The
-impurity breaks the translational symmetry, but equations (9.2) and (9.3) do not need this
-symmetry. You can think of an electron at the Fermi level that is scattered back by the impurity.
-The incident wave with $k_F$ and the reflected wave with $-k_F$ interfere, and the density of their
-sum oscillates with the difference of the two wavevectors, which is $2k_F$.
+Let us start with a metal, and ask how the density decays around one impurity. The impurity is a
+shift of the onsite energy of one site. It breaks the translational symmetry, but equations
+\eqn{9.2} and \eqn{9.3} do not need this symmetry. You can think of an electron at the Fermi level
+that is scattered back by the impurity. The incident wave with $k_F$ and the reflected wave with
+$-k_F$ interfere, and the density of their sum oscillates with the difference of the two
+wavevectors, which is $2k_F$.
 
 To see this in an exact way, note that the static Lindhard function of a one-dimensional
 free-electron gas has the closed form
-
 \begin{equation*}
 \chi_0(q) = \frac{m}{\pi\hbar^2 q}\ln\left|\frac{2k_F + q}{2k_F - q}\right|,
 \end{equation*}
-
 which is smooth everywhere except for a logarithmic non-analyticity at $q = 2k_F$. This is the same
-nesting singularity that we found in Section 9.4. A non-analyticity of a function $\chi_0(q)$ at a
-wavevector $q^\star$ gives an oscillating tail in its Fourier transform, which decays as a power
-law. The period of this tail is fixed by $q^\star$, and its envelope is set by the \emph{type} of
-the singularity. For the chain the singularity is a logarithm, whose derivative is a simple pole at
-$2k_F$. The Fourier transform of the pole oscillates with $2k_F$ and does not decay, and the
+nesting singularity that we found in Section~\secn{9.4}. A non-analyticity of a function $\chi_0(q)$
+at a wavevector $q^\star$ gives an oscillating tail in its Fourier transform, which decays as a
+power law. The period of this tail is fixed by $q^\star$, and its envelope is set by the \emph{type}
+of the singularity. For the chain the singularity is a logarithm, whose derivative is a simple pole
+at $2k_F$. The Fourier transform of the pole oscillates with $2k_F$ and does not decay, and the
 integration by parts that gives the derivative adds the factor $1/x$.
 
 In the Born approximation, an impurity of strength $v_0$ changes the density by
 $\delta n(x) = -\int \frac{dq}{2\pi}\, e^{iqx}\, \chi_0(q)\, v_0$. We apply the argument to this
-integral and we obtain the \textbf{Friedel oscillation},
+integral, and we obtain an oscillating tail that falls as a power law.
 
+\begin{keybox}
+One impurity in a metal of dimension $d$ changes the density far from it by the \textbf{Friedel
+oscillation},
 \begin{equation}
 \delta n(x) \;\xrightarrow{|x|\to\infty}\; A(v_0)\, \frac{\cos\!\big(2k_F |x| +
 \varphi_0\big)}{|x|^{\,d}} \qquad (d = 1,2,3),
 \end{equation}
-
 where the amplitude $A(v_0)$ and the phase $\varphi_0$ depend on the impurity. The period $\pi/k_F$
 is set only by the Fermi surface. For a Fermi surface with no flat parts, the power of the envelope
-is set only by the dimension $d$. The singularity at $q=2k_F$ is the one that we found in Section
-9.4 as an instability. Here it gives only a slow power-law tail, since a single local impurity is
-much too weak to reorganize the whole Fermi sea.
+is set only by the dimension $d$.
+\end{keybox}
+
+The singularity at $q=2k_F$ is the one that we found in Section \secn{9.4} as an instability. Here
+it gives only a slow power-law tail, since a single local impurity is much too weak to reorganize
+the whole Fermi sea.
 
 For a concrete example, let us take a one-dimensional tight-binding chain with an impurity at site
 $0$. The density and the local density of states (LDOS) at the Fermi energy oscillate around the
@@ -483,7 +565,23 @@ the oscillation becomes faster. The same happens in a two-dimensional square lat
 filling the ripples are rings around the impurity. This modulation of the LDOS is what an STM
 measures in practice, and it is quasiparticle interference again, seen this time in real space. Note
 that in two dimensions the LDOS at one energy falls as $1/r$ with the distance $r$ from the
-impurity, one power slower than the density of (9.9).
+impurity, one power slower than the density of \eqn{9.9}.
+
+\begin{labbox}
+On a stepped Au(111) surface, thermovoltage STM is used to study the local density of states at the
+Fermi level, which forms standing waves on the terraces between the steps. The band diagram of
+Au(111) gives the expected period $\lambda_F/2=1.8$ nm, while the measured period varies between
+$1.5$ and $2.1$ nm with the width of the terrace. The article says that this result is
+understood from the superposition of the incident and the reflected electron waves, which have the
+period $\lambda_F/2$. It also says that the change of the period is a direct consequence of the
+decay of the Friedel oscillations. The measurement is in
+\href{https://doi.org/10.1103/PhysRevB.103.245311}{this article}.
+
+In our own reading, which is not in the article, $\lambda_F/2=\pi/k_F$ is the period of \eqn{9.9},
+since $\lambda_F=2\pi/k_F$. The local density of states at the Fermi level has this period too.
+The scatterer here is a step, which is a line on the surface, and not
+a single impurity.
+\end{labbox}
 
 Let us now open a gap in the chain, and put the Fermi level inside it. No state propagates at the
 energies inside the gap, so the effect of the impurity can only leak into the chain over a finite
@@ -498,16 +596,17 @@ also tells the two cases apart,
 The reason is that a power law needs the singularity of $\chi_0(q)$ at $2k_F$. With a gap the energy
 denominators of the Lindhard function never vanish, so there is no singularity, and the length $\xi$
 grows as the gap closes. This is a first view of the diagnostic that separates gapped and gapless
-systems, which we will make fully general in Section 9.9 and draw in figure~\ref{fig:s09:decay}.
+systems, which we will make fully general in Section~\secn{9.9} and draw in
+figure~\ref{fig:s09:decay}.
 
 \begin{notebookbox}{\texttt{session9.ipynb}, ``Impurity in a 1d metal'' (Core), ``Impurities in a 2d metal'' (Core), and ``Impurity in an electronic insulator'' (Core)}
 Place a single impurity in a 1D chain, and then in a 2D square lattice, and look at how the LDOS
-oscillates with the period of (9.9). Change the chemical potential and check that the wavelength of the
-oscillation follows $\pi/k_F$, as predicted. The third section repeats the exercise with the
+oscillates with the period of \eqn{9.9}. Change the chemical potential and check that the wavelength
+of the oscillation follows $\pi/k_F$, as predicted. The third section repeats the exercise with the
 chemical potential inside a gap, instead of in a partially filled band. Check that the change of the
 LDOS now decays exponentially, over about $10$ sites for the gap $0.2$ and about $3.3$ sites for the
 gap $0.6$, without an oscillating tail that decays slowly. This is the contrast between gapped and
-gapless systems that Section 9.9 makes fully general.
+gapless systems that Section~\secn{9.9} makes fully general.
 \end{notebookbox}
 
 \section{Impurities as diagnostics II, magnetic impurities in a superconductor}
@@ -527,25 +626,29 @@ is almost the same with and without a non-magnetic impurity, including the gap
 A \textbf{magnetic} impurity couples with strength $J$ to the local spin, so it distinguishes up
 from down, and it \emph{does} break time-reversal symmetry. This lowers the energy needed to break
 one Cooper pair and gives a real bound state inside the gap. In the approximation of a classical
-spin, this is the \textbf{Yu-Shiba-Rusinov} problem. Let us define $\alpha \equiv \pi \nu_0 J S$,
-where $\nu_0$ is the density of states of the normal state at the Fermi level and $S$ is the
-impurity spin. The energy of the bound state in the gap is
+spin, this is the \textbf{Yu-Shiba-Rusinov} problem.
 
+\begin{keybox}
+With $\alpha \equiv \pi \nu_0 J S$, where $\nu_0$ is the density of states of the normal state at
+the Fermi level and $S$ is the impurity spin, the energy of the bound state in the gap is
 \begin{equation}
 E_b(J) = \Delta\, \frac{1-\alpha^2}{1+\alpha^2}.
 \end{equation}
+Here $\nu_0$ is counted per spin, and $JS$ is the exchange energy on the impurity site, $+JS$
+for one spin and $-JS$ for the other. The bound state starts at the gap edge for $\alpha=0$ and
+crosses zero energy at $\alpha=1$.
+\end{keybox}
 
-Here $\nu_0$ is counted per spin, and $JS$ is the exchange energy on the impurity site, $+JS$ for
-one spin and $-JS$ for the other. Figure~\ref{fig:s09:ysr}b draws (9.10) as a function of $\alpha$.
-At $J=0$ ($\alpha=0$), $E_b = \Delta$, which is at the gap edge, meaning that there is no real bound
-state yet. As $J$ increases, $E_b$ moves down through the gap, and it crosses zero energy at
-$\alpha = 1$.
+Figure~\ref{fig:s09:ysr}b draws \eqn{9.10} as a function of $\alpha$. At $J=0$ the energy
+$E_b=\Delta$ is at the gap edge, meaning that there is no real bound state yet. As $J$ increases,
+$E_b$ moves down through the gap.
 
-What does this crossing mean? The energy $E_b$ is what it costs to add one quasiparticle to the
-bound state. For $\alpha<1$ this cost is positive, so in the ground state the bound state is empty.
-Every Cooper pair is intact, the total electron spin is $S_{\rm tot}=0$, and the impurity spin is
-not screened. For $\alpha>1$ the cost is negative, so the ground state has one quasiparticle bound
-to the impurity. It has $S_{\rm tot}=1/2$, and it partially screens the impurity spin.
+What does the crossing at $\alpha=1$ mean? The energy $E_b$ is what it costs to add one
+quasiparticle to the bound state. For $\alpha<1$ this cost is positive, so in the ground state the
+bound state is empty. Every Cooper pair is intact, the total electron spin is $S_{\rm tot}=0$, and
+the impurity spin is not screened. For $\alpha>1$ the cost is negative, so the ground state has one
+quasiparticle bound to the impurity. It has $S_{\rm tot}=1/2$, and it partially screens the impurity
+spin.
 
 The fermion parity, which tells whether the number of electrons is even or odd, is then different on
 the two sides, so the crossing is a real quantum phase transition. A superconductor with a single
@@ -556,9 +659,10 @@ only by a local perturbation.
 
 \begin{notebookbox}{\texttt{session9.ipynb}, ``Magnetic impurities in a conventional superconductor'' (Core) and ``Single magnetic impurity in a superconductor'' (Challenge)}
 Build a 1D superconducting chain with a magnetic impurity with an exchange $J$ that you can change,
-and follow the energy of the in-gap state as in (9.10). Check that the two peaks at $\pm E_b$
-meet at zero energy at the crossing. Check also that a non-magnetic impurity, where you set $J=0$ and change only the local potential,
-leaves the gap edges almost unchanged, as the qualitative argument above predicts.
+and follow the energy of the in-gap state as in \eqn{9.10}. Check that the two peaks at $\pm E_b$
+meet at zero energy at the crossing. Check also that a non-magnetic impurity, where you set $J=0$
+and change only the local potential, leaves the gap edges almost unchanged, as the qualitative
+argument above predicts.
 \end{notebookbox}
 
 \section{Impurities as diagnostics III, vacancies in topological matter}
@@ -570,9 +674,9 @@ band edge that no separate peak is seen.
 
 The strongest local impurity that is possible is a \textbf{vacancy}, where we remove a site
 completely, which is the same as sending its onsite potential to infinity. Here the bulk-boundary
-correspondence of Section 3.7 gives a direct result. It relates the Chern number of Section 3.5 and
-the Zak phase of Section 3.9 to the gapless modes at any boundary of a topologically non-trivial
-phase.
+correspondence of Section~\secn{3.7} gives a direct result. It relates the Chern number of
+Section~\secn{3.5} and the Zak phase of Section~\secn{3.9} to the gapless modes at any boundary of a
+topologically non-trivial phase.
 
 Let us first cut a large hole into a topological material. The boundary modes run around its edge.
 You can think of a wave on a ring, whose levels move apart in energy when we make the ring smaller.
@@ -582,23 +686,27 @@ state, as long as the vacancy itself preserves the symmetry that protects that i
 
 This gives a useful diagnostic, because a fully gapped bulk spectrum alone cannot distinguish a
 topological phase from a trivial one. Let us take a \textbf{chiral, spin-triplet topological
-superconductor}, which is the chiral p-wave class of Section 5.14, with the Majorana modes of
-Section 5.15. Without impurities its bulk spectrum is fully gapped, and it looks the same as the
-spectrum of a trivial s-wave superconductor. A vacancy is a local change of the potential that does
-not distinguish spin, and it does not change the topological invariant of the bulk. Once we add it,
-an in-gap mode appears.
+superconductor}, which is the chiral p-wave class of Section~\secn{5.14}, with the Majorana modes of
+Section~\secn{5.15}. Without impurities its bulk spectrum is fully gapped, and it looks the same as
+the spectrum of a trivial s-wave superconductor. A vacancy is a local change of the potential that
+does not distinguish spin, and it does not change the topological invariant of the bulk. Once we add
+it, an in-gap mode appears.
 
-The same logic holds for a \textbf{Chern insulator}, such as the Haldane model of Section 3.10. A
-vacancy in a system with a finite Chern number gives an in-gap mode, while the same vacancy in
-the trivial insulator with a sublattice mass gives no such mode. In both cases the observable signature is the
-same. \emph{An in-gap mode at a vacancy is a signature of a topological phase, but it is not a proof
+The same logic holds for a \textbf{Chern insulator}, such as the Haldane model of
+Section~\secn{3.10}. A vacancy in a system with a finite Chern number gives an in-gap mode, while
+the same vacancy in the trivial insulator with a sublattice mass gives no such mode. In both cases
+the observable signature is the same.
+
+\begin{keybox}
+\emph{An in-gap mode at a vacancy is a signature of a topological phase, but it is not a proof
 of it.} The clean bulk spectrum alone does not give this signature, since a trivial and a topological
-insulator can have the same gap. Figure~\ref{fig:s09:vacancy} draws both the geometric argument, where a hole
-becomes smaller down to a single site, and the three spectra that make the diagnostic possible.
+insulator can have the same gap. The vacancy must keep the symmetry that protects the invariant. In a
+chain with chiral symmetry, such as the SSH chain, a vacancy leaves one more site on one sublattice,
+and this gives a level at zero energy also in the trivial phase.
+\end{keybox}
 
-The vacancy must keep the symmetry that protects the invariant. In a chain with chiral symmetry,
-such as the SSH chain, a vacancy leaves one more site on one sublattice, and this gives a level at
-zero energy also in the trivial phase.
+Figure~\ref{fig:s09:vacancy} draws both the geometric argument, where a hole
+becomes smaller down to a single site, and the three spectra that make the diagnostic possible.
 
 \input{figures/s09f04_vacancy}
 
@@ -612,33 +720,35 @@ the mode through the bulk-boundary correspondence, is now zero.
 
 \section{Impurities as diagnostics IV, screening in quantum magnets}
 
-The last case study brings us directly back to the parton construction of session 8. We take a
-frustrated Heisenberg model, of the form (6.5), with a ground state similar to the quantum spin
-liquid of Section 8.4. This ground state has zero net magnetization on every site, and it does not
-break time-reversal symmetry. We add one local magnetic perturbation, and we ask how the spins
-around it screen it.
+The last case study brings us directly back to the parton construction of Session~\sesn{8}. We take
+a frustrated Heisenberg model, of the form \eqn{6.5}, with a ground state similar to the quantum
+spin liquid of Section~\secn{8.4}. This ground state has zero net magnetization on every site, and
+it does not break time-reversal symmetry. We add one local magnetic perturbation, and we ask how the
+spins around it screen it.
 
-For $S=1/2$ session 8 already built the tool that we need. We write each spin with a pair of
-auxiliary (Abrikosov) fermions,
-$S_i = \tfrac{1}{2}\sum_{\alpha\beta} f_{i\alpha}^\dagger \boldsymbol{\sigma}_{\alpha\beta} f_{i\beta}$,
-with the single-occupancy constraint $\sum_\sigma f_{i\sigma}^\dagger f_{i\sigma} = 1$ at every
-site, and we make a mean-field decoupling of the quartic Hamiltonian that we obtain. As we derived
-in Section 8.9, this turns the Heisenberg model with a local magnetic perturbation into a bilinear
-Hamiltonian for the spinons, similar to a tight-binding one. The impurity gives an effective onsite
-term at its site.
+For $S=1/2$ Session~\sesn{8} already built the tool that we need. We write each spin with a pair of
+auxiliary (Abrikosov) fermions, $S_i = \tfrac{1}{2}\sum_{\alpha\beta} f_{i\alpha}^\dagger
+\boldsymbol{\sigma}_{\alpha\beta} f_{i\beta}$, with the single-occupancy constraint $\sum_\sigma
+f_{i\sigma}^\dagger f_{i\sigma} = 1$ at every site, and we make a mean-field decoupling of the
+quartic Hamiltonian that we obtain. As we derived in Section~\secn{8.9}, this turns the Heisenberg
+model with a local magnetic perturbation into a bilinear Hamiltonian for the spinons, similar to a
+tight-binding one. The impurity gives an effective onsite term at its site.
 
 What matters for us is that the screening of a magnetic moment inside a quantum spin liquid becomes
-the same mathematical problem as the impurity in a one-dimensional electron gas of Section 9.6. The
-only change is that the electrons are replaced by spinons. The moment that the impurity induces
-at the distance $n$ therefore has the same structure as (9.9). It has an oscillation set by the antiferromagnetic exchange, and it
-decays with distance in a way that depends on whether the spinon band is gapped or gapless.
+the same mathematical problem as the impurity in a one-dimensional electron gas of
+Section~\secn{9.6}. The only change is that the electrons are replaced by spinons. The moment that
+the impurity induces at the distance $n$ therefore has the same structure as \eqn{9.9}. It has an
+oscillation set by the antiferromagnetic exchange, and it decays with distance in a way that depends
+on whether the spinon band is gapped or gapless.
 
 Let us now compare the $S=1/2$ and $S=1$ Heisenberg chains. Both have a ground state similar to a
 spin liquid, with zero onsite magnetization when there is no impurity, and both develop an
 oscillating induced moment once the impurity is switched on. However, the decay is different in the
-two cases. The correlation $\langle S_0\cdot S_n\rangle$ of the chain without the impurity shows the same
-difference.
+two cases, and the correlation $\langle S_0\cdot S_n\rangle$ of the chain without the impurity
+shows the same difference.
 
+\begin{keybox}
+Without the impurity, the correlation of the two Heisenberg chains decays as
 \begin{equation}
 \langle S_0 \cdot S_n \rangle \;\sim\;
 \begin{cases}
@@ -646,17 +756,21 @@ difference.
 (-1)^n\, e^{-n/\xi} & S = 1 \quad \text{(exponential, gapped)}.
 \end{cases}
 \end{equation}
+\emph{A power-law decay of an impurity response signals a gapless ground state, and an exponential
+decay signals a gapped one, where the decay length in the exponent is the correlation length.}
+\end{keybox}
 
-The reason is the same as for (9.9). Through the Abrikosov-fermion construction, the spin-$1/2$
+The reason is the same as for \eqn{9.9}. Through the Abrikosov-fermion construction, the spin-$1/2$
 Heisenberg chain maps onto a gapless tight-binding chain of spinons, with a real Fermi surface of
-two points, as for the 1D metal of Section 9.4. So the impurity response decays as a power law, in
-the same way as the Friedel oscillations of a metal. In the mean field of the spinons the induced
-moment falls as $1/n$. In the exact chain the correlation (9.11) falls as $1/n$, up to a slow
-logarithm, and the induced moment falls more slowly, roughly as $1/\sqrt{n}$. Both are power laws, so
-the diagnostic does not change.
+two points, as for the 1D metal of Section~\secn{9.4}. So the impurity response decays as a power
+law, in the same way as the Friedel oscillations of a metal. In the mean field of the spinons the
+induced moment falls as $1/n$. In the exact chain the correlation \eqn{9.11} falls as $1/n$, up to a
+slow logarithm, and the induced moment falls more slowly, roughly as $1/\sqrt{n}$. Both are power
+laws, so the diagnostic does not change.
 
 The sign $(-1)^n$ comes from the filling. There is one spinon per site, so each of the two spinon
-species is at half filling, with $2k_F=\pi$, and the factor $\cos(2k_Fn)$ of (9.9) becomes $(-1)^n$.
+species is at half filling, with $2k_F=\pi$, and the factor $\cos(2k_Fn)$ of \eqn{9.9} becomes
+$(-1)^n$.
 
 The spin-1 chain, on the other hand, has an excitation gap. This is the Haldane gap, which opens for
 antiferromagnetic chains with integer spin. You can think of an excitation that carries the
@@ -664,10 +778,19 @@ screening away from the impurity. With a gap it exists only for a short time, so
 finite distance, the correlation length $\xi$. As a result the response decays exponentially, in the
 same way as charge screening inside a band insulator.
 
-This gives us a general diagnostic, which connects all the case studies of this session. \emph{A
-power-law decay of an impurity response signals a gapless ground state, and an exponential decay
-signals a gapped one, where the decay length in the exponent is the correlation length.} The metal
-of Section 9.6 has a power law and the insulating chain at the end of that section has an
+\begin{labbox}
+In a real spin-1 chain the defect can be the end of the chain.
+\href{https://arxiv.org/abs/cond-mat/0211703}{This article} studies Y$_2$BaNi$_{1-x}$Mg$_x$O$_5$,
+which has antiferromagnetic spin-1 chains of finite length, with inelastic neutron scattering. In a
+field there is a Zeeman resonance below the Haldane gap, and the dependence of its intensity on the
+wave vector gives a staggered magnetization at the chain ends. This magnetization decays
+exponentially towards the bulk, with $\xi=8(1)$ at $T=0.1$ K. The abstract gives $\xi$ with no unit,
+and we read it as a number of sites along the chain. So an exponential decay is what a gapped chain
+shows around a defect, as the diagnostic of this section says.
+\end{labbox}
+
+This diagnostic connects all the case studies of this session. The metal
+of Section~\secn{9.6} has a power law and the insulating chain at the end of that section has an
 exponential, in the same way as the two magnets here. So when we measure a decay law, we measure
 whether the ground state is gapped. Figure~\ref{fig:s09:decay} draws the two magnets.
 
@@ -679,9 +802,9 @@ impurity of growing strength into three gapped chains built on \texttt{geometry.
 has two sites in its cell and equal hoppings. These are an s-wave superconductor, an insulator with
 a sublattice imbalance and a topological p-wave superconductor. The cell plots the density of states
 summed over four sites, the impurity site and the next three sites of the chain. Look at which of
-the three gaps get a state inside them as the impurity grows, which is the question of Section 9.8
-for one strong impurity. The decay length of this section, which is shorter for the larger gap, is
-in the cell ``Impurity in an electronic insulator'' of Section 9.6.
+the three gaps get a state inside them as the impurity grows, which is the question of
+Section~\secn{9.8} for one strong impurity. The decay length of this section, which is shorter for
+the larger gap, is in the cell ``Impurity in an electronic insulator'' of Section~\secn{9.6}.
 \end{notebookbox}
 
 \section{Disorder and Anderson localization}
@@ -699,14 +822,13 @@ to consider.
   it is not random either, since the potential follows a fixed and deterministic rule that never
   repeats. Here the eigenstates can be extended, localized or critical, depending on the strength of
   the potential. Critical means neither extended nor localized, with an inverse participation ratio,
-  which we define in (9.12), that falls as a power of $N$ slower than $1/N$.
+  which we define in \eqn{9.12}, that falls as a power of $N$ slower than $1/N$.
 \item \textbf{Strongly (randomly) disordered.} The eigenstates are localized, and each of them has a
   finite localization length.
 \end{enumerate}
 
 \textbf{Quasiperiodic case.} The standard model here is a 1D tight-binding chain with an onsite
 modulation at an irrational wavevector. It belongs to the Aubry-André-Harper family,
-
 \begin{equation*}
 H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) + V_0 \sum_n \cos(2\pi q\, n + \phi)\,
 c_n^\dagger c_n, \qquad q \notin \mathbb{Q}.
@@ -726,19 +848,22 @@ in $n$ is extended in $m$, and the other way round. So the transformation exchan
 and the only strength that it maps onto itself is $V_0=2t$, which is what is called the self-dual
 point.
 
-The tool that we use to distinguish these regimes is the \textbf{inverse participation ratio (IPR)},
-
+\begin{keybox}
+The tool that we use to distinguish extended, critical and localized states is the \textbf{inverse
+participation ratio (IPR)} of a normalized state $\psi$,
 \begin{equation}
 \mathrm{IPR}(\psi) = \sum_i |\psi_i|^4, \qquad \sum_i |\psi_i|^2 = 1.
 \end{equation}
+It falls as $1/N$ for a state that is extended over $N$ sites, it stays finite for a localized
+state, and at the critical point it falls with a power of $N$ between the two.
+\end{keybox}
 
 You can think of the inverse of the $\mathrm{IPR}$ as roughly the number of sites where the state
-lives. An extended state with weight $\sim 1/N$ per site gives
-$\mathrm{IPR} \sim N\cdot(1/N)^2 = 1/N$, which vanishes as the system grows. A localized state, with
-$O(1)$ weight on $O(1)$ sites, gives $\mathrm{IPR} \sim O(1)$. A critical state has structure on
-every length scale, which is called multifractal, and its $\mathrm{IPR}$ follows a power law between
-these two. Figure~\ref{fig:s09:localization} shows the three eigenstates side by side, together with
-the scaling of (9.12) with $N$.
+lives. An extended state with weight $\sim 1/N$ per site gives $\mathrm{IPR} \sim N\cdot(1/N)^2 =
+1/N$, and a localized state, with $O(1)$ weight on $O(1)$ sites, gives $\mathrm{IPR} \sim O(1)$. A
+critical state has structure on every length scale, which is called multifractal.
+Figure~\ref{fig:s09:localization} shows the three eigenstates side by side, together with the
+scaling of \eqn{9.12} with $N$.
 
 All the eigenstates of the quasiperiodic chain change at $V_0=2t$ at the same time. This means that
 the model has no \emph{mobility edge}, which is an energy that separates extended states from
@@ -772,12 +897,12 @@ behavior in transport.
 
 \begin{notebookbox}{\texttt{session9.ipynb}, ``The impact of disorder in different systems'' (Core), ``Extended and localized states in quasicrystals'' (Challenge), and ``Localization due to random disorder'' (Core)}
 Change the strength of the quasiperiodic modulation, and separately the strength of the random
-disorder, and compute (9.12) for the eigenstates that you obtain in each case. The random potential
-of the cells has the full width \texttt{v} or \texttt{w}, which is $2W$ of this section. Look at how
-the $\mathrm{IPR}$ changes from a behavior like $1/N$ to a behavior like $O(1)$ as you increase the
-strength of the potential. Try to find by eye where the change from extended to localized states
-happens in each of the two models, and compare it with the language of critical points and mobility
-edges above.
+disorder, and compute \eqn{9.12} for the eigenstates that you obtain in each case. The random
+potential of the cells has the full width \texttt{v} or \texttt{w}, which is $2W$ of this section.
+Look at how the $\mathrm{IPR}$ changes from a behavior like $1/N$ to a behavior like $O(1)$ as you
+increase the strength of the potential. Try to find by eye where the change from extended to
+localized states happens in each of the two models, and compare it with the language of critical
+points and mobility edges above.
 \end{notebookbox}
 
 \section{Closing summary}
@@ -788,50 +913,233 @@ and what we found is the following.
 \begin{itemize}
 \item A perturbation that is applied to a quantum material and measured at another place defines a
   \textbf{response function}. With translational symmetry in space and in time, each $(q,\omega)$
-  responds alone (Section 9.1).
+  responds alone (Section~\secn{9.1}).
 \item A classical first example already contains the logic of the whole session. The line
-  $1/\chi(T)$ of the magnetic susceptibility (9.1), measured at high temperature, extrapolates to
+  $1/\chi(T)$ of the magnetic susceptibility \eqn{9.1}, measured at high temperature, extrapolates to
   zero at a positive temperature for a ferromagnet and at a negative one for an antiferromagnet. So
   the disordered phase alone predicts the order at low temperature.
-\item Linear response theory, equations (9.2) and (9.3), computes the leading effect of any
+\item Linear response theory, equations \eqn{9.2} and \eqn{9.3}, computes the leading effect of any
   perturbation only from the unperturbed ground state. It fails for the orthogonality catastrophe,
   the Kondo effect and the BCS gap, since none of them are connected to the unperturbed state in a
   perturbative way.
-\item For a Fermi sea, the static and dynamical Lindhard functions, equations (9.4) and (9.5), are
+\item For a Fermi sea, the static and dynamical Lindhard functions, equations \eqn{9.4} and \eqn{9.5}, are
   built only from matrix elements between occupied and empty states close to the Fermi surface. They
   diverge when a nesting vector connects large parts of that surface, which signals an instability
-  (Section 9.4).
-\item If we sum the interaction to all orders with the random phase approximation (9.6), we find two
+  (Section~\secn{9.4}).
+\item If we sum the interaction to all orders with the random phase approximation \eqn{9.6}, we find two
   different sources of divergence. These are electron-hole excitations from $\chi_0$ itself, and
-  collective plasmon excitations (9.7) from the RPA denominator.
-\item The Stoner criterion (9.8), $U\chi_0(q,0)=1$, gives again the magnetism of session 1 and
-  session 6 as an \emph{instability of the paramagnetic response function}. At $q=0$ it is the
-  criterion $U\,D(E_F)\geq1$ of (6.3), and at a nested, half-filled Fermi surface it prefers the
+  collective plasmon excitations \eqn{9.7} from the RPA denominator.
+\item The Stoner criterion \eqn{9.8}, $U\chi_0(q,0)=1$, gives again the magnetism of Session~\sesn{1} and
+  Session~\sesn{6} as an \emph{instability of the paramagnetic response function}. At $q=0$ it is the
+  criterion $U\,D(E_F)\geq1$ of \eqn{6.3}, and at a nested, half-filled Fermi surface it prefers the
   antiferromagnet.
-\item A local impurity in a metal gives Friedel oscillations (9.9). These are a density modulation
+\item A local impurity in a metal gives Friedel oscillations \eqn{9.9}. These are a density modulation
   with period set by $2k_F$ and a power-law decay. They give a direct image of the Fermi surface,
   which is the same physics that an STM measures with quasiparticle interference.
-\item A magnetic impurity in a superconductor creates a Yu-Shiba-Rusinov in-gap bound state (9.10).
+\item A magnetic impurity in a superconductor creates a Yu-Shiba-Rusinov in-gap bound state \eqn{9.10}.
   Its energy crosses zero at a real quantum phase transition, where the fermion parity of the
   electrons changes and their spin goes as $S_{\rm tot}=0 \to 1/2$. A non-magnetic impurity leaves
   the spectrum almost unchanged.
 \item A vacancy in a topological superconductor or in a Chern insulator gives an in-gap mode because
   of the bulk-boundary correspondence. This is a diagnostic for topology that a clean and fully
-  gapped bulk spectrum alone cannot give (Section 9.8).
+  gapped bulk spectrum alone cannot give (Section~\secn{9.8}).
 \item The screening of a magnetic impurity in a quantum spin liquid uses directly the
-  mean-field construction with Abrikosov fermions of Section 8.8. It has the same mathematics as the
-  impurity in a metal of Section 9.6. The impurity response decays with a power law for
-  the gapless spin-1/2 chain and exponentially for the gapped spin-1 chain, as the correlation (9.11)
+  mean-field construction with Abrikosov fermions of Section~\secn{8.8}. It has the same mathematics as the
+  impurity in a metal of Section~\secn{9.6}. The impurity response decays with a power law for
+  the gapless spin-1/2 chain and exponentially for the gapped spin-1 chain, as the correlation \eqn{9.11}
   of the chain without the impurity does. This gives a general
   diagnostic of gapped and gapless states from the impurity response alone.
 \item Many impurities at the same time break translational symmetry everywhere, which gives rise to
   Anderson localization. In $d\geq3$ there is a real mobility edge, which we diagnose with the
-  inverse participation ratio (9.12), and an Anderson insulator, which has no spectral gap but has a
+  inverse participation ratio \eqn{9.12}, and an Anderson insulator, which has no spectral gap but has a
   transport gap. In one dimension an arbitrarily weak disorder localizes every state, and the
-  localization length diverges as the disorder strength goes to zero (Section 9.10).
+  localization length diverges as the disorder strength goes to zero (Section~\secn{9.10}).
 \end{itemize}
 
 Every session so far has gone in the same direction. We start from a Hamiltonian, and we compute
-what it predicts, which can be an observable, a response function or a ground state. Session 10 asks
-the inverse question. Given only the observed data, can we find the Hamiltonian that produced it? In
-Section 10.7 we will see that machine learning makes this question precise.
+what it predicts, which can be an observable, a response function or a ground state.
+Session~\sesn{10} asks the inverse question. Given only the observed data, can we find the
+Hamiltonian that produced it? In Section~\secn{10.7} we will see that machine learning makes this
+question precise.
+
+After this session we can do the following.
+\begin{itemize}[nosep,topsep=4pt]
+\item Read the sign of the exchange from the intercept of $1/\chi(T)$ (Section~\secn{9.2}).
+\item Write the first-order mixing of a state, and name three cases where it fails (Section~\secn{9.3}).
+\item Compute $\chi_0(q\to0)=D(E_F)$, and find the nesting vector of a band (Section~\secn{9.4}).
+\item Sum the RPA series, and decide at which $q$ and $U$ a metal orders first (Section~\secn{9.5}).
+\item Predict the period $\pi/k_F$ and the envelope of a Friedel oscillation (Section~\secn{9.6}).
+\item Compute the Shiba energy, and say where the fermion parity changes (Section~\secn{9.7}).
+\item Tell a gapped magnet from a gapless one by the decay of its response (Section~\secn{9.9}).
+\item Compute an inverse participation ratio, and use its scaling with $N$ (Section~\secn{9.10}).
+\end{itemize}
+
+\problems
+
+\begin{problem}{The exchange from a susceptibility}
+A fit of the susceptibility of a magnet at high temperature gives $1/\chi=(T-\theta)/C$. It passes
+through $1/\chi=90$ at $T=60$ K and $1/\chi=120$ at $T=90$ K, with $1/\chi$ in kelvin as in
+Section~\secn{9.2}, where a free spin has $\chi=1/T$ and $C=1$. Find $C$ and $\theta$, say which
+order is coming, and find $|J|$ for a square lattice, $z=4$.
+\end{problem}
+\begin{solution}
+The slope of the line is $1/C=(120-90)/(90-60)=1$, so $C=1$, the value of a free spin. The first
+point then gives $90=60-\theta$, so $\theta=-30$ K. The intercept is negative, so the exchange
+is antiferromagnetic, and the order that is coming is a Néel state.
+
+Section~\secn{9.2} gives $1/\chi=T-zJ=T+z|J|$ for the antiferromagnet, so $z|J|=30$ K and
+$|J|=30/4=7.5$ K. Mean field puts the order at $T_c=z|J|=30$ K. The exact solution of the Ising
+model on the square lattice puts it at $2.27|J|$, which is $17$ K. So mean field gives the sign
+of the exchange and the scale of $T_c$, but not its precise value. For a real magnet this value of
+$|J|$ holds when the data are taken far above $|\theta|$, since closer to $|\theta|$ the line
+bends.
+
+This is how a measurement far above any order gives the sign and the size of the exchange, and so
+which ordered state is coming.
+\end{solution}
+
+\begin{problem}{Two levels, first order against exact}
+Take two levels, $H_0=\mathrm{diag}(0,\Delta)$, and the perturbation $V=v\sigma_x$ with
+$v=0.1\Delta$ and $\lambda=1$. Find the coefficient of $|2\rangle$ in the ground state from
+\eqn{9.3} and compare it with the exact ground state. Do the same for the energy shift of the ground
+state, which starts at second order.
+\end{problem}
+\begin{solution}
+From \eqn{9.3} the coefficient is $\langle 2|V|1\rangle/(E_1^{(0)}-E_2^{(0)})$, which is
+$v/(0-\Delta)=-0.1$.
+
+The exact levels of the matrix $\begin{pmatrix}0&v\\ v&\Delta\end{pmatrix}$ are
+$E_\pm=\Delta/2\pm\sqrt{\Delta^2/4+v^2}$, so the ground state has $E_-=-0.0099\Delta$. Its
+eigenvector is $|1\rangle+c\,|2\rangle$ with $c=E_-/v=-0.0990$. This is the number to compare,
+since \eqn{9.3} also keeps the coefficient of $|1\rangle$ equal to one, and it is one percent away
+from $-0.1$. After normalization the coefficient of $|2\rangle$ is $c/\sqrt{1+c^2}=-0.0985$.
+
+For the energy we project the eigenvalue equation onto $\langle 1|$, which gives
+$E_1(\lambda)=\lambda v\,c$. With the first-order $c=-v/\Delta$ this is the second-order shift
+$-v^2/\Delta=-0.01\Delta$, against the exact $-0.0099\Delta$.
+
+Both errors are one percent, which is $(v/\Delta)^2$. So the expansion is controlled when the
+matrix element is small next to the spacing of the levels, and this ratio is the one that grows
+without bound near a degeneracy.
+\end{solution}
+
+\begin{problem}{Nesting vectors of a chain and of the square lattice}
+A spinless chain $\varepsilon(k)=-2t\cos k$ has $1/3$ of an electron per site. Find $k_F$, the
+nesting vector $q^\star$ and the period of the charge density wave that it predicts. Then show
+that $\varepsilon(k+Q)=-\varepsilon(k)$ for the square lattice
+$\varepsilon(k)=-2t(\cos k_x+\cos k_y)$ with $Q=(\pi,\pi)$, and say what this means at half
+filling.
+\end{problem}
+\begin{solution}
+The filled states are $|k|<k_F$, which is the fraction $2k_F/2\pi$ of the zone. With $1/3$ of
+an electron per site we get $k_F/\pi=1/3$, so $k_F=\pi/3$, and the Fermi level is at
+$-2t\cos(\pi/3)=-t$. The nesting vector is $q^\star=2k_F=2\pi/3$. A modulation
+$\cos(q^\star x)$ comes back to itself after $2\pi/q^\star=3$ sites, so the chain is unstable to
+a charge density wave with three sites per cell.
+
+For the square lattice $\cos(k_x+\pi)=-\cos k_x$ and $\cos(k_y+\pi)=-\cos k_y$, so
+$\varepsilon(k+Q)=2t(\cos k_x+\cos k_y)$, which is $-\varepsilon(k)$. At half filling the Fermi
+level is at $\varepsilon=0$. So every state at the Fermi level goes to another state at the Fermi
+level, and the whole Fermi surface is nested by one vector.
+
+In STM the charge density wave of the chain is a modulation of the density with a period of three
+sites, and a diffraction experiment sees it as a new peak at $q^\star$.
+\end{solution}
+
+\begin{problem}{The first instability of the half-filled chain}
+Show that $Un_\uparrow n_\downarrow=\tfrac U4(n^2-m^2)$ on one site, with
+$n=n_\uparrow+n_\downarrow$ and $m=n_\uparrow-n_\downarrow$. Then take the half-filled chain
+$\varepsilon(k)=-2t\cos k$, with $\chi_0(0,0)=D(E_F)=1/(2\pi t)$ per spin. At which $U$ does
+\eqn{9.8} hold at $q=0$? Why is the instability at $q=\pi$ met first at low temperature?
+\end{problem}
+\begin{solution}
+For a fermion $n_\sigma^2=n_\sigma$, since the occupation is $0$ or $1$. So
+$n^2=n_\uparrow+n_\downarrow+2n_\uparrow n_\downarrow$ and
+$m^2=n_\uparrow+n_\downarrow-2n_\uparrow n_\downarrow$, and the difference is
+$n^2-m^2=4n_\uparrow n_\downarrow$. On the four states of the site, $|0\rangle$,
+$|{\uparrow}\rangle$, $|{\downarrow}\rangle$ and $|{\uparrow\downarrow}\rangle$, both sides give
+$0$, $0$, $0$ and $U$.
+
+At $q=0$ the condition is $U=1/D(E_F)=2\pi t\approx6.28t$, the value of the Stoner criterion of
+Session~\sesn{6} for this chain. At $q=\pi$ the two Fermi points $\pm\pi/2$ are joined by
+$2k_F=\pi$, and $\chi_0$ at $q=\pi$ grows as $D(E_F)\ln(1/T)$ as we cool down. It is
+$0.86/t$ at $T=0.02t$, $0.97/t$ at $T=0.01t$ and $1.08/t$ at $T=0.005t$. So the
+condition at $q=\pi$ is met at $U=1.16t$, $1.03t$ and $0.92t$, and this value goes to zero
+as $T\to0$. In mean field the half-filled chain then becomes an antiferromagnet at any $U>0$,
+long before the ferromagnet of $q=0$.
+
+In a calculation this means that we compute $\chi_0(q,0)$ on a k-path first. The position of its
+maximum tells which ordered state to start from in a self-consistent loop.
+\end{solution}
+
+\begin{problem}{Period and envelope of a Friedel oscillation}
+A spinless chain has $0.2$ electrons per site, and one impurity sits at $x=0$. Find the period
+of the Friedel oscillation of the density. Then find the factor by which its envelope falls from
+$x=10$ to $x=40$, and the same factor for a plane, which is $d=2$ in \eqn{9.9}.
+\end{problem}
+\begin{solution}
+In a spinless chain at zero temperature the filled states are the momenta $|k|<k_F$ of the zone
+$-\pi<k\le\pi$, so the number of electrons per site is $n=2k_F/2\pi=k_F/\pi$. For $n=0.2$ this
+gives $k_F=0.2\pi$. The density oscillates as $\cos(2k_Fx)=\cos(0.4\pi x)$, which has the period
+\begin{equation*}
+\frac{2\pi}{2k_F}=\frac{\pi}{k_F}=5\ \text{sites}.
+\end{equation*}
+
+In $d=1$ the envelope falls as $1/|x|$, so from $x=10$ to $x=40$ it falls by $40/10=4$. In
+$d=2$ it falls as $1/|x|^2$, so by $4^2=16$.
+
+This is how a map around an impurity is read. The distance between two ripples gives $k_F$, and
+with it the filling. An STM map gives the same period, since the local density of states at the
+Fermi level oscillates with the same $2k_F$.
+\end{solution}
+
+\begin{problem}{The bound state at half the gap}
+Use \eqn{9.10} to find the value of $\alpha$ where the bound state sits at half the gap,
+$E_b=\Delta/2$. Then show that $\alpha$ and $1/\alpha$ give bound states at opposite energies,
+$E_b(1/\alpha)=-E_b(\alpha)$.
+\end{problem}
+\begin{solution}
+We set $(1-\alpha^2)/(1+\alpha^2)=1/2$. This gives $2-2\alpha^2=1+\alpha^2$, so $\alpha^2=1/3$
+and
+\begin{equation*}
+\alpha=\frac{1}{\sqrt3}\approx0.58.
+\end{equation*}
+
+For the second part we replace $\alpha$ by $1/\alpha$ and multiply the numerator and the
+denominator by $\alpha^2$,
+\begin{equation*}
+E_b(1/\alpha)=\Delta\,\frac{1-\alpha^{-2}}{1+\alpha^{-2}}=\Delta\,\frac{\alpha^2-1}{\alpha^2+1}=-E_b(\alpha).
+\end{equation*}
+
+So $\alpha=1/\sqrt3$ and $\alpha=\sqrt3$ give $+\Delta/2$ and $-\Delta/2$, and the crossing
+at $\alpha=1$ is the point that this symmetry maps onto itself. The density of states has its
+peaks at $+E_b$ and $-E_b$ together, so the energy of the peaks alone does not tell whether an
+impurity is below or above the crossing.
+\end{solution}
+
+\begin{problem}{The IPR of an exponential state}
+A localized state of an infinite chain has the amplitude $\psi_n\propto e^{-|n|/\xi}$. Compute its
+$\mathrm{IPR}$ \eqn{9.12} for $\xi=10$ sites. Then show that for a large $\xi$ it is about
+$1/(2\xi)$, with no size of the chain in it.
+\end{problem}
+\begin{solution}
+We first normalize the state. The weight on site $n$ is $|\psi_n|^2=A^2e^{-2|n|/\xi}$, and the
+geometric series gives
+\begin{equation*}
+\sum_{n=-\infty}^{\infty}e^{-2|n|/\xi}=\frac{1+e^{-2/\xi}}{1-e^{-2/\xi}}=\coth\frac1\xi ,
+\end{equation*}
+so $A^2=1/\coth(1/\xi)$. The $\mathrm{IPR}$ needs the same sum with $4|n|/\xi$ in the
+exponent, which is $\coth(2/\xi)$, so
+\begin{equation*}
+\mathrm{IPR}=\frac{\coth(2/\xi)}{\coth^2(1/\xi)} .
+\end{equation*}
+
+For $\xi=10$ this is $5.066/10.033^2=0.0503$. For a large $\xi$ we use $\coth x\approx1/x$,
+which gives $\mathrm{IPR}\approx(\xi/2)/\xi^2=1/(2\xi)$, here $0.05$. The number of sites does
+not appear, since both sums are set by a few times $\xi$ sites around the center of the state.
+
+This is why the $\mathrm{IPR}$ of a localized state stays finite when the sample grows, while an
+extended state on a chain of $N$ sites has $\mathrm{IPR}\sim1/N$, which goes to zero. For this
+pure exponential, with $\xi$ much longer than one site, the $\mathrm{IPR}$ also gives the
+localization length, $\xi\approx1/(2\,\mathrm{IPR})$.
+\end{solution}

@@ -48,7 +48,7 @@ style.arrows(ax, xlabel=r'$\omega/\omega_0$', ylabel=r'$V_\mathrm{eff}$ in units
 ax.set_xticks([0, 1, 2]); ax.set_xticklabels(['0', '1', '2'])
 ax.set_yticks([-0.5, 0, 0.5]); ax.set_yticklabels([r'$-0.5$', '0', '0.5'])
 ax.tick_params(length=2.5, width=0.6)
-style.label(ax, 0.33, -2.0, 'attractive', color=style.ACCENT, fontsize=10)
+style.label(ax, 0.40, -2.15, 'attractive', color=style.ACCENT, fontsize=9)
 style.label(ax, 2.0, 1.3, 'repulsive', color=style.ACCENT, fontsize=10)
 style.label(ax, 2.45, Vc - 0.3, r'$V_c$', color=style.BROKEN, fontsize=10.5)
 style.label(ax, 2.6, 2.5, '(b) net sign', fontsize=10, ha='right')

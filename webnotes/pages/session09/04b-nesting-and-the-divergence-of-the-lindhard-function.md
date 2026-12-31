@@ -20,7 +20,7 @@ diverges as $T\to0$. In two dimensions, with no saddle point of the band at the 
 A saddle point of the band at the Fermi level also gives a divergence. The half-filled square lattice has both, the nesting at $Q=(\pi,\pi)$ and the saddle points $(\pi,0)$ and $(0,\pi)$, so $\chi_0(Q)$ grows as $\ln^2(1/T)$ and $\chi_0(0)$ as $\ln(1/T)$.
 :::
 
-::: {.steps title="The logarithm of the chain at 2kF"}
+::: {.steps title="The logarithm of the chain at twice the Fermi momentum"}
 Let us take a chain at a generic filling, with the Fermi points $\pm k_F$ and the Fermi velocity $v_F$. For $q=2k_F$ the terms that matter have $k$ close to $-k_F$, so we write $k=-k_F+p$ with a small $p$, and then $k+q=k_F+p$. Measured from the Fermi level, the two energies are $-v_Fp$ and $+v_Fp$, so the term of [(9.4)](#eq-9-4) is
 
 $$\frac{n_F(-v_Fp)-n_F(v_Fp)}{2v_Fp}=\frac{\tanh(v_Fp/2T)}{2v_Fp}.$$

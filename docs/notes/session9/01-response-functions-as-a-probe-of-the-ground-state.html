@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,11 +169,11 @@
   <article>
   <p class="crumb">Page 1 of 15 of this session</p>
 <h1 id="sec-9-1"><span class="num">9.1</span> Response functions as a probe of the ground state</h1>
-<p>If we perturb a material at one place and at one time, what does the signal at another place and time tell us about its ground state? We will now see that the relation between the two is contained in a response function, which is a property of the unperturbed material. In a clean material whose Hamiltonian does not change in time, it depends only on <span class="math inline">\(x&#39;-x\)</span> and <span class="math inline">\(t&#39;-t\)</span>, so each wavevector and frequency <span class="math inline">\((q,\omega)\)</span> responds alone.</p>
-<p>Let us first set up the general experiment, since it will come back in every example of this session. We make a small perturbation at position <span class="math inline">\(x\)</span> and time <span class="math inline">\(t\)</span>, and we measure some observable at another position <span class="math inline">\(x&#39;\)</span> and at a later time <span class="math inline">\(t&#39;\)</span>. What connects the two is the <strong>response function</strong>. Once we know it completely, we know how the material reacts to a perturbation applied at any place and at any time. We built a first version of this idea in Section <a href="../session3/02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#sec-3-2">3.2</a>, and in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> linear response gave the Hall conductivity. In this session we use it for most of the materials of the course.</p>
+<p>If we perturb a material at one place and at one time, what does the signal at another place and time tell us about its ground state? We will now see that the relation between the two is contained in a response function, which is a property of the unperturbed material. In a clean material whose Hamiltonian does not change in time, it depends only on <span class="math inline">\(x&#39;-x\)</span> and <span class="nobr"><span class="math inline">\(t&#39;-t\)</span>,</span> so each wavevector and frequency <span class="math inline">\((q,\omega)\)</span> responds alone.</p>
+<p>Let us first set up the general experiment, since it will come back in every example of this session. We make a small perturbation at position <span class="math inline">\(x\)</span> and time <span class="nobr"><span class="math inline">\(t\)</span>,</span> and we measure some observable at another position <span class="math inline">\(x&#39;\)</span> and at a later time <span class="nobr"><span class="math inline">\(t&#39;\)</span>.</span> What connects the two is the <strong>response function</strong>. Once we know it completely, we know how the material reacts to a perturbation applied at any place and at any time. We built a first version of this idea in Section <a href="../session3/02-linear-response-theory-and-how-a-measurement-reads-the-wavefunctions.html#sec-3-2">3.2</a>, and in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a> linear response gave the Hall conductivity. In this session we use it for most of the materials of the course.</p>
 <figure id="sch:s09:probe" class="schematic">
 <img src="../figures/web/session09/probe.svg" loading="lazy" alt="A chain of sites with a red arrow pointing into one site and a blue arrow pointing out of a distant site, joined by an arrow labeled with the response function." />
-<figcaption><strong>Schematic 9.2.</strong> The experiment of this section. We perturb the material at one place and one time, and we measure at another place and a later time. The response function is what connects the two. When the ground state has translational symmetry in space and in time, it depends only on the differences <span class="math inline">\(x&#39;-x\)</span> and <span class="math inline">\(t&#39;-t\)</span>, which is why we will use <span class="math inline">\((q,\omega)\)</span>.</figcaption>
+<figcaption><strong>Schematic 9.2.</strong> The experiment of this section. We perturb the material at one place and one time, and we measure at another place and a later time. The response function is what connects the two. When the ground state has translational symmetry in space and in time, it depends only on the differences <span class="math inline">\(x&#39;-x\)</span> and <span class="nobr"><span class="math inline">\(t&#39;-t\)</span>,</span> which is why we will use <span class="nobr"><span class="math inline">\((q,\omega)\)</span>.</span></figcaption>
 </figure>
 <p>This point of view does not depend on the observable that we choose, and the same formalism describes the following cases.</p>
 <ul>
@@ -178,28 +181,28 @@
 <li><p>A local magnetic moment or field, measured as a change in the local magnetization at another place, which gives the <strong>magnetic susceptibility</strong>.</p></li>
 <li><p>A local change of temperature, measured as a change of temperature at another place, which gives the <strong>thermal diffusivity</strong>, the thermal conductivity divided by the heat capacity per unit volume.</p></li>
 </ul>
-<p>There are also two different ways to do this experiment in the lab, and we will use both in this session. The first way is a real physical perturbation. If we replace one atom of a metal by an atom of a different element, we have created a real, localized impurity. As we will see in detail in Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a>, the <strong>Friedel oscillations</strong> that appear in the electronic density show us directly the Fermi surface of the material.</p>
+<p>There are also two different ways to do this experiment in the lab, and we will use both in this session. The first way is a real physical perturbation. If we replace one atom of a metal by an atom of a different element, we have created a real, localized impurity. As we will see in detail in Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a>, the <strong>Friedel oscillations</strong> that appear in the electronic density show us directly the Fermi surface of the material.</p>
 <p>In the second way, the measurement itself is the perturbation. We send a neutron, whose magnetic moment couples to the local moments of a magnetic material. The scattering cross-section that we record then gives directly the magnetic fluctuations of the material, and this is called inelastic neutron scattering. These two experiments look very different, but the formalism behind them is the same.</p>
-<p>Finally, a simplification makes almost everything below possible to compute. When the unperturbed Hamiltonian has translational symmetry in space and does not depend on time, the response function can only depend on <span class="math inline">\(x&#39;-x\)</span> and <span class="math inline">\(t&#39;-t\)</span>. We then Fourier transform to reciprocal space and frequency, <span class="math inline">\((q,\omega)\)</span>. You can think of a perturbation as a sum of waves, and each wave gives a response with its own wavevector and frequency, so we can study them one by one.</p>
+<p>Finally, a simplification makes almost everything below possible to compute. When the unperturbed Hamiltonian has translational symmetry in space and does not depend on time, the response function can only depend on <span class="math inline">\(x&#39;-x\)</span> and <span class="nobr"><span class="math inline">\(t&#39;-t\)</span>.</span> We then Fourier transform to reciprocal space and frequency, <span class="nobr"><span class="math inline">\((q,\omega)\)</span>.</span> You can think of a perturbation as a sum of waves, and each wave gives a response with its own wavevector and frequency, so we can study them one by one.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
-<p>To first order in a perturbation <span class="math inline">\(f(x,t)\)</span>, a material that is clean and does not change in time gives the response</p>
+<p>To first order in a perturbation <span class="nobr"><span class="math inline">\(f(x,t)\)</span>,</span> a material that is clean and does not change in time gives the response</p>
 <p><span class="math display">\[\delta A(x&#39;,t&#39;)=\int dx\,dt\;\chi(x&#39;-x,\,t&#39;-t)\,f(x,t),\]</span></p>
 <p>which after a Fourier transform becomes</p>
 <p><span class="math display">\[\delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega).\]</span></p>
-<p>So a perturbation at one <span class="math inline">\((q,\omega)\)</span> gives a response at the same <span class="math inline">\((q,\omega)\)</span> only. In a crystal it can also give one at <span class="math inline">\(q+G\)</span>, with <span class="math inline">\(G\)</span> a reciprocal lattice vector.</p>
+<p>So a perturbation at one <span class="math inline">\((q,\omega)\)</span> gives a response at the same <span class="math inline">\((q,\omega)\)</span> only. In a crystal it can also give one at <span class="nobr"><span class="math inline">\(q+G\)</span>,</span> with <span class="math inline">\(G\)</span> a reciprocal lattice vector.</p>
 </div>
 <div class="fold steps">
-<details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From a response in real space to one in (q, omega)</span></summary>
+<details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From a response in real space to one in (q, ω)</span></summary>
 <div class="fold-body">
 <p>The simplest case is a static response on a chain, where a perturbation <span class="math inline">\(f(n)\)</span> on the sites gives</p>
 <p><span class="math display">\[\delta A(n&#39;)=\sum_n\chi(n&#39;-n)\,f(n).\]</span></p>
-<p>We take a perturbation with one wavevector, <span class="math inline">\(f(n)=e^{iqn}\)</span>, and we write <span class="math inline">\(m=n&#39;-n\)</span>. The sum becomes</p>
+<p>We take a perturbation with one wavevector, <span class="nobr"><span class="math inline">\(f(n)=e^{iqn}\)</span>,</span> and we write <span class="nobr"><span class="math inline">\(m=n&#39;-n\)</span>.</span> The sum becomes</p>
 <p><span class="math display">\[\delta A(n&#39;)=\sum_m\chi(m)\,e^{iq(n&#39;-m)}=\Big(\sum_m\chi(m)\,e^{-iqm}\Big)\,e^{iqn&#39;}=\chi(q)\,e^{iqn&#39;},\]</span></p>
-<p>meaning that the response has the same wavevector <span class="math inline">\(q\)</span> as the perturbation, with the amplitude <span class="math inline">\(\chi(q)\)</span>. A general perturbation is a sum of such waves, <span class="math inline">\(f(n)=\int\frac{dq}{2\pi}\,f(q)\,e^{iqn}\)</span> with <span class="math inline">\(q\)</span> in the Brillouin zone, and each wave responds alone, so that <span class="math inline">\(\delta A(q)=\chi(q)\,f(q)\)</span>. The sum over <span class="math inline">\(n\)</span> is what is called a convolution, and the Fourier transform turns it into a product.</p>
-<p>In time the same steps with <span class="math inline">\(e^{-i\omega t}\)</span> give <span class="math inline">\(\delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega)\)</span>, as long as <span class="math inline">\(\chi\)</span> depends only on <span class="math inline">\(t&#39;-t\)</span>. Near a wall or an impurity <span class="math inline">\(\chi\)</span> depends on <span class="math inline">\(n\)</span> and <span class="math inline">\(n&#39;\)</span> separately, and we cannot pull out the factor <span class="math inline">\(e^{iqn&#39;}\)</span>, so a perturbation at <span class="math inline">\(q\)</span> also gives a response at other wavevectors.</p>
+<p>meaning that the response has the same wavevector <span class="math inline">\(q\)</span> as the perturbation, with the amplitude <span class="nobr"><span class="math inline">\(\chi(q)\)</span>.</span> A general perturbation is a sum of such waves, <span class="math inline">\(f(n)=\int\frac{dq}{2\pi}\,f(q)\,e^{iqn}\)</span> with <span class="math inline">\(q\)</span> in the Brillouin zone, and each wave responds alone, so that <span class="nobr"><span class="math inline">\(\delta A(q)=\chi(q)\,f(q)\)</span>.</span> The sum over <span class="math inline">\(n\)</span> is what is called a convolution, and the Fourier transform turns it into a product.</p>
+<p>In time the same steps with <span class="math inline">\(e^{-i\omega t}\)</span> give <span class="nobr"><span class="math inline">\(\delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega)\)</span>,</span> as long as <span class="math inline">\(\chi\)</span> depends only on <span class="nobr"><span class="math inline">\(t&#39;-t\)</span>.</span> Near a wall or an impurity <span class="math inline">\(\chi\)</span> depends on <span class="math inline">\(n\)</span> and <span class="math inline">\(n&#39;\)</span> separately, and we cannot pull out the factor <span class="nobr"><span class="math inline">\(e^{iqn&#39;}\)</span>,</span> so a perturbation at <span class="math inline">\(q\)</span> also gives a response at other wavevectors.</p>
 </div>
 </details>
 </div>
@@ -210,12 +213,12 @@ Question
 <div class="quiz-q">
 <p>A perturbation <span class="math inline">\(f(x)\)</span> on an infinite clean chain gives the response</p>
 <p><span class="math display">\[\delta A(x&#39;)=\sum_x\chi(x,x&#39;)\,f(x).\]</span></p>
-<p>We move the perturbation and the measurement by ten sites, and nothing changes. What does this tell us about <span class="math inline">\(\chi\)</span>?</p>
+<p>We move the perturbation and the measurement by ten sites, and nothing changes. What does this tell us about <span class="nobr"><span class="math inline">\(\chi\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\chi(x,x&#39;)=\chi(x&#39;-x)\)</span>, so each wavevector <span class="math inline">\(q\)</span> responds alone.</li>
-<li><span class="math inline">\(\chi(x,x&#39;)\)</span> must vanish when <span class="math inline">\(x&#39;\)</span> is far from <span class="math inline">\(x\)</span>.</li>
+<li><span class="nobr"><span class="math inline">\(\chi(x,x&#39;)=\chi(x&#39;-x)\)</span>,</span> so each wavevector <span class="math inline">\(q\)</span> responds alone.</li>
+<li><span class="math inline">\(\chi(x,x&#39;)\)</span> must vanish when <span class="math inline">\(x&#39;\)</span> is far from <span class="nobr"><span class="math inline">\(x\)</span>.</span></li>
 <li><span class="math inline">\(\chi(x,x&#39;)\)</span> depends on <span class="math inline">\(x\)</span> and <span class="math inline">\(x&#39;\)</span> as two independent variables.</li>
 </ol>
 </div>
@@ -223,7 +226,7 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. Take the pairs <span class="math inline">\((x,x&#39;)=(0,5)\)</span> and <span class="math inline">\((10,15)\)</span>. Both have <span class="math inline">\(x&#39;-x=5\)</span> and the same response, so <span class="math inline">\(\chi\)</span> is a function of one variable. A perturbation <span class="math inline">\(f(x)=e^{iqx}\)</span> then gives <span class="math inline">\(\delta A(x&#39;)=\chi(q)\,e^{iqx&#39;}\)</span>, with the same <span class="math inline">\(q\)</span>.</p></li>
+<p>This is true. Take the pairs <span class="math inline">\((x,x&#39;)=(0,5)\)</span> and <span class="nobr"><span class="math inline">\((10,15)\)</span>.</span> Both have <span class="math inline">\(x&#39;-x=5\)</span> and the same response, so <span class="math inline">\(\chi\)</span> is a function of one variable. A perturbation <span class="math inline">\(f(x)=e^{iqx}\)</span> then gives <span class="nobr"><span class="math inline">\(\delta A(x&#39;)=\chi(q)\,e^{iqx&#39;}\)</span>,</span> with the same <span class="nobr"><span class="math inline">\(q\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. A response that depends only on <span class="math inline">\(x&#39;-x\)</span> can still be constant at all distances, which translational symmetry allows. Symmetry alone does not fix the decay.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
@@ -237,7 +240,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>We lower the onsite energy of site <span class="math inline">\(x\)</span> by <span class="math inline">\(\delta\mu\)</span>. The density at site <span class="math inline">\(x&#39;\)</span> changes by <span class="math inline">\(\chi(x,x&#39;)\,\delta\mu\)</span>. Each map shows <span class="math inline">\(\chi(x,x&#39;)\)</span> of a ring of 40 sites, in units of <span class="math inline">\(1/t\)</span>. Which ring is clean?</p>
+<p>We lower the onsite energy of site <span class="math inline">\(x\)</span> by <span class="nobr"><span class="math inline">\(\delta\mu\)</span>.</span> The density at site <span class="math inline">\(x&#39;\)</span> changes by <span class="nobr"><span class="math inline">\(\chi(x,x&#39;)\,\delta\mu\)</span>.</span> Each map shows <span class="math inline">\(\chi(x,x&#39;)\)</span> of a ring of 40 sites, in units of <span class="nobr"><span class="math inline">\(1/t\)</span>.</span> Which ring is clean?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -250,15 +253,15 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. An onsite energy <span class="math inline">\(2t\)</span> sits at <span class="math inline">\(x=20\)</span>, and the stripes break on the row and the column of that site. The computed values are <span class="math inline">\(\chi(20,20)=0.09/t\)</span> on that site and <span class="math inline">\(0.25/t\)</span> far from it, at <span class="math inline">\(x=0\)</span>. So the response depends on where we perturb, and not only on the distance.</p></li>
+<p>This is false. An onsite energy <span class="math inline">\(2t\)</span> sits at <span class="nobr"><span class="math inline">\(x=20\)</span>,</span> and the stripes break on the row and the column of that site. The computed values are <span class="math inline">\(\chi(20,20)=0.09/t\)</span> on that site and <span class="math inline">\(0.25/t\)</span> far from it, at <span class="nobr"><span class="math inline">\(x=0\)</span>.</span> So the response depends on where we perturb, and not only on the distance.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Every site has a random onsite energy between <span class="math inline">\(-1.5t\)</span> and <span class="math inline">\(1.5t\)</span>. The color then changes along the lines next to the diagonal, so two perturbations at the same distance give different responses.</p></li>
+<p>This is false. Every site has a random onsite energy between <span class="math inline">\(-1.5t\)</span> and <span class="nobr"><span class="math inline">\(1.5t\)</span>.</span> The color then changes along the lines next to the diagonal, so two perturbations at the same distance give different responses.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. Each line parallel to the diagonal has one color, so <span class="math inline">\(\chi(x,x&#39;)\)</span> depends only on <span class="math inline">\(x&#39;-x\)</span>. The computed value on the diagonal is <span class="math inline">\(0.25/t\)</span> on every site.</p></li>
+<p>This is true. Each line parallel to the diagonal has one color, so <span class="math inline">\(\chi(x,x&#39;)\)</span> depends only on <span class="nobr"><span class="math inline">\(x&#39;-x\)</span>.</span> The computed value on the diagonal is <span class="math inline">\(0.25/t\)</span> on every site.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>The three rings have the hopping <span class="math inline">\(t\)</span>, the chemical potential <span class="math inline">\(\mu=0\)</span> at the center of the band and the temperature <span class="math inline">\(0.05t\)</span>. They share one color scale, which ends at <span class="math inline">\(\pm0.1/t\)</span>, so the diagonal is dark red in all three maps. Only in the clean ring is <span class="math inline">\(\chi\)</span> a function of <span class="math inline">\(x&#39;-x\)</span> alone, which is what allows us to use one <span class="math inline">\(\chi(q)\)</span> for each wavevector.</p>
+<p>The three rings have the hopping <span class="nobr"><span class="math inline">\(t\)</span>,</span> the chemical potential <span class="math inline">\(\mu=0\)</span> at the center of the band and the temperature <span class="nobr"><span class="math inline">\(0.05t\)</span>.</span> They share one color scale, which ends at <span class="nobr"><span class="math inline">\(\pm0.1/t\)</span>,</span> so the diagonal is dark red in all three maps. Only in the clean ring is <span class="math inline">\(\chi\)</span> a function of <span class="math inline">\(x&#39;-x\)</span> alone, which is what allows us to use one <span class="math inline">\(\chi(q)\)</span> for each wavevector.</p>
 </div>
 </details>
 </div>
@@ -266,14 +269,14 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>A chain has the static response <span class="math inline">\(\chi(n)=e^{-|n|/\xi}\)</span> between two sites a distance <span class="math inline">\(n\)</span> apart. Compute <span class="math inline">\(\chi(q)=\sum_n\chi(n)\,e^{-iqn}\)</span>, and evaluate it for <span class="math inline">\(\xi=1\)</span> at <span class="math inline">\(q=0\)</span> and at <span class="math inline">\(q=\pi\)</span>.</p>
+<p>A chain has the static response <span class="math inline">\(\chi(n)=e^{-|n|/\xi}\)</span> between two sites a distance <span class="math inline">\(n\)</span> apart. Compute <span class="nobr"><span class="math inline">\(\chi(q)=\sum_n\chi(n)\,e^{-iqn}\)</span>,</span> and evaluate it for <span class="math inline">\(\xi=1\)</span> at <span class="math inline">\(q=0\)</span> and at <span class="nobr"><span class="math inline">\(q=\pi\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>We write <span class="math inline">\(a=e^{-1/\xi}\)</span>. The sum splits into <span class="math inline">\(n\geq0\)</span> and <span class="math inline">\(n&lt;0\)</span>, which are two geometric series,</p>
+<p>We write <span class="nobr"><span class="math inline">\(a=e^{-1/\xi}\)</span>.</span> The sum splits into <span class="math inline">\(n\geq0\)</span> and <span class="nobr"><span class="math inline">\(n&lt;0\)</span>,</span> which are two geometric series,</p>
 <p><span class="math display">\[\chi(q)=\sum_{n\geq0}a^n e^{-iqn}+\sum_{n\geq1}a^n e^{iqn}=\frac{1}{1-ae^{-iq}}+\frac{ae^{iq}}{1-ae^{iq}}=\frac{1-a^2}{1-2a\cos q+a^2}.\]</span></p>
-<p>At <span class="math inline">\(q=0\)</span> this is <span class="math inline">\((1+a)/(1-a)=\coth\big(1/(2\xi)\big)\)</span>, and at <span class="math inline">\(q=\pi\)</span> it is <span class="math inline">\((1-a)/(1+a)=\tanh\big(1/(2\xi)\big)\)</span>. For <span class="math inline">\(\xi=1\)</span> we get <span class="math inline">\(\chi(0)=\coth(1/2)\approx2.16\)</span> and <span class="math inline">\(\chi(\pi)=\tanh(1/2)\approx0.46\)</span>.</p>
-<p>So a response with one length <span class="math inline">\(\xi\)</span> in real space is a peak at <span class="math inline">\(q=0\)</span> in reciprocal space. For a long <span class="math inline">\(\xi\)</span> the peak has the half width <span class="math inline">\(1/\xi\)</span>, since <span class="math inline">\(\chi(q)\)</span> falls to half of <span class="math inline">\(\chi(0)\)</span> at about <span class="math inline">\(q=1/\xi\)</span>. A probe of the <span class="math inline">\(q\)</span> dependence, such as neutron scattering for the magnetic response, reads the length <span class="math inline">\(\xi\)</span> from the width of this peak.</p>
+<p>At <span class="math inline">\(q=0\)</span> this is <span class="nobr"><span class="math inline">\((1+a)/(1-a)=\coth\big(1/(2\xi)\big)\)</span>,</span> and at <span class="math inline">\(q=\pi\)</span> it is <span class="nobr"><span class="math inline">\((1-a)/(1+a)=\tanh\big(1/(2\xi)\big)\)</span>.</span> For <span class="math inline">\(\xi=1\)</span> we get <span class="math inline">\(\chi(0)=\coth(1/2)\approx2.16\)</span> and <span class="nobr"><span class="math inline">\(\chi(\pi)=\tanh(1/2)\approx0.46\)</span>.</span></p>
+<p>So a response with one length <span class="math inline">\(\xi\)</span> in real space is a peak at <span class="math inline">\(q=0\)</span> in reciprocal space. For a long <span class="math inline">\(\xi\)</span> the peak has the half width <span class="nobr"><span class="math inline">\(1/\xi\)</span>,</span> since <span class="math inline">\(\chi(q)\)</span> falls to half of <span class="math inline">\(\chi(0)\)</span> at about <span class="nobr"><span class="math inline">\(q=1/\xi\)</span>.</span> A probe of the <span class="math inline">\(q\)</span> dependence, such as neutron scattering for the magnetic response, reads the length <span class="math inline">\(\xi\)</span> from the width of this peak.</p>
 </div>
 </details>
 </div>
@@ -283,9 +286,9 @@ Problem
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="03-linear-response-and-perturbation-theory-in-detail.html#sec-9-3">9.3</a> the response function becomes the first-order coefficient of perturbation theory.</li>
-<li>In Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a> a real impurity is the perturbation, and the Friedel oscillation shows the Fermi surface.</li>
-<li>In Section <a href="../session10/07-hamiltonian-learning-as-the-inverse-of-the-first-step-of-session-1.html#sec-10-7">10.7</a> a measured response, such as a neutron-scattering structure factor, is the input from which a network infers the Hamiltonian.</li>
+<li>In Section <a href="03-linear-response-and-perturbation-theory-in-detail.html#sec-9-3">9.3</a> the response function becomes the first-order coefficient of perturbation theory.</li>
+<li>In Section <a href="06-impurities-as-diagnostics-i-friedel-oscillations-in-a-metal.html#sec-9-6">9.6</a> a real impurity is the perturbation, and the Friedel oscillation shows the Fermi surface.</li>
+<li>In Section <a href="../session10/07-hamiltonian-learning-as-the-inverse-of-the-first-step-of-session-1.html#sec-10-7">10.7</a> a measured response, such as a neutron-scattering structure factor, is the input from which a network infers the Hamiltonian.</li>
 </ul>
 </div>
 

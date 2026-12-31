@@ -4,7 +4,7 @@ In the last session the Hubbard model with an attractive interaction gave a supe
 happens on the repulsive side, and what are the excitations of the magnets that it gives? In this
 session we change the sign of the interaction, and the same Hamiltonian gives magnetism.
 
-We start from the mean-field treatment of Section 1.14, which showed that a magnet is a
+We start from the mean-field treatment of Section~\secn{1.14}, which showed that a magnet is a
 symmetry-broken state. First we will solve the Hubbard chain numerically, and we will see that the
 ferromagnet and the antiferromagnet are two self-consistent solutions of the same Hamiltonian, which
 compete in energy. Then we will find the value of the interaction above which a uniform
@@ -15,12 +15,14 @@ and only their spins are left. The Hamiltonian of these spins is the Heisenberg 
 
 After this we will ask about the \emph{excitations} on top of a magnetically ordered state. These
 are magnons, the magnetic analogue of a phonon, and we will construct them with the
-Holstein-Primakoff transformation. Once magnons have a band structure, the tools of Session 3 apply
-to them too, which are the Chern number (3.4), the bulk-boundary correspondence of Section 3.7 and
-the Haldane model of Section 3.10. This gives topological magnon bands.
+Holstein-Primakoff transformation. Once magnons have a band structure, the tools of Session~\sesn{3} apply
+to them too, which are the Chern number \eqn{3.4}, the bulk-boundary correspondence of Section~\secn{3.7} and
+the Haldane model of Section~\secn{3.10}. This gives topological magnon bands.
 
 All the magnets of this session break time-reversal symmetry. The quantum magnets that do not break
-it, with their spinons, are only previewed here, and they are the topic of Session 8.
+it, with their spinons, are only previewed here, and they are the topic of Session~\sesn{8}.
+
+\sessionmap{06}
 
 \section{Two classes of magnets and their excitations}
 
@@ -37,7 +39,7 @@ The second class contains the magnets that do \emph{not} break time-reversal sym
 classically. These are quantum magnets, and quantum spin liquids are among them. They have a local
 moment on every site, but the spins are in a quantum superposition and do not form a static
 classical arrangement, so time-reversal symmetry does not need to be broken overall. A related case
-is the heavy-fermion Kondo system of Section 8.11, where such local moments sit in a sea of
+is the heavy-fermion Kondo system of Section~\secn{8.11}, where such local moments sit in a sea of
 itinerant metallic electrons. Typical materials of the three families are iron for the family of
 ferromagnets and antiferromagnets, herbertsmithite for quantum spin liquids and samarium hexaboride
 SmB$_6$ for heavy-fermion insulators.
@@ -52,12 +54,12 @@ but a magnon can still carry spin and heat across it.
 Quantum magnets have instead \textbf{spinons}, which are spin-$1/2$ and charge-neutral excitations.
 They are sometimes called half an electron, since the spin and the charge degrees of freedom of the
 electron have in practice separated. In the rest of this session we will construct magnons in
-detail. Spinons are constructed in Section 8.9 of Session 8.
+detail. Spinons are constructed in Section~\secn{8.9} of Session~\sesn{8}.
 
 \section{A recap of symmetry breaking and the mean-field philosophy}
 
-We have already seen spontaneous symmetry breaking in Section 1.11, and we have used it in mean field
-in Sections 1.13 to 1.15 and in Session 5. Let us state the idea once more before we apply it to magnetism.
+We have already seen spontaneous symmetry breaking in Section~\secn{1.11}, and we have used it in mean field
+in Sections~\secn{1.13} to \secn{1.15} and in Session~\sesn{5}. Let us state the idea once more before we apply it to magnetism.
 Many-body interactions can spontaneously break a symmetry that the Hamiltonian itself has. Three
 cases appear in the whole course. Magnets break time-reversal symmetry, and they also break
 spin-rotation symmetry, since a magnetic moment breaks both. Charge density waves break the
@@ -78,36 +80,36 @@ which is one of the reasons why magnetism is so common in nature.
 
 \section{The Hubbard model and mean-field magnetism, revisited}
 
-The minimal Hamiltonian for all of this is the one-dimensional Hubbard chain that we first saw in
-equation (1.7) of Session 1,
-
+What does mean-field theory do with a repulsive interaction $U$? The minimal Hamiltonian for all of this is the one-dimensional Hubbard chain that we first saw in
+equation \eqn{1.7} of Session~\sesn{1},
 \begin{equation}
 H = -t\sum_{n,\sigma}\left(c_{n\sigma}^\dagger c_{n+1,\sigma} + \text{h.c.}\right) + U\sum_n c_{n\uparrow}^\dagger c_{n\uparrow}\, c_{n\downarrow}^\dagger c_{n\downarrow},
 \end{equation}
-
 which is the hopping $t$ plus a purely local onsite density-density interaction between opposite
 spins, called the Hubbard term. A negative $U$, which is attractive, gives rise to
-superconductivity, which was the topic of Session 5. A positive $U$, which is repulsive, gives rise
+superconductivity, which was the topic of Session~\sesn{5}. A positive $U$, which is repulsive, gives rise
 to magnetism, which is our topic in this session.
 
 The mean-field decoupling is done in the same way as before. We replace $c_{n\uparrow}^\dagger
 c_{n\uparrow}$ and $c_{n\downarrow}^\dagger c_{n\downarrow}$ by their expectation values, and we
 obtain a bilinear Hamiltonian with onsite energies that depend on the spin. A spin-up electron then
 feels the average density of the spin-down electrons, and a spin-down electron feels the one of the
-spin-up electrons. Nothing forces these two expectation values to be equal, and the difference
-between them is the magnetization,
+spin-up electrons. Nothing forces these two expectation values to be equal.
 
+\begin{keybox}
+The magnetization of a site is the difference of its two spin densities,
 \begin{equation}
 m = \langle c_\uparrow^\dagger c_\uparrow\rangle - \langle c_\downarrow^\dagger c_\downarrow\rangle,
 \end{equation}
+which plays the role of an exchange field. In mean field it splits the two spins by $Um$.
+\end{keybox}
 
-which plays the role of an exchange field. In a schematic form, the resulting mean-field Hamiltonian
-is $H_\text{MF} \sim -\tfrac{U}{2}\, m\, c^\dagger\sigma_z c$, where $c=(c_\uparrow,c_\downarrow)$
-and $\sigma_z$ is the $z$ component of the vector $\boldsymbol\sigma$ of Pauli matrices. So the
-exchange field splits the two spins by $Um$. Self-consistency gives $m=0$ for $U<0$, and in the
-half-filled chain a magnetic solution with $m\neq 0$ for every $U>0$, as in Section 1.14.
+In a schematic form, the resulting mean-field Hamiltonian is $H_\text{MF} \sim -\tfrac{U}{2}\, m\,
+c^\dagger\sigma_z c$, where $c=(c_\uparrow,c_\downarrow)$ and $\sigma_z$ is the $z$ component of the
+vector $\boldsymbol\sigma$ of Pauli matrices. Self-consistency gives $m=0$ for $U<0$, and in the
+half-filled chain a magnetic solution with $m\neq 0$ for every $U>0$, as in Section~\secn{1.14}.
 
-Why can the magnet point in any direction? In (6.2) we used the $z$ axis, but nothing in this
+Why can the magnet point in any direction? In \eqn{6.2} we used the $z$ axis, but nothing in this
 construction chooses it. For a single site, the Hubbard interaction can be rewritten exactly in
 terms of the local spin operator $\mathbf{S} = \tfrac12 c_\alpha^\dagger
 \boldsymbol\sigma_{\alpha\beta} c_\beta$ and the total occupation $n = n_\uparrow + n_\downarrow$,
@@ -120,25 +122,29 @@ Mean-field theory then factorizes the quadratic operator $\mathbf{S}^2$ in the s
 product of two operators, $\mathbf{S}^2 \approx 2\langle\mathbf{S}\rangle\cdot\mathbf{S} -
 \langle\mathbf{S}\rangle^2$. The resulting exchange field points along $\mathbf{m} \equiv
 2\langle\mathbf{S}\rangle$, in \emph{any} direction where this expectation value is nonzero. Its
-component $m_z=2\langle S^z\rangle$ is the $m$ of (6.2). If we choose $\langle c_\uparrow^\dagger
-c_\uparrow\rangle \neq \langle c_\downarrow^\dagger c_\downarrow\rangle$, as in (6.2), we select
+component $m_z=2\langle S^z\rangle$ is the $m$ of \eqn{6.2}. If we choose $\langle c_\uparrow^\dagger
+c_\uparrow\rangle \neq \langle c_\downarrow^\dagger c_\downarrow\rangle$, as in \eqn{6.2}, we select
 $m_z\neq 0$. If we choose instead $\langle c_\uparrow^\dagger c_\downarrow\rangle \neq 0$, we select
 $m_x$ or $m_y$. So mean field gives magnets with a magnetization along any direction in space, and
 this includes noncollinear arrangements where $\mathbf{m}$ points in different directions on
 different sites.
 
-Mean field can only be trusted when $U \ll t$. We will see in Section 6.6 that a uniform magnetization
-usually needs the opposite regime, and this is the reason why the strongly localized limit, from Section 6.7 on, is
+The decoupling of $\mathbf S^2$ fixes only the direction of the field. For its size we
+use the decoupling of the densities, because the one of $\mathbf S^2$ splits the two spins by
+$\tfrac23Um$ and not by $Um$.
+
+Mean field can only be trusted when $U \ll t$. We will see in Section~\secn{6.6} that a uniform magnetization
+usually needs the opposite regime, and this is the reason why the strongly localized limit, from Section~\secn{6.7} on, is
 so important.
 
 \section{Exchange splitting and antiferromagnetic order in numerical mean-field theory}
 
-Let us now see the method of Section 6.3 in a real calculation, first for a ferromagnet away from
+Let us now see the method of Section~\secn{6.3} in a real calculation, first for a ferromagnet away from
 half filling and then for an antiferromagnet at half filling. First we take the one-dimensional
-chain (6.1) with a unit cell of one site, $n=0.2$ electrons per site and $U=4t$, and we solve it
+chain \eqn{6.1} with a unit cell of one site, $n=0.2$ electrons per site and $U=4t$, and we solve it
 self-consistently. The spin-up band, which is occupied up to the chemical potential, is at lower
 energy than the spin-down band, which is empty at this filling. The splitting between them is the
-$Um$ of Section 6.3. It is called the \textbf{exchange splitting}, and it grows with $U$. Only
+$Um$ of Section~\secn{6.3}. It is called the \textbf{exchange splitting}, and it grows with $U$. Only
 spin-up states are occupied, so this is a fully polarized ferromagnetic solution with $m\neq 0$.
 
 Now we take a unit cell with two sites, and we work at half filling. At $U=0$ there are two bands,
@@ -152,7 +158,7 @@ without a gap. The reason is that the states that the gap pushes down are the oc
 \begin{notebookbox}{\texttt{session6.ipynb}, ``(Reminder) Bandstructure of a tight binding chain with two sites'' and ``(Exercise) Magnetic order driven by interactions in a chain''}
 Start from the band structure of the two-site chain without interactions, which is the metallic case
 with a crossing. Then turn on $U$ and see how the mean-field gap opens and how the spin pattern in
-real space becomes antiferromagnetic, which reproduces the exchange splitting of (6.2) directly. The
+real space becomes antiferromagnetic, which reproduces the exchange splitting of \eqn{6.2} directly. The
 ferromagnetic case with one site per cell and $n=0.2$, which is \texttt{filling=0.1}, is the
 companion calculation, and it is in the cell ``(Exercise) Intermediate coupling regime and Stoner
 instability''.
@@ -160,7 +166,7 @@ instability''.
 
 \section{Competition between the ferromagnet and the antiferromagnet}
 
-At half filling the Hubbard chain (6.1) has \emph{two} kinds of self-consistent solution at the same
+At half filling the Hubbard chain \eqn{6.1} has \emph{two} kinds of self-consistent solution at the same
 $U$. The first is a uniform solution, with one site per cell and without the gap of the doubled
 cell. Its lowest state is the paramagnet below $U=16t/\pi\approx5.1t$ and a fully polarized
 ferromagnet above it, where the spin-up band is full and the spin-down band is empty. The second is
@@ -181,7 +187,7 @@ with it. However, when $U$ keeps growing, the difference starts to \emph{decreas
 not what one would expect. The reason is that at large $U$ both states have one electron on each
 site, and only the hopping makes a difference between them. In the limit $U\to\infty$, where the
 hopping can be neglected, the two configurations become degenerate. Numerically, the difference
-follows a $1/U$ form, and in Section 6.8 we will derive this law from an independent calculation
+follows a $1/U$ form, and in Section~\secn{6.8} we will derive this law from an independent calculation
 with two sites.
 
 \section{The Stoner threshold as a criterion for magnetism}
@@ -193,67 +199,71 @@ one is larger than the one that we put in, the magnet grows by itself.
 
 Let us write this loop as an equation. The mean-field bands are $E_\sigma(\mathbf{k}) =
 E(\mathbf{k}) - \sigma\, \tfrac{U}{2}m$ for $\sigma=\pm1$, meaning spin up and down, where $m$ is
-the self-consistent magnetization of (6.2). With the Fermi function $n_F$ at zero temperature, which
+the self-consistent magnetization of \eqn{6.2}. With the Fermi function $n_F$ at zero temperature, which
 is one for the filled states and zero for the empty ones, the self-consistency condition is
-
 \begin{equation*}
 m = \sum_{\mathbf k}\Big[n_F\big(E(\mathbf k)-\tfrac{U}{2}m\big) - n_F\big(E(\mathbf k)+\tfrac{U}{2}m\big)\Big].
 \end{equation*}
 
 The sum is normalized by the number of momenta, so it is a sum per site. If we expand the right-hand
-side for small $m$ we obtain $m \approx U\,m\,D(E_F)$, where $D(E_F)$ is the density of states per
-spin and per site at the Fermi level. This is the $g(\omega)$ of (2.16) at $\omega=E_F$. The trivial
+side for small $m$ we obtain $m \approx U\,m\,D(E_F)$, with $D(E_F)$ the density of states
+$g(\omega)$ of \eqn{2.16} at $\omega=E_F$. The trivial
 solution $m=0$ always exists, but a \emph{nontrivial} solution appears when the linear coefficient
-reaches one, which gives the condition
+reaches one.
 
+\begin{keybox}
+The nonmagnetic state is unstable towards a uniform magnetization when
 \begin{equation}
 U\, D(E_F) \geq 1.
 \end{equation}
+Here $D(E_F)$ is the density of states per spin and per site at the Fermi level. The product
+decides, and not $U$ alone.
+\end{keybox}
 
 This condition is called the Stoner criterion. Below the threshold a small magnetization dies away,
 so the state with $m=0$ is stable against it. Above the threshold the nonmagnetic solution becomes
-unstable, and a finite $m$ appears spontaneously. The product decides, and not $U$ alone.
+unstable, and a finite $m$ appears spontaneously.
 
 This is the reason why some metals with a sizable Coulomb repulsion, such as aluminum or lead, stay
-nonmagnetic. Their density of states at the Fermi level is too small for the product in (6.3) to
+nonmagnetic. Their density of states at the Fermi level is too small for the product in \eqn{6.3} to
 reach one. Iron and cobalt, on the other hand, have a large density of states from their narrow $d$
 bands together with a sizable effective $U$, so they are clearly above the threshold. Note that
-(6.3) is a criterion for a uniform magnetization. The staggered moment of the half-filled chain of
-Section 6.4 needs no threshold.
+\eqn{6.3} is a criterion for a uniform magnetization. The staggered moment of the half-filled chain of
+Section~\secn{6.4} needs no threshold.
 
 Figure~\ref{fig:s06:stoner} shows why a nontrivial solution only exists above the threshold, for a
 model of $f(m)$, the right-hand side of the self-consistency condition, where the magnetization
 grows continuously. In the numerics of the chain we see the threshold too. The self-consistent
 magnetization stays at zero below a critical $U$, and it is finite above it. In mean field it does
 not grow continuously, since the uniform chain jumps to the full moment. At $n=0.2$ it jumps from
-$m=0$ to $m=0.2$ at $U=1.93t$, just below the value $1.94t$ of (6.3). Close to this value the cell
+$m=0$ to $m=0.2$ at $U=1.93t$, just below the value $1.94t$ of \eqn{6.3}. Close to this value the cell
 of the notebook can end at a moment between $0$ and $0.2$, for a state above $m=0$ in energy that
 the finite k-mesh keeps.
 
 \input{figures/s06f01_stoner}
 
 \begin{notebookbox}{\texttt{session6.ipynb}, ``(Exercise) Intermediate coupling regime and Stoner instability''}
-Reproduce the threshold behavior of (6.3) directly. Compute the self-consistent magnetization as a
+Reproduce the threshold behavior of \eqn{6.3} directly. Compute the self-consistent magnetization as a
 function of $U$, and find the critical interaction at which $m$ first becomes nonzero.
 \end{notebookbox}
 
 \begin{notebookbox}{\texttt{session6.ipynb}, ``(Exercise) Magnetism in flat bands''}
 In principle, a flat band has a divergent density of states at $E_F$, so the Stoner product $U
-D(E_F)$ in (6.3) is above the threshold for practically any $U>0$. This exercise is the natural
+D(E_F)$ in \eqn{6.3} is above the threshold for practically any $U>0$. This exercise is the natural
 numerical extension of the Stoner criterion, since a flat-band system is the case where it is
 easiest for magnetism to appear.
 \end{notebookbox}
 
-One important consequence ends this section and starts the next one. From (6.3), a uniform
+One important consequence ends this section and starts the next one. From \eqn{6.3}, a uniform
 magnetization needs $U D(E_F) \gtrsim 1$, and for a reasonable bandwidth this usually means that $U$
 has to be comparable to $t$ or larger. However, mean-field theory itself is only reliable for
-$U \ll t$, as we saw in Section 6.3. So the regime where this magnetism appears is the same regime
+$U \ll t$, as we saw in Section~\secn{6.3}. So the regime where this magnetism appears is the same regime
 where the method that we have been using stops working. We need a different approach for $U \gg t$,
 and we construct it in the rest of this session.
 
 \section{The strongly localized limit, where mean field breaks down}
 
-Let us look again at the half-filled chain of Section 6.4, but now we follow the magnetization per
+Let us look again at the half-filled chain of Section~\secn{6.4}, but now we follow the magnetization per
 site as $U$ grows from zero to very large values. At $U=0$ there is no interaction and $m=0$. When
 $U$ increases, $m$ grows, and for $U\to\infty$ it saturates at exactly one Bohr magneton per site.
 This is a full localized spin-$1/2$ moment on every site, and the moments point in alternating
@@ -307,38 +317,72 @@ The singlet combination
 $|S\rangle=\tfrac{1}{\sqrt2}(|\!\uparrow,\downarrow\rangle-|\!\downarrow,\uparrow\rangle)$ is
 different. The hopping \emph{can} connect it to the symmetric combination with double occupation,
 $|D\rangle=\tfrac{1}{\sqrt2}(|\!\uparrow\downarrow,0\rangle+|0,\uparrow\downarrow\rangle)$, with
-matrix element $\langle D|H_t|S\rangle = -2t$. In the two-dimensional subspace
-$\{|S\rangle,|D\rangle\}$, the Hamiltonian is exactly
+matrix element $\langle D|H_t|S\rangle = -2t$.
 
+Where does the $-2t$ come from? We fix the order of the operators in the basis, with the operator of
+site $0$ first,
+\begin{equation*}
+\begin{aligned}
+|\!\uparrow,\downarrow\rangle&=c^\dagger_{0\uparrow}c^\dagger_{1\downarrow}|0\rangle, & |\!\downarrow,\uparrow\rangle&=c^\dagger_{0\downarrow}c^\dagger_{1\uparrow}|0\rangle,\\
+|\!\uparrow\downarrow,0\rangle&=c^\dagger_{0\uparrow}c^\dagger_{0\downarrow}|0\rangle, & |0,\uparrow\downarrow\rangle&=c^\dagger_{1\uparrow}c^\dagger_{1\downarrow}|0\rangle,
+\end{aligned}
+\end{equation*}
+where $|0\rangle$ is the state without electrons. The hopping moves the electron of one site onto the
+other site. We then bring the operators back to the order of the basis, which can give a minus sign,
+and we get
+\begin{equation*}
+H_t|\!\uparrow,\downarrow\rangle=-t\big(|\!\uparrow\downarrow,0\rangle+|0,\uparrow\downarrow\rangle\big),\qquad H_t|\!\downarrow,\uparrow\rangle=+t\big(|\!\uparrow\downarrow,0\rangle+|0,\uparrow\downarrow\rangle\big).
+\end{equation*}
+The two results have opposite signs. So they cancel in the symmetric combination, which is the
+triplet, and they add in the singlet,
+\begin{equation*}
+H_t|S\rangle=-\frac{2t}{\sqrt2}\big(|\!\uparrow\downarrow,0\rangle+|0,\uparrow\downarrow\rangle\big)=-2t\,|D\rangle.
+\end{equation*}
+
+In the two-dimensional subspace
+$\{|S\rangle,|D\rangle\}$, the Hamiltonian is exactly
 \begin{equation*}
 H = \begin{pmatrix} 0 & -2t \\ -2t & U\end{pmatrix},
 \end{equation*}
-
 with exact eigenvalues $E_\pm = \tfrac{U}{2}\pm\sqrt{(U/2)^2+4t^2}$. The energy of the singlet ground
 state is the lower root, $E_S = \tfrac{U}{2}-\sqrt{(U/2)^2+4t^2}$, and if we expand it for $U\gg t$
 we obtain
-
 \begin{equation*}
 E_S \;\approx\; -\frac{4t^2}{U} + O(t^4/U^3), \qquad E_T = 0 \text{ exactly.}
 \end{equation*}
 
 We compare this with the exact spectrum of the Heisenberg dimer, $E_\text{singlet}=-\tfrac34 J$ and
 $E_\text{triplet}=+\tfrac14 J$, where the singlet-triplet gap is $\Delta E = E_T-E_S = J$. A
-constant shifts both levels together, so only this gap counts, and we obtain
+constant shifts both levels together, so only this gap counts, and it gives $J$.
 
+\begin{keybox}
+For $U\gg t$ the two spins of the half-filled Hubbard dimer are coupled by
 \begin{equation}
 J = \frac{4t^2}{U}.
 \end{equation}
+$J$ is the splitting between the triplet and the singlet. It is positive, which is
+antiferromagnetic, so antiparallel spins are lower, because only they can hop.
+\end{keybox}
 
-We have $J>0$, which is antiferromagnetic, and the singlet is below the triplet. The result
-confirms, with the correct numerical prefactor, the estimate of second-order perturbation theory,
+The result confirms, with the correct numerical prefactor, the estimate of second-order perturbation theory,
 where the matrix element is $t$ and the energy denominator is $U$. The exact splitting is a little
 smaller, $0.83$ of $4t^2/U$ at $U=4t$ and $0.98$ of it at $U=16t$. Figure~\ref{fig:s06:dimer} shows
 the Pauli blockade that protects the triplet, the virtual process that lowers the energy of the
 singlet, and the exact spectrum.
 
-The coupling also has the $1/U$ law that we found numerically in Section 6.5. There the energy
-difference between the ferromagnet and the antiferromagnet per bond is one half of (6.4), and the
+\begin{labbox}
+In the nanographene C$_{38}$H$_{18}$, which is called Clar's goblet, the network of $\pi$
+electrons cannot be given a classical Kekulé structure without leaving unpaired electrons. Scanning
+tunnelling microscopy and spin excitation spectroscopy of single molecules on a gold surface show
+antiferromagnetic order with an exchange-coupling strength of $23$ meV. The measurement is in
+\href{https://www.nature.com/articles/s41565-019-0577-9}{this article}. In our reading this coupling
+plays the role of $J$ of \eqn{6.4}, the splitting between the singlet and the triplet of two
+coupled spins. We also read the spin excitation of the measurement as the flip of one spin, from the
+singlet to the triplet.
+\end{labbox}
+
+The coupling also has the $1/U$ law that we found numerically in Section~\secn{6.5}. There the energy
+difference between the ferromagnet and the antiferromagnet per bond is one half of \eqn{6.4}, and the
 two calculations agree. The reason for the half is that in mean field the spins are classical
 vectors. Two antiparallel vectors of length $\tfrac12$ are lower than two parallel ones by $J/2$,
 while the singlet is lower than the triplet by $J$.
@@ -356,39 +400,41 @@ falls as $1/U$, as $J$ does.
 
 \section{The Heisenberg model on a general lattice}
 
-The argument of Section 6.8 did not use the fact that we had only two sites. Let us take a generic
+What spin model does the Hubbard model give on any lattice when $U$ is large? The argument of
+Section~\secn{6.8} did not use the fact that we had only two sites. Let us take a generic
 lattice with hopping $t_{ij}$ between sites $i$ and $j$, a local interaction $U$ and one electron on
 each site. In the limit $U\gg t_{ij}$ an electron visits one neighbor at a time and comes back, so
-every connected pair acts as its own dimer. The sum over the pairs, with each bond counted once, is
-the generalized Heisenberg Hamiltonian
+every connected pair acts as its own dimer. The sum over the pairs is the generalized Heisenberg
+Hamiltonian.
 
+\begin{keybox}
+In the limit $U\gg t_{ij}$, with one electron on each site, the Hubbard model becomes
 \begin{equation}
 H_\text{Heis} = \sum_{\langle ij\rangle} J_{ij}\, \mathbf S_i\cdot\mathbf S_j, \qquad J_{ij} = \frac{4t_{ij}^2}{U}.
 \end{equation}
+The sum counts each bond once. A coupling $J_{ij}>0$ favors antiparallel neighboring spins, which is
+antiferromagnetic, and $J_{ij}<0$ favors parallel neighboring spins, which is ferromagnetic.
+\end{keybox}
 
-Since $J_{ij}\propto t_{ij}^2$, this superexchange coupling, derived directly from a single-orbital
+We use this sign convention in all of this session. Since $J_{ij}\propto t_{ij}^2$, this superexchange coupling, derived directly from a single-orbital
 Hubbard model, is always positive and antiferromagnetic, regardless of the sign or the geometry of
 $t_{ij}$. More general microscopic models, which are not Hubbard models or have several orbitals,
-can give couplings of both signs, and they do. In Section 6.11 we will see how a ferromagnetic
+can give couplings of both signs, and they do. In Section~\secn{6.11} we will see how a ferromagnetic
 coupling appears when a second, intermediate orbital takes part.
-
-In all of this session we use the following sign convention. A coupling $J_{ij}>0$ favors
-antiparallel neighboring spins, which is antiferromagnetic, and $J_{ij}<0$ favors parallel
-neighboring spins, which is ferromagnetic.
 
 \section{Bipartite order versus geometric frustration}
 
-On a \textbf{bipartite} lattice, such as the square or the honeycomb lattice, the sites split into
+Can all the bonds of \eqn{6.5} be satisfied at the same time? On a \textbf{bipartite} lattice, such as the square or the honeycomb lattice, the sites split into
 two sublattices $A$ and $B$ so that every bond connects an $A$ site with a $B$ site. On such a
-lattice the antiferromagnetic Heisenberg model (6.5) has an obvious classical ground state. All
+lattice the antiferromagnetic Heisenberg model \eqn{6.5} has an obvious classical ground state. All
 spins on $A$ point in one direction and all spins on $B$ point in the opposite direction. In this
 way every bond has antiparallel spins at the same time, which is what it prefers. This is called the
 Néel state, the collinear antiferromagnetic order with two sublattices that we already saw in mean
-field in Section 6.4, and (6.5) explains \emph{why} it appears.
+field in Section~\secn{6.4}, and \eqn{6.5} explains \emph{why} it appears.
 
 In the large-$U$ limit, the mean-field Hubbard model on a bipartite lattice gives this Néel state,
 and not the quantum ground state of this Heisenberg model. Its energy is the one of classical spins
-once we add the constant $-J_{ij}/4$ per bond that (6.5) leaves out.
+once we add the constant $-J_{ij}/4$ per bond that \eqn{6.5} leaves out.
 
 Frustrated lattices are different. On a \textbf{non-bipartite} lattice, of which the kagome and the
 triangular lattices are the standard examples, it is not possible to color the sites with two colors
@@ -397,11 +443,39 @@ neighbors of each other. If the first spin is up and the second one is down, the
 parallel to one of them for any choice. Every bond still prefers antiparallel spins, but the three
 bonds cannot have it at the same time, and this is what is called \textbf{geometric frustration}.
 
+\begin{labbox}
+In ZnCu$_3$(OH)$_6$Cl$_2$ the spins $S=1/2$ form a kagome lattice. The susceptibility
+indicates a Curie-Weiss temperature of about $-300$ K, and still no magnetic order is observed
+down to $50$ mK. The authors suggest that an unusual spin-liquid state with essentially gapless
+excitations is realized. The measurement is in
+\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.98.107204}{this article}. In our
+reading the negative Curie-Weiss temperature means an antiferromagnetic coupling, whose size in mean
+field is set by $J$. The two temperatures then differ by a factor of about $6000$, which is our
+ratio. The kagome lattice is made of triangles that share only their corners. This leaves many classical
+ground states with the same energy, and in our reading the quantum fluctuations of the spins
+$S=1/2$ then prevent the order. Session~\sesn{8}
+comes back to it.
+\end{labbox}
+
 The best compromise for the system is usually a noncollinear arrangement, and the standard case is
-spins at $120^\circ$ from each other on a triangular plaquette. No single bond is fully satisfied,
-but the three together have a lower energy. Three classical spins of length $S$ at $120^\circ$ have
-$\mathbf S_i\cdot\mathbf S_j=-S^2/2$ on every bond, and a total of $-\tfrac32JS^2$, while the best
-collinear state has $-JS^2$. Figure~\ref{fig:s06:frustration} shows next to each other the bipartite
+spins at $120^\circ$ from each other on a triangular plaquette.
+
+\begin{keybox}
+Three classical spins of length $S$ on a triangle, with the same $J>0$ on the three bonds, have
+their lowest energy when they lie in a plane at $120^\circ$ from each other,
+\begin{equation*}
+\mathbf S_i\cdot\mathbf S_j=-\frac{S^2}{2}\ \text{on every bond},\qquad E_{120^\circ}=-\frac32JS^2,\qquad E_\text{collinear}=-JS^2.
+\end{equation*}
+No bond is fully satisfied, and still this compromise is lower than the best collinear state, where
+one bond stays frustrated.
+\end{keybox}
+
+The reason for this is that the sum of $\mathbf S_i\cdot\mathbf S_j$ over the three bonds is
+$\tfrac12(\mathbf S_\text{tot}^2-3S^2)$, with $\mathbf S_\text{tot}$ the sum of the three spins. The
+energy is smallest when $\mathbf S_\text{tot}=0$. Three spins at $120^\circ$ add up to zero, and three
+collinear spins cannot.
+
+Figure~\ref{fig:s06:frustration} shows next to each other the bipartite
 case, the frustrated collinear attempt and the $120^\circ$ compromise, with their classical
 energies. The mean-field solution of the Hubbard model on the triangular lattice, with one
 electron per site and a large $U$ such as $U=10t$, gives this order too.
@@ -411,13 +485,13 @@ electron per site and a large $U$ such as $U=10t$, gives this order too.
 \begin{notebookbox}{\texttt{session6.ipynb}, ``(Exercise) Magnetic instabilities of the square lattice'' and ``(Exercise) Non-collinear magnetic order from geometric frustration''}
 Compare at the mean-field level a bipartite lattice, the square lattice, with a frustrated one, the
 triangular or kagome lattice. The square lattice should converge to the collinear order with two
-sublattices of Section 6.10, and the frustrated lattice should converge to a noncollinear
-compromise. Both results come from the same positive $J_{ij}$ of (6.5) on each bond.
+sublattices of Section~\secn{6.10}, and the frustrated lattice should converge to a noncollinear
+compromise. Both results come from the same positive $J_{ij}$ of \eqn{6.5} on each bond.
 \end{notebookbox}
 
 \section{Superexchange as the origin of ferromagnetic coupling}
 
-The direct $t^2/U$ mechanism of Section 6.9 is always antiferromagnetic, but many real magnetic
+The direct $t^2/U$ mechanism of Section~\secn{6.9} is always antiferromagnetic, but many real magnetic
 materials are ferromagnets. So a ferromagnetic coupling needs a different microscopic mechanism, and
 it usually requires an intermediate atom, called a ligand, between the two magnetic ions. Let us
 take two transition-metal ions, for example cobalt, iron or nickel, connected by a ligand such as
@@ -438,7 +512,7 @@ material this sign can be computed with density functional theory.
 
 \section{Anisotropic exchange with Dzyaloshinskii-Moriya, Ising and Kitaev terms}
 
-In (6.5) we assumed that the coupling is an isotropic scalar product, $\mathbf S_i\cdot\mathbf
+In \eqn{6.5} we assumed that the coupling is an isotropic scalar product, $\mathbf S_i\cdot\mathbf
 S_j$, which is what the rotational spin symmetry requires when there is no spin-orbit coupling. Once
 spin-orbit coupling is included in the underlying electronic Hamiltonian, other spin couplings with
 lower symmetry become allowed. Three of them appear often in real materials, and we list them now.
@@ -450,9 +524,19 @@ H_\text{DM} = \sum_{\langle ij\rangle} \mathbf D_{ij}\cdot\big(\mathbf S_i\times
 which is a cross product and not a dot product. It requires a bond with no inversion center, which
 is the reason why it is strong at surfaces and interfaces, where the substrate itself breaks the
 inversion symmetry. A cross product is largest when the two spins are at $90^\circ$ from each other.
-So this term favors noncollinear order, which is often a spiral. For classical spins on a chain with
-the coupling $J>0$ and $\mathbf D=D\hat z$ on every bond, the angle $\theta$ between neighbors has
-$\cos\theta=-J/\sqrt{J^2+D^2}$. It is $180^\circ$ without $D$, $135^\circ$ for $D=J$, and it goes to
+So this term favors noncollinear order, which is often a spiral.
+
+\begin{keybox}
+A chain has the Heisenberg coupling $J>0$ and the Dzyaloshinskii-Moriya term with
+$\mathbf D=D\hat z$ on every bond. Its classical spins then lie in the plane normal to $\hat z$,
+and they turn by the same angle $\theta$ from site to site, with
+\begin{equation*}
+\cos\theta=-\frac{J}{\sqrt{J^2+D^2}}.
+\end{equation*}
+The term needs spin-orbit coupling, and it turns the collinear antiferromagnet into a spiral.
+\end{keybox}
+
+The angle between neighbors is $180^\circ$ without $D$, $135^\circ$ for $D=J$, and it goes to
 $90^\circ$ when $D$ is much larger than $J$.
 
 \textbf{Anisotropic, or Ising-like, exchange}, which is a coupling of a single component such as
@@ -468,7 +552,7 @@ H_\text{Kitaev} = \sum_{\langle ij\rangle \in x\text{-bonds}}\! K\, S_i^xS_j^x \
 The honeycomb lattice is bipartite, so the geometry alone would not give any frustration. Even so,
 no single spin orientation can satisfy the three types of bonds at the same time, as
 Figure~\ref{fig:s06:kitaev} shows. Here the frustration comes from the interaction and not from the
-geometry. This makes the Kitaev model a paradigm for quantum spin liquids, which come in Session 8.
+geometry. This makes the Kitaev model a paradigm for quantum spin liquids, which come in Session~\sesn{8}.
 
 \input{figures/s06f04_kitaev}
 
@@ -485,7 +569,7 @@ axes from site to site removes this Rashba hopping.
 \section{Magnons as fluctuations of the order parameter}
 
 Until now we have only asked about ground states. Let us now ask about excitations. We take the
-Heisenberg model (6.5) with $J<0$, which is ferromagnetic, and we promote the spins to real quantum
+Heisenberg model \eqn{6.5} with $J<0$, which is ferromagnetic, and we promote the spins to real quantum
 operators that satisfy the angular-momentum algebra $[S_i^a,S_j^b] =
 i\hbar\,\delta_{ij}\epsilon^{abc}S_i^c$. From here on we set $\hbar=1$, which is the standard choice
 for this kind of calculation, and we ask for the low-lying excited states.
@@ -506,32 +590,33 @@ steps as bosons, with no boson in the polarized state. This gives an exact mappi
 operators and bosonic creation and annihilation operators $a_i^\dagger, a_i$ with
 $[a_i,a_j^\dagger]=\delta_{ij}$, which is called the \textbf{Holstein-Primakoff transformation}. For
 a spin of magnitude $S$ on site $i$, it reads
-
 \begin{equation}
 S_i^z = S - a_i^\dagger a_i, \qquad S_i^+ = \sqrt{2S-a_i^\dagger a_i}\;a_i, \qquad S_i^- = a_i^\dagger\sqrt{2S-a_i^\dagger a_i}.
 \end{equation}
 
-This is an \emph{exact} rewriting. If we insert (6.6) and use the bosonic commutation relations, we
+This is an \emph{exact} rewriting. If we insert \eqn{6.6} and use the bosonic commutation relations, we
 obtain exactly the full $SU(2)$ spin algebra $[S_i^z,S_i^\pm]=\pm S_i^\pm$, $[S_i^+,S_i^-]=2S_i^z$,
 without any approximation so far. The operator $a_i^\dagger a_i$ counts the units of spin that are
 removed on site $i$, meaning that it counts the \textbf{magnons} on that site. The square roots make
-(6.6) exact even far from full polarization, but with them the Hamiltonian looks more complicated
-and not simpler.
+\eqn{6.6} exact even far from full polarization, but they make the Hamiltonian look more complicated.
 
 The simplification comes from linearizing. When $\langle a_i^\dagger a_i\rangle$ stays much smaller
 than $S$, we can expand the square roots and keep only the leading term. This is the regime that we
-want, since the low-lying excitations are close to the fully polarized state, and the result is
+want, since the low-lying excitations are close to the fully polarized state.
 
+\begin{keybox}
+Close to full polarization, when $\langle a_i^\dagger a_i\rangle\ll S$, the exact form \eqn{6.6} becomes
 \begin{equation}
 S_i^+ \approx \sqrt{2S}\, a_i, \qquad S_i^- \approx \sqrt{2S}\, a_i^\dagger, \qquad S_i^z = S - a_i^\dagger a_i.
 \end{equation}
+$S_i^-$ creates a magnon on site $i$, which takes away one unit of spin, and $S_i^+$ removes it.
+\end{keybox}
 
 This linearized form is the one that is used in practice to compute magnon spectra. The counting is
-the easiest way to remember it. The operator $S^+$ brings the spin back toward saturation, so it
-\emph{destroys} a magnon, and $S^-$ \emph{creates} one. The total magnetization of the system is the
-fully saturated value minus the total number of magnons, $\sum_i \langle S_i^z\rangle = NS -
-\sum_i\langle a_i^\dagger a_i\rangle$, for $N$ sites. Each magnon takes away one unit of spin, so
-magnons are $S=1$ excitations, as we said in Section 6.1. They exist only because the ground state
+the easiest way to remember it, since $S^+$ brings the spin back toward saturation and so it
+\emph{destroys} a magnon. The total magnetization of the system is the fully saturated value minus the
+total number of magnons, $\sum_i \langle S_i^z\rangle = NS - \sum_i\langle a_i^\dagger a_i\rangle$, for
+$N$ sites. So magnons are $S=1$ excitations, as we said in Section~\secn{6.1}. They exist only because the ground state
 on which they live has already broken spin-rotation symmetry spontaneously.
 
 Figure~\ref{fig:s06:magnon} shows the polarized state, one magnon and the counting rule. The whole
@@ -540,14 +625,11 @@ on every site. This is the condition under which we expanded the square roots.
 
 \input{figures/s06f05_magnon}
 
-We insert (6.7) into the ferromagnetic Heisenberg Hamiltonian,
-
+We insert \eqn{6.7} into the ferromagnetic Heisenberg Hamiltonian,
 \[
 H = J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j = J\sum_{\langle ij\rangle}\big[S_i^zS_j^z + \tfrac12(S_i^+S_j^-+S_i^-S_j^+)\big],
 \]
-
 and we keep the terms up to quadratic order in the bosonic operators,
-
 \begin{equation*}
 S_i^zS_j^z \approx S^2 - S\big(a_i^\dagger a_i + a_j^\dagger a_j\big), \qquad
 \tfrac12\big(S_i^+S_j^- + S_i^-S_j^+\big) \approx S\big(a_i^\dagger a_j + a_j^\dagger a_i\big).
@@ -563,13 +645,12 @@ diagonalized during the whole course.
 \section{Magnon dispersions in ferromagnets and antiferromagnets}
 
 How does the magnon energy go to zero at long wavelength, in a ferromagnet and in an
-antiferromagnet? We Fourier transform the bosonic Hamiltonian of Section 6.14 on a Bravais lattice
+antiferromagnet? We Fourier transform the bosonic Hamiltonian of Section~\secn{6.14} on a Bravais lattice
 with coordination number $z$ and first-neighbor structure factor $\gamma(\mathbf k) =
 \tfrac1z\sum_{\boldsymbol\delta} e^{i\mathbf k\cdot\boldsymbol\delta}$. This factor is the average
 of the phases that a magnon gets when it hops to its $z$ neighbors. For the \textbf{ferromagnet},
 with $J<0$ and $|J|=-J$, this gives a diagonal magnon Hamiltonian, with one band that is the onsite
 energy plus the hops to the $z$ neighbors,
-
 \begin{equation}
 E_\text{FM}(\mathbf k) = |J|\,S\,z\big(1-\gamma(\mathbf k)\big).
 \end{equation}
@@ -581,7 +662,7 @@ $\mathbf k$ we obtain $E_\text{FM}(\mathbf k)\propto k^2$, which is a \textbf{qu
 dispersion.
 
 The \textbf{antiferromagnetic} case needs one more step, because the spins of the Néel state are not
-all up. On a bipartite lattice, we apply the Holstein-Primakoff transformation (6.7) separately on
+all up. On a bipartite lattice, we apply the Holstein-Primakoff transformation \eqn{6.7} separately on
 the two sublattices. On the $B$ sublattice the roles of $S^+$ and $S^-$ are exchanged, since these
 spins point in the opposite direction. We have $S_i^z=S-a_i^\dagger a_i$ on $A$, but
 $S_j^z=-S+b_j^\dagger b_j$ on $B$. If we insert this into $\mathbf S_i\cdot\mathbf S_j$ for a bond
@@ -592,18 +673,45 @@ neighbor of $B$ up. Both spins move away from saturation, so two bosons are crea
 
 As a result the ground state already holds bosons, so it is not the Néel state itself. To
 diagonalize this Hamiltonian we need a Bogoliubov transformation and not only a Fourier transform,
-as for the pairing term of the Bogoliubov-de Gennes Hamiltonian in Section 5.8. In linear spin-wave
+as for the pairing term of the Bogoliubov-de Gennes Hamiltonian in Section~\secn{5.8}. In linear spin-wave
 theory, which is this theory with the quadratic terms only, it gives the antiferromagnetic magnon
 dispersion
-
 \begin{equation}
 E_\text{AFM}(\mathbf k) = J\,S\,z\,\sqrt{1-\gamma(\mathbf k)^2}.
 \end{equation}
 
+Where does the square root come from? After the Fourier transform the momenta $\mathbf k$ and
+$-\mathbf k$ are coupled in pairs, and up to a constant each pair gives
+\begin{equation*}
+H_{\mathbf k} = JSz\Big[a_{\mathbf k}^\dagger a_{\mathbf k} + b_{-\mathbf k}^\dagger b_{-\mathbf k} + \gamma(\mathbf k)\big(a_{\mathbf k}b_{-\mathbf k} + a_{\mathbf k}^\dagger b_{-\mathbf k}^\dagger\big)\Big].
+\end{equation*}
+The simplest case is $\gamma(\mathbf k)=0$, as at $k=\pm\pi/2$ on the chain. There the anomalous term
+is absent, and $a_{\mathbf k}$ is already a magnon, with the energy $JSz$.
+
+For $\gamma(\mathbf k)\neq0$ we look for a boson
+$\alpha_{\mathbf k}=u\,a_{\mathbf k}+v\,b_{-\mathbf k}^\dagger$ with
+$[\alpha_{\mathbf k},H_{\mathbf k}]=\omega\,\alpha_{\mathbf k}$, which removes a quantum of energy
+$\omega$. We write $\varepsilon=JSz$ and $\Delta=JSz\,\gamma(\mathbf k)$, and the commutators
+\begin{equation*}
+[a_{\mathbf k},H_{\mathbf k}]=\varepsilon\,a_{\mathbf k}+\Delta\,b_{-\mathbf k}^\dagger, \qquad [b_{-\mathbf k}^\dagger,H_{\mathbf k}]=-\varepsilon\,b_{-\mathbf k}^\dagger-\Delta\,a_{\mathbf k}
+\end{equation*}
+give the eigenvalue problem
+\begin{equation*}
+\begin{pmatrix}\varepsilon & -\Delta\\ \Delta & -\varepsilon\end{pmatrix}\begin{pmatrix}u\\ v\end{pmatrix}=\omega\begin{pmatrix}u\\ v\end{pmatrix}, \qquad \omega=\sqrt{\varepsilon^2-\Delta^2}=JSz\sqrt{1-\gamma(\mathbf k)^2},
+\end{equation*}
+which is \eqn{6.9}. For bosons the two entries off the diagonal have opposite signs, and this gives the
+minus sign under the root. For fermions they have the same sign, and the root is
+$\sqrt{\varepsilon^2+\Delta^2}$, which is \eqn{5.9} of the BdG Hamiltonian.
+
 Close to $\mathbf k=0$ we have $1-\gamma(\mathbf k)^2 \propto k^2$, so $E_\text{AFM}(\mathbf
-k)\propto |k|$. This is a \textbf{linear} dispersion similar to a Dirac cone. So magnons are
-quadratic in ferromagnets and linear in antiferromagnets, and both are gapless.
-Figure~\ref{fig:s06:dispersion} shows (6.8) and (6.9) together, with a magnified view of the zone
+k)\propto |k|$. This is a \textbf{linear} dispersion similar to a Dirac cone.
+
+\begin{keybox}
+Magnons are gapless both in ferromagnets and in antiferromagnets. At small $\mathbf k$ their energy is
+quadratic in a ferromagnet \eqn{6.8} and linear in an antiferromagnet \eqn{6.9}.
+\end{keybox}
+
+Figure~\ref{fig:s06:dispersion} shows \eqn{6.8} and \eqn{6.9} together, with a magnified view of the zone
 center, so that the parabola and the cone can be distinguished.
 
 \input{figures/s06f06_dispersion}
@@ -611,60 +719,75 @@ center, so that the parabola and the cone can be distinguished.
 \section{Topological magnons}
 
 Can the bands of magnons have a Chern number, as the bands of electrons do? We use the Chern number
-(3.4) of Session 3, where the Berry curvature $\Omega(\mathbf k)$ of a Bloch band is integrated over
-the Brillouin zone and gives an integer,
+\eqn{3.4} of Session~\sesn{3}, where the Berry curvature $\Omega(\mathbf k)$ of a Bloch band is integrated over
+the Brillouin zone and gives an integer.
 
+\begin{keybox}
+The Chern number of a magnon band is
 \begin{equation}
 C = \frac{1}{2\pi}\int_\text{BZ} \Omega(\mathbf k)\, d^2k,
 \end{equation}
-
 and this integral only needs the Bloch states of the band. It does not ask whether the particle is
-an electron or a boson, so we can apply it to the bosonic tight-binding Hamiltonian of the magnons
-of Section 6.14.
+an electron or a boson.
+\end{keybox}
 
-We add to the plain Heisenberg exchange a spin-orbit coupling of the Dzyaloshinskii-Moriya type of
-Section 6.12. This term plays the same role as the complex second-neighbor hopping of the Haldane
-model for electrons in Section 3.10. It introduces complex phases in the magnon hopping amplitudes.
+So we can apply it to the bosonic tight-binding Hamiltonian of the magnons of Section~\secn{6.14}. We add to the plain Heisenberg exchange a spin-orbit coupling of the Dzyaloshinskii-Moriya type of
+Section~\secn{6.12}. This term plays the same role as the complex second-neighbor hopping of the Haldane
+model for electrons in Section~\secn{3.10}. It introduces complex phases in the magnon hopping amplitudes.
 These phases can open a gap in the magnon band structure at finite energy, and give the bands on
-both sides of this gap a nonzero Chern number (6.10). The simplest example is a honeycomb
+both sides of this gap a nonzero Chern number \eqn{6.10}.
+
+The simplest example is a honeycomb
 ferromagnet with a Dzyaloshinskii-Moriya coupling $D$ between second neighbors and the moments
 normal to the plane. Its magnon Hamiltonian is the Haldane model with $t=|J|S$ and $t_2=DS$, plus
-the constant $3|J|S$, and the two bands have $C=\pm1$.
+the constant $3|J|S$. The gap at the Dirac points is $6\sqrt3\,|D|S$, and the two bands have
+$C=\pm1$.
+
+\begin{labbox}
+The magnon bands of a magnet are measured with inelastic neutron scattering. In the insulating
+honeycomb ferromagnet CrI$_3$, with $T_C=61$ K, this finds two bands of spin waves separated by
+a gap of about $4$ meV at the Dirac points. The article accounts for them with a Heisenberg
+Hamiltonian with the Dzyaloshinskii-Moriya interaction. The measurement is in
+\href{https://journals.aps.org/prx/abstract/10.1103/PhysRevX.8.041028}{this article}, which is also
+the one given in the notebook \texttt{session6.ipynb}. If we read this gap with the model of this
+section, $6\sqrt3\,DS=4$ meV gives $DS\approx0.4$ meV. The abstract of the article reports the gap,
+and not a measured edge mode or a Chern number.
+\end{labbox}
 
 When we put such a topological magnon Hamiltonian on a ribbon, the bulk-boundary correspondence of
-Section 3.7 guarantees chiral magnon edge modes inside the gap. These modes propagate in only one
+Section~\secn{3.7} guarantees chiral magnon edge modes inside the gap. These modes propagate in only one
 direction along each edge, and they are the magnon analogue of the chiral electronic edge states of
 a Chern insulator. They carry spin and energy and not charge, but they are topologically protected
 in the same sense as their electronic counterparts.
 
 \begin{notebookbox}{\texttt{session6.ipynb}, ``(Exercise) Topological magnons in 2D magnets''}
 Construct a magnon Hamiltonian with a spin-orbit term of Dzyaloshinskii-Moriya type on top of the
-Heisenberg exchange, compute its Chern number with (6.10), and look for chiral magnon edge modes on a
+Heisenberg exchange, compute its Chern number with \eqn{6.10}, and look for chiral magnon edge modes on a
 ribbon. This reproduces directly, for magnons, the argument of the bulk-boundary correspondence above.
 \end{notebookbox}
 
 The companion notebook goes further than these notes in two places, with exercises on electronic and
 magnetic symmetry breaking in graphene multilayers and on many-body spin response functions. We do
 not derive them here, so they are independent work with the notebook, and the spin response
-functions come back in Session 9.
+functions come back in Session~\sesn{9}.
 
 \section{Closing summary}
 
-This session started from the Hubbard model of Section 1.14 and from the mean-field method, and at
-the end it used the Chern number (3.4) of Session 3. We did the following steps.
+This session started from the Hubbard model of Section~\secn{1.14} and from the mean-field method, and at
+the end it used the Chern number \eqn{3.4} of Session~\sesn{3}. We did the following steps.
 
 \begin{itemize}
 \item We solved the repulsive Hubbard chain in mean field, where a ferromagnetic and an
-  antiferromagnetic solution compete in energy. The Stoner criterion (6.3) gave the threshold of a
+  antiferromagnetic solution compete in energy. The Stoner criterion \eqn{6.3} gave the threshold of a
   uniform magnetization, which is usually at a $U$ where mean field stops being reliable.
 \item So we took the limit of strong interaction, where each site keeps one electron and only the
-  spins are left. This gave the Heisenberg model, with the coupling $J=4t^2/U$ (6.4) of two sites
-  and its generalization to a lattice (6.5). We also saw how frustration and superexchange modify
+  spins are left. This gave the Heisenberg model, with the coupling $J=4t^2/U$ \eqn{6.4} of two sites
+  and its generalization to a lattice \eqn{6.5}. We also saw how frustration and superexchange modify
   this simple picture.
 \item Then we asked for the excitations of the ordered state. With the Holstein-Primakoff
-  transformation (6.6) and (6.7) we obtained the quadratic ferromagnetic dispersion (6.8) and the
-  linear antiferromagnetic dispersion (6.9). At the end we applied the topological methods of
-  Session 3 to these bands, and we saw that magnon bands can also be topological.
+  transformation \eqn{6.6} and \eqn{6.7} we obtained the quadratic ferromagnetic dispersion \eqn{6.8} and the
+  linear antiferromagnetic dispersion \eqn{6.9}. At the end we applied the topological methods of
+  Session~\sesn{3} to these bands, and we saw that magnon bands can also be topological.
 \end{itemize}
 
 Every magnet that we have constructed in this session, from the mean-field exchange field to the
@@ -672,9 +795,231 @@ topological magnon edge states, is a state that breaks time-reversal symmetry. I
 staggered or noncollinear spin arrangement that looks different when we run time backwards than when
 we run it forwards.
 
-Two topics are left open on purpose. The first is the Kitaev interaction of Section 6.12, a second
+Two topics are left open on purpose. The first is the Kitaev interaction of Section~\secn{6.12}, a second
 kind of frustration that comes from the interaction and not from the geometry. Frustration is the
-route to a quantum spin liquid in Session 8. The second is the spinon of Section 6.1, which was only
-previewed. Session 8 constructs it for the quantum magnets that do not break time-reversal symmetry.
-Before that, Session 7 leaves mean field and treats strongly correlated spin chains with tensor
+route to a quantum spin liquid in Session~\sesn{8}. The second is the spinon of Section~\secn{6.1}, which was only
+previewed. Session~\sesn{8} constructs it for the quantum magnets that do not break time-reversal symmetry.
+Before that, Session~\sesn{7} leaves mean field and treats strongly correlated spin chains with tensor
 networks.
+
+After this session we can do the following.
+\begin{itemize}[nosep,topsep=4pt]
+\item Read the exchange splitting $Um$ from the mean-field Hubbard model (Section~\secn{6.3}).
+\item Decide from the total energies which mean-field solution is the ground state (Section~\secn{6.5}).
+\item Check the Stoner criterion for a given density of states (Section~\secn{6.6}).
+\item Derive $J=4t^2/U$ from the Hubbard dimer (Section~\secn{6.8}).
+\item Tell a bipartite lattice from a frustrated one (Section~\secn{6.10}).
+\item Say which exchange terms need spin-orbit coupling (Section~\secn{6.12}).
+\item Tell a ferromagnetic magnon from an antiferromagnetic one at small $k$ (Section~\secn{6.15}).
+\item Compute the gap of the magnon bands of a honeycomb ferromagnet (Section~\secn{6.16}).
+\end{itemize}
+
+\problems
+
+\begin{problem}{The exchange splitting}
+Decouple the Hubbard term $Un_\uparrow n_\downarrow$ of one site in mean field. Show that a
+spin-down electron has an onsite energy higher by $Um$ than a spin-up electron, with
+$m=\langle n_\uparrow\rangle-\langle n_\downarrow\rangle$. Then take the chain with the band
+$-2t\cos k$, $U=4t$ and $n=0.2$ electrons per site, all with spin up. Find the splitting, and
+check that no spin-down state is filled.
+\end{problem}
+\begin{solution}
+We write $n_\sigma=\langle n_\sigma\rangle+\delta n_\sigma$ and drop the product
+$\delta n_\uparrow\,\delta n_\downarrow$ of the two fluctuations, which gives
+\begin{equation*}
+Un_\uparrow n_\downarrow\approx U\langle n_\downarrow\rangle\, n_\uparrow+U\langle n_\uparrow\rangle\, n_\downarrow-U\langle n_\uparrow\rangle\langle n_\downarrow\rangle.
+\end{equation*}
+
+A spin-up electron feels the onsite energy $U\langle n_\downarrow\rangle$ and a spin-down electron
+feels $U\langle n_\uparrow\rangle$, so
+\begin{equation*}
+E_\downarrow-E_\uparrow=U\big(\langle n_\uparrow\rangle-\langle n_\downarrow\rangle\big)=Um.
+\end{equation*}
+
+In the chain all the electrons have spin up, so $\langle n_\uparrow\rangle=0.2$,
+$\langle n_\downarrow\rangle=0$ and $m=0.2$. At $U=4t$ the splitting is $Um=0.8t$. One spin
+band holds one electron per site, so the spin-up band is filled from $-2t$ up to the Fermi level
+$-2t\cos(\pi n)=-1.618t$. The spin-down band is the same band moved up by $0.8t$, so it starts
+at $-1.2t$, which is above the Fermi level. No spin-down state is filled, and the state gives back
+the $m$ that we started from, meaning that it is self-consistent.
+
+This splitting is the one between the two spin bands of the ferromagnetic chain of Section
+\secn{6.4}. In a measurement it is the exchange splitting of the bands. Spin-resolved photoemission
+reads it as the energy between the two spin bands when both bands are partly filled. Photoemission
+removes electrons, so it sees only filled states. In the fully polarized chain of this problem the
+spin-down band is empty, and photoemission sees only the spin-up band.
+\end{solution}
+
+\begin{problem}{The Stoner threshold of a constant density of states}
+A half-filled band has a constant density of states $D=1/W$ per spin and per site over a width
+$W$. Find the interaction $U_c$ above which the paramagnet is unstable towards a uniform
+magnetization.
+\end{problem}
+\begin{solution}
+The density of states is normalized, since $\int D\,dE=W\cdot\tfrac1W=1$, one state per spin and
+per site. For a constant density of states the self-consistency condition is linear in $m$, as
+long as $E_F\pm Um/2$ stays inside the band,
+\begin{equation*}
+m=U\,m\,D=\frac{U}{W}\,m,
+\end{equation*}
+so the slope at $m=0$ is $U/W$. By \eqn{6.3} the paramagnet is unstable when $UD(E_F)\geq1$,
+which gives
+\begin{equation*}
+U_c=W.
+\end{equation*}
+
+For $W=4t$ this is $U_c=4t$. The threshold depends on the band only through $D(E_F)$, so a
+narrower band with the same number of states has a smaller threshold. The chain has the same width
+$4t$, but its density of states is largest at the band edges and lowest at the center, where
+$D(0)=1/(2\pi t)$ is below $1/W$. So the half-filled chain is unstable towards a uniform
+magnetization only above $2\pi t$, about $6.3t$, and not above $4t$. The saturated
+ferromagnet, a solution from $4t$ on, is already lower than the paramagnet from $16t/\pi$, about
+$5.1t$, so in mean field the uniform chain jumps to the full moment before this instability.
+\end{solution}
+
+\begin{problem}{The next order of the superexchange}
+The singlet of the dimer is at $E_S=\tfrac U2-\sqrt{U^2/4+4t^2}$ and the triplet at $E_T=0$.
+Expand the splitting $E_T-E_S$ to the next order in $t/U$. Compare it at $U=8t$ with the exact
+value and with $4t^2/U$.
+\end{problem}
+\begin{solution}
+We write $E_T-E_S=\tfrac U2\big(\sqrt{1+x}-1\big)$ with $x=16t^2/U^2$, and we use
+$\sqrt{1+x}\approx1+\tfrac x2-\tfrac{x^2}8$. This gives
+\begin{equation*}
+E_T-E_S\approx\frac U2\Big(\frac{8t^2}{U^2}-\frac{32t^4}{U^4}\Big)=\frac{4t^2}{U}-\frac{16t^4}{U^3}.
+\end{equation*}
+
+At $U=8t$ the first term is $0.5t$ and the second one is $-0.031t$, so the expansion gives
+$0.469t$. The exact value is $\sqrt{20}\,t-4t=0.472t$, which is $0.944$ of $4t^2/U$. The
+correction is negative, so the exact coupling of the dimer is a little smaller than $4t^2/U$. When
+a measured singlet-triplet splitting is used to estimate $t$ and $U$, this correction matters as
+long as $U$ is only a few times $t$.
+\end{solution}
+
+\begin{problem}{Two classical states of the triangular lattice}
+On the triangular lattice every site has six neighbors. Compute the classical energy per site of
+$H=J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j$ with $J>0$ for two states. In the
+first, the spins of the three sublattices point at $120^\circ$ from each other. In the second, a
+collinear stripe state, every site has two parallel and four antiparallel neighbors.
+\end{problem}
+\begin{solution}
+Each bond is shared by two sites, so the energy per site is half of the sum over the six neighbors
+of one site. In the $120^\circ$ state every neighbor is on another sublattice, at $120^\circ$,
+so
+\begin{equation*}
+\frac{E}{N}=\frac12\cdot6\cdot J\Big(-\frac{S^2}{2}\Big)=-\frac32JS^2.
+\end{equation*}
+
+In the stripe state we get
+\begin{equation*}
+\frac{E}{N}=\frac12\big(2\cdot JS^2+4\cdot(-JS^2)\big)=-JS^2.
+\end{equation*}
+
+The $120^\circ$ state is lower by $\tfrac12JS^2$ per site. Every triangle of the lattice has one
+site of each sublattice, so in the $120^\circ$ state each triangle is in its own best state, and
+the lattice is not more frustrated than one triangle. In a calculation this is a quick test of a
+numerical minimization of the classical energy, which has to reach $-\tfrac32JS^2$ per site.
+\end{solution}
+
+\begin{problem}{One exact magnon}
+A ring of $N$ spins $S=\tfrac12$ has $H=J\sum_j\mathbf S_j\cdot\mathbf S_{j+1}$ with $J<0$,
+and $|\mathrm{FM}\rangle$ is the state with all the spins up. Show that the one-magnon state
+\begin{equation*}
+|k\rangle=\frac{1}{\sqrt N}\sum_j e^{ikj}\,S_j^-|\mathrm{FM}\rangle, \qquad k=\frac{2\pi n}{N},
+\end{equation*}
+is an exact eigenstate of $H$, and find its energy above the ground state.
+\end{problem}
+\begin{solution}
+We write $|j\rangle=S_j^-|\mathrm{FM}\rangle$, the state with the spin $j$ down, and the
+Hamiltonian as
+\begin{equation*}
+H=J\sum_j\Big[S_j^zS_{j+1}^z+\tfrac12\big(S_j^+S_{j+1}^-+S_j^-S_{j+1}^+\big)\Big].
+\end{equation*}
+
+On $|\mathrm{FM}\rangle$ every bond gives $J/4$, so the ground state energy is $E_0=NJ/4$. In
+$|j\rangle$ the two bonds of the site $j$ have antiparallel spins and give $-J/4$ each, so the
+diagonal part is $E_0-J$. The exchange term moves the down spin to a neighbor, with the matrix
+element $J/2$ for spins $\tfrac12$, so
+\begin{equation*}
+H|j\rangle=(E_0-J)\,|j\rangle+\frac J2\big(|j+1\rangle+|j-1\rangle\big).
+\end{equation*}
+
+This is a tight-binding chain for one particle, and the plane wave diagonalizes it,
+\begin{equation*}
+H|k\rangle=\big(E_0-J+J\cos k\big)|k\rangle, \qquad E(k)-E_0=|J|(1-\cos k).
+\end{equation*}
+
+The state is exact, since $H$ conserves the total $S^z$ and never takes $|j\rangle$ out of the
+states with one down spin. The energy is zero at $k=0$, where $|k\rangle$ is the polarized state
+turned as a whole, and it is largest at $k=\pi$, with $2|J|$. This is $2|J|S(1-\cos k)$ for
+$S=\tfrac12$, the band \eqn{6.8} with $z=2$, so the linear form \eqn{6.7} is exact for one
+magnon, and the diagonalization of a ring of eight spins gives the same values. Inelastic neutron
+scattering measures this band, so its width gives the exchange $|J|$ of a ferromagnet.
+\end{solution}
+
+\begin{problem}{The magnon bands at small momentum}
+Expand the two magnon bands \eqn{6.8} and \eqn{6.9} at small $\mathbf k$, with $k$ in units of the
+inverse lattice constant. Do it for the chain, with $z=2$ and $\gamma=\cos k$, and for the square
+lattice, with $z=4$ and $\gamma=\tfrac12(\cos k_x+\cos k_y)$.
+\end{problem}
+\begin{solution}
+For the chain $1-\cos k\approx k^2/2$, so $E_\text{FM}\approx|J|S\,k^2$. For the antiferromagnet
+$1-\cos^2k=\sin^2k\approx k^2$, so $E_\text{AFM}\approx2JS|k|$.
+
+For the square lattice $\gamma\approx1-k^2/4$ with $k^2=k_x^2+k_y^2$. So
+$1-\gamma\approx k^2/4$ and $E_\text{FM}\approx|J|S\,k^2$, the same as on the chain. For the
+antiferromagnet $1-\gamma^2\approx2(1-\gamma)\approx k^2/2$, so
+\begin{equation*}
+E_\text{AFM}\approx4JS\,\frac{|k|}{\sqrt2}=2\sqrt2\,JS|k|.
+\end{equation*}
+
+At small $k$ both bands depend only on $|\mathbf k|$, so they are isotropic. The ferromagnet has
+the spin-wave stiffness $|J|S$, the coefficient of $k^2$, which is the same on both lattices.
+The antiferromagnet has the velocity $2JS$ on the chain and $2\sqrt2\,JS$ on the square lattice,
+in units of the lattice constant over $\hbar$. In linear spin-wave theory these are the numbers
+that a neutron measurement reads from the spectrum near the zone center, so they give the exchange
+$J$ of an ordered magnet. For spins $\tfrac12$ both velocities are estimates. The chain has no
+Néel order, and on the square lattice the quantum fluctuations raise the velocity by about 16
+percent at first order in $1/S$. The stiffness of the ferromagnet is exact, since its one-magnon
+band is exact.
+\end{solution}
+
+\begin{problem}{The gap of the honeycomb magnons}
+The magnon Bloch Hamiltonian of the honeycomb ferromagnet is the Haldane model with $t=|J|S$,
+$t_2=DS$ and the phase $\pi/2$ for a hop to a second neighbor that turns left, plus the onsite energy
+$3|J|S$. Show that the gap at $K$ is $6\sqrt3\,|D|S$, and compute it for $DS=0.1\,|J|S$. Find also the
+two magnon energies at $\Gamma$.
+\end{problem}
+\begin{solution}
+On the two sublattices $A$ and $B$ the Bloch Hamiltonian is
+\begin{equation*}
+H(\mathbf k) = 3|J|S + \begin{pmatrix} m(\mathbf k) & -|J|S\,f^*(\mathbf k)\\ -|J|S\,f(\mathbf k) & -m(\mathbf k)\end{pmatrix}, \qquad f(\mathbf k)=\sum_{n=1}^{3}e^{i\mathbf k\cdot\boldsymbol\delta_n},
+\end{equation*}
+where $\boldsymbol\delta_n$ are the three vectors from a site of $A$ to its first neighbors, and a hop
+along a vector $\mathbf d$ gives the phase $e^{i\mathbf k\cdot\mathbf d}$. The six second neighbors of a
+site of $A$ are at $\pm\mathbf b_1$, $\pm\mathbf b_2$ and $\pm\mathbf b_3$, with
+$\mathbf b_1=\boldsymbol\delta_1-\boldsymbol\delta_2$, $\mathbf b_2=\boldsymbol\delta_2-\boldsymbol\delta_3$
+and $\mathbf b_3=\boldsymbol\delta_3-\boldsymbol\delta_1$. We number the $\boldsymbol\delta_n$ so that a
+hop along each $+\mathbf b_n$ turns left. A hop along $+\mathbf b_n$ has the amplitude $iDS$ and a hop
+along $-\mathbf b_n$ the amplitude $-iDS$, so
+\begin{equation*}
+m(\mathbf k) = iDS\sum_{n}\big(e^{i\mathbf k\cdot\mathbf b_n}-e^{-i\mathbf k\cdot\mathbf b_n}\big) = -2DS\sum_n\sin(\mathbf k\cdot\mathbf b_n),
+\end{equation*}
+and on $B$ the phases are reversed, which gives $-m(\mathbf k)$.
+
+At $K$ the three phases $\mathbf K\cdot\boldsymbol\delta_n$ are $0$ and $\pm2\pi/3$, so
+$f(\mathbf K)=1+e^{2\pi i/3}+e^{-2\pi i/3}=0$ and the first-neighbor term vanishes. The products
+$\mathbf K\cdot\mathbf b_n$ are the differences of these phases, taken in a cycle. So up to $2\pi$ all
+three are $2\pi/3$, or all three are $-2\pi/3$, and $\sum_n\sin(\mathbf K\cdot\mathbf b_n)=\pm3\sqrt3/2$.
+This gives $|m(\mathbf K)|=3\sqrt3\,|D|S$. At the other corner $\mathbf K'=-\mathbf K$ the sign of $m$ is
+the opposite. The two energies are $3|J|S\pm3\sqrt3\,|D|S$ at both corners, and the gap at $K$ is
+$6\sqrt3\,|D|S$, which is $1.04\,|J|S$ for $DS=0.1\,|J|S$.
+
+At $\Gamma$ all the sines vanish and $f=3$, so the two energies are $3|J|S\pm3|J|S$, which are
+$0$ and $6|J|S$. The zero is the Goldstone mode of Section~\secn{6.15} for the Heisenberg part. It
+survives the Dzyaloshinskii-Moriya term because each site has as many left turns as right turns to its
+second neighbors, so at $\Gamma$ these hops add up to zero.
+
+The gap at $K$ is linear in $D$, so a measured gap at the Dirac points gives $DS$ directly, as for
+CrI$_3$ in Section~\secn{6.16}.
+\end{solution}

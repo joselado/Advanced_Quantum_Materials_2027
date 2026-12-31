@@ -24,7 +24,7 @@ $$\delta n(x) \;\xrightarrow{|x|\to\infty}\; A(v_0)\, \frac{\cos\!\big(2k_F |x| 
 The period $\pi/k_F$ is set only by the Fermi surface, and, for a Fermi surface with no flat parts, the power of the envelope only by the dimension. The amplitude $A(v_0)$ and the phase $\varphi_0$ depend on the impurity.
 :::
 
-::: {.steps title="From the singularity of chi0 at 2kF to the 1/x tail"}
+::: {.steps title="From the singularity of χ₀ at twice the Fermi momentum to the 1/x tail"}
 We take the simplest case, the one-dimensional closed form of $\chi_0(q)$ above, at zero temperature. In the Born approximation the density change is proportional to $v_0$ times the Fourier transform
 
 $$F(x)=\int\frac{dq}{2\pi}\,e^{iqx}\,\chi_0(q)=\frac{1}{\pi}\int_0^\infty \cos(qx)\,\chi_0(q)\,dq,$$

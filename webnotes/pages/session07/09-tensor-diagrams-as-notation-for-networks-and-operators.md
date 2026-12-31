@@ -22,7 +22,7 @@ $$\chi \;\to\; \chi D \;\to\; \chi,$$
 by keeping the $\chi$ largest singular values. This truncation is the core of almost every MPS algorithm.
 :::
 
-::: {.steps title="From an MPO and an MPS to a bond of dimension chi times D, and back to chi"}
+::: {.steps title="From an MPO and an MPS to a bond of dimension χ times D, and back to χ"}
 We write the tensor of the MPS at one site as $M^{\sigma'}_{\alpha\beta}$, with the physical index $\sigma'$ and the two virtual indices $\alpha,\beta$, which take $\chi$ values. The tensor of the MPO at the same site is $W^{\sigma\sigma'}_{ab}$, with two physical indices and two virtual indices $a,b$, which take $D$ values. Joining the physical legs is the sum over $\sigma'$,
 
 $$N^{\sigma}_{(a\alpha),(b\beta)}=\sum_{\sigma'}W^{\sigma\sigma'}_{ab}\,M^{\sigma'}_{\alpha\beta}.$$

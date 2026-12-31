@@ -1,7 +1,7 @@
 """Session 10, Section 10.2. A network with one hidden layer of tanh units, trained by gradient descent (Adam) on y=sin(3 pi x)."""
 META = dict(
     id="netfit", title="A small network fits a function",
-    params=[dict(name="H", label="hidden neurons H", min=1, max=12, step=1, value=3, fmt=0)],
+    params=[dict(name="H", label="number of hidden neurons *H*", min=1, max=12, step=1, value=3, fmt=0)],
     packages=["numpy"], pyqula=False,
 )
 
@@ -36,11 +36,11 @@ def compute(p):
     final = loss[-1]
     return dict(
         panels=[
-            dict(title="Network output", xlabel="x", ylabel="y", xlim=[-1, 1], ylim=[-1.6, 1.6],
-                 series=[dict(x=xf[:, 0], y=np.sin(3 * np.pi * xf[:, 0]), kind="dash", color=4, label="target sin(3 pi x)"),
+            dict(title="Network output", xlabel="input *x*", ylabel="output *y*", xlim=[-1, 1], ylim=[-1.6, 1.6],
+                 series=[dict(x=xf[:, 0], y=np.sin(3 * np.pi * xf[:, 0]), kind="dash", color=4, label="target sin(3pi *x*)"),
                          dict(x=x[:, 0], y=y[:, 0], kind="points", color=4, label="training points"),
                          dict(x=xf[:, 0], y=fit[:, 0], kind="line", color=0, label="network")]),
-            dict(title="Training loss", xlabel="training step", ylabel="log10 of the mean squared error",
+            dict(title="Training loss", xlabel="training step", ylabel="log_{10} of the mean squared error",
                  series=[dict(x=np.arange(1, len(loss) + 1) * 100, y=np.log10(np.array(loss) + 1e-12), kind="line", color=1)]),
         ],
         text="H=%d hidden neurons, %d parameters. After %d steps the mean squared error is %.1e."

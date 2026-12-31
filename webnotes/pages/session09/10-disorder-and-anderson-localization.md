@@ -16,7 +16,7 @@ $$H = -t\sum_n \left(c_n^\dagger c_{n+1} + \text{h.c.}\right) + V_0 \sum_n \cos(
 
 Since $q$ is irrational, the potential never repeats, but its value at every site is fixed once we fix $q$ and $\phi$. As we increase $V_0$ from zero, the eigenstates are extended below the self-dual point of the model, which is $V_0 = 2t$ in the plain Aubry-André model. At this point they are critical, with a power law, and above it they are exponentially localized.
 
-::: {.steps title="Why the transition is at V0 = 2t"}
+::: {.steps title="Why the transition is at V₀ = 2t"}
 We take the simplest case first, the phase $\phi=0$. We write an eigenstate as a sum of plane waves, whose wavevectors are the multiples $2\pi qm$ of the wavevector of the potential,
 
 $$\psi_n=\sum_m e^{2\pi i qmn}\,a_m .$$

@@ -57,7 +57,7 @@ b3 = box('before', yh[4] - 0.35, 'Session 3\nChern number', 'before')
 
 s9 = box('after', yh[1], 'Session 9\nspin response', 'after')
 s7 = box('after', yh[2], 'Session 7\nDMRG', 'after')
-s8 = box('after', yh[3], 'Session 8\nspinons, where\nmagnons fail', 'after', h=1.25)
+s8 = box('after', yh[3], 'Session 8\nspinons, where\nmagnons fail', 'after', h=1.45)
 
 edge(b1, mf); edge(b1, st); edge(b1, he)
 edge(b5, mg)

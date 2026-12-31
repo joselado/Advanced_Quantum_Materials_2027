@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,7 +169,7 @@
   <article>
   <p class="crumb">Page 14 of 16 of this session</p>
 <h1 id="sec-3-11b"><span class="num">3.11b</span> Kramers protection of the helical edge</h1>
-<p>What protects the edge states of a quantum spin Hall insulator when a term of the Hamiltonian mixes the two spins? In Section <a href="11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a> we built them from two spin sectors that are not coupled. We will now see that the protection comes from time-reversal symmetry, through Kramers’ theorem. The crossing of the two edge states stays closed for any perturbation that keeps this symmetry, and only a magnetic perturbation opens a gap.</p>
+<p>What protects the edge states of a quantum spin Hall insulator when a term of the Hamiltonian mixes the two spins? In Section <a href="11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a> we built them from two spin sectors that are not coupled. We will now see that the protection comes from time-reversal symmetry, through Kramers’ theorem. The crossing of the two edge states stays closed for any perturbation that keeps this symmetry, and only a magnetic perturbation opens a gap.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -177,10 +180,10 @@ C_\uparrow &amp;= \pm 1, &amp;\qquad C_\downarrow &amp;= -C_\uparrow,\\[4pt]
 C &amp;= C_\uparrow + C_\downarrow = 0, &amp;\qquad C_s &amp;\equiv C_\uparrow - C_\downarrow = \pm 2.
 \end{aligned} \tag{3.9}\]</span></p>
 </div>
-<p>These are the Chern numbers of the quantum spin Hall insulator of Section <a href="11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a>. The two spin sectors have opposite Chern numbers <span class="math inline">\(C_\uparrow\)</span> and <span class="math inline">\(C_\downarrow\)</span>, so the total <span class="math inline">\(C\)</span> vanishes. The spin Chern number <span class="math inline">\(C_s\)</span> does not, and it gives each edge a helical pair, which is one state of each spin with opposite directions.</p>
+<p>These are the Chern numbers of the quantum spin Hall insulator of Section <a href="11-quantum-spin-hall-insulators.html#sec-3-11">3.11</a>. The two spin sectors have opposite Chern numbers <span class="math inline">\(C_\uparrow\)</span> and <span class="nobr"><span class="math inline">\(C_\downarrow\)</span>,</span> so the total <span class="math inline">\(C\)</span> vanishes. The spin Chern number <span class="math inline">\(C_s\)</span> does not, and it gives each edge a helical pair, which is one state of each spin with opposite directions.</p>
 </div>
 <p>So far we have treated the two spin sectors as independent, and here there is a subtle point. If spin were perfectly conserved, we could speak separately of the Chern number for spin-up and the Chern number for spin-down. Real materials have terms that mix spin, and spin-orbit coupling itself mixes spin to some degree, so one may worry that these terms could smoothly remove the protection of the helical edge states.</p>
-<p>They cannot, as long as time-reversal symmetry survives, and the reason is Kramers’ theorem. For spin-1/2 electrons the time-reversal operator squares to <span class="math inline">\(-1\)</span>, which forces an exact twofold degeneracy at every momentum that is its own time-reversal partner. These are the time-reversal-invariant momenta, which are <span class="math inline">\(\Gamma\)</span> and <span class="math inline">\(X\)</span> in this setup. This degeneracy exists with or without spin-mixing terms. The two edge states cross at such a momentum, and a gap there would need two different energies. So no perturbation that respects time-reversal symmetry can open a gap, and only one that breaks it can.</p>
+<p>They cannot, as long as time-reversal symmetry survives, and the reason is Kramers’ theorem. For spin-1/2 electrons the time-reversal operator squares to <span class="nobr"><span class="math inline">\(-1\)</span>,</span> which forces an exact twofold degeneracy at every momentum that is its own time-reversal partner. These are the time-reversal-invariant momenta, which are <span class="math inline">\(\Gamma\)</span> and <span class="math inline">\(X\)</span> in this setup. This degeneracy exists with or without spin-mixing terms. The two edge states cross at such a momentum, and a gap there would need two different energies. So no perturbation that respects time-reversal symmetry can open a gap, and only one that breaks it can.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
@@ -192,33 +195,33 @@ To remember
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the square of time reversal to the degeneracy at a time-reversal invariant momentum</span></summary>
 <div class="fold-body">
-<p>We use two properties of <span class="math inline">\(T\)</span>. It is antiunitary, meaning that <span class="math inline">\(\langle T\varphi|T\psi\rangle=\langle\psi|\varphi\rangle\)</span> for any two states, and for a spin-<span class="math inline">\(1/2\)</span> it obeys <span class="math inline">\(T^2=-1\)</span>. The problem at the end of this page shows both for <span class="math inline">\(T=i s_y K\)</span>.</p>
-<p>The first step is that a state and its partner are orthogonal. We use the first property with <span class="math inline">\(\varphi=T\psi\)</span>, and then <span class="math inline">\(T^2=-1\)</span>,</p>
+<p>We use two properties of <span class="nobr"><span class="math inline">\(T\)</span>.</span> It is antiunitary, meaning that <span class="math inline">\(\langle T\varphi|T\psi\rangle=\langle\psi|\varphi\rangle\)</span> for any two states, and for a spin-<span class="math inline">\(1/2\)</span> it obeys <span class="nobr"><span class="math inline">\(T^2=-1\)</span>.</span> The problem at the end of this page shows both for <span class="nobr"><span class="math inline">\(T=i s_y K\)</span>.</span></p>
+<p>The first step is that a state and its partner are orthogonal. We use the first property with <span class="nobr"><span class="math inline">\(\varphi=T\psi\)</span>,</span> and then <span class="nobr"><span class="math inline">\(T^2=-1\)</span>,</span></p>
 <p><span class="math display">\[\langle\psi|T\psi\rangle = \langle T(T\psi)|T\psi\rangle = \langle T^2\psi|T\psi\rangle = -\langle\psi|T\psi\rangle,\]</span></p>
-<p>so <span class="math inline">\(\langle\psi|T\psi\rangle=0\)</span>, and <span class="math inline">\(T|\psi\rangle\)</span> is a different state. Without spin we have <span class="math inline">\(T^2=+1\)</span>, and this argument gives nothing.</p>
-<p>The second step is the energy of the partner. Let us take an eigenstate at the momentum <span class="math inline">\(k\)</span>, with <span class="math inline">\(H(k)|\psi\rangle=E|\psi\rangle\)</span>. The symmetry <span class="math inline">\(T\,H(k)=H(-k)\,T\)</span> gives</p>
+<p>so <span class="nobr"><span class="math inline">\(\langle\psi|T\psi\rangle=0\)</span>,</span> and <span class="math inline">\(T|\psi\rangle\)</span> is a different state. Without spin we have <span class="nobr"><span class="math inline">\(T^2=+1\)</span>,</span> and this argument gives nothing.</p>
+<p>The second step is the energy of the partner. Let us take an eigenstate at the momentum <span class="nobr"><span class="math inline">\(k\)</span>,</span> with <span class="nobr"><span class="math inline">\(H(k)|\psi\rangle=E|\psi\rangle\)</span>.</span> The symmetry <span class="math inline">\(T\,H(k)=H(-k)\,T\)</span> gives</p>
 <p><span class="math display">\[H(-k)\,T|\psi\rangle = T\,H(k)|\psi\rangle = E\,T|\psi\rangle,\]</span></p>
 <p>meaning that <span class="math inline">\(T|\psi\rangle\)</span> is an eigenstate at <span class="math inline">\(-k\)</span> with the same energy. For a generic <span class="math inline">\(k\)</span> the two partners are at different momenta, and nothing forces a degeneracy at one momentum.</p>
-<p>The third step is a momentum that is its own partner. For an edge of period <span class="math inline">\(a\)</span> these are <span class="math inline">\(k=0\)</span> and <span class="math inline">\(k=\pi/a\)</span>, since <span class="math inline">\(-\pi/a\)</span> and <span class="math inline">\(\pi/a\)</span> differ by <span class="math inline">\(2\pi/a\)</span>. There <span class="math inline">\(|\psi\rangle\)</span> and <span class="math inline">\(T|\psi\rangle\)</span> are two eigenstates of the same matrix <span class="math inline">\(H(k)\)</span> with the same energy, and they are orthogonal by the first step. So every level is twofold degenerate at these momenta.</p>
+<p>The third step is a momentum that is its own partner. For an edge of period <span class="math inline">\(a\)</span> these are <span class="math inline">\(k=0\)</span> and <span class="nobr"><span class="math inline">\(k=\pi/a\)</span>,</span> since <span class="math inline">\(-\pi/a\)</span> and <span class="math inline">\(\pi/a\)</span> differ by <span class="nobr"><span class="math inline">\(2\pi/a\)</span>.</span> There <span class="math inline">\(|\psi\rangle\)</span> and <span class="math inline">\(T|\psi\rangle\)</span> are two eigenstates of the same matrix <span class="math inline">\(H(k)\)</span> with the same energy, and they are orthogonal by the first step. So every level is twofold degenerate at these momenta.</p>
 <p>The last step is the perturbation. The two branches of the helical edge are such a pair at the momentum where they cross. If we add a term <span class="math inline">\(V\)</span> that keeps time reversal, the new Hamiltonian obeys the same symmetry, and the three steps hold again. The crossing can move in energy and the branches can bend, but the two states stay degenerate. A term that breaks time reversal removes the second step, and then the two states can split.</p>
 </div>
 </details>
 </div>
 <p>This protection mechanism is different from, and stronger than, what the picture of two independent Chern insulators would suggest by itself. Figure <a href="#fig:s03:helical">3.6</a> compares the chiral and helical edge dispersions and shows what a term that breaks time-reversal symmetry does to the protected crossing.</p>
 <figure id="fig:s03:helical">
-<img src="../figures/s03f06_helical.svg" loading="lazy" alt="Schematic edge dispersions for the two topological classes of Section 3.8." />
-<figcaption><strong>Figure 3.6.</strong> Schematic edge dispersions for the two topological classes of Section <a href="08-three-topological-material-classes.html#sec-3-8">3.8</a>. The grey slabs are the bulk bands, and the branches that cross the bulk gap are the edge states, plotted against the momentum along the edge. In (a) a Chern insulator has a single branch per edge. In (b) a quantum spin Hall insulator has two branches, one for each spin, which propagate in opposite directions on the <em>same</em> edge. In (c) a perturbation that breaks time reversal opens a gap. Look at the crossing in (b), which is at a time-reversal-invariant momentum. Kramers’ theorem keeps it closed for any perturbation that respects time reversal.</figcaption>
+<img src="../figures/s03f06_helical.svg" loading="lazy" alt="Schematic edge dispersions for the two topological classes of Section 3.8." />
+<figcaption><strong>Figure 3.6.</strong> Schematic edge dispersions for the two topological classes of Section <a href="08-three-topological-material-classes.html#sec-3-8">3.8</a>. The grey slabs are the bulk bands, and the branches that cross the bulk gap are the edge states, plotted against the momentum along the edge. In (a) a Chern insulator has a single branch per edge. In (b) a quantum spin Hall insulator has two branches, one for each spin, which propagate in opposite directions on the <em>same</em> edge. In (c) a perturbation that breaks time reversal opens a gap. Look at the crossing in (b), which is at a time-reversal-invariant momentum. Kramers’ theorem keeps it closed for any perturbation that respects time reversal.</figcaption>
 </figure>
 <p>Disorder makes this difference concrete. Helical edge states survive disorder that preserves time-reversal symmetry, since the band structure changes but the gapless crossing at the edge remains. On the other hand, disorder that breaks time-reversal symmetry opens a real gap in the edge spectrum and removes the protection completely.</p>
 <figure id="sch:s03:kramers_edge" class="schematic">
 <img src="../figures/web/session03/kramers_edge.svg" loading="lazy" alt="Two edge spectra near k equal to pi, with a red and a blue branch that cross in the left panel and are separated by a gap in the right panel." />
-<figcaption><strong>Schematic 3.16.</strong> The helical edge of Figure <a href="#fig:s03:helical">3.6</a>, computed on the lattice. We take the ribbon of <a href="11-quantum-spin-hall-insulators.html#sch:s03:spin_sectors">Schematic 3.14</a> with both spins, and we draw only the states of the lower edge, colored by the sign of their spin along <span class="math inline">\(z\)</span>. In (a) a Rashba coupling <span class="math inline">\(0.15\,t\)</span> mixes the spins but keeps time reversal. The branches bend, but the crossing at <span class="math inline">\(k=\pi\)</span> stays closed, since <span class="math inline">\(k=\pi\)</span> is a time-reversal invariant momentum. In (b) we add an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="math inline">\(x\)</span>, which breaks time reversal. It opens a gap of about <span class="math inline">\(0.16\,t\)</span> at the same crossing.</figcaption>
+<figcaption><strong>Schematic 3.16.</strong> The helical edge of Figure <a href="#fig:s03:helical">3.6</a>, computed on the lattice. We take the ribbon of <a href="11-quantum-spin-hall-insulators.html#sch:s03:spin_sectors">Schematic 3.14</a> with both spins, and we draw only the states of the lower edge, colored by the sign of their spin along <span class="nobr"><span class="math inline">\(z\)</span>.</span> In (a) a Rashba coupling <span class="math inline">\(0.15\,t\)</span> mixes the spins but keeps time reversal. The branches bend, but the crossing at <span class="math inline">\(k=\pi\)</span> stays closed, since <span class="math inline">\(k=\pi\)</span> is a time-reversal invariant momentum. In (b) we add an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="nobr"><span class="math inline">\(x\)</span>,</span> which breaks time reversal. It opens a gap of about <span class="math inline">\(0.16\,t\)</span> at the same crossing.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>A magnetic field breaks time reversal, so it is the test of this protection in a transport measurement. In monolayer WTe<span class="math inline">\(_2\)</span> the quantum spin Hall effect is observed up to <span class="math inline">\(100\)</span> K. The conductance is about <span class="math inline">\(e^2/h\)</span> per edge when the edge is short, and a magnetic field suppresses this conductance. The gap that the field opens is of the Zeeman type, which indicates that the edge has a Kramers degenerate point. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aan6003">this article</a>, which is the one of the note “in the lab” of the notebook <code>session3.ipynb</code>. In the model this is panel (b) of <a href="#sch:s03:kramers_edge">Schematic 3.16</a>, where an exchange field opens the gap at the crossing.</p>
+<p>A magnetic field breaks time reversal, so it is the test of this protection in a transport measurement. In monolayer <span class="nobr">WTe<span class="math inline">\(_2\)</span></span> the quantum spin Hall effect is observed up to <span class="nobr"><span class="math inline">\(100\)</span> </span>K. The conductance is about <span class="math inline">\(e^2/h\)</span> per edge when the edge is short, and a magnetic field suppresses this conductance. The gap that the field opens is of the Zeeman type, which indicates that the edge has a Kramers degenerate point. The measurement is in <a href="https://www.science.org/doi/10.1126/science.aan6003">this article</a>, which is the one of the note “in the lab” of the notebook <code>session3.ipynb</code>. In the model this is panel (b) of <a href="#sch:s03:kramers_edge">Schematic 3.16</a>, where an exchange field opens the gap at the crossing.</p>
 </div>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
@@ -227,24 +230,24 @@ Question
 <div class="quiz-q">
 <p>Close to its crossing, a helical edge has the Hamiltonian</p>
 <p><span class="math display">\[H = v\,k\,s_z.\]</span></p>
-<p>Here <span class="math inline">\(k\)</span> is the momentum from the crossing and <span class="math inline">\(v\)</span> is the velocity. The matrix <span class="math inline">\(s_z\)</span> is the spin. We add one term to <span class="math inline">\(H\)</span>. Which term opens a gap at <span class="math inline">\(k=0\)</span>?</p>
+<p>Here <span class="math inline">\(k\)</span> is the momentum from the crossing and <span class="math inline">\(v\)</span> is the velocity. The matrix <span class="math inline">\(s_z\)</span> is the spin. We add one term to <span class="nobr"><span class="math inline">\(H\)</span>.</span> Which term opens a gap at <span class="nobr"><span class="math inline">\(k=0\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li><span class="math inline">\(\alpha\,k\,s_y\)</span>, a Rashba coupling that mixes the spins.</li>
-<li><span class="math inline">\(b\,s_x\)</span>, an exchange field or a magnetic impurity.</li>
-<li><span class="math inline">\(V_0\)</span>, a potential that is the same for both spins.</li>
+<li><span class="nobr"><span class="math inline">\(\alpha\,k\,s_y\)</span>,</span> a Rashba coupling that mixes the spins.</li>
+<li><span class="nobr"><span class="math inline">\(b\,s_x\)</span>,</span> an exchange field or a magnetic impurity.</li>
+<li><span class="nobr"><span class="math inline">\(V_0\)</span>,</span> a potential that is the same for both spins.</li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The energies are <span class="math inline">\(\pm k\sqrt{v^2+\alpha^2}\)</span>. For <span class="math inline">\(v=1\)</span> and <span class="math inline">\(\alpha=0.5\)</span> they are <span class="math inline">\(\pm1.12\,k\)</span>, which still cross at <span class="math inline">\(k=0\)</span>. This term keeps time reversal, since both <span class="math inline">\(k\)</span> and <span class="math inline">\(s_y\)</span> change sign.</p></li>
+<p>This is false. The energies are <span class="nobr"><span class="math inline">\(\pm k\sqrt{v^2+\alpha^2}\)</span>.</span> For <span class="math inline">\(v=1\)</span> and <span class="math inline">\(\alpha=0.5\)</span> they are <span class="nobr"><span class="math inline">\(\pm1.12\,k\)</span>,</span> which still cross at <span class="nobr"><span class="math inline">\(k=0\)</span>.</span> This term keeps time reversal, since both <span class="math inline">\(k\)</span> and <span class="math inline">\(s_y\)</span> change sign.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The energies are <span class="math inline">\(\pm\sqrt{v^2k^2+b^2}\)</span>, with a gap <span class="math inline">\(2|b|\)</span> at <span class="math inline">\(k=0\)</span>. This term breaks time reversal, since <span class="math inline">\(s_x\)</span> changes sign and <span class="math inline">\(b\)</span> does not, so Kramers’ theorem does not protect the crossing.</p></li>
+<p>This is true. The energies are <span class="nobr"><span class="math inline">\(\pm\sqrt{v^2k^2+b^2}\)</span>,</span> with a gap <span class="math inline">\(2|b|\)</span> at <span class="nobr"><span class="math inline">\(k=0\)</span>.</span> This term breaks time reversal, since <span class="math inline">\(s_x\)</span> changes sign and <span class="math inline">\(b\)</span> does not, so Kramers’ theorem does not protect the crossing.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The energies are <span class="math inline">\(V_0\pm vk\)</span>. For <span class="math inline">\(V_0=0.3\)</span> the crossing moves to the energy <span class="math inline">\(0.3\)</span> and stays closed. A potential keeps time reversal.</p></li>
+<p>This is false. The energies are <span class="nobr"><span class="math inline">\(V_0\pm vk\)</span>.</span> For <span class="math inline">\(V_0=0.3\)</span> the crossing moves to the energy <span class="math inline">\(0.3\)</span> and stays closed. A potential keeps time reversal.</p></li>
 </ul>
 </div>
 </details>
@@ -254,24 +257,24 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Time reversal maps a state at <span class="math inline">\(k\)</span> to a state at <span class="math inline">\(-k\)</span>. The two have the same energy. On an edge of period <span class="math inline">\(a\)</span>, the momenta <span class="math inline">\(k\)</span> and <span class="math inline">\(k+2\pi/a\)</span> are the same. At which momenta is the twofold degeneracy guaranteed?</p>
+<p>Time reversal maps a state at <span class="math inline">\(k\)</span> to a state at <span class="nobr"><span class="math inline">\(-k\)</span>.</span> The two have the same energy. On an edge of period <span class="nobr"><span class="math inline">\(a\)</span>,</span> the momenta <span class="math inline">\(k\)</span> and <span class="math inline">\(k+2\pi/a\)</span> are the same. At which momenta is the twofold degeneracy guaranteed?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>At <span class="math inline">\(k=0\)</span> and at <span class="math inline">\(k=\pi/a\)</span>.</li>
-<li>At every <span class="math inline">\(k\)</span>.</li>
-<li>Only at <span class="math inline">\(k=0\)</span>.</li>
+<li>At <span class="math inline">\(k=0\)</span> and at <span class="nobr"><span class="math inline">\(k=\pi/a\)</span>.</span></li>
+<li>At every <span class="nobr"><span class="math inline">\(k\)</span>.</span></li>
+<li>Only at <span class="nobr"><span class="math inline">\(k=0\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. These are the two momenta with <span class="math inline">\(-k\)</span> equal to <span class="math inline">\(k\)</span>. There a state and its partner are at the same momentum, and they are different states since <span class="math inline">\(T^2=-1\)</span>.</p></li>
+<p>This is true. These are the two momenta with <span class="math inline">\(-k\)</span> equal to <span class="nobr"><span class="math inline">\(k\)</span>.</span> There a state and its partner are at the same momentum, and they are different states since <span class="nobr"><span class="math inline">\(T^2=-1\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Take the edge Hamiltonian <span class="math inline">\(H=v\,k\,s_z\)</span> with <span class="math inline">\(v=1\)</span>. At <span class="math inline">\(k=0.5\)</span> the two energies are <span class="math inline">\(+0.5\)</span> and <span class="math inline">\(-0.5\)</span>. The partner of a state at <span class="math inline">\(k\)</span> is at <span class="math inline">\(-k\)</span>, which is a different momentum.</p></li>
+<p>This is false. Take the edge Hamiltonian <span class="math inline">\(H=v\,k\,s_z\)</span> with <span class="nobr"><span class="math inline">\(v=1\)</span>.</span> At <span class="math inline">\(k=0.5\)</span> the two energies are <span class="math inline">\(+0.5\)</span> and <span class="nobr"><span class="math inline">\(-0.5\)</span>.</span> The partner of a state at <span class="math inline">\(k\)</span> is at <span class="nobr"><span class="math inline">\(-k\)</span>,</span> which is a different momentum.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The momentum <span class="math inline">\(-\pi/a\)</span> is <span class="math inline">\(\pi/a\)</span> minus <span class="math inline">\(2\pi/a\)</span>, so <span class="math inline">\(k=\pi/a\)</span> is also its own partner. In a zigzag ribbon of the honeycomb lattice the helical edge states cross at <span class="math inline">\(ka=\pi\)</span>, and not at <span class="math inline">\(k=0\)</span>.</p></li>
+<p>This is false. The momentum <span class="math inline">\(-\pi/a\)</span> is <span class="math inline">\(\pi/a\)</span> minus <span class="nobr"><span class="math inline">\(2\pi/a\)</span>,</span> so <span class="math inline">\(k=\pi/a\)</span> is also its own partner. In a zigzag ribbon of the honeycomb lattice the helical edge states cross at <span class="nobr"><span class="math inline">\(ka=\pi\)</span>,</span> and not at <span class="nobr"><span class="math inline">\(k=0\)</span>.</span></p></li>
 </ul>
 </div>
 </details>
@@ -281,7 +284,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Each picture shows the bands of a ribbon close to <span class="math inline">\(k=\pi\)</span>. The states of the lower edge are in color. Red is spin up along <span class="math inline">\(z\)</span> and blue is spin down. The dashed line marks <span class="math inline">\(k=\pi\)</span>, where <span class="math inline">\(k\)</span> and <span class="math inline">\(-k\)</span> are the same momentum. Which ribbon keeps time-reversal symmetry?</p>
+<p>Each picture shows the bands of a ribbon close to <span class="nobr"><span class="math inline">\(k=\pi\)</span>.</span> The states of the lower edge are in color. Red is spin up along <span class="math inline">\(z\)</span> and blue is spin down. The dashed line marks <span class="nobr"><span class="math inline">\(k=\pi\)</span>,</span> where <span class="math inline">\(k\)</span> and <span class="math inline">\(-k\)</span> are the same momentum. Which ribbon keeps time-reversal symmetry?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -294,11 +297,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The two branches are degenerate at <span class="math inline">\(k=\pi\)</span>, and the picture is the same on both sides of the line with the two colors exchanged. This ribbon has a Rashba coupling <span class="math inline">\(0.1\,t\)</span>, which mixes the spins and keeps time reversal.</p></li>
+<p>This is true. The two branches are degenerate at <span class="nobr"><span class="math inline">\(k=\pi\)</span>,</span> and the picture is the same on both sides of the line with the two colors exchanged. This ribbon has a Rashba coupling <span class="nobr"><span class="math inline">\(0.1\,t\)</span>,</span> which mixes the spins and keeps time reversal.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The two branches have a gap of <span class="math inline">\(0.19\,t\)</span> at <span class="math inline">\(k=\pi\)</span>, and Kramers’ theorem does not allow it when time reversal holds. This ribbon has an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="math inline">\(x\)</span> and no Rashba coupling. The field breaks time reversal.</p></li>
+<p>This is false. The two branches have a gap of <span class="math inline">\(0.19\,t\)</span> at <span class="nobr"><span class="math inline">\(k=\pi\)</span>,</span> and Kramers’ theorem does not allow it when time reversal holds. This ribbon has an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="math inline">\(x\)</span> and no Rashba coupling. The field breaks time reversal.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The branches cross at <span class="math inline">\(k=\pi-0.2\)</span>, in units of the inverse lattice constant, and not at <span class="math inline">\(k=\pi\)</span>. Time reversal maps <span class="math inline">\(k\)</span> to <span class="math inline">\(-k\)</span>, so it needs the same spectrum on both sides of the line. This ribbon has an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="math inline">\(z\)</span>, which breaks time reversal. The crossing stays only because this field conserves <span class="math inline">\(s_z\)</span>.</p></li>
+<p>This is false. The branches cross at <span class="nobr"><span class="math inline">\(k=\pi-0.2\)</span>,</span> in units of the inverse lattice constant, and not at <span class="nobr"><span class="math inline">\(k=\pi\)</span>.</span> Time reversal maps <span class="math inline">\(k\)</span> to <span class="nobr"><span class="math inline">\(-k\)</span>,</span> so it needs the same spectrum on both sides of the line. This ribbon has an exchange field <span class="math inline">\(0.1\,t\)</span> along <span class="nobr"><span class="math inline">\(z\)</span>,</span> which breaks time reversal. The crossing stays only because this field conserves <span class="nobr"><span class="math inline">\(s_z\)</span>.</span></p></li>
 </ul>
 </div>
 </details>
@@ -307,23 +310,23 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>The time-reversal operator of a spin-<span class="math inline">\(1/2\)</span> electron is <span class="math inline">\(T=i s_y K\)</span>, where <span class="math inline">\(s_y\)</span> is a Pauli matrix and <span class="math inline">\(K\)</span> is the complex conjugation. Show that <span class="math inline">\(T^2=-1\)</span>. Then take a state <span class="math inline">\(|\psi\rangle\)</span>, its partner <span class="math inline">\(T|\psi\rangle\)</span> and a Hermitian perturbation <span class="math inline">\(V\)</span> that keeps time reversal, <span class="math inline">\(TV=VT\)</span>. Show that <span class="math inline">\(\langle T\psi|V|\psi\rangle=0\)</span>.</p>
+<p>The time-reversal operator of a spin-<span class="math inline">\(1/2\)</span> electron is <span class="nobr"><span class="math inline">\(T=i s_y K\)</span>,</span> where <span class="math inline">\(s_y\)</span> is a Pauli matrix and <span class="math inline">\(K\)</span> is the complex conjugation. Show that <span class="nobr"><span class="math inline">\(T^2=-1\)</span>.</span> Then take a state <span class="nobr"><span class="math inline">\(|\psi\rangle\)</span>,</span> its partner <span class="math inline">\(T|\psi\rangle\)</span> and a Hermitian perturbation <span class="math inline">\(V\)</span> that keeps time reversal, <span class="nobr"><span class="math inline">\(TV=VT\)</span>.</span> Show that <span class="nobr"><span class="math inline">\(\langle T\psi|V|\psi\rangle=0\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>The matrix <span class="math inline">\(i s_y\)</span> is real, with the rows <span class="math inline">\((0,1)\)</span> and <span class="math inline">\((-1,0)\)</span>, so <span class="math inline">\(K\)</span> commutes with it, and <span class="math inline">\(K^2=1\)</span>. Then</p>
+<p>The matrix <span class="math inline">\(i s_y\)</span> is real, with the rows <span class="math inline">\((0,1)\)</span> and <span class="nobr"><span class="math inline">\((-1,0)\)</span>,</span> so <span class="math inline">\(K\)</span> commutes with it, and <span class="nobr"><span class="math inline">\(K^2=1\)</span>.</span> Then</p>
 <p><span class="math display">\[T^2 = (i s_y)\,K\,(i s_y)\,K = (i s_y)^2 = -1.\]</span></p>
-<p>For the second part we use that <span class="math inline">\(T\)</span> is antiunitary. The matrix <span class="math inline">\(i s_y\)</span> is unitary and <span class="math inline">\(K\)</span> takes the complex conjugate of a scalar product, so <span class="math inline">\(\langle Ta|Tb\rangle=\langle b|a\rangle\)</span> for any two states. We read this relation from right to left with <span class="math inline">\(a=V\psi\)</span> and <span class="math inline">\(b=T\psi\)</span>,</p>
+<p>For the second part we use that <span class="math inline">\(T\)</span> is antiunitary. The matrix <span class="math inline">\(i s_y\)</span> is unitary and <span class="math inline">\(K\)</span> takes the complex conjugate of a scalar product, so <span class="math inline">\(\langle Ta|Tb\rangle=\langle b|a\rangle\)</span> for any two states. We read this relation from right to left with <span class="math inline">\(a=V\psi\)</span> and <span class="nobr"><span class="math inline">\(b=T\psi\)</span>,</span></p>
 <p><span class="math display">\[\langle T\psi|V\psi\rangle = \langle TV\psi|T^2\psi\rangle = -\langle VT\psi|\psi\rangle = -\langle T\psi|V|\psi\rangle.\]</span></p>
-<p>The second equality uses <span class="math inline">\(TV=VT\)</span> and <span class="math inline">\(T^2=-1\)</span>, and the last one uses that <span class="math inline">\(V\)</span> is Hermitian. A number that is equal to minus itself is zero, so <span class="math inline">\(\langle T\psi|V|\psi\rangle=0\)</span>.</p>
-<p>This matrix element is the amplitude to scatter an electron of the helical edge into its partner, which moves in the opposite direction. So a potential, a non-magnetic impurity or a Rashba coupling cannot backscatter the electron elastically, and cannot open a gap at the crossing. This is what protects the conductance <span class="math inline">\(e^2/h\)</span> of a short edge. An exchange field <span class="math inline">\(b\,s_x\)</span> is different, since <span class="math inline">\(T s_x T^{-1}=-s_x\)</span>, and it opens a gap <span class="math inline">\(2|b|\)</span> in the edge Hamiltonian <span class="math inline">\(v\,k\,s_z\)</span>. In a measurement this is an edge conductance that a magnetic field suppresses.</p>
+<p>The second equality uses <span class="math inline">\(TV=VT\)</span> and <span class="nobr"><span class="math inline">\(T^2=-1\)</span>,</span> and the last one uses that <span class="math inline">\(V\)</span> is Hermitian. A number that is equal to minus itself is zero, so <span class="nobr"><span class="math inline">\(\langle T\psi|V|\psi\rangle=0\)</span>.</span></p>
+<p>This matrix element is the amplitude to scatter an electron of the helical edge into its partner, which moves in the opposite direction. So a potential, a non-magnetic impurity or a Rashba coupling cannot backscatter the electron elastically, and cannot open a gap at the crossing. This is what protects the conductance <span class="math inline">\(e^2/h\)</span> of a short edge. An exchange field <span class="math inline">\(b\,s_x\)</span> is different, since <span class="nobr"><span class="math inline">\(T s_x T^{-1}=-s_x\)</span>,</span> and it opens a gap <span class="math inline">\(2|b|\)</span> in the edge Hamiltonian <span class="nobr"><span class="math inline">\(v\,k\,s_z\)</span>.</span> In a measurement this is an edge conductance that a magnetic field suppresses.</p>
 </div>
 </details>
 </div>
 </div>
 <div class="notebookbox">
 <p><strong>Notebook check-in:</strong> <a href="https://github.com/joselado/Advanced_Quantum_Materials_2027/blob/main/jupyter-notebooks/session3.ipynb"><code>session3.ipynb</code></a>, “The quantum spin Hall state” (Core), “The robustness of the quantum spin Hall state” (Core) and “Topological invariant of the quantum spin Hall state” (Challenge). The second challenge is “Finite size effects in topological systems” (Challenge), which uses exchange coupling plus Rashba spin-orbit coupling.</p>
-<p>Build the model with two copies of a Chern insulator and identify the helical pair of edge states by their spin projection and their propagation direction, which is the pattern in <a href="11-quantum-spin-hall-insulators.html#eq-3-9">(3.9)</a>. Then add disorder that preserves or breaks time-reversal symmetry, and check that the gap only opens in the second case. The note “in the lab” in this notebook section points to the measurement in 1T<span class="math inline">\(&#39;\)</span>-WTe<span class="math inline">\(_2\)</span> that we mentioned above.</p>
+<p>Build the model with two copies of a Chern insulator and identify the helical pair of edge states by their spin projection and their propagation direction, which is the pattern in <a href="11-quantum-spin-hall-insulators.html#eq-3-9">(3.9)</a>. Then add disorder that preserves or breaks time-reversal symmetry, and check that the gap only opens in the second case. The note “in the lab” in this notebook section points to the measurement in <span class="nobr">1T<span class="math inline">\(&#39;\)</span>-WTe<span class="math inline">\(_2\)</span></span> that we mentioned above.</p>
 </div>
 <div class="tryit">
 <p><strong>Try it.</strong> Run the three panels, without disorder, with non-magnetic disorder and with magnetic disorder. Change the amplitude <code>1.</code> in <code>hd.add_onsite(lambda r: 1.*(np.random.random()-0.5))</code> to <code>1.5</code>. The crossing at the center stays gapless. In the third panel the amplitude <code>1.</code> of <code>add_exchange</code> opens a gap at zero energy.</p>
@@ -336,8 +339,8 @@ Notebook <code>session3.ipynb</code>, cell “The robustness of the quantum spin
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="../session5/18-engineering-a-topological-superconductor-from-a-quantum-spin-hall-insulator.html#sec-5-18">5.18</a> the Kramers pair of the helical edge is the starting point to engineer a topological superconductor with Majorana modes.</li>
-<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> the same rule appears for impurities, since a vacancy binds an in-gap mode only when it keeps the symmetry that protects the invariant.</li>
+<li>In Section <a href="../session5/18-engineering-a-topological-superconductor-from-a-quantum-spin-hall-insulator.html#sec-5-18">5.18</a> the Kramers pair of the helical edge is the starting point to engineer a topological superconductor with Majorana modes.</li>
+<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> the same rule appears for impurities, since a vacancy binds an in-gap mode only when it keeps the symmetry that protects the invariant.</li>
 </ul>
 </div>
 

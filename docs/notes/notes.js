@@ -214,20 +214,66 @@
     return py;
   }
 
-  // ----- plots -----
-  var GREEK = [[/\bphi\b/g, '\u03c6'], [/\bpsi\b/g, '\u03c8'], [/\bDelta\b/g, '\u0394'], [/\bomega_c\b/g, '\u03c9_c'], [/\bgamma_K\b/g, '\u03b3_K'], [/\bomega\b/g, '\u03c9'], [/\bgamma\b/g, '\u03b3'],
-               [/\bmu\b/g, '\u03bc'], [/\bpi\b/g, '\u03c0'], [/(\d)pi\b/g, '$1\u03c0'], [/\bhbar\b/g, '\u0127'],
-               [/\+-/g, '\u00b1'], [/\^2/g, '\u00b2']];
+  // ----- text of the plots, the sliders and the readout -----
+  // The strings of a widget are plain text with a small markup: *x* is italic, _F and _{10} a subscript, ^2 and ^{-3}
+  // a superscript. The names of the Greek letters, hbar, +- and 1.2e-05 are written as symbols, a minus sign is a minus
+  // sign, and a single letter before "=" is italic.
+  var GREEK = [[/\bhbar\b/g, '\u0127'], [/\bphi\b/g, '\u03c6'], [/\bpsi\b/g, '\u03c8'], [/\bDelta\b/g, '\u0394'], [/\bomega(?=\b|_)/g, '\u03c9'],
+               [/\bgamma(?=\b|_)/g, '\u03b3'], [/\bmu\b/g, '\u03bc'], [/\bpi\b/g, '\u03c0'], [/(\d)pi\b/g, '$1\u03c0'], [/\+-/g, '\u00b1'],
+               [/\u0127 (?=\u03c9)/g, '\u0127']];
   function pretty(s) {
     GREEK.forEach(function (g) { s = s.replace(g[0], g[1]); });
-    return s;
+    s = s.replace(/(\d)(\.\d+)?e([+-])0*(\d+)/g, function (all, m, frac, sign, n) {
+      n = (sign === '-' ? -1 : 1) * n;
+      var dec = frac ? frac.length - 1 : 0;
+      if (Math.abs(n) <= 2) return parseFloat(all).toFixed(Math.max(0, dec - n));
+      return (m === '1' && !dec ? '' : m + (frac || '') + '\u00a0\u00d7\u00a0') + '10^{' + n + '}';
+    });
+    s = s.replace(/(^|[^\w*|)])([A-Za-z])(?=\s*=)/g, '$1*$2*');
+    s = s.replace(/\s*([=<>])\s*/g, '\u00a0$1\u00a0');
+    return s.replace(/(^|[\s(,{])-(?=[\d.\u03c0\u03c6])/g, '$1\u2212');
+  }
+  // [text, 'i' | 'sub' | 'sup' | ''] for every piece of a string
+  function pieces(s) {
+    var out = [], last = 0, m, re = /\*([^*]+)\*|_\{([^}]*)\}|_(\w)|\^\{([^}]*)\}|\^(\w)|([\u03b3\u03bc\u03c6\u03c8\u03c9])/g;
+    s = pretty(s);
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      if (m[1] || m[6]) out.push([m[1] || m[6], 'i']);
+      else if (m[2] || m[3]) out.push([m[2] || m[3], 'sub']);
+      else out.push([m[4] || m[5], 'sup']);
+      last = re.lastIndex;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+    return out;
+  }
+  function plain(s) { return pieces(s).map(function (p) { return p[0]; }).join(''); }
+  function richHtml(node, s) {
+    node.textContent = '';
+    pieces(s).forEach(function (p) {
+      var c = p[1] ? document.createElement(p[1]) : document.createTextNode(p[0]);
+      if (p[1]) c.textContent = p[0];
+      node.appendChild(c);
+    });
   }
 
+  // ----- plots -----
   function el(tag, attrs, text) {
     var e = document.createElementNS(SVGNS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (text != null) e.textContent = text;
     return e;
+  }
+  function richSvg(attrs, s) {
+    var t = el('text', attrs), off = 0;
+    pieces(s).forEach(function (p) {
+      var want = p[1] === 'sub' ? 3 : p[1] === 'sup' ? -5 : 0, a = {};
+      if (want !== off) a.dy = want - off;
+      off = want;
+      if (p[1]) a['class'] = 'w' + p[1];
+      t.appendChild(el('tspan', a, p[0]));
+    });
+    return t;
   }
 
   function niceStep(raw) {
@@ -241,13 +287,25 @@
     return out.map(function (v) { return [v, v.toFixed(dec)]; });
   }
 
+  // The width in px of a text of the plot, measured in a hidden plot, so that nothing is cut and nothing overlaps.
+  var ruler = null;
+  function widthOf(s, cls) {
+    if (!ruler) {
+      ruler = el('svg', { 'class': 'wplot', width: 1, height: 1, 'aria-hidden': 'true',
+                          style: 'position:absolute;left:0;top:0;visibility:hidden;overflow:hidden' });
+      document.body.appendChild(ruler);
+    }
+    var t = richSvg({ 'class': cls }, s);
+    ruler.appendChild(t);
+    var w = t.getComputedTextLength();
+    ruler.removeChild(t);
+    return w;
+  }
+
+  // One panel, W px wide. The plot is drawn at its size on the screen, so the font of notes.css is the font that is read.
   var plotId = 0;
-  function drawPanel(P) {
-    var hasLeg = (P.series || []).some(function (s) { return s.label; });
-    var W = 420, Hh = (P.equal ? 330 : 300) + (hasLeg ? 18 : 0), L = 54, R = 14, T = 30, B = 44 + (hasLeg ? 18 : 0);
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, role: 'img', 'class': 'wplot' });
-    var title = P.title ? pretty(P.title) : '';
-    svg.setAttribute('aria-label', title);
+  function drawPanel(P, W) {
+    var ph = Math.round(Math.min(300, Math.max(200, 0.62 * W))), R = 14, T = 32;
     var xs = [], ys = [];
     (P.series || []).forEach(function (s) {
       s.x.forEach(function (v) { xs.push(v); });
@@ -261,13 +319,31 @@
       var pad = 0.06 * (hi - lo);
       return [lo - pad, hi + pad];
     }
-    var xl = span(xs, P.xlim), yl = span(ys, P.ylim);
-    var pw = W - L - R, ph = Hh - T - B;
+    var xl = span(xs, P.xlim), yl = span(ys, P.ylim), yt, L, pw;
+    function left() {                                // the margin at the left follows the widest number of the y axis
+      yt = ticksOf(yl[0], yl[1], ph / 45);
+      L = 35 + Math.ceil(Math.max.apply(null, yt.map(function (t) { return widthOf(t[1], 'wtick'); })));
+      pw = W - L - R;
+    }
+    left();
     if (P.equal) {                                   // the same length for one unit on x and on y
       var sx = pw / (xl[1] - xl[0]), sy = ph / (yl[1] - yl[0]), s = Math.min(sx, sy);
       var cx = (xl[0] + xl[1]) / 2, cy = (yl[0] + yl[1]) / 2;
       xl = [cx - pw / 2 / s, cx + pw / 2 / s]; yl = [cy - ph / 2 / s, cy + ph / 2 / s];
+      yt = ticksOf(yl[0], yl[1], ph / 45);
     }
+    // the legend goes under the axis, in as many rows as it needs
+    var legend = [], lx = L, row = 0;
+    (P.series || []).forEach(function (s) {
+      if (!s.label) return;
+      var w = 24 + widthOf(s.label, 'wleg');
+      if (lx > L && lx + w > W - 4) { lx = L; row++; }
+      legend.push({ label: s.label, col: 'var(--w' + (s.color || 0) + ')', kind: s.kind || 'line', x: lx, row: row });
+      lx += w + 16;
+    });
+    var B = 48 + (legend.length ? 20 * (row + 1) + 4 : 0), Hh = T + ph + B;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, width: W, height: Hh, role: 'img', 'class': 'wplot',
+                          'aria-label': plain(P.title || '') });
     function X(v) { return L + (v - xl[0]) / (xl[1] - xl[0]) * pw; }
     function Y(v) { return T + ph - (v - yl[0]) / (yl[1] - yl[0]) * ph; }
     var cid = 'wc' + (++plotId);
@@ -275,19 +351,18 @@
     clip.appendChild(el('rect', { x: L, y: T, width: pw, height: ph }));
     svg.appendChild(clip);
     svg.appendChild(el('rect', { x: L, y: T, width: pw, height: ph, 'class': 'wframe' }));
-    var xt = P.xticks || ticksOf(xl[0], xl[1], 5), yt = ticksOf(yl[0], yl[1], 5);
+    var xt = P.xticks || ticksOf(xl[0], xl[1], pw / 55);
     xt.forEach(function (t) {
       svg.appendChild(el('line', { x1: X(t[0]), x2: X(t[0]), y1: T, y2: T + ph, 'class': 'wgrid' }));
-      svg.appendChild(el('text', { x: X(t[0]), y: T + ph + 15, 'class': 'wtick', 'text-anchor': 'middle' }, pretty(t[1])));
+      svg.appendChild(richSvg({ x: X(t[0]), y: T + ph + 19, 'class': 'wtick', 'text-anchor': 'middle' }, t[1]));
     });
     yt.forEach(function (t) {
       svg.appendChild(el('line', { x1: L, x2: L + pw, y1: Y(t[0]), y2: Y(t[0]), 'class': 'wgrid' }));
-      svg.appendChild(el('text', { x: L - 6, y: Y(t[0]) + 4, 'class': 'wtick', 'text-anchor': 'end' }, t[1]));
+      svg.appendChild(richSvg({ x: L - 6, y: Y(t[0]) + 4.5, 'class': 'wtick', 'text-anchor': 'end' }, t[1]));
     });
     if (xl[0] < 0 && xl[1] > 0) svg.appendChild(el('line', { x1: X(0), x2: X(0), y1: T, y2: T + ph, 'class': 'waxis' }));
     if (yl[0] < 0 && yl[1] > 0) svg.appendChild(el('line', { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), 'class': 'waxis' }));
     var g = el('g', { 'clip-path': 'url(#' + cid + ')' });
-    var legend = [];
     (P.series || []).forEach(function (s) {
       var col = 'var(--w' + (s.color || 0) + ')', kind = s.kind || 'line';
       if (kind !== 'points') {
@@ -301,24 +376,22 @@
         for (var j = 0; j < s.x.length; j++)
           g.appendChild(el('circle', { cx: X(s.x[j]).toFixed(1), cy: Y(s.y[j]).toFixed(1), r: r, fill: col }));
       }
-      if (s.label) legend.push([s.label, col, kind]);
     });
     (P.marks || []).forEach(function (m) {
       g.appendChild(el('circle', { cx: X(m.x), cy: Y(m.y), r: 5.5, 'class': 'wmark' }));
     });
     svg.appendChild(g);
-    var lx = L;
     legend.forEach(function (l) {
-      var txt = pretty(l[0]), ly = Hh - 9;
-      svg.appendChild(el('line', { x1: lx, x2: lx + 18, y1: ly - 4, y2: ly - 4, stroke: l[1],
-                                    'class': 'wline' + (l[2] === 'dash' ? ' dash' : '') }));
-      svg.appendChild(el('text', { x: lx + 23, y: ly, 'class': 'wleg' }, txt));
-      lx += 23 + txt.length * 5.6 + 16;
+      var ly = T + ph + 64 + 20 * l.row;
+      if (l.kind !== 'points') svg.appendChild(el('line', { x1: l.x, x2: l.x + 18, y1: ly - 4, y2: ly - 4, stroke: l.col,
+                                                            'class': 'wline' + (l.kind === 'dash' ? ' dash' : '') }));
+      if (l.kind === 'points' || l.kind === 'both') svg.appendChild(el('circle', { cx: l.x + 9, cy: ly - 4, r: 2.8, fill: l.col }));
+      svg.appendChild(richSvg({ x: l.x + 24, y: ly, 'class': 'wleg' }, l.label));
     });
-    if (title) svg.appendChild(el('text', { x: L, y: 18, 'class': 'wtitle' }, title));
-    if (P.xlabel) svg.appendChild(el('text', { x: L + pw / 2, y: Hh - B + 40, 'class': 'wlabel', 'text-anchor': 'middle' }, pretty(P.xlabel)));
-    if (P.ylabel) svg.appendChild(el('text', { x: 13, y: T + ph / 2, 'class': 'wlabel', 'text-anchor': 'middle',
-                                                transform: 'rotate(-90 13 ' + (T + ph / 2) + ')' }, pretty(P.ylabel)));
+    if (P.title) svg.appendChild(richSvg({ x: Math.max(2, Math.min(L, W - 4 - widthOf(P.title, 'wtitle'))), y: 19, 'class': 'wtitle' }, P.title));
+    if (P.xlabel) svg.appendChild(richSvg({ x: L + pw / 2, y: T + ph + 39, 'class': 'wlabel', 'text-anchor': 'middle' }, P.xlabel));
+    if (P.ylabel) svg.appendChild(richSvg({ x: 17, y: T + ph / 2, 'class': 'wlabel', 'text-anchor': 'middle',
+                                            transform: 'rotate(-90 17 ' + (T + ph / 2) + ')' }, P.ylabel));
     return svg;
   }
 
@@ -342,6 +415,7 @@
     box.appendChild(code);
     plots.textContent = 'Loading the curves.';
 
+    var shown = null, shownW = 0;                    // the result on the screen and the width it was drawn for
     var data = null, meta = null, liveReady = false, seq = 0, timer = null, srcText = null;
     var inputs = [], outputs = [];
 
@@ -352,14 +426,21 @@
       }).join(',');
     }
     function show(res) {
-      plots.textContent = '';
-      var n = res.panels.length;
-      plots.className = 'widget-plots' + (n === 1 ? ' one' : '');
-      res.panels.forEach(function (P) { plots.appendChild(drawPanel(P)); });
-      readout.textContent = pretty(res.text || '');
+      shown = res;
+      draw();
+      richHtml(readout, res.text || '');
     }
+    function draw() {                                // two panels side by side when each one gets 300 px, else one per row
+      var avail = shownW = plots.clientWidth || 340, n = shown.panels.length;
+      var W = n > 1 && avail >= 608 ? Math.floor((avail - 8 * (n - 1)) / n) : Math.min(avail, 560);
+      plots.textContent = '';
+      shown.panels.forEach(function (P) { plots.appendChild(drawPanel(P, W)); });
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(function () {
+      if (shown && plots.clientWidth && plots.clientWidth !== shownW) draw();
+    }).observe(plots);
     function refresh() {
-      meta.params.forEach(function (p, k) { outputs[k].textContent = parseFloat(inputs[k].value).toFixed(p.fmt); });
+      meta.params.forEach(function (p, k) { outputs[k].textContent = parseFloat(inputs[k].value).toFixed(p.fmt).replace('-', '\u2212'); });
       if (liveReady) {
         var mine = ++seq, par = {};
         meta.params.forEach(function (p, k) { par[p.name] = parseFloat(inputs[k].value); });
@@ -384,7 +465,7 @@
     function build() {
       meta.params.forEach(function (p, k) {
         var row = document.createElement('label'); row.className = 'widget-row';
-        var name = document.createElement('span'); name.className = 'widget-name'; name.textContent = pretty(p.label);
+        var name = document.createElement('span'); name.className = 'widget-name'; richHtml(name, p.label);
         var inp = document.createElement('input');
         inp.type = 'range'; inp.min = p.min; inp.max = p.max; inp.step = p.step; inp.value = p.value;
         var out = document.createElement('output'); out.className = 'widget-value';

@@ -1,25 +1,26 @@
 \chapter{Quantum Many-Body Entanglement and Tensor Networks}
 
 The mean-field method of the previous sessions needs an order parameter. In this session we ask how
-to find the ground state of a magnet that has none. In session 6 we derived the Heisenberg model
-(6.5) as the strong-coupling limit of the Hubbard model of session 1. We also saw two kinds of
-frustration, the geometric one of Section 6.10 and the one that comes from the Kitaev interaction of
-Section 6.12. Both give magnets where the local moments do not order. An example of the geometric
-case is herbertsmithite, where the moments sit on a kagome lattice and stay disordered even at zero
-temperature.
+to find the ground state of a magnet that has none. In Session~\sesn{6} we derived the Heisenberg model
+\eqn{6.5} as the strong-coupling limit of the Hubbard model of Session~\sesn{1}. We also saw two kinds of
+frustration, the geometric one of Section~\secn{6.10} and the one that comes from the Kitaev interaction of
+Section~\secn{6.12}. Both give magnets where the local moments do not order. An example of the geometric
+case is herbertsmithite, where the moments sit on a kagome lattice and show no order down to
+$50$ mK.
 
 This kind of magnet is a quantum spin liquid. In contrast with a ferromagnet or an antiferromagnet,
 it does not break time-reversal symmetry. Its spins keep fluctuating locally down to zero
 temperature, and the ground state is one large entangled object and not a pattern of arrows.
-Mean-field theory, which we have used since session 1, looks for an order parameter that breaks a
+Mean-field theory, which we have used since Session~\sesn{1}, looks for an order parameter that breaks a
 symmetry, such as a magnetization, a charge imbalance or a pairing amplitude. By definition, a
 quantum spin liquid has none of these, but the self-consistent calculation still converges to a
 magnetic order, which the true ground state does not have. The same problem appears for the
-fractional Chern insulators of Section 4.20, where the interactions are too strong for any effective
+fractional Chern insulators of Section~\secn{4.20}, where the interactions are too strong for any effective
 single-particle model.
 
 In this session we will build a tool that works directly in this regime and does not assume that a
 symmetry is broken. This tool is tensor networks, and in particular matrix product states (MPS).
+
 First, we will see that fermionic and spin Hamiltonians describe the same physics in two languages,
 and that the Jordan-Wigner transformation links them. Then we will see that the real problem is not
 to diagonalize a huge matrix but to \emph{store} a many-body wave function at all. To see when this
@@ -28,20 +29,23 @@ part of the session. At the end we will see how to find the ground state with an
 called DMRG, and which networks go beyond MPS. These methods give the best quantitative evidence for
 spin liquid physics on the triangular and kagome lattices.
 
+\sessionmap{07}
+
 \section{Two regimes of many-body physics}
 
-Let us go back to the general interacting Hamiltonian that we have used in the whole course,
-
+Mean field gave us the magnets, the superconductors and the charge density waves of the previous
+sessions, so why does it give the wrong answer for a quantum spin liquid? Let us go back to the general
+interacting Hamiltonian that we have used in the whole course,
 \begin{equation}
 H = \sum_{ij} t_{ij}\, c_i^\dagger c_j \;+\; \sum_{ijkl} V_{ijkl}\, c_i^\dagger c_j c_k^\dagger c_l.
 \end{equation}
 
-This is the Hamiltonian (1.5) of session 1 with the four operators in another order. The new order
+This is the Hamiltonian \eqn{1.5} of Session~\sesn{1} with the four operators in another order. The new order
 exchanges the two middle indices of $V_{ijkl}$ with a minus sign and adds a bilinear term to the
 hopping, and the physics is the same.
 
 The kinetic term is free and can be solved exactly, and the interaction term in general cannot. In
-all sessions so far we treated (7.1) in the same way. We decoupled the quartic term with mean field,
+all sessions so far we treated \eqn{7.1} in the same way. We decoupled the quartic term with mean field,
 we replaced it with an effective bilinear Hamiltonian, and we looked at which symmetry is broken by
 the resulting order parameter. This strategy defines what we can call \textbf{weakly correlated
 matter}. In this sense, magnets, superconductors and charge density waves are all single-particle
@@ -59,14 +63,25 @@ In these cases we cannot solve the problem with an ansatz for the broken symmetr
 close to an exact numerical solution, or at least a controlled approximation that does not assume
 symmetry breaking from the start. This is what tensor networks give us.
 
+\begin{labbox}
+In the organic Mott insulator $\kappa$-(BEDT-TTF)$_2$Cu$_2$(CN)$_3$ the spins sit on a
+nearly isotropic triangular lattice. The static susceptibility follows the Heisenberg model of spins
+1/2 on this lattice, antiferromagnetic, with the exchange constant $J\sim250$ K. The $^1$H NMR
+spectra show no indication of long-range magnetic ordering down to $32$ mK, four orders of
+magnitude below $J$, and the authors write that these results suggest a quantum spin liquid. Our
+own reading is that a mean-field calculation of this Heisenberg model gives an order below a
+temperature of the order of $J$, so this material is a case where mean field fails. The
+measurement is in \href{https://arxiv.org/abs/cond-mat/0307483}{this article}.
+\end{labbox}
+
 \section{Fermions, spins and the Jordan-Wigner transformation}
 
 So far we have used two families of many-body Hamiltonians that look different. The first family is
-the fermionic Hamiltonians of the form (7.1), and we used them in sessions 1 to 5. Their two-body
+the fermionic Hamiltonians of the form \eqn{7.1}, and we used them in Sessions~\sesn{1} to \sesn{5}. Their two-body
 interaction $V_{ijkl}$ is general, and a density-density interaction is only a special case. The
 second family is the spin Hamiltonians, mainly the Heisenberg model
-$H = \sum_{\langle ij\rangle} J_{ij}\, \mathbf{S}_i \cdot \mathbf{S}_j$ of (6.5). We used it for the
-magnons of session 6, and we use it again in this session for quantum spin liquids. These are not
+$H = \sum_{\langle ij\rangle} J_{ij}\, \mathbf{S}_i \cdot \mathbf{S}_j$ of \eqn{6.5}. We used it for the
+magnons of Session~\sesn{6}, and we use it again in this session for quantum spin liquids. These are not
 two different topics. They are the same physics written in two different languages, and in this
 section we make this translation precise.
 
@@ -80,23 +95,48 @@ result, the naive identification gives the wrong relative signs between sites.
 To fix this, we add to each site an extra phase that depends on the occupations. This phase is a
 string operator over all the sites to the left, chosen so that the exchange of two fermions gives
 the minus sign that the spin operators do not have by themselves. This mapping is called the
-\textbf{Jordan-Wigner transformation}, and it reads
+\textbf{Jordan-Wigner transformation}.
 
+\begin{keybox}
+The Jordan-Wigner transformation writes the spin operators of site $i$ with the fermion operators,
 \begin{equation}
 S_i^+ = c_i^\dagger K_i, \qquad S_i^- = c_i K_i, \qquad S_i^z = n_i - \tfrac{1}{2}, \qquad
 K_i = \exp\!\left(i\pi \sum_{j<i} n_j\right),
 \end{equation}
-
 where $n_j = c_j^\dagger c_j$ is the fermion number operator on site $j$, and an occupied site is an
-up spin. The string operator $K_i$ is built only from the occupation numbers to the left of site
-$i$, so it commutes with all local operators on sites $j \ge i$. It is the parity of the fermions to
-the left, so in short \emph{spin equals fermion times string}.
+up spin. The string $K_i$ is the parity of the fermions to the left of site $i$, so in short
+\emph{spin equals fermion times string}.
+\end{keybox}
+
+The string operator $K_i$ is built only from the occupation numbers to the left of site $i$, so it
+commutes with all local operators on sites $j \ge i$.
 
 You can think of $c_i^\dagger$ as an operator that brings a fermion from the left end of the chain
 to site $i$. On its way it is exchanged with every fermion to the left of $i$, and each exchange
-gives a factor $-1$. The string cancels these signs, so $S_i^+$ has none. With the string, (7.2)
+gives a factor $-1$. The string cancels these signs, so $S_i^+$ has none. With the string, \eqn{7.2}
 gives the full $SU(2)$ commutation algebra of spin-1/2 operators on every site and between every
 pair of sites. For this check we only need the fermionic anticommutation relations and the string.
+
+Let us do the check in the simplest case, which is two sites. The string of site 1 is $K_1=1$, since
+its sum is empty, and the string of site 2 is $K_2=e^{i\pi n_1}=1-2n_1$, since $n_1$ is 0 or 1. So
+\begin{equation*}
+S_1^+=c_1^\dagger,\qquad S_2^+=c_2^\dagger\,(1-2n_1).
+\end{equation*}
+
+The effect of the string on site 1 depends on the order,
+\begin{equation*}
+c_1^\dagger\,(1-2n_1)=c_1^\dagger,\qquad (1-2n_1)\,c_1^\dagger=-c_1^\dagger,
+\end{equation*}
+because $c_1^\dagger n_1=0$ and $n_1c_1^\dagger=c_1^\dagger$, meaning that after $c_1^\dagger$
+the site is full. The operator $c_2^\dagger$ commutes with $n_1$, so
+\begin{equation*}
+S_1^+S_2^+=c_1^\dagger(1-2n_1)\,c_2^\dagger=c_1^\dagger c_2^\dagger,\qquad
+S_2^+S_1^+=c_2^\dagger(1-2n_1)\,c_1^\dagger=-c_2^\dagger c_1^\dagger=c_1^\dagger c_2^\dagger.
+\end{equation*}
+
+The two products are the same, so the spins commute while the fermions anticommute. The minus sign
+of the exchange of the two fermions is canceled by the minus sign that the string gives when it acts
+after $c_1^\dagger$. In a longer chain the string has one such factor for every site to the left.
 Figure~\ref{fig:s07:jwstring} shows that the string is nonlocal, since a change of a single
 occupation anywhere to the left of site $i$ changes the sign of $K_i$.
 
@@ -107,8 +147,8 @@ the XX coupling $J\sum_i(S_i^xS_{i+1}^x+S_i^yS_{i+1}^y)$ between neighbors is a 
 fermions with the hopping $J/2$. In the Heisenberg model the term $S_i^zS_{i+1}^z$ adds a density
 interaction between neighboring sites.
 
-By (7.2) the fermionic operators of sessions 1 to 5 are related to the spin operators of session 6
-and of session 8. Interacting fermionic Hamiltonians and interacting spin Hamiltonians are then
+By \eqn{7.2} the fermionic operators of Sessions~\sesn{1} to \sesn{5} are related to the spin operators of Session~\sesn{6}
+and of Session~\sesn{8}. Interacting fermionic Hamiltonians and interacting spin Hamiltonians are then
 equivalent, so from now on we work only with spins. Spin operators on different sites commute, so
 there is no fermionic sign to keep track of when we cut the chain, and this makes the counting of
 entanglement below simpler.
@@ -120,72 +160,76 @@ hard to solve. A first answer would be that the diagonalization of a huge matrix
 problem is more basic, and it is the \emph{storage} of the wave function.
 
 Let us take the simplest nontrivial case, which is the antiferromagnetic Heisenberg dimer of Section
-6.8, $H = \mathbf{S}_0\cdot \mathbf{S}_1$ on two spin-1/2 sites. Its ground state is the unique
+\secn{6.8}, $H = \mathbf{S}_0\cdot \mathbf{S}_1$ on two spin-1/2 sites. Its ground state is the unique
 singlet,
-
 \begin{equation}
 |\Psi\rangle = \frac{1}{\sqrt{2}}\left(|{\uparrow\downarrow}\rangle -
 |{\downarrow\uparrow}\rangle\right),
 \end{equation}
-
 which is a state that does not break any symmetry, and the expectation value of every single-site
-spin vanishes. In Section 7.5 we will see that it is also maximally entangled. The question of the
+spin vanishes. In Section~\secn{7.5} we will see that it is also maximally entangled. The question of the
 whole session is how this kind of state generalizes to a macroscopic system with many sites.
 
 Let us write a general spin-1/2 wave function in the natural product basis, with one up or down
-label $s_i$ per site,
+label $s_i$ per site.
 
+\begin{keybox}
+The exact state of $L$ spins 1/2 is
 \begin{equation}
 |\Psi\rangle = \sum_{s_1,\dots,s_L} C(s_1,\dots,s_L)\, |s_1,\dots,s_L\rangle, \qquad
 s_i \in \{\uparrow,\downarrow\}.
 \end{equation}
 
+The sum runs over the $2^L$ configurations of the spins, so we need $2^L$ coefficients $C$. Their
+storage, and not the diagonalization of the Hamiltonian, is the real obstruction.
+\end{keybox}
+
 For $L=2$ there are four basis states, up-up, up-down, down-up and down-down, so there are four
 coefficients $C$, and the Hamiltonian is a $4\times4$ matrix. If we add one site, $L=3$, the number
 doubles to eight. If we add one more site, $L=4$, it doubles again to sixteen. In general, the
-dimension of the Hilbert space is $2^L$, and this is also the number of coefficients
-$C(s_1,\dots,s_L)$ that we need to write the ground state exactly. With 16 bytes for each complex
+dimension of the Hilbert space is $2^L$, the same as the number of coefficients. With 16 bytes for each complex
 number, the state of 30 spins needs about 17 gigabytes, and ten more spins multiply this by about
 one thousand.
 
 The full $2^L\times2^L$ Hamiltonian matrix looks even larger, but we never need to build it. Almost
 all of its elements are zero, since the Heisenberg model connects a basis state only to itself and
 to the states where one antiparallel pair is flipped. We can then compute the elements only when we
-need them. The ground state itself has to be stored, with its $2^L$ coefficients. This storage cost,
-and not the cost of the diagonalization, is the real obstruction, and it is the most important point
-of the whole session.
+need them. The ground state itself has to be stored, with its $2^L$ coefficients. This storage cost
+is the most important point of the whole session.
 
 Tensor networks are one answer to this storage problem. A second answer comes from machine learning,
-and it is \textbf{neural network quantum states}, which we will study in session 10. In this session
+and it is \textbf{neural network quantum states}, which we will study in Session~\sesn{10}. In this session
 we only develop the first answer, tensor networks, and in particular matrix product states.
 
 \begin{notebookbox}{\texttt{session7.ipynb}, ``Energy of the Heisenberg model as a function of the system size'' (Core)}
 In this exercise you compute the ground-state energy per site of the Heisenberg chain for growing
 system sizes, with the \texttt{dmrgpy} library, which is new in this session. The text of the cell
 speaks of exact diagonalization, but its code calls \texttt{sc.gs\_energy(mode="DMRG")}, so it runs
-DMRG, the method of Section 7.10. The quiz of the cell asks for the largest chain that exact
-diagonalization could reach, and this limit is the $2^L$ scaling of (7.4) in a concrete calculation.
+DMRG, the method of Section~\secn{7.10}. The quiz of the cell asks for the largest chain that exact
+diagonalization could reach, and this limit is the $2^L$ scaling of \eqn{7.4} in a concrete calculation.
 \end{notebookbox}
 
 \section{The matrix product state ansatz}
 
 The idea that solves this problem is simple. Instead of storing $C(s_1,\dots,s_L)$ as one large
 array of $2^L$ numbers, we write it as a product of matrices, with one matrix for each possible
-value of each local spin,
+value of each local spin. This is called the \textbf{matrix product state} (MPS) ansatz.
 
+\begin{keybox}
+Each coefficient of the state is written as a product of matrices,
 \begin{equation}
 C(s_1,s_2,\dots,s_L) \;\approx\; M^{s_1}_{1}\, M^{s_2}_{2}\, \cdots\, M^{s_L}_{L},
 \end{equation}
-
 where each $M^{s_i}_i$ is a $\chi\times\chi$ matrix, except at the two ends of an open chain, where
 it is a vector. The size $\chi$ of the matrices is the \textbf{bond dimension}, which is a parameter
-that we choose. This is called the \textbf{matrix product state} (MPS) ansatz.
+that we choose. For spins 1/2 there are two matrices per site, so the state needs about $2L\chi^2$
+numbers, which is linear in the system size, instead of the $2^L$ of \eqn{7.4}.
+\end{keybox}
 
-Let us read (7.5) for one configuration of the spins. Each site has two matrices, one for
+Let us read \eqn{7.5} for one configuration of the spins. Each site has two matrices, one for
 $s_i=\uparrow$ and one for $s_i=\downarrow$, and the value of the spin on that site selects one of
 them. The chosen matrices are multiplied in order, and the result is the coefficient $C$ of that
-configuration. So the state needs about $2L\chi^2$ numbers, which is linear in the system size, in
-contrast with the $2^L$ of the exact representation (7.4).
+configuration.
 
 The simplest case is $\chi=1$, where each matrix is one number. Then $C$ is a product of one factor
 per site, which is a product state, where each spin is independent of the others. With larger
@@ -193,8 +237,8 @@ matrices, the product of the first sites is a vector of $\chi$ numbers that depe
 on the left. You can think of this vector as the memory that the left part of the chain passes to
 the right part.
 
-At first sight the ansatz is only a choice, and one that looks rather arbitrary. In Sections 7.5 to
-7.8 we will see why it is a \emph{good} choice, and what it captures, and does not capture, about
+At first sight the ansatz is only a choice, and one that looks rather arbitrary. In Sections~\secn{7.5} to
+\secn{7.8} we will see why it is a \emph{good} choice, and what it captures, and does not capture, about
 the physical state.
 
 We should know from the start that this is not a toy model. Matrix product states give the most
@@ -207,12 +251,12 @@ So MPS are a working tool for the strongly correlated regime, and not only a for
 
 \section{Measuring entanglement with the entanglement entropy}
 
-To see why (7.5) works, we need to measure with one number how much entanglement a many-body state
+To see why \eqn{7.5} works, we need to measure with one number how much entanglement a many-body state
 has. Let us split the system into two complementary parts, subsystem $A$ and subsystem $B$. A state
 is \textbf{not entangled}, which is also called a product state, if it can be written as
 $|\Psi\rangle = |\psi_A\rangle \otimes |\psi_B\rangle$. Two examples are the state
 $|{\uparrow\downarrow}\rangle$ and a product of two single-site states that are both polarized along
-$x$. The singlet (7.3) is the opposite case. It cannot be written as a product of this form, and it
+$x$. The singlet \eqn{7.3} is the opposite case. It cannot be written as a product of this form, and it
 is our main example of an \textbf{entangled} state.
 
 To measure the entanglement with a number, we define the full density matrix
@@ -220,28 +264,30 @@ $\rho = |\Psi\rangle \langle\Psi|$, and we trace out subsystem $B$. This gives t
 density matrix} of $A$, $\rho_A = \mathrm{Tr}_B\,\rho$, which holds everything that we can measure
 on $A$ alone. When $A$ is entangled with $B$, the part $A$ alone is in a mixture of states and not
 in a pure state. The \textbf{entanglement entropy} says how mixed it is, and it is the von Neumann
-entropy of $\rho_A$,
+entropy of $\rho_A$.
 
+\begin{keybox}
+The entanglement entropy of a part $A$ of a system in the pure state $|\Psi\rangle$ is
 \begin{equation}
 S(\rho_A) = -\,\mathrm{Tr}\!\left(\rho_A \log \rho_A\right).
 \end{equation}
+
+It is zero for a product state, and $\log 2$ for the singlet \eqn{7.3}.
+\end{keybox}
 
 Here $\log$ is the natural logarithm, which the notebook writes as $\ln$. If $|\Psi\rangle$ is a
 product state, $\rho_A = |\psi_A\rangle\langle\psi_A|$ is a projector of rank one, so its only
 nonzero eigenvalue is $1$, and we directly get $S=0$, as we expect without entanglement.
 
-Let us now check (7.6) on the singlet (7.3). We write $\rho = |\Psi\rangle\langle\Psi|$ in the
+Let us now check \eqn{7.6} on the singlet \eqn{7.3}. We write $\rho = |\Psi\rangle\langle\Psi|$ in the
 product basis and trace over site $1$, which is our subsystem $B$. The two cross terms of $\rho$,
 such as $|{\uparrow\downarrow}\rangle\langle{\downarrow\uparrow}|$, have a different spin on site
 $1$ on their two sides, so the trace removes them, and we obtain
-
 \begin{equation*}
 \rho_A = \tfrac{1}{2}\,|{\uparrow}\rangle\langle{\uparrow}| + \tfrac{1}{2}\,
 |{\downarrow}\rangle\langle{\downarrow}|,
 \end{equation*}
-
 which is a maximally mixed single-site density matrix, with two eigenvalues both equal to $1/2$. Then
-
 \begin{equation}
 S = -\left(\tfrac12\log\tfrac12 + \tfrac12\log\tfrac12\right) = \log 2.
 \end{equation}
@@ -252,21 +298,20 @@ entangled.
 
 \section{Entanglement entropy of a solvable dimerized chain}
 
-Two exactly solvable models show how the entropy (7.6) scales with the size of the subsystem. The
+Does the entanglement entropy of a block of sites grow with the length of the block? Two exactly
+solvable models show how the entropy \eqn{7.6} scales with the size of the subsystem. The
 first one is a chain of dimers, and the second one is the same construction in two dimensions, in
-Section 7.7.
+Section~\secn{7.7}.
 
 Let us take a one-dimensional chain of spin-1/2's, but we couple the spins only in separate pairs.
 There is an antiferromagnetic bond between sites $0$ and $1$, another one between $2$ and $3$,
 another one between $4$ and $5$, and so on, and there is \emph{no} coupling between different pairs,
-
 \begin{equation*}
 H = \sum_n J\,\mathbf{S}_{2n}\cdot\mathbf{S}_{2n+1}.
 \end{equation*}
 
 We can solve this Hamiltonian exactly, because it is a sum of independent Heisenberg dimers. Its
 ground state is therefore an exact tensor product of singlets, with one singlet per dimer bond,
-
 \begin{equation}
 |\Psi\rangle = |\text{singlet}\rangle_{01} \otimes |\text{singlet}\rangle_{23} \otimes
 |\text{singlet}\rangle_{45} \otimes \cdots.
@@ -278,25 +323,46 @@ break any symmetry of the Hamiltonian, and a large gap separates it from the low
 excitation, which is the singlet-triplet splitting of a single dimer. For this reason it is as far
 from criticality as a spin model can be.
 
-Now we divide the chain into two parts and ask for the entanglement entropy. Since (7.8) is a tensor
+Now we divide the chain into two parts and ask for the entanglement entropy. Since \eqn{7.8} is a tensor
 product over separate bonds, the reduced density matrix $\rho_A$ factorizes bond by bond. A dimer
 that is fully inside $A$, or fully inside $B$, gives a pure state in $\rho_A$. So it gives zero to
-$S$, with the same argument as for the product state in Section 7.5. Only the bonds that are cut by
-the boundary between the two parts contribute, and each of them gives the single-dimer result (7.7),
+$S$, with the same argument as for the product state in Section~\secn{7.5}. Only the bonds that are cut by
+the boundary between the two parts contribute, and each of them gives the single-dimer result \eqn{7.7},
 $\log 2$. The reason is that tracing out one half of a singlet always leaves the same maximally
-mixed single-site density matrix, regardless of the rest of the chain. So if the boundary cuts
-$n_\text{cut}$ bonds, $S = n_\text{cut} \log 2$.
+mixed single-site density matrix, regardless of the rest of the chain.
 
 Let us take a small subsystem $A$ whose two ends cut through two dimers, one on each side. Then two
 singlet bonds cross the boundary, so $S = 2\log 2$. A much larger subsystem $A$, with a width of
 many dimers, whose ends again cut through one dimer each, also has only two cut singlets, and we get
-again $S = 2\log 2$. \textbf{The entanglement entropy of this state does not grow with the size of
-the subsystem}. It is determined by the two points at the ends of the block, for any distance
-between them.
+again $S = 2\log 2$.
+
+\begin{keybox}
+A block of the dimerized chain whose ends cut $n_\text{cut}$ singlets has the entanglement entropy
+\begin{equation*}
+S = n_\text{cut} \log 2.
+\end{equation*}
+
+This is at most $2\log 2$ for a block of any length, since only its two ends can cut a singlet. So
+\textbf{the entanglement entropy of this state does not grow with the size of the subsystem}.
+\end{keybox}
+
+The entropy is set by the two ends of the block, for any distance between them.
+
+\begin{labbox}
+Copper nitrate is a dimerized chain of spins 1/2, with the antiferromagnetic exchange $J_1=0.44$
+meV inside the dimers and the ratio $\alpha=J_2/J_1=0.24$ between the weak and the strong bonds.
+Its excitations are measured with inelastic neutron scattering, and for magnetic fields below
+$\mu_0H_{c1}=2.8$ T its ground state is a singlet. The measurement is in
+\href{https://arxiv.org/abs/1406.7596}{this article}. The entropies that follow are our own
+calculation and not a measurement. Exact diagonalization of an open chain of 16 spins with
+$J_2=0.24J_1$ gives $S=1.00\log 2$ for a cut through a strong bond and $0.035\log 2$ for a cut
+through a weak bond. So the ground state of copper nitrate is close to the product of singlets
+\eqn{7.8}.
+\end{labbox}
 
 \section{Two dimensions and the area law}
 
-Let us now do the same construction in one more dimension. We take a two-dimensional lattice and we
+How does the entropy of a region grow with its size in two dimensions? Let us now do the same construction in one more dimension. We take a two-dimensional lattice and we
 group the sites into separate clusters of four sites, called tetramers, instead of pairs. The sites
 inside a cluster are coupled, but different clusters are not coupled, so the ground state is again an
 exact tensor product, now of tetramer ground states instead of dimer singlets. The same factorization
@@ -307,7 +373,7 @@ The only difference is geometric. Let us compare a small region $A$, whose bound
 bonds, with a much larger region $A'$, whose longer boundary cuts many more bonds. Since the entropy
 again gets one contribution from each cut cluster, at most $\log 2$ per cut bond, $S$ is now set by
 the \emph{length of the boundary}. In two dimensions this length grows when the subsystem grows.
-This is different from the 1D case of Section 7.6, where the boundary was always two points for any
+This is different from the 1D case of Section~\secn{7.6}, where the boundary was always two points for any
 size of the subsystem.
 
 This is the central contrast. \textbf{In one dimension the entanglement entropy of a gapped ground
@@ -319,17 +385,20 @@ that we can count them.
 \input{figures/s07f02_arealaw}
 
 This behavior is called the \textbf{area law}. The boundary between a subsystem and the rest of the
-system is a fixed number of points in 1D, a length in 2D and an area in 3D. For the ground state of
-a gapped and local Hamiltonian, the entanglement entropy of a subsystem $A$ grows with the size
-$|\partial A|$ of its boundary,
+system is a fixed number of points in 1D, a length in 2D and an area in 3D.
 
+\begin{keybox}
+For the ground state of a gapped and local Hamiltonian, the entanglement entropy of a subsystem $A$
+grows with the size $|\partial A|$ of its boundary,
 \begin{equation}
 S_A \;\sim\; \alpha\, |\partial A|,
 \end{equation}
-
 and not with the \emph{volume} of $A$. The factor $\alpha$ depends on the model and on how the
 boundary runs on the lattice, so in its strict form the law says that $S_A$ is at most a constant
-times $|\partial A|$. The area law also holds when the clusters are coupled, as long as the ground
+times $|\partial A|$.
+\end{keybox}
+
+The area law also holds when the clusters are coupled, as long as the ground
 state stays gapped. You can think of a gapped ground state as a state where each spin is entangled
 mainly with the spins within a short distance, the correlation length. So only the spins close to
 the boundary are entangled with the other side.
@@ -342,11 +411,10 @@ space that satisfies the area law.
 
 \section{Why MPS work in 1D, and where they stop working}
 
-The area law is the missing piece that explains why the ansatz (7.5) is a good one. Let us cut an
+The area law is the missing piece that explains why the ansatz \eqn{7.5} is a good one. Let us cut an
 MPS at one bond, into a left part $A$ and a right part $B$. The two parts are joined only by the
 index of that bond, also called virtual index, which takes $\chi$ values. So the state is a sum of
 at most $\chi$ products of a state of $A$ and a state of $B$,
-
 \begin{equation*}
 |\Psi\rangle = \sum_{\alpha=1}^{\chi} \lambda_\alpha\, |\alpha\rangle_A \otimes |\alpha\rangle_B.
 \end{equation*}
@@ -355,23 +423,26 @@ Written with orthonormal states $|\alpha\rangle_A$ on the left and $|\alpha\rang
 this sum is called the Schmidt decomposition. The numbers $\lambda_\alpha^2$ are the Schmidt
 weights, which add up to one. Therefore the reduced density matrix
 $\rho_A = \sum_\alpha \lambda_\alpha^2 |\alpha\rangle_A \langle\alpha|_A$ has rank at most $\chi$.
-Among all density matrices with rank $\le \chi$, the entropy (7.6) is maximal when all the
-eigenvalues are equal, $\lambda_\alpha^2 = 1/\chi$, which gives
+Among all density matrices with rank $\le \chi$, the entropy \eqn{7.6} is maximal when all the
+eigenvalues are equal, $\lambda_\alpha^2 = 1/\chi$, and each of the $\chi$ eigenvalues then adds
+$\tfrac1\chi\log \chi$ to it.
 
+\begin{keybox}
+An MPS with bond dimension $\chi$ has across any bond an entanglement entropy of at most
 \begin{equation}
 S \;\le\; \log \chi.
 \end{equation}
 
-In other words, an MPS with bond dimension $\chi$ can have an entanglement entropy of at most
-$\log \chi$ across any bond, which grows only logarithmically with $\chi$.
+This bound grows only logarithmically with $\chi$, and it is reached only if all the Schmidt weights
+are equal.
+\end{keybox}
 
-Let us compare this bound with the area law (7.9). A 1D gapped ground state has an entanglement
+Let us compare this bound with the area law \eqn{7.9}. A 1D gapped ground state has an entanglement
 entropy that \emph{saturates} at a finite value, which does not depend on the size of the subsystem.
 So a moderate and fixed bond dimension is already enough to describe it with a very small error.
 This is the quantitative reason why matrix product states are such a good ansatz in one dimension.
 
-The bound is reached only if all the Schmidt weights are equal, and in a real ground state they are
-not. The weights fall quickly, so keeping only the $\chi$ largest ones gives an almost exact state.
+In a real ground state the Schmidt weights are not equal. The weights fall quickly, so keeping only the $\chi$ largest ones gives an almost exact state.
 For example, across the central bond of an open Heisenberg chain with 16 sites, the weight beyond
 the 16 largest ones is only $2\times10^{-7}$.
 
@@ -380,14 +451,14 @@ only a very small part of it, which is the part of area-law states. This part is
 dimension that stays moderate ($\chi \sim 10$, $100$) as long as we stay in the area-law regime. To
 reach a general state with a volume law, the bond dimension would have to become very large,
 $\chi \sim 2^{L/2}$, which is exponential in $L$. Figure~\ref{fig:s07:ceiling} shows this comparison
-directly. It shows the upper limit $\log \chi$ given by (7.10) and the entropy that a gapped, a
+directly. It shows the upper limit $\log \chi$ given by \eqn{7.10} and the entropy that a gapped, a
 critical and a general state need when the subsystem grows. The critical chain is in between, since
 there $\chi$ must grow with the system, slowly but without bound.
 
 \input{figures/s07f03_entropyceiling}
 
 The same argument tells us where MPS must fail. An MPS that holds the entropy $S$ across a cut needs
-at least the bond dimension $\chi \ge e^S$, which is (7.10) read backwards. When $S$ grows linearly
+at least the bond dimension $\chi \ge e^S$, which is \eqn{7.10} read backwards. When $S$ grows linearly
 with the time or with the size of the system, this $\chi$ grows exponentially.
 
 In practice the bound stops an MPS in four cases. The first case is dynamics over long times. After
@@ -397,7 +468,7 @@ excitations that move apart. As time passes, more and more pairs have one partne
 the cut.
 
 The second case is systems in more than one dimension. There the length of the boundary in the area
-law grows with the system size, as we saw in Section 7.7. So $\chi$ has to grow too, often
+law grows with the system size, as we saw in Section~\secn{7.7}. So $\chi$ has to grow too, often
 exponentially in the linear size of the subsystem. The third case is highly excited states, since
 the area law is a statement about ground states and not about general eigenstates. The fourth case
 is, more generally, states far from equilibrium.
@@ -408,21 +479,21 @@ open quantum systems, routinely in 1D and in some cases in 2D.
 
 \begin{notebookbox}{\texttt{session7.ipynb}, ``Near linear scaling with system size with matrix product states'' (Core) and ``The role of the bond dimension in tensor networks'' (Core)}
 In the first exercise you check that the cost of the DMRG ground-state calculation in
-\texttt{dmrgpy} grows linearly with the system size. This is the linear growth in $L$ of (7.5) and
-not the $2^L$ scaling of (7.4). In the second exercise you change the bond dimension and see how the
+\texttt{dmrgpy} grows linearly with the system size. This is the linear growth in $L$ of \eqn{7.5} and
+not the $2^L$ scaling of \eqn{7.4}. In the second exercise you change the bond dimension and see how the
 ground-state energy saturates, while its fluctuation keeps becoming smaller. The energy saturates
 once the Schmidt weights that $\chi$ drops are negligible, and this happens well above the smallest
-$\chi$ that the bound (7.10) allows.
+$\chi$ that the bound \eqn{7.10} allows.
 \end{notebookbox}
 
 \begin{notebookbox}{\texttt{session7.ipynb}, ``Entanglement entropy of the ground state'' (Core), ``Size dependence of the entanglement entropy'' (Challenge), and ``Bond dimension dependence of the entanglement entropy'' (Challenge)}
-With these three exercises you can reproduce Sections 7.5 to 7.8 numerically. First, you compute the
+With these three exercises you can reproduce Sections~\secn{7.5} to \secn{7.8} numerically. First, you compute the
 entanglement entropy at each bond for the MPS ground state of a Heisenberg chain. Then you check
-that it grows very little with the system size. This is not the area-law saturation of Section 7.6,
+that it grows very little with the system size. This is not the area-law saturation of Section~\secn{7.6},
 since the Heisenberg chain is gapless and its entropy grows as $\frac c6\ln L$, where $c=1$ is the
-central charge of Section 7.11, as the notebook writes. Finally, you check that it saturates with
+central charge of Section~\secn{7.11}, as the notebook writes. Finally, you check that it saturates with
 the bond dimension once the Schmidt weights that $\chi$ drops are negligible, which is well above
-the smallest $\chi$ that (7.10) allows. The quiz of the first exercise also asks you to replace the
+the smallest $\chi$ that \eqn{7.10} allows. The quiz of the first exercise also asks you to replace the
 model with an Ising model and to see how the entropy changes. This is a quick way to see how the
 area law responds to a really different ground state, which in this case is classical and has zero
 entanglement.
@@ -452,25 +523,30 @@ objects are multiplied, from $\chi$ to $\chi D$ for an MPO of bond dimension $D$
 the advantage of the method.
 
 In practice, we do a singular value decomposition of the result at each bond. The squares of the
-singular values are the Schmidt weights of Section 7.8. When we keep only the largest ones, we
+singular values are the Schmidt weights of Section~\secn{7.8}. When we keep only the largest ones, we
 remove the least important part of the state, and we are back at a bond dimension that we can
 handle. This truncation is the core of almost every MPS algorithm, including the two-site update of
 the ground-state search of the next section. Figure~\ref{fig:s07:tensors} shows together the
-notation, the ansatz (7.5) drawn in this notation, and this step of contraction and truncation.
+notation, the ansatz \eqn{7.5} drawn in this notation, and this step of contraction and truncation.
 
 \input{figures/s07f04_tensordiagram}
 
 \section{The variational principle and DMRG for the ground state}
 
-An ansatz is only useful if we can optimize it. We take the MPS matrices $\{M_i^{s_i}\}$ as
-variational parameters and minimize the Rayleigh quotient
+How do we find the best matrix product state without searching a space of size $2^L$? An ansatz is
+only useful if we can optimize it. We take the MPS matrices $\{M_i^{s_i}\}$ as variational parameters
+and minimize the energy.
 
+\begin{keybox}
+The energy of a state $|\Psi\rangle$ is the Rayleigh quotient
 \begin{equation}
 E[\Psi] = \frac{\langle \Psi | H | \Psi \rangle}{\langle \Psi | \Psi \rangle},
 \end{equation}
+which is at least the energy $E_0$ of the ground state for every state $|\Psi\rangle$. So the best
+state of an ansatz is the one with the lowest energy.
+\end{keybox}
 
-which is at least the energy $E_0$ of the ground state for every state $|\Psi\rangle$. In an
-equivalent way, we can introduce a Lagrange multiplier $\lambda$ for the normalization and minimize
+In an equivalent way, we can introduce a Lagrange multiplier $\lambda$ for the normalization and minimize
 $\langle \Psi|H|\Psi\rangle - \lambda\left(\langle\Psi|\Psi\rangle - 1\right)$ with respect to every
 matrix in the network.
 
@@ -488,6 +564,29 @@ $M_k^{s_k}$. Figure~\ref{fig:s07:dmrg} shows this erasure and the sweep that fol
 
 \input{figures/s07f05_dmrg}
 
+Let us write this step with equations. We write the tensor of site $k$ as a vector $x$, which has
+$2\chi^2$ numbers at a bulk site of a spin-1/2 chain. The state is linear in $x$,
+\begin{equation*}
+|\Psi\rangle=\sum_j x_j\,|\phi_j\rangle,
+\end{equation*}
+where $|\phi_j\rangle$ is the network with the tensor of site $k$ replaced by the unit vector
+number $j$. Then the energy is
+\begin{equation*}
+E=\frac{x^\dagger H_\text{eff}\,x}{x^\dagger N x}, \qquad
+(H_\text{eff})_{ij}=\langle\phi_i|H|\phi_j\rangle, \qquad N_{ij}=\langle\phi_i|\phi_j\rangle.
+\end{equation*}
+
+We take the derivative with respect to $x^\dagger$, with $x$ held fixed, and set it to zero,
+\begin{equation*}
+\frac{H_\text{eff}\,x}{x^\dagger Nx}-\frac{(x^\dagger H_\text{eff}\,x)\,Nx}{(x^\dagger Nx)^2}=0,
+\qquad\text{so}\qquad H_\text{eff}\,x=E\,Nx.
+\end{equation*}
+
+This is the generalized eigenvalue problem, and its lowest eigenvalue is the lowest energy that this
+tensor can give. When the tensors on the left of $k$ and on the right of $k$ are chosen orthonormal,
+the states $|\phi_j\rangle$ are orthonormal, so $N=1$ and the problem is the ordinary one,
+$H_\text{eff}\,x=E\,x$.
+
 This suggests an iterative algorithm. We fix every tensor except the one of site $1$, solve the
 local eigenvalue problem there, and update $M_1^{s_1}$ with the resulting eigenvector. Then we move
 to site $2$, fix everything else, solve the local eigenvalue problem there, and update. We continue
@@ -502,39 +601,42 @@ the bond after each step, so there the energy can go up a little.
 
 \begin{notebookbox}{\texttt{session7.ipynb}, ``Low energy excitations of a Heisenberg model'' (Core)}
 In this exercise you look at the matrix elements between the DMRG ground state and the first excited
-state of a Heisenberg chain. The excited state is what the sweeping procedure of Section 7.10 finds
-one level above the state that minimizes (7.11).
+state of a Heisenberg chain. The excited state is what the sweeping procedure of Section~\secn{7.10} finds
+one level above the state that minimizes \eqn{7.11}.
 \end{notebookbox}
 
 \section{MERA and PEPS beyond MPS}
 
 Matrix product states are the simplest member of a much larger family, which is called \textbf{tensor
 networks}. Nothing requires the tensors to sit in a 1D chain, and the same coefficient tensor $C$
-of (7.4) can also be drawn as a 2D grid or as a general graph of connections. A richer connectivity
+of \eqn{7.4} can also be drawn as a 2D grid or as a general graph of connections. A richer connectivity
 makes the optimization harder, and MPS are the tensor network that is easiest to optimize, but in
-exchange it can represent a larger class of states. Let us mention two of these architectures.
+exchange it can represent a larger class of states. In this section we ask which network describes a
+critical chain, whose entropy does not saturate, and which one describes a lattice in two dimensions.
 
 The \textbf{multi-scale entanglement renormalization ansatz (MERA)} organizes its tensors in a
 hierarchy of length scales instead of along a single chain. This extra structure allows it to
 describe more entanglement than an MPS with a comparable number of parameters. This is important
-because the area law (7.9) is strictly a statement about \emph{gapped} systems.
+because the area law \eqn{7.9} is strictly a statement about \emph{gapped} systems.
 
 A critical point is a continuous quantum phase transition, usually described by a conformal field
 theory (CFT) in 1+1 dimensions. There the correlation length is infinite, and the entanglement
 entropy of the ground state does not saturate anymore. You can think that every length scale up to
 the size $\ell$ of a block adds a similar amount of entropy, and the number of these scales grows
-only as $\log\ell$. As a result, the entropy of a block of $\ell$ sites with two ends, such as a
-block inside a long chain, grows as
+only as $\log\ell$.
 
+\begin{keybox}
+At a critical point the entropy of a block of $\ell$ sites with two ends, such as a block inside a
+long chain, grows as
 \begin{equation}
 S(\ell) \;=\; \frac{c}{3}\log \ell \;+\; \text{const.},
 \end{equation}
-
 where $c$ is the central charge of the CFT, a number that is the same for all the chains with the
-same kind of critical point, and $c=1$ for the XX chain of Section 7.2. A block at the end of an
+same kind of critical point, and $c=1$ for the XX chain of Section~\secn{7.2}. A block at the end of an
 open chain has one end, and there the factor is $c/6$.
+\end{keybox}
 
-This is a weak but real violation of the strict area law (7.9). The growth is slow, but it has no
+This is a weak but real violation of the strict area law \eqn{7.9}. The growth is slow, but it has no
 limit, so no fixed bond dimension of an MPS can follow it. MERA has one layer of tensors for each
 length scale, and a cut crosses about one bond in every layer, so its bound on the entropy also
 grows as $\log\ell$. For this reason MERA is the tensor network that is used at criticality.
@@ -545,21 +647,21 @@ are coupled to all their lattice neighbors. This is a natural and promising arch
 quantum many-body problems, but it has a real cost. For PEPS there is no analogue of the simple
 local eigenvalue problem of DMRG. The reason is that the contraction of a general 2D tensor network
 is itself a hard computational problem. This is different from the 1D contraction, which is what
-made the local eigenvalue problem of Section 7.10 possible to solve. The optimization of PEPS is
+made the local eigenvalue problem of Section~\secn{7.10} possible to solve. The optimization of PEPS is
 still an open and harder problem. Figure~\ref{fig:s07:merapeps} shows both architectures, where the
 extra structure of each one comes from and what it costs.
 
 \input{figures/s07f06_merapeps}
 
-The tensor-network methods of Sections 7.4 to 7.11 will come back in session 10, where we will use
+The tensor-network methods of Sections~\secn{7.4} to \secn{7.11} will come back in Session~\sesn{10}, where we will use
 the same MPS, MERA and PEPS architectures as machine-learning classifiers.
 
 \begin{notebookbox}{\texttt{session7.ipynb}, ``The entanglement entropy as a signal for phase transitions'' (Challenge)}
 In this exercise you follow the entanglement entropy of the ground state of the transverse-field
 Ising chain while you change the transverse field $B_x$ across its quantum critical point, using the
 MPS methods of \texttt{dmrgpy}. When you make the chain smaller, as the quiz of the cell asks, the
-entropy at large $B_x$ stays the same, which is the area-law saturation of Section 7.8. Close to the
-transition it grows with the length of the chain, as predicted by (7.12). The quiz also asks which
+entropy at large $B_x$ stays the same, which is the area-law saturation of Section~\secn{7.8}. Close to the
+transition it grows with the length of the chain, as predicted by \eqn{7.12}. The quiz also asks which
 regime is the hardest for MPS, and this question asks you to connect back to the reason why MERA
 exists.
 \end{notebookbox}
@@ -569,28 +671,238 @@ exists.
 \begin{itemize}
 \item Strongly correlated matter, which includes quantum spin liquids and fractional Chern
   insulators, is the regime where no mean-field decoupling gives the true ground state. We saw this
-  with (7.1) in Section 7.1.
-\item The \textbf{Jordan-Wigner transformation} (7.2) is an exact mapping between fermionic and
+  with \eqn{7.1} in Section~\secn{7.1}.
+\item The \textbf{Jordan-Wigner transformation} \eqn{7.2} is an exact mapping between fermionic and
   spin-1/2 Hamiltonians, and in short spin equals fermion times string. It links the fermionic
-  language of sessions 1 to 5 with the spin language of sessions 6 and 8. For this reason we could
+  language of Sessions~\sesn{1} to \sesn{5} with the spin language of Sessions~\sesn{6} and \sesn{8}. For this reason we could
   work in the spin representation for the rest of the session.
 \item The real obstruction to solving many-body Hamiltonians is \textbf{storage}, since a system of
-  $L$ spins needs $2^L$ coefficients (7.4) to describe its wave function exactly.
-\item The \textbf{matrix product state} ansatz (7.5) replaces these $2^L$ coefficients with
+  $L$ spins needs $2^L$ coefficients \eqn{7.4} to describe its wave function exactly.
+\item The \textbf{matrix product state} ansatz \eqn{7.5} replaces these $2^L$ coefficients with
   $O(L\chi^2)$ parameters. We give up exactness and get an approximation that we control with the
   bond dimension $\chi$.
-\item The \textbf{entanglement entropy} (7.6), which we computed for the singlet in (7.7), measures how
+\item The \textbf{entanglement entropy} \eqn{7.6}, which we computed for the singlet in \eqn{7.7}, measures how
   entangled a state is. Exactly solvable dimer and tetramer models show that gapped ground states
-  follow an \textbf{area law} (7.9), with an entropy set by the length of the boundary and not by the
+  follow an \textbf{area law} \eqn{7.9}, with an entropy set by the length of the boundary and not by the
   volume of the subsystem.
-\item The entanglement of an MPS is itself bounded, $S \le \log \chi$ (7.10). This is the reason why MPS
+\item The entanglement of an MPS is itself bounded, $S \le \log \chi$ \eqn{7.10}. This is the reason why MPS
   work so well in 1D, where the area law saturates, and why they need an exponentially large $\chi$ in
   higher dimensions or away from the ground state.
-\item Ground states are found variationally, by minimizing (7.11) one tensor at a time, and this
+\item Ground states are found variationally, by minimizing \eqn{7.11} one tensor at a time, and this
   sweeping procedure is the \textbf{DMRG} algorithm. \textbf{MERA} extends tensor networks to
-  criticality, through the logarithmic correction to the entropy (7.12), and \textbf{PEPS} extend
+  criticality, through the logarithmic correction to the entropy \eqn{7.12}, and \textbf{PEPS} extend
   them to real 2D lattices. MERA can still be optimized tensor by tensor. For PEPS the contraction
   is the hard step, so the simple local optimization of DMRG is lost.
 \item Neural network quantum states are a second answer to the same storage problem, and we did not
-  develop them in this session. We will study them in session 10.
+  develop them in this session. We will study them in Session~\sesn{10}.
 \end{itemize}
+
+After this session we can do the following.
+\begin{itemize}[nosep,topsep=4pt]
+\item Map a spin-1/2 chain to spinless fermions, and see when the string cancels (Section~\secn{7.2}).
+\item Count the numbers that an exact state and an MPS need (Sections~\secn{7.3} and \secn{7.4}).
+\item Compute the entropy of two spins and of a product of singlets (Sections~\secn{7.5} and \secn{7.6}).
+\item Tell an area law from a volume law by counting cut bonds (Section~\secn{7.7}).
+\item Relate the entropy of a cut to the $\chi$ that an MPS needs (Section~\secn{7.8}).
+\item Read a tensor diagram, and give the bond dimension after an MPO (Section~\secn{7.9}).
+\item Explain why the update of one tensor in DMRG never raises the energy (Section~\secn{7.10}).
+\item Say which network fits a critical chain and which one a 2D lattice (Section~\secn{7.11}).
+\end{itemize}
+
+\problems
+
+\begin{problem}{States with zero total spin along $z$}
+The Heisenberg chain conserves the total spin along $z$, $S^z_\text{tot}=\sum_iS^z_i$, so its
+ground state can be searched in one sector of $S^z_\text{tot}$. Count the coefficients of the
+sector $S^z_\text{tot}=0$ for $L=4$ and for $L=30$, and compare them with $2^L$.
+\end{problem}
+\begin{solution}
+A basis state of \eqn{7.4} has $S^z_\text{tot}=0$ when half of its spins are up. We choose the
+$L/2$ sites that have an up spin, so the sector has
+\begin{equation*}
+\binom{L}{L/2}
+\end{equation*}
+coefficients. For $L=4$ this is $6$ of $16$, the states
+$|{\uparrow\uparrow\downarrow\downarrow}\rangle$,
+$|{\uparrow\downarrow\uparrow\downarrow}\rangle$,
+$|{\uparrow\downarrow\downarrow\uparrow}\rangle$,
+$|{\downarrow\uparrow\uparrow\downarrow}\rangle$,
+$|{\downarrow\uparrow\downarrow\uparrow}\rangle$ and
+$|{\downarrow\downarrow\uparrow\uparrow}\rangle$. For $L=30$ it is
+$\binom{30}{15}=1.55\times10^8$ of $2^{30}=1.07\times10^9$, a factor $6.9$ less.
+
+The Stirling formula gives $\binom{L}{L/2}\approx2^L\sqrt{2/(\pi L)}$. So the symmetry gains only
+a factor of order $\sqrt L$, and the size of the sector still grows exponentially, as
+$2^L/\sqrt L$. In practice exact diagonalization uses such symmetries. The factor
+$6.9\approx2^{2.8}$ moves the largest chain that fits in a given memory by two or three sites, for
+memories from one gigabyte to one terabyte, while the exponential growth of \eqn{7.4} stays.
+\end{solution}
+
+\begin{problem}{The XX coupling of two spins}
+Write the XX coupling of two spins, $J\,(S_1^xS_2^x+S_1^yS_2^y)$, with the fermions of the
+Jordan-Wigner transformation, and find its four levels. Compare them with the levels of the two
+spins.
+\end{problem}
+\begin{solution}
+We write $S^x=\tfrac12(S^++S^-)$ and $S^y=\tfrac1{2i}(S^+-S^-)$. The terms $S_1^+S_2^+$ and
+$S_1^-S_2^-$ cancel, and
+\begin{equation*}
+J\,(S_1^xS_2^x+S_1^yS_2^y)=\tfrac J2\,(S_1^+S_2^-+S_1^-S_2^+).
+\end{equation*}
+
+The strings are $K_1=1$ and $K_2=1-2n_1$, and they cancel in both terms, so
+\begin{equation*}
+J\,(S_1^xS_2^x+S_1^yS_2^y)=\tfrac J2\,(c_1^\dagger c_2+c_2^\dagger c_1).
+\end{equation*}
+
+This is a hopping $J/2$ between two sites, and it keeps the number of fermions. With zero or two
+fermions it gives 0. With one fermion it is the $2\times2$ matrix with $J/2$ off the diagonal,
+with the bonding level $-J/2$ and the antibonding level $+J/2$. So the four levels are $-J/2$,
+$0$, $0$ and $+J/2$.
+
+With spins, the states $|{\uparrow\uparrow}\rangle$ and $|{\downarrow\downarrow}\rangle$ have
+the energy 0, since $S_1^+S_2^-$ and $S_1^-S_2^+$ annihilate them. The coupling turns
+$|{\uparrow\downarrow}\rangle$ into $|{\downarrow\uparrow}\rangle$ with the amplitude $J/2$,
+so the states with $S^z_\text{tot}=0$ give $\pm J/2$. The two languages give the same four
+levels, with the number of fermions $N=S^z_\text{tot}+1$.
+
+The same cancellation of the strings
+turns the open XX chain of any length into free fermions, so its levels come from a single-particle
+calculation of $L$ levels instead of a matrix of dimension $2^L$.
+\end{solution}
+
+\begin{problem}{The singlet as a matrix product state}
+Write the singlet $(|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2$ as a matrix
+product state of two sites, $C(s_1,s_2)=v^{s_1}\cdot w^{s_2}$, with two vectors $v^\uparrow$,
+$v^\downarrow$ on the first site and two vectors $w^\uparrow$, $w^\downarrow$ on the second.
+Show that vectors of dimension $\chi=2$ are enough, and that $\chi=1$ is not.
+\end{problem}
+\begin{solution}
+We take $v^\uparrow=(1,0)$ and $v^\downarrow=(0,1)$, so that $v^{s_1}\cdot w^{s_2}$ is the
+first component of $w^{s_2}$ when $s_1={\uparrow}$ and its second component when
+$s_1={\downarrow}$. The singlet has $C(\uparrow\uparrow)=0$, $C(\uparrow\downarrow)=1/\sqrt2$,
+$C(\downarrow\uparrow)=-1/\sqrt2$ and $C(\downarrow\downarrow)=0$, so we need
+\begin{equation*}
+w^\uparrow=\left(0,\,-\tfrac{1}{\sqrt2}\right),\qquad w^\downarrow=\left(\tfrac{1}{\sqrt2},\,0\right).
+\end{equation*}
+
+With $\chi=1$ the vectors are numbers, $C(s_1,s_2)=a_{s_1}b_{s_2}$, and then
+\begin{equation*}
+C(\uparrow\uparrow)\,C(\downarrow\downarrow)=a_\uparrow b_\uparrow a_\downarrow b_\downarrow=C(\uparrow\downarrow)\,C(\downarrow\uparrow).
+\end{equation*}
+
+For the singlet the left side is $0$ and the right side is $-\tfrac12$, so no choice of numbers
+works, and $\chi=2$ is the smallest bond dimension. This is the bound \eqn{7.10},
+$S\le\log \chi$, seen by hand, since the singlet has $S=\log2$. For two sites the MPS with
+$\chi=2$ stores $8$ numbers, more than the $4$ coefficients, so the gain of \eqn{7.5} appears
+only for longer chains.
+\end{solution}
+
+\begin{problem}{Schmidt weights and truncation}
+A cut of a state has four Schmidt weights, $\lambda_\alpha^2=\tfrac12,\tfrac14,\tfrac18,\tfrac18$.
+Compute the entanglement entropy and compare it with the bound \eqn{7.10} for $\chi=4$. Then we
+keep only the two largest weights, which is an MPS with $\chi=2$ at this bond. Find the weight
+that we drop.
+\end{problem}
+\begin{solution}
+The entropy is $S=-\sum_\alpha\lambda_\alpha^2\log\lambda_\alpha^2$, and each weight is a power of
+$\tfrac12$, so every term is a multiple of $\log 2$,
+\begin{equation*}
+S=\tfrac12\log2+\tfrac14\log4+2\cdot\tfrac18\log8=\Big(\tfrac12+\tfrac12+\tfrac34\Big)\log2=1.75\log2=1.21.
+\end{equation*}
+
+The bound for $\chi=4$ is $\log4=2\log2=1.39$. The state stays below it, since its four weights
+are not equal.
+
+With $\chi=2$ we keep $\tfrac12$ and $\tfrac14$, and we drop $\tfrac18+\tfrac18=0.25$ of the
+weight. The state that we keep, before we normalize it, differs from the exact one by a vector whose
+squared norm is this dropped weight. After we normalize it, the square of its overlap with the exact
+state is $1-0.25=0.75$. So the error of a truncation is set by the weights that we drop, and not
+by how close $S$ is to $\log \chi$. This is why the fast fall of the weights
+in a gapped ground state is what makes a moderate $\chi$ enough.
+\end{solution}
+
+\begin{problem}{The variational bound}
+Show that $E[\Psi]\ge E_0$ for every state, by writing $|\Psi\rangle$ in the eigenstates
+$|n\rangle$ of $H$, with $H|n\rangle=E_n|n\rangle$. Then take a system with two levels,
+$E_0=-1$ and $E_1=0$, and compute $E[\Psi]$ for $|\Psi\rangle=(|0\rangle+|1\rangle)/\sqrt2$.
+\end{problem}
+\begin{solution}
+We write $|\Psi\rangle=\sum_nc_n|n\rangle$. The eigenstates are orthonormal, so
+$\langle\Psi|\Psi\rangle=\sum_n|c_n|^2$ and $\langle\Psi|H|\Psi\rangle=\sum_n|c_n|^2E_n$. Then
+\begin{equation*}
+E[\Psi]-E_0=\frac{\sum_n|c_n|^2\,(E_n-E_0)}{\sum_n|c_n|^2}\ge0,
+\end{equation*}
+since every $E_n-E_0\ge0$ and every $|c_n|^2\ge0$. The equality holds only when $c_n=0$ for
+every level above $E_0$, meaning that $|\Psi\rangle$ is a ground state.
+
+For the two levels $c_0=c_1=1/\sqrt2$, so $E[\Psi]=\tfrac12(-1)+\tfrac12\cdot0=-0.5$, which is
+$0.5$ above $E_0$. The error of the energy is the weight of the excited levels times their
+energy above $E_0$. For this reason a variational calculation gives the energy with a smaller
+error than the state, since an amplitude $\delta$ in the excited level gives an error of order
+$\delta^2$ in the energy.
+\end{solution}
+
+\begin{problem}{The entropy of a square region}
+A square lattice is covered by horizontal dimers, with a singlet on the sites $(2m,y)$ and $(2m+1,y)$
+for every integer $m$ and every row $y$. The region $A$ is a square of side $\ell$, with $\ell$ even, that
+covers the columns 1 to $\ell$. Compute $S_A$ for $\ell=2$ and for $\ell=4$. Compare them with the
+volume law $S_A=|A|\log 2$ of a random state, for a region that is a small part of a large lattice. Then move the square of side 4 by one column, to the columns 0 to
+3, and compute $S_A$ again.
+\end{problem}
+\begin{solution}
+A square of even side $\ell$ that starts at column 1 cuts one singlet on its left side and one on its
+right side in each row, so $S_A=2\ell\log 2$. This is $4\log 2$ for $\ell=2$ and $8\log 2$
+for $\ell=4$.
+
+A random state has $S_A=|A|\log 2=\ell^2\log 2$, which is $4\log 2$ and $16\log 2$. So the two
+laws agree only for the smallest square, and at $\ell=4$ the volume law is already twice as large.
+
+The square on the columns 0 to 3 contains the dimers $(0,1)$ and $(2,3)$ of each row completely,
+so it cuts no singlet and $S_A=0$, although its boundary still cuts 16 bonds. So in this state the
+area law is a bound, $S_A\le|\partial A|\log 2$, with $|\partial A|$ the number of cut bonds.
+Where the boundary runs with respect to the singlets decides how much of this bound is used.
+
+For a calculation this has a direct cost. An MPS that orders the sites column by column, on a strip
+of $W$ rows, has a cut between the columns 0 and 1 that crosses one singlet in each row. This cut
+holds $W\log 2$, so by \eqn{7.10} it needs $\chi\ge2^W$, which grows exponentially with the
+width of the strip.
+
+For this state the order of the sites row by row avoids the cost, since then every cut holds at most
+$\log 2$ and $\chi=2$ is enough. When every boundary has an entropy that grows with its length,
+no order avoids it, as in Section~\secn{7.8}.
+\end{solution}
+
+\begin{problem}{The bond dimension of a critical chain}
+An MPS of bond dimension $\chi$ describes a block of $\ell$ sites inside an infinite chain. The
+block has two ends, so the cut crosses two bonds, and by \eqn{7.10} the entropy of the block is at
+most $2\log \chi$. The chain is critical, with \eqn{7.12}. Show that $\chi$ must grow at least
+as $\ell^{c/6}$, and compute the factor by which this bound grows from $\ell=10$ to
+$\ell=1000$ for $c=1$.
+\end{problem}
+\begin{solution}
+The MPS can hold the entropy of the block only if
+\begin{equation*}
+2\log \chi \;\ge\; \frac{c}{3}\log\ell + \text{const.}
+\end{equation*}
+
+We divide by 2 and take the exponential of both sides, which gives
+\begin{equation*}
+\chi \;\ge\; e^{\text{const}/2}\,\ell^{c/6},
+\end{equation*}
+meaning that the smallest bond dimension that the bound allows, $\chi_\text{min}$, grows as
+$\ell^{c/6}$. The constant drops out of a ratio, so for $c=1$
+\begin{equation*}
+\frac{\chi_\text{min}(1000)}{\chi_\text{min}(10)} = \left(\frac{1000}{10}\right)^{1/6} = 100^{1/6} \approx 2.15.
+\end{equation*}
+
+This is a power law and not an exponential. For a block one hundred times longer the bound asks for
+a bond dimension at least about twice larger. This is only a lower bound, since $S\le2\log \chi$
+is necessary and not sufficient. For the XX chain we can count the Schmidt weights of the block
+numerically. An
+MPS keeps at most $\chi^2$ of them, one for each pair of values of the two bonds. If the weights
+that it drops must sum to at most $10^{-6}$, then $\chi$ must be at least 10 for $\ell=10$ and
+69 for $\ell=1000$, a factor of about 7. This grows faster than the bound, but it is still far
+from a volume law, $S=\ell\log2$, which would need $\chi\ge2^{\ell/2}$, exponential in $\ell$.
+This is why DMRG still works on a critical chain of moderate length.
+\end{solution}

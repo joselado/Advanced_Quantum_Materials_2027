@@ -3,7 +3,7 @@ with a semicircular density of states (half-bandwidth 2t). The density of states
 magnetization grows continuously above the threshold."""
 META = dict(
     id="stoner", title="The Stoner threshold",
-    params=[dict(name="U", label="interaction U (units of t)", min=0.0, max=6.0, step=0.1, value=2.0, fmt=1)],
+    params=[dict(name="U", label="interaction *U* in units of *t*", min=0.0, max=6.0, step=0.1, value=2.0, fmt=1)],
     packages=["numpy"], pyqula=False,
 )
 
@@ -34,20 +34,20 @@ def compute(p):
     ms = solve(U)
     slope = U * rho0
     if slope < 1:
-        text = ("U=%.2f and U D(E_F)=%.2f. The slope of f(m) at the origin is below one, "
+        text = ("U=%.2f *t* and *U* *D*(*E*_F)=%.2f. The slope of *f*(*m*) at the origin is below one, "
                 "so m=0 is the only crossing and the metal stays nonmagnetic." % (U, slope))
     else:
-        text = ("U=%.2f and U D(E_F)=%.2f. The slope at the origin is above one, so a crossing appears at m=%.2f per site. "
-                "The threshold is U=1/D(E_F)=%.2f." % (U, slope, ms, 1 / rho0))
+        text = ("U=%.2f *t* and *U* *D*(*E*_F)=%.2f. The slope at the origin is above one, so a crossing appears at m=%.2f per site. "
+                "The threshold is U=1/*D*(*E*_F)=%.2f *t*." % (U, slope, ms, 1 / rho0))
     return dict(
         panels=[
-            dict(title="Gap equation m = f(m)", xlabel="m in", ylabel="m out", xlim=[0, 1], ylim=[0, 1],
-                 series=[dict(x=m, y=m, kind="dash", color=4, label="y = m"),
-                         dict(x=m, y=f(m, U), kind="line", color=0, label="f(m)")],
+            dict(title="Gap equation *m*=*f*(*m*)", xlabel="magnetization *m*", ylabel="*f*(*m*)", xlim=[0, 1], ylim=[0, 1],
+                 series=[dict(x=m, y=m, kind="dash", color=4, label="diagonal, *m*"),
+                         dict(x=m, y=f(m, U), kind="line", color=0, label="*f*(*m*)")],
                  marks=[dict(x=ms, y=ms)] if ms > 0 else []),
-            dict(title="Magnetization against U", xlabel="U (units of t)", ylabel="m per site", xlim=[0, 6], ylim=[0, 1],
+            dict(title="Magnetization against *U*", xlabel="*U* in units of *t*", ylabel="*m* per site", xlim=[0, 6], ylim=[0, 1],
                  series=[dict(x=Us, y=[solve(u) for u in Us], kind="line", color=1),
-                         dict(x=[1 / rho0] * 2, y=[0, 1], kind="dash", color=4, label="U = 1/D(E_F)")],
+                         dict(x=[1 / rho0] * 2, y=[0, 1], kind="dash", color=4, label="U=1/*D*(*E*_F)")],
                  marks=[dict(x=U, y=ms)]),
         ],
         text=text,

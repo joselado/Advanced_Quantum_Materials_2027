@@ -55,7 +55,7 @@ axd.plot(shown[flat], e[flat], color=style.BROKEN, lw=2.2)
 for yv in (-4, -2, -1, 0, 2):
     style.guide(axd, y=yv)
 style.arrows(axd, ticks=True)
-axd.set_xlabel(r'$g(\epsilon)$, states per cell and per $t$', fontsize=9.5, labelpad=2)
+axd.set_xlabel(r'$g(\epsilon)$ per cell and per $t$', fontsize=9.5, labelpad=2)
 axd.set_ylim(axb.get_ylim()); axd.set_xlim(0, cut * 1.05)
 axd.set_yticks([]); axd.set_xticks([0, 0.5]); axd.set_xticklabels(['0', '0.5'])
 axd.tick_params(labelsize=10, length=2.5)

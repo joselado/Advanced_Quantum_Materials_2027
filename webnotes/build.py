@@ -379,6 +379,7 @@ def crop_panel(svg_text, index):
     pad = 3.0
     x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(W, x1 + pad), min(H, y1 + pad)
     scale = 860.0 / W                              # the width in px of the whole figure on a page
+    scale *= min(1.6, max(1.0, 320.0 / ((x1 - x0) * scale)))     # a narrow panel alone is too small to read at that scale
     root.set('width', '%.2f' % ((x1 - x0) * scale))
     root.set('height', '%.2f' % ((y1 - y0) * scale))
     root.set('viewBox', '%.2f %.2f %.2f %.2f' % (x0, y0, x1 - x0, y1 - y0))
@@ -527,7 +528,7 @@ title_html = T.title_html
 
 
 def opening_question(n, p):
-    """The question that opens a page, as HTML, or None when the first paragraph does not start with one. The math
+    """The question that opens a section of a page, as HTML, or None when the first paragraph does not start with one. The math
     stays TeX for MathJax, and a question with a link or another markup is left out."""
     text = open(os.path.join(HERE, 'pages', f'session{n:02d}', p['file']), encoding='utf-8').read()
     m = re.search(r'^#+ .*\{#' + re.escape(p['id']) + r'\b[^\n]*\n+([^\n]+)', text, re.M)
@@ -541,16 +542,16 @@ def opening_question(n, p):
 
 def toc(pages, prefix='', questions=None):
     """The list of the pages of a session. A merged page lists its other sections, with the anchor of each. With
-    questions=N, the number of the session, each page shows under its title the question that it opens with."""
+    questions=N, the number of the session, each section shows under its title the question that it opens with."""
+    def row(sec, file, href, cls=''):
+        q = opening_question(questions, {'file': file, 'id': sec['id']}) if questions else None
+        q = f'<span class="q">{q}</span>' if q else ''
+        return f'<li{cls}><span class="n">{sec["number"]}</span><span><a href="{href}">{title_html(sec["title"])}</a>{q}</span></li>'
     rows = []
     for p in pages[1:]:
         href = f'{prefix}{p["file"][:-3]}.html'
-        q = opening_question(questions, p) if questions else None
-        q = f'<span class="q">{q}</span>' if q else ''
-        rows.append(f'<li><span class="n">{p["number"]}</span><span><a href="{href}">{title_html(p["title"])}</a>{q}</span></li>')
-        for x in p.get('also', []):
-            rows.append(f'<li class="also"><span class="n">{x["number"]}</span>'
-                        f'<a href="{href}#{x["id"]}">{title_html(x["title"])}</a></li>')
+        rows.append(row(p, p['file'], href))
+        rows += [row(x, p['file'], f'{href}#{x["id"]}', ' class="also"') for x in p.get('also', [])]
     return '<nav class="toc"><ol>' + ''.join(rows) + '</ol></nav>'
 
 
@@ -617,7 +618,10 @@ def course_index(sessions, mans):
     b = T.top(sessions, set(mans), 0, 1)
     b += '  <h1>Lecture notes</h1>\n'
     b += ('  <p>The lecture notes of the course, one page per section, with the equations numbered as in the PDF '
-          'of the notes. A session whose notes are not on the page yet is listed without a link.</p>\n')
+          'of the notes.</p>\n'
+          '  <p>You can start in the middle, since the equations that a page takes from earlier pages are shown again in its '
+          'box <strong>From before</strong>. The main result of a page is in the blue box <strong>To remember</strong>, '
+          'and the box <strong>Where this comes back</strong> links to the later pages that use it.</p>\n')
     b += '  <div class="coursecontents">\n'
     for s in sessions:
         n = s['session']

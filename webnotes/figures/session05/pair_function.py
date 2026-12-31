@@ -21,6 +21,6 @@ for i, (ax, name) in enumerate(zip(axs, ('onsite', 'extended', 'pwave'))):
     pf.stems(ax, vals, FS)
     pf.frame(ax, FS, yname=(i == 0))
     ax.set_xticks([-2, 0, 2]); ax.set_xticklabels(['$-2$', '0', '2'], fontsize=FS - 1)
-    ax.set_title(title + ', ' + form, fontsize=FS - 0.5, pad=4)
+    ax.set_title(title + '\n' + form, fontsize=FS - 0.5, pad=4)
     style.label(ax, -2.2, -0.95, par, fontsize=FS - 1, color=style.MUTED)
 style.save(fig, __file__)

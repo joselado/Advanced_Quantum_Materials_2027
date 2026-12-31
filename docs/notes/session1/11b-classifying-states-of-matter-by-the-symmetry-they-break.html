@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,13 +169,13 @@
   <article>
   <p class="crumb">Page 8 of 12 of this session</p>
 <h1 id="sec-1-11b"><span class="num">1.11b</span> Classifying states of matter by the symmetry that they break</h1>
-<p>Which symmetry does a magnet break, and which one does a ferroelectric or a superconductor break? We will now see that spontaneous symmetry breaking, the topic of Section <a href="11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11a</a>, gives us a useful way to classify states of matter, according to <em>which</em> symmetry they break spontaneously. Each broken symmetry comes with its own quasiparticle, and broken time reversal gives the definition <a href="#eq-1-4">(1.4)</a> of a magnet.</p>
+<p>Which symmetry does a magnet break, and which one does a ferroelectric or a superconductor break? We will now see that spontaneous symmetry breaking, the topic of Section <a href="11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11a</a>, gives us a useful way to classify states of matter, according to <em>which</em> symmetry they break spontaneously. Each broken symmetry comes with its own quasiparticle, and broken time reversal gives the definition <a href="#eq-1-4">(1.4)</a> of a magnet.</p>
 <ul>
 <li><p>Broken <strong>time-reversal symmetry</strong> gives classical magnets. The magnetization is odd under time reversal, so a magnetic ground state is not invariant when we run the movie backward.</p></li>
 <li><p>Broken <strong>inversion symmetry</strong> gives ferroelectrics. These are materials that develop an electric polarization spontaneously, which is the electric analog of a magnetization, and in this way they break the inversion symmetry of the underlying crystal.</p></li>
-<li><p>Broken <strong>gauge symmetry</strong> gives superconductors. This symmetry is the freedom to multiply every annihilation operator by the same phase, which changes nothing in an ordinary metal. The phase of the pairing order parameter, or equivalently the phase of the creation and annihilation operators, becomes physical once the order appears. Many observable superconducting phenomena, such as the Josephson effect, are direct consequences of fluctuations of this broken phase, and Section <a href="../session5/02-superconductivity-as-a-macroscopic-quantum-phenomenon.html#sec-5-2">5.2</a> comes back to them.</p></li>
+<li><p>Broken <strong>gauge symmetry</strong> gives superconductors. This symmetry is the freedom to multiply every annihilation operator by the same phase, which changes nothing in an ordinary metal. The phase of the pairing order parameter, or equivalently the phase of the creation and annihilation operators, becomes physical once the order appears. Many observable superconducting phenomena, such as the Josephson effect, are direct consequences of this phase, and Section <a href="../session5/02-superconductivity-as-a-macroscopic-quantum-phenomenon.html#sec-5-2">5.2</a> comes back to them.</p></li>
 </ul>
-<p>This classification by symmetry is useful, but it does not capture everything. Topological materials, such as topological insulators and fractional Chern insulators, can have the same broken or unbroken symmetries as an ordinary trivial material and still behave in a completely different way. The reason for this is that they differ in their topological classification and not in their symmetry classification. This difference is the topic of <a href="../session3/index.html">Session 3</a>. For now, we only keep in mind that the question of “which symmetry is broken” does not give the full description of quantum matter.</p>
+<p>This classification by symmetry is useful, but it does not capture everything. Topological materials, such as topological insulators and fractional Chern insulators, can have the same broken or unbroken symmetries as an ordinary trivial material and still behave in a completely different way. The reason for this is that they differ in their topological classification and not in their symmetry classification. This difference is the topic of <a href="../session3/index.html">Session 3</a>. For now, we only keep in mind that the question of “which symmetry is broken” does not give the full description of quantum matter.</p>
 <p>Every case of spontaneous symmetry breaking also comes with its own emergent quasiparticle, which is the low-energy fluctuation of the order that has formed. The following table lists three cases.</p>
 <div class="center">
 <table>
@@ -218,11 +221,11 @@
 <p><a href="#sch:s01:gapless_gapped">Schematic 1.10</a> draws the dispersion of the three quasiparticles of the table.</p>
 <figure id="sch:s01:gapless_gapped" class="schematic">
 <img src="../figures/web/session01/gapless_gapped.svg" loading="lazy" alt="Three dispersions omega against k from minus pi to pi. A phonon that reaches zero at k equal to zero, a magnon that reaches zero and a copy shifted up by a gap of 0.45, and a Higgs mode that stays above a gap of 1.2." />
-<figcaption><strong>Schematic 1.10.</strong> The dispersion of the quasiparticle of each broken symmetry. Look at the value at <span class="math inline">\(k=0\)</span>, which is the gap. The phonon, the acoustic branch of a chain with one mass per cell, is gapless. The magnon is gapless as well, and an easy-axis anisotropy lifts it by a gap, shown in red. The Higgs mode is gapped by the size of the order parameter. The curves are <span class="math inline">\(\omega=2|\sin(k/2)|\)</span>, <span class="math inline">\(\omega=1-\cos k\)</span> plus <span class="math inline">\(0.45\)</span> for the red one, and <span class="math inline">\(\omega=\sqrt{1.2^2+k^2}\)</span>, in arbitrary units.</figcaption>
+<figcaption><strong>Schematic 1.10.</strong> The dispersion of the quasiparticle of each broken symmetry. Look at the value at <span class="nobr"><span class="math inline">\(k=0\)</span>,</span> which is the gap. The phonon, the acoustic branch of a chain with one mass per cell, is gapless. The magnon is gapless as well, and an easy-axis anisotropy lifts it by a gap, shown in red. The Higgs mode is gapped by the size of the order parameter. The curves are <span class="nobr"><span class="math inline">\(\omega=2|\sin(k/2)|\)</span>,</span> <span class="math inline">\(\omega=1-\cos k\)</span> plus <span class="math inline">\(0.45\)</span> for the red one, and <span class="nobr"><span class="math inline">\(\omega=\sqrt{1.2^2+k^2}\)</span>,</span> in arbitrary units.</figcaption>
 </figure>
 <figure class="again panel">
 <img src="../figures/panel/s06f05_magnon_side.svg" loading="lazy" alt="A row of parallel spins, and below it a row of spins that precess with a phase that advances from site to site." />
-<figcaption><strong><a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#fig:s06:magnon">Figure 6.5</a>, one panel shown again.</strong> The magnon of a ferromagnet, one panel shown again from <a href="../session6/index.html">Session 6</a>. In the ordered state every spin points the same way. A magnon is a precession wave of all the spins, which is the low-energy fluctuation of the order.</figcaption>
+<figcaption><strong><a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#fig:s06:magnon">Figure 6.5</a>, one panel shown again.</strong> The magnon of a ferromagnet, one panel shown again from <a href="../session6/index.html">Session 6</a>. In the ordered state every spin points the same way. A magnon is a precession wave of all the spins, which is the low-energy fluctuation of the order.</figcaption>
 </figure>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
@@ -272,31 +275,31 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The curve is <span class="math inline">\(\omega=1-\cos k\)</span>, which is <span class="math inline">\(0\)</span> at <span class="math inline">\(k=0\)</span>, so it has no gap. It rises as <span class="math inline">\(k^2/2\)</span>, which is the magnon of the ferromagnet with no anisotropy.</p></li>
+<p>This is false. The curve is <span class="nobr"><span class="math inline">\(\omega=1-\cos k\)</span>,</span> which is <span class="math inline">\(0\)</span> at <span class="nobr"><span class="math inline">\(k=0\)</span>,</span> so it has no gap. It rises as <span class="nobr"><span class="math inline">\(k^2/2\)</span>,</span> which is the magnon of the ferromagnet with no anisotropy.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The curve is <span class="math inline">\(\omega=1-\cos k+0.45\)</span>, which is <span class="math inline">\(0.45\)</span> at <span class="math inline">\(k=0\)</span>. This is the gap of the magnon, since with the anisotropy a tilt of all the spins costs a finite energy.</p></li>
+<p>This is true. The curve is <span class="nobr"><span class="math inline">\(\omega=1-\cos k+0.45\)</span>,</span> which is <span class="math inline">\(0.45\)</span> at <span class="nobr"><span class="math inline">\(k=0\)</span>.</span> This is the gap of the magnon, since with the anisotropy a tilt of all the spins costs a finite energy.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The curve is <span class="math inline">\(\omega=2|\sin(k/2)|\)</span>, which is <span class="math inline">\(0\)</span> at <span class="math inline">\(k=0\)</span> and rises linearly, as <span class="math inline">\(|k|\)</span>. This is the phonon of a chain of masses, which is a sound wave.</p></li>
+<p>This is false. The curve is <span class="nobr"><span class="math inline">\(\omega=2|\sin(k/2)|\)</span>,</span> which is <span class="math inline">\(0\)</span> at <span class="math inline">\(k=0\)</span> and rises linearly, as <span class="nobr"><span class="math inline">\(|k|\)</span>.</span> This is the phonon of a chain of masses, which is a sound wave.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
-<p>The gap is read at <span class="math inline">\(k=0\)</span>, where the curve has its lowest value.</p>
+<p>The gap is read at <span class="nobr"><span class="math inline">\(k=0\)</span>,</span> where the curve has its lowest value.</p>
 </div>
 </details>
 </div>
-<p>Since we cannot run time backward in the lab to check if a material breaks time-reversal symmetry, we measure instead quantities that are themselves odd under time reversal. Two of them are especially useful. The first one is the <strong>Hall conductivity</strong>, which is a transverse current generated by a longitudinal voltage, in its antisymmetric part <span class="math inline">\(\sigma_{xy}=-\sigma_{yx}\)</span>. The second one is the <strong>magneto-optical Kerr effect</strong>, which is a different optical reflection for left-handed and right-handed circularly polarized light. A nonzero signal in either of them at zero applied magnetic field is direct evidence of broken time-reversal symmetry.</p>
+<p>Since we cannot run time backward in the lab to check if a material breaks time-reversal symmetry, we measure instead quantities that are themselves odd under time reversal. Two of them are especially useful. The first one is the <strong>Hall conductivity</strong>, which is a transverse current generated by a longitudinal voltage, in its antisymmetric part <span class="nobr"><span class="math inline">\(\sigma_{xy}=-\sigma_{yx}\)</span>.</span> The second one is the <strong>magneto-optical Kerr effect</strong>, which is a different optical reflection for left-handed and right-handed circularly polarized light. A nonzero signal in either of them at zero applied magnetic field is direct evidence of broken time-reversal symmetry.</p>
 <p>With this we can finally give a precise and formal definition of a magnet, which goes beyond “the object that sticks to your fridge”.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
-<p>A magnet is a many-body state whose wave function is not invariant under the time-reversal operator <span class="math inline">\(\hat T\)</span>,</p>
+<p>A magnet is a many-body state whose wave function is not invariant under the time-reversal operator <span class="nobr"><span class="math inline">\(\hat T\)</span>,</span></p>
 <p><span id="eq-1-4" class="eq"><span class="math display">\[\hat T|\Psi\rangle = |\Psi\rangle \;\Rightarrow\; \text{not magnetic}, \qquad
 \hat T|\Psi\rangle \neq |\Psi\rangle \;\Rightarrow\; \text{magnetic}. \tag{1.4}\]</span></span></p>
-<p>So time reversal changes a magnet, and a state that it leaves the same is not magnetic. A magnetization is odd under <span class="math inline">\(\hat T\)</span>, so a state with a magnetization fails this test.</p>
+<p>So time reversal changes a magnet, and a state that it leaves the same is not magnetic. A magnetization is odd under <span class="nobr"><span class="math inline">\(\hat T\)</span>,</span> so a state with a magnetization fails this test.</p>
 </div>
 <p>In <a href="#eq-1-4">(1.4)</a> equal means equal up to a phase, and the test is for an even number of electrons, since for an odd number <span class="math inline">\(\hat T^2=-1\)</span> and no state passes.</p>
-<p>The north and south poles of a bar magnet are exchanged under time reversal, since a magnetic pole is connected to an orbital angular momentum and angular momenta change sign under <span class="math inline">\(\hat T\)</span>. For this reason a bar magnet does not pass the invariance test in <a href="#eq-1-4">(1.4)</a>, and it is magnetic according to this definition. A plain stick that is not magnetic, on the other hand, looks the same under time reversal and passes the test.</p>
+<p>The north and south poles of a bar magnet are exchanged under time reversal, since a magnetic pole is connected to an orbital angular momentum and angular momenta change sign under <span class="nobr"><span class="math inline">\(\hat T\)</span>.</span> For this reason a bar magnet does not pass the invariance test in <a href="#eq-1-4">(1.4)</a>, and it is magnetic according to this definition. A plain stick that is not magnetic, on the other hand, looks the same under time reversal and passes the test.</p>
 <div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
@@ -315,13 +318,13 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The Kerr signal is odd under time reversal, so it can be nonzero only if the state is not invariant under <span class="math inline">\(\hat T\)</span>. This is the experimental version of the test in <a href="#eq-1-4">(1.4)</a>.</p>
+<p>This is true. The Kerr signal is odd under time reversal, so it can be nonzero only if the state is not invariant under <span class="nobr"><span class="math inline">\(\hat T\)</span>.</span> This is the experimental version of the test in <a href="#eq-1-4">(1.4)</a>.</p>
 <div class="eq-again">
 <p><span class="math display">\[\hat T|\Psi\rangle = |\Psi\rangle \;\Rightarrow\; \text{not magnetic}, \qquad
 \hat T|\Psi\rangle \neq |\Psi\rangle \;\Rightarrow\; \text{magnetic}. \tag{1.4}\]</span></p>
 </div></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. A nonmagnetic crystal without inversion, such as GaAs, breaks inversion and keeps <span class="math inline">\(\hat T\)</span>. It shows no Kerr rotation at zero field.</p></li>
+<p>This is false. A nonmagnetic crystal without inversion, such as GaAs, breaks inversion and keeps <span class="nobr"><span class="math inline">\(\hat T\)</span>.</span> It shows no Kerr rotation at zero field.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Iron has a remanent magnetization and a Kerr rotation at zero field, and it is not a superconductor. An ordinary s-wave superconductor, such as aluminum, keeps <span class="math inline">\(\hat T\)</span> and has no Kerr rotation.</p></li>
 </ul>
@@ -335,22 +338,22 @@ Question
 <div class="lab-label">
 In the lab
 </div>
-<p>Magneto-optical Kerr effect microscopy shows that monolayer chromium triiodide, CrI<span class="math inline">\(_3\)</span>, is an Ising ferromagnet, with its spins out of the plane. Its Curie temperature is <span class="math inline">\(45\)</span> K, only slightly lower than the <span class="math inline">\(61\)</span> K of the bulk crystal. Our reading is that below <span class="math inline">\(45\)</span> K the monolayer is magnetic in the sense of <a href="#eq-1-4">(1.4)</a>, and that its Kerr rotation probes this broken time reversal when it stays at zero applied field. The measurement is in <a href="https://www.nature.com/articles/nature22391">this article</a>.</p>
+<p>Magneto-optical Kerr effect microscopy shows that monolayer chromium triiodide, <span class="nobr">CrI<span class="math inline">\(_3\)</span>,</span> is an Ising ferromagnet, with its spins out of the plane. Its Curie temperature is <span class="nobr"><span class="math inline">\(45\)</span> </span>K, only slightly lower than the <span class="nobr"><span class="math inline">\(61\)</span> </span>K of the bulk crystal. Our reading is that below <span class="nobr"><span class="math inline">\(45\)</span> </span>K the monolayer is magnetic in the sense of <a href="#eq-1-4">(1.4)</a>, and that its Kerr rotation probes this broken time reversal when it stays at zero applied field. The measurement is in <a href="https://www.nature.com/articles/nature22391">this article</a>.</p>
 </div>
 <div class="problem">
 <div class="problem-label">
 Problem
 </div>
-<p>Time reversal of one spin is <span class="math inline">\(\hat T=i\sigma_yK\)</span>, where <span class="math inline">\(K\)</span> takes the complex conjugate of the coefficients in the basis <span class="math inline">\(|{\uparrow}\rangle\)</span>, <span class="math inline">\(|{\downarrow}\rangle\)</span> of <span class="math inline">\(\sigma_z\)</span>. On two spins <span class="math inline">\(\hat T\)</span> acts on each spin. Show that the singlet <span class="math inline">\((|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2\)</span> passes the test <a href="#eq-1-4">(1.4)</a>, and that the Néel state <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> does not.</p>
+<p>Time reversal of one spin is <span class="nobr"><span class="math inline">\(\hat T=i\sigma_yK\)</span>,</span> where <span class="math inline">\(K\)</span> takes the complex conjugate of the coefficients in the basis <span class="nobr"><span class="math inline">\(|{\uparrow}\rangle\)</span>,</span> <span class="math inline">\(|{\downarrow}\rangle\)</span> of <span class="nobr"><span class="math inline">\(\sigma_z\)</span>.</span> On two spins <span class="math inline">\(\hat T\)</span> acts on each spin. Show that the singlet <span class="math inline">\((|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle)/\sqrt2\)</span> passes the test <a href="#eq-1-4">(1.4)</a>, and that the Néel state <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> does not.</p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>With the Pauli matrix <span class="math inline">\(\sigma_y\)</span>, the operator <span class="math inline">\(i\sigma_y\)</span> is the real matrix</p>
+<p>With the Pauli matrix <span class="nobr"><span class="math inline">\(\sigma_y\)</span>,</span> the operator <span class="math inline">\(i\sigma_y\)</span> is the real matrix</p>
 <p><span class="math display">\[i\sigma_y=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix},\]</span></p>
-<p>so <span class="math inline">\(\hat T|{\uparrow}\rangle=-|{\downarrow}\rangle\)</span> and <span class="math inline">\(\hat T|{\downarrow}\rangle=|{\uparrow}\rangle\)</span>, since <span class="math inline">\(K\)</span> does nothing to real coefficients. On two spins this gives <span class="math inline">\(\hat T|{\uparrow\downarrow}\rangle=-|{\downarrow\uparrow}\rangle\)</span> and <span class="math inline">\(\hat T|{\downarrow\uparrow}\rangle=-|{\uparrow\downarrow}\rangle\)</span>. For the singlet</p>
+<p>so <span class="math inline">\(\hat T|{\uparrow}\rangle=-|{\downarrow}\rangle\)</span> and <span class="nobr"><span class="math inline">\(\hat T|{\downarrow}\rangle=|{\uparrow}\rangle\)</span>,</span> since <span class="math inline">\(K\)</span> does nothing to real coefficients. On two spins this gives <span class="math inline">\(\hat T|{\uparrow\downarrow}\rangle=-|{\downarrow\uparrow}\rangle\)</span> and <span class="nobr"><span class="math inline">\(\hat T|{\downarrow\uparrow}\rangle=-|{\uparrow\downarrow}\rangle\)</span>.</span> For the singlet</p>
 <p><span class="math display">\[\hat T\,\frac{|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle}{\sqrt2}=\frac{-|{\downarrow\uparrow}\rangle+|{\uparrow\downarrow}\rangle}{\sqrt2},\]</span></p>
-<p>which is the singlet again, so it passes the test and it is not magnetic. Its moment <span class="math inline">\(m=n_\uparrow-n_\downarrow\)</span> is zero on each site. The Néel state <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> goes to <span class="math inline">\(-|{\downarrow\uparrow}\rangle\)</span>, which is orthogonal to it, so it is another state and it fails the test. Its moment is <span class="math inline">\(m=1\)</span> on the first site, and after <span class="math inline">\(\hat T\)</span> it is <span class="math inline">\(m=-1\)</span>.</p>
-<p>This is the difference between the exact ground state of the Hubbard dimer and its mean-field state in <a href="12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#sch:s01:dimer_meanfield">Schematic 1.11</a>. The exact ground state is a singlet with <span class="math inline">\(m=0\)</span> for every <span class="math inline">\(U\)</span>, and at large <span class="math inline">\(U\)</span> it has one electron on each site, with the spins in this singlet. The antiferromagnetic mean field gives a moment <span class="math inline">\(m\)</span> on the first site and <span class="math inline">\(-m\)</span> on the second for <span class="math inline">\(U&gt;2t\)</span>, and <span class="math inline">\(\hat T\)</span> changes the sign of <span class="math inline">\(m\)</span>. So the mean-field state breaks time reversal, while the exact ground state of two sites does not, as Section <a href="11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11a</a> explains for a finite system.</p>
+<p>which is the singlet again, so it passes the test and it is not magnetic. Its moment <span class="math inline">\(m=n_\uparrow-n_\downarrow\)</span> is zero on each site. The Néel state <span class="math inline">\(|{\uparrow\downarrow}\rangle\)</span> goes to <span class="nobr"><span class="math inline">\(-|{\downarrow\uparrow}\rangle\)</span>,</span> which is orthogonal to it, so it is another state and it fails the test. Its moment is <span class="math inline">\(m=1\)</span> on the first site, and after <span class="math inline">\(\hat T\)</span> it is <span class="nobr"><span class="math inline">\(m=-1\)</span>.</span></p>
+<p>This is the difference between the exact ground state of the Hubbard dimer and its mean-field state in <a href="12-the-general-interacting-hamiltonian-and-the-tool-we-will-use-on-it.html#sch:s01:dimer_meanfield">Schematic 1.11</a>. The exact ground state is a singlet with <span class="math inline">\(m=0\)</span> for every <span class="nobr"><span class="math inline">\(U\)</span>,</span> and at large <span class="math inline">\(U\)</span> it has one electron on each site, with the spins in this singlet. The antiferromagnetic mean field gives a moment <span class="math inline">\(m\)</span> on the first site and <span class="math inline">\(-m\)</span> on the second for <span class="nobr"><span class="math inline">\(U&gt;2t\)</span>,</span> and <span class="math inline">\(\hat T\)</span> changes the sign of <span class="nobr"><span class="math inline">\(m\)</span>.</span> So the mean-field state breaks time reversal, while the exact ground state of two sites does not, as Section <a href="11-spontaneous-symmetry-breaking-and-why-a-symmetric-hamiltonian-can-have-an-asymmetric-ground-state.html#sec-1-11">1.11a</a> explains for a finite system.</p>
 </div>
 </details>
 </div>
@@ -367,9 +370,9 @@ Notebook <code>session1.ipynb</code>, cell “Magnetic order driven by interacti
 Where this comes back
 </div>
 <ul>
-<li>The magnon of the table is built in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, and Section <a href="../session6/15-magnon-dispersions-in-ferromagnets-and-antiferromagnets.html#sec-6-15">6.15</a> shows that it is gapless, since it is the Goldstone mode of the broken spin rotation.</li>
-<li>The materials with the same symmetries and a different topology are the topic of <a href="../session3/index.html">Session 3</a>, with the bulk-boundary correspondence of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>.</li>
-<li>The Hall conductivity comes back in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a>, where linear response gives it, and in <a href="../session4/index.html">Session 4</a>, where it is quantized.</li>
+<li>The magnon of the table is built in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, and Section <a href="../session6/15-magnon-dispersions-in-ferromagnets-and-antiferromagnets.html#sec-6-15">6.15</a> shows that it is gapless, since it is the Goldstone mode of the broken spin rotation.</li>
+<li>The materials with the same symmetries and a different topology are the topic of <a href="../session3/index.html">Session 3</a>, with the bulk-boundary correspondence of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>.</li>
+<li>The Hall conductivity comes back in Section <a href="../session3/03-where-perturbation-theory-breaks-down.html#sec-3-4">3.4</a>, where linear response gives it, and in <a href="../session4/index.html">Session 4</a>, where it is quantized.</li>
 </ul>
 </div>
 

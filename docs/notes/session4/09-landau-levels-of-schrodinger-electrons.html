@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -174,39 +177,39 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[\boldsymbol{\pi} = \mathbf{p} - e\mathbf{A}, \tag{4.3}\]</span></p>
 </div>
-<p>This is minimal coupling, from Section <a href="06-quantized-hall-plateaus-in-experiment.html#sec-4-7">4.7</a>. The magnetic field <span class="math inline">\(\mathbf B=\nabla\times\mathbf A\)</span> enters the Hamiltonian through the kinetic momentum <span class="math inline">\(\boldsymbol\pi\)</span>, also called the mechanical momentum, where <span class="math inline">\(\mathbf p\)</span> is the canonical momentum and <span class="math inline">\(\mathbf A\)</span> the vector potential. The carriers have the charge <span class="math inline">\(+e\)</span>.</p>
+<p>This is minimal coupling, from Section <a href="06-quantized-hall-plateaus-in-experiment.html#sec-4-7">4.7</a>. The magnetic field <span class="math inline">\(\mathbf B=\nabla\times\mathbf A\)</span> enters the Hamiltonian through the kinetic momentum <span class="nobr"><span class="math inline">\(\boldsymbol\pi\)</span>,</span> also called the mechanical momentum, where <span class="math inline">\(\mathbf p\)</span> is the canonical momentum and <span class="math inline">\(\mathbf A\)</span> the vector potential. The carriers have the charge <span class="nobr"><span class="math inline">\(+e\)</span>.</span></p>
 </div>
 <p>Let us start with the simplest case. These are free electrons with the dispersion <span class="math inline">\(p^2/2m\)</span> before we switch on the field, with no lattice and no other potential. With minimal coupling and the Landau gauge <span class="math inline">\(\mathbf{A}=(0,Bx,0)\)</span> we have</p>
 <p><span id="eq-4-5" class="eq"><span class="math display">\[H = \frac{\pi_x^2+\pi_y^2}{2m} = \frac{p_x^2}{2m} + \frac{(p_y-Bx)^2}{2m}. \tag{4.5}\]</span></span></p>
-<p>The carriers have the charge <span class="math inline">\(+e\)</span>, and we set <span class="math inline">\(e=1\)</span> in all this session, while we keep <span class="math inline">\(\hbar\)</span> explicit.</p>
-<p>Since <span class="math inline">\(\mathbf{A}\)</span> does not depend on <span class="math inline">\(y\)</span>, we have <span class="math inline">\([H,p_y]=0\)</span>, so we can look for eigenstates of the form <span class="math inline">\(\psi(x,y) = e^{ik_y y}\phi(x)\)</span>. With the replacement <span class="math inline">\(p_y\to\hbar k_y\)</span>, the Hamiltonian <a href="#eq-4-5">(4.5)</a> becomes a one-dimensional problem in <span class="math inline">\(x\)</span>,</p>
+<p>The carriers have the charge <span class="nobr"><span class="math inline">\(+e\)</span>,</span> and we set <span class="math inline">\(e=1\)</span> in all this session, while we keep <span class="math inline">\(\hbar\)</span> explicit.</p>
+<p>Since <span class="math inline">\(\mathbf{A}\)</span> does not depend on <span class="nobr"><span class="math inline">\(y\)</span>,</span> we have <span class="nobr"><span class="math inline">\([H,p_y]=0\)</span>,</span> so we can look for eigenstates of the form <span class="nobr"><span class="math inline">\(\psi(x,y) = e^{ik_y y}\phi(x)\)</span>.</span> With the replacement <span class="nobr"><span class="math inline">\(p_y\to\hbar k_y\)</span>,</span> the Hamiltonian <a href="#eq-4-5">(4.5)</a> becomes a one-dimensional problem in <span class="nobr"><span class="math inline">\(x\)</span>,</span></p>
 <p><span class="math display">\[H\phi(x) = \left[\frac{p_x^2}{2m} + \frac{B^2}{2m}\Big(x-\frac{\hbar k_y}{B}\Big)^2\right]\phi(x),\]</span></p>
-<p>which is exactly the Hamiltonian of a quantum harmonic oscillator centered at <span class="math inline">\(x_0 = \hbar
-k_y/B\)</span>, with frequency <span class="math inline">\(\omega_c = B/m\)</span>, the cyclotron frequency. You can think of it as the frequency of a classical electron that goes around its circle in the field. The momentum <span class="math inline">\(k_y\)</span> only sets the center <span class="math inline">\(x_0\)</span> of the well, which is called the guiding center. The shift of the center is removed with the change of variable <span class="math inline">\(x\to x-x_0\)</span>, so for every <span class="math inline">\(k_y\)</span> we obtain the levels of the ordinary harmonic oscillator, which are the Landau levels.</p>
+<p>which is exactly the Hamiltonian of a quantum harmonic oscillator centered at <span class="nobr"><span class="math inline">\(x_0 = \hbar
+k_y/B\)</span>,</span> with frequency <span class="nobr"><span class="math inline">\(\omega_c = B/m\)</span>,</span> the cyclotron frequency. You can think of it as the frequency of a classical electron that goes around its circle in the field. The momentum <span class="math inline">\(k_y\)</span> only sets the center <span class="math inline">\(x_0\)</span> of the well, which is called the guiding center. The shift of the center is removed with the change of variable <span class="nobr"><span class="math inline">\(x\to x-x_0\)</span>,</span> so for every <span class="math inline">\(k_y\)</span> we obtain the levels of the ordinary harmonic oscillator, which are the Landau levels.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>The Landau levels of Schrödinger electrons are</p>
 <p><span id="eq-4-6" class="eq"><span class="math display">\[E_n = \hbar\omega_c\left(n+\frac{1}{2}\right), \qquad n=0,1,2,\dots, \tag{4.6}\]</span></span></p>
-<p>with <span class="math inline">\(\omega_c=B/m\)</span>. The energy does not depend on <span class="math inline">\(k_y\)</span>, so each level is a flat band, and in a sample of area <span class="math inline">\(A\)</span> it holds <span class="math inline">\(BA/(h/e)\)</span> states, one for each flux quantum <span class="math inline">\(h/e\)</span> through the sample.</p>
+<p>with <span class="nobr"><span class="math inline">\(\omega_c=B/m\)</span>.</span> The energy does not depend on <span class="nobr"><span class="math inline">\(k_y\)</span>,</span> so each level is a flat band, and in a sample of area <span class="math inline">\(A\)</span> it holds <span class="math inline">\(BA/(h/e)\)</span> states, one for each flux quantum <span class="math inline">\(h/e\)</span> through the sample.</p>
 </div>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Hamiltonian (4.5) to the Landau levels (4.6)</span></summary>
 <div class="fold-body">
-<p>Let us take first <span class="math inline">\(k_y=0\)</span>. The term <span class="math inline">\((p_y-Bx)^2\)</span> becomes <span class="math inline">\(B^2x^2\)</span>, and <a href="#eq-4-5">(4.5)</a> is</p>
+<p>Let us take first <span class="nobr"><span class="math inline">\(k_y=0\)</span>.</span> The term <span class="math inline">\((p_y-Bx)^2\)</span> becomes <span class="nobr"><span class="math inline">\(B^2x^2\)</span>,</span> and <a href="#eq-4-5">(4.5)</a> is</p>
 <p><span class="math display">\[H=\frac{p_x^2}{2m}+\frac{B^2}{2m}\,x^2=\frac{p_x^2}{2m}+\frac12\,m\omega_c^2\,x^2, \qquad \omega_c=\frac{B}{m},\]</span></p>
-<p>since <span class="math inline">\(B^2/2m=\tfrac12m(B/m)^2\)</span>. This is the harmonic oscillator with the frequency <span class="math inline">\(\omega_c\)</span>, centered at <span class="math inline">\(x=0\)</span>, so its levels are <span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span>.</p>
+<p>since <span class="nobr"><span class="math inline">\(B^2/2m=\tfrac12m(B/m)^2\)</span>.</span> This is the harmonic oscillator with the frequency <span class="nobr"><span class="math inline">\(\omega_c\)</span>,</span> centered at <span class="nobr"><span class="math inline">\(x=0\)</span>,</span> so its levels are <span class="nobr"><span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span>.</span></p>
 <p>For any <span class="math inline">\(k_y\)</span> we complete the square,</p>
 <p><span class="math display">\[(\hbar k_y-Bx)^2=B^2\Big(x-\frac{\hbar k_y}{B}\Big)^2=B^2(x-x_0)^2,\]</span></p>
-<p>meaning that the oscillator keeps its frequency and only its center moves, to <span class="math inline">\(x_0=\hbar k_y/B=k_y\ell_B^2\)</span> with <span class="math inline">\(\ell_B^2=\hbar/B\)</span>. The change of variable <span class="math inline">\(x&#39;=x-x_0\)</span> does not change <span class="math inline">\(p_x=-i\hbar\,\partial_x\)</span>, so the levels are the same as for <span class="math inline">\(k_y=0\)</span>, which is <a href="#eq-4-6">(4.6)</a> for every <span class="math inline">\(k_y\)</span>. The state of the level <span class="math inline">\(n\)</span> is <span class="math inline">\(e^{ik_yy}\phi_n(x-x_0)\)</span>, with <span class="math inline">\(\phi_n\)</span> the oscillator state, and for <span class="math inline">\(n=0\)</span> it is the Gaussian <span class="math inline">\(e^{-(x-x_0)^2/2\ell_B^2}\)</span>.</p>
+<p>meaning that the oscillator keeps its frequency and only its center moves, to <span class="math inline">\(x_0=\hbar k_y/B=k_y\ell_B^2\)</span> with <span class="nobr"><span class="math inline">\(\ell_B^2=\hbar/B\)</span>.</span> The change of variable <span class="math inline">\(x&#39;=x-x_0\)</span> does not change <span class="nobr"><span class="math inline">\(p_x=-i\hbar\,\partial_x\)</span>,</span> so the levels are the same as for <span class="nobr"><span class="math inline">\(k_y=0\)</span>,</span> which is <a href="#eq-4-6">(4.6)</a> for every <span class="nobr"><span class="math inline">\(k_y\)</span>.</span> The state of the level <span class="math inline">\(n\)</span> is <span class="nobr"><span class="math inline">\(e^{ik_yy}\phi_n(x-x_0)\)</span>,</span> with <span class="math inline">\(\phi_n\)</span> the oscillator state, and for <span class="math inline">\(n=0\)</span> it is the Gaussian <span class="nobr"><span class="math inline">\(e^{-(x-x_0)^2/2\ell_B^2}\)</span>.</span></p>
 </div>
 </details>
 </div>
-<p>Figure <a href="#fig:s04:guidingcenter">4.3</a> shows this mechanism, with the same well placed at different positions. The energy of an electron does not depend on where it sits in the sample. A larger sample has more positions, and this is why each level has a macroscopic degeneracy that is proportional to the area. When we put in the real physical constants for a field typical of GaAs, we obtain the millielectronvolt scale that we gave in Section <a href="01-where-the-quantum-hall-state-shows-up.html#sec-4-1">4.1</a>.</p>
+<p>Figure <a href="#fig:s04:guidingcenter">4.3</a> shows this mechanism, with the same well placed at different positions. The energy of an electron does not depend on where it sits in the sample. A larger sample has more positions, and this is why each level has a macroscopic degeneracy that is proportional to the area. When we put in the real physical constants for a field typical of GaAs, we obtain the millielectronvolt scale that we gave in Section <a href="01-where-the-quantum-hall-state-shows-up.html#sec-4-1">4.1</a>.</p>
 <figure id="fig:s04:guidingcenter">
 <img src="../figures/s04f03_guidingcenter.svg" loading="lazy" alt="Why the Landau levels are flat." />
-<figcaption><strong>Figure 4.3.</strong> Why the Landau levels are flat. (a) In the Landau gauge each <span class="math inline">\(k_y\)</span> gives the same harmonic oscillator in <span class="math inline">\(x\)</span>, centred on its own guiding centre <span class="math inline">\(x_0=\hbar k_y/B\)</span>. The horizontal lines are the ladder <span class="math inline">\(E_n=\hbar\omega_c(n+\tfrac 12)\)</span>, which is common to all the wells, and the red bumps are the ground states. (b) The same levels as a function of <span class="math inline">\(k_y\)</span> are bands with no dispersion. The three balls are the three values of <span class="math inline">\(k_y\)</span> of (a). Look at how the whole well moves to the right when <span class="math inline">\(k_y\)</span> increases, with the same curvature and the same levels.</figcaption>
+<figcaption><strong>Figure 4.3.</strong> Why the Landau levels are flat. (a) In the Landau gauge each <span class="math inline">\(k_y\)</span> gives the same harmonic oscillator in <span class="nobr"><span class="math inline">\(x\)</span>,</span> centred on its own guiding centre <span class="nobr"><span class="math inline">\(x_0=\hbar k_y/B\)</span>.</span> The horizontal lines are the ladder <span class="nobr"><span class="math inline">\(E_n=\hbar\omega_c(n+\tfrac 12)\)</span>,</span> which is common to all the wells, and the red bumps are the ground states. (b) The same levels as a function of <span class="math inline">\(k_y\)</span> are bands with no dispersion. The three balls are the three values of <span class="math inline">\(k_y\)</span> of (a). Look at how the whole well moves to the right when <span class="math inline">\(k_y\)</span> increases, with the same curvature and the same levels.</figcaption>
 </figure>
 <p>On a lattice the same levels appear at the bottom of a band, where the dispersion is parabolic, and <a href="#sch:s04:g3_landau_fan">Schematic 4.6</a> shows them for the square lattice. This plot is called a Landau fan. The levels grow linearly with the field, as <a href="#eq-4-6">(4.6)</a> says. At strong field they fall below the straight lines, since the band of the lattice is parabolic only close to its bottom.</p>
 <figure id="sch:s04:g3_landau_fan" class="schematic has-script">
@@ -214,15 +217,15 @@ To remember
 <div class="script-row">
 <a href="../scripts/session04/g3_landau_fan_square.py" class="script-dl" download="g3_landau_fan_square.py">Download the pyqula script</a> <span class="script-name"><code>g3_landau_fan_square.py</code></span>
 </div>
-<figcaption><strong>Schematic 4.6.</strong> The Landau levels of the square lattice against the flux <span class="math inline">\(\phi\)</span> through one plaquette, in units of the flux quantum <span class="math inline">\(h/e\)</span>. The energy is in units of the hopping <span class="math inline">\(t\)</span>, and the bottom of the band is at <span class="math inline">\(-4t\)</span>. The dots are the lowest levels below <span class="math inline">\(-2.5\,t\)</span>, computed with pyqula. The dashed lines are the levels <a href="#eq-4-6">(4.6)</a> measured from the bottom of the band, <span class="math inline">\(-4t+\hbar\omega_c(n+\tfrac12)\)</span>, with <span class="math inline">\(\hbar\omega_c=4\pi\phi\,t\)</span> of Section <a href="../session3/06b-the-quantum-hall-ribbon-on-the-lattice.html#sec-3-6b">3.6b</a>. At <span class="math inline">\(\phi=0.05\)</span>, the dotted line, the two lowest levels are at <span class="math inline">\(-3.70\,t\)</span> and <span class="math inline">\(-3.12\,t\)</span>, against <span class="math inline">\(-3.69\,t\)</span> and <span class="math inline">\(-3.06\,t\)</span> of the lines. Look at how the dots leave the lines for the higher levels and the larger flux.</figcaption>
+<figcaption><strong>Schematic 4.6.</strong> The Landau levels of the square lattice against the flux <span class="math inline">\(\phi\)</span> through one plaquette, in units of the flux quantum <span class="nobr"><span class="math inline">\(h/e\)</span>.</span> The energy is in units of the hopping <span class="nobr"><span class="math inline">\(t\)</span>,</span> and the bottom of the band is at <span class="nobr"><span class="math inline">\(-4t\)</span>.</span> The dots are the lowest levels below <span class="nobr"><span class="math inline">\(-2.5\,t\)</span>,</span> computed with pyqula. The dashed lines are the levels <a href="#eq-4-6">(4.6)</a> measured from the bottom of the band, <span class="nobr"><span class="math inline">\(-4t+\hbar\omega_c(n+\tfrac12)\)</span>,</span> with <span class="math inline">\(\hbar\omega_c=4\pi\phi\,t\)</span> of Section <a href="../session3/06b-the-quantum-hall-ribbon-on-the-lattice.html#sec-3-6b">3.6b</a>. At <span class="nobr"><span class="math inline">\(\phi=0.05\)</span>,</span> the dotted line, the two lowest levels are at <span class="math inline">\(-3.70\,t\)</span> and <span class="nobr"><span class="math inline">\(-3.12\,t\)</span>,</span> against <span class="math inline">\(-3.69\,t\)</span> and <span class="math inline">\(-3.06\,t\)</span> of the lines. Look at how the dots leave the lines for the higher levels and the larger flux.</figcaption>
 </figure>
-<p>The sign of the charge is a choice, and here we take <span class="math inline">\(+e\)</span>. It fixes <span class="math inline">\([\pi_x,\pi_y]=+i\hbar^2/\ell_B^2\)</span>, with the magnetic length <span class="math inline">\(\ell_B=\sqrt{\hbar/B}\)</span>. The operators of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> and the wavefunctions of Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> are built on this commutator. An electron has the charge <span class="math inline">\(-e\)</span>. Its Landau levels are the same, but every cyclotron orbit and every edge channel goes around in the other direction. Its states in Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> are functions of <span class="math inline">\(\bar z\)</span> and not of <span class="math inline">\(z\)</span>, and its zero mode in Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> is in the lower component of the spinor and not in the upper one.</p>
+<p>The sign of the charge is a choice, and here we take <span class="nobr"><span class="math inline">\(+e\)</span>.</span> It fixes <span class="nobr"><span class="math inline">\([\pi_x,\pi_y]=+i\hbar^2/\ell_B^2\)</span>,</span> with the magnetic length <span class="nobr"><span class="math inline">\(\ell_B=\sqrt{\hbar/B}\)</span>.</span> The operators of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> and the wavefunctions of Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> are built on this commutator. An electron has the charge <span class="nobr"><span class="math inline">\(-e\)</span>.</span> Its Landau levels are the same, but every cyclotron orbit and every edge channel goes around in the other direction. Its states in Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> are functions of <span class="math inline">\(\bar z\)</span> and not of <span class="nobr"><span class="math inline">\(z\)</span>,</span> and its zero mode in Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> is in the lower component of the spinor and not in the upper one.</p>
 <div class="quiz" data-correct="C" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>The energy <a href="#eq-4-6">(4.6)</a> does not depend on <span class="math inline">\(k_y\)</span>. What does <span class="math inline">\(k_y\)</span> fix instead?</p>
+<p>The energy <a href="#eq-4-6">(4.6)</a> does not depend on <span class="nobr"><span class="math inline">\(k_y\)</span>.</span> What does <span class="math inline">\(k_y\)</span> fix instead?</p>
 <div class="eq-again">
 <p><span class="math display">\[E_n = \hbar\omega_c\left(n+\frac{1}{2}\right), \qquad n=0,1,2,\dots, \tag{4.6}\]</span></p>
 </div>
@@ -230,7 +233,7 @@ Question
 <div class="quiz-options">
 <ol type="A">
 <li>The cyclotron frequency.</li>
-<li>The Landau level index <span class="math inline">\(n\)</span>.</li>
+<li>The Landau level index <span class="nobr"><span class="math inline">\(n\)</span>.</span></li>
 <li>The center <span class="math inline">\(x_0\)</span> of the oscillator.</li>
 </ol>
 </div>
@@ -238,11 +241,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The frequency <span class="math inline">\(\omega_c=B/m\)</span> depends on the field and the mass. Two states with <span class="math inline">\(k_y=0\)</span> and <span class="math inline">\(k_y=5/\ell_B\)</span> have the same <span class="math inline">\(\omega_c\)</span>.</p></li>
+<p>This is false. The frequency <span class="math inline">\(\omega_c=B/m\)</span> depends on the field and the mass. Two states with <span class="math inline">\(k_y=0\)</span> and <span class="math inline">\(k_y=5/\ell_B\)</span> have the same <span class="nobr"><span class="math inline">\(\omega_c\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. For a fixed <span class="math inline">\(n\)</span> all the values of <span class="math inline">\(k_y\)</span> give the same energy, which is the degeneracy of the level. Then <span class="math inline">\(k_y\)</span> cannot decide <span class="math inline">\(n\)</span>.</p></li>
+<p>This is false. For a fixed <span class="math inline">\(n\)</span> all the values of <span class="math inline">\(k_y\)</span> give the same energy, which is the degeneracy of the level. Then <span class="math inline">\(k_y\)</span> cannot decide <span class="nobr"><span class="math inline">\(n\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. The center is at <span class="math inline">\(x_0=\hbar k_y/B\)</span>. A change of <span class="math inline">\(k_y\)</span> shifts the oscillator well along <span class="math inline">\(x\)</span> and does not change its curvature. The same ladder of levels is then found at every position.</p></li>
+<p>This is true. The center is at <span class="nobr"><span class="math inline">\(x_0=\hbar k_y/B\)</span>.</span> A change of <span class="math inline">\(k_y\)</span> shifts the oscillator well along <span class="math inline">\(x\)</span> and does not change its curvature. The same ladder of levels is then found at every position.</p></li>
 </ul>
 </div>
 </details>
@@ -252,24 +255,24 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>A sample has the area <span class="math inline">\(A\)</span>. How does the number of states in one Landau level depend on <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>?</p>
+<p>A sample has the area <span class="nobr"><span class="math inline">\(A\)</span>.</span> How does the number of states in one Landau level depend on <span class="math inline">\(A\)</span> and <span class="nobr"><span class="math inline">\(B\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>It is proportional to <span class="math inline">\(A\)</span> and independent of <span class="math inline">\(B\)</span>.</li>
-<li>It is proportional to <span class="math inline">\(AB\)</span>.</li>
-<li>It is proportional to <span class="math inline">\(A/B\)</span>.</li>
+<li>It is proportional to <span class="math inline">\(A\)</span> and independent of <span class="nobr"><span class="math inline">\(B\)</span>.</span></li>
+<li>It is proportional to <span class="nobr"><span class="math inline">\(AB\)</span>.</span></li>
+<li>It is proportional to <span class="nobr"><span class="math inline">\(A/B\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. For <span class="math inline">\(A=1\,\mu\mathrm{m}^2\)</span> there are about 242 flux quanta at 1 T and about 484 at 2 T. The number of states doubles when the field doubles.</p></li>
+<p>This is false. For <span class="math inline">\(A=1\,\mu\mathrm{m}^2\)</span> there are about 242 flux quanta at 1 T and about 484 at 2 T. The number of states doubles when the field doubles.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
 <p>This is true. A stronger field gives more flux quanta through the same area, and every flux quantum adds one orbital. This is why the degeneracy grows with the area and with the field.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. This law gives half of the states when the field doubles, about 121 instead of 484 for the sample of <span class="math inline">\(1\,\mu\mathrm{m}^2\)</span> going from 1 T to 2 T. A stronger field gives more flux quanta.</p></li>
+<p>This is false. This law gives half of the states when the field doubles, about 121 instead of 484 for the sample of <span class="math inline">\(1\,\mu\mathrm{m}^2\)</span> going from 1 T to 2 T. A stronger field gives more flux quanta.</p></li>
 </ul>
 </div>
 </details>
@@ -279,7 +282,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>The flux quantum is <span class="math inline">\(h/e\)</span>. How many states does one Landau level hold per unit area?</p>
+<p>The flux quantum is <span class="nobr"><span class="math inline">\(h/e\)</span>.</span> How many states does one Landau level hold per unit area?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -292,11 +295,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. This is an area, <span class="math inline">\(4136\,\mathrm{nm}^2\)</span> at <span class="math inline">\(1\)</span> T, and it gets smaller when the field grows. It is the area that one state takes, and not the number of states per unit area.</p></li>
+<p>This is false. This is an area, <span class="math inline">\(4136\,\mathrm{nm}^2\)</span> at <span class="nobr"><span class="math inline">\(1\)</span> </span>T, and it gets smaller when the field grows. It is the area that one state takes, and not the number of states per unit area.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. The flux per unit area is <span class="math inline">\(B\)</span>, and we divide it by the flux quantum <span class="math inline">\(h/e\)</span>. At <span class="math inline">\(1\)</span> T this is <span class="math inline">\(241.8\)</span> states per <span class="math inline">\(\mu\mathrm m^2\)</span>, the same for every mass.</p></li>
+<p>This is true. The flux per unit area is <span class="nobr"><span class="math inline">\(B\)</span>,</span> and we divide it by the flux quantum <span class="nobr"><span class="math inline">\(h/e\)</span>.</span> At <span class="nobr"><span class="math inline">\(1\)</span> </span>T this is <span class="math inline">\(241.8\)</span> states per <span class="nobr"><span class="math inline">\(\mu\mathrm m^2\)</span>,</span> the same for every mass.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. This is <span class="math inline">\(\omega_c/2\pi\)</span>, a frequency, which is <span class="math inline">\(418\)</span> GHz for the mass <span class="math inline">\(0.067\,m_e\)</span> of GaAs at <span class="math inline">\(1\)</span> T. It depends on the mass, while the number of states of a level does not.</p></li>
+<p>This is false. This is <span class="nobr"><span class="math inline">\(\omega_c/2\pi\)</span>,</span> a frequency, which is <span class="nobr"><span class="math inline">\(418\)</span> </span>GHz for the mass <span class="math inline">\(0.067\,m_e\)</span> of GaAs at <span class="nobr"><span class="math inline">\(1\)</span> </span>T. It depends on the mass, while the number of states of a level does not.</p></li>
 </ul>
 </div>
 </details>
@@ -305,13 +308,13 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>A sample has the size <span class="math inline">\(L_x\times L_y\)</span> and is periodic along <span class="math inline">\(y\)</span>, so <span class="math inline">\(k_y=2\pi j/L_y\)</span> with <span class="math inline">\(j\)</span> an integer. In the Landau gauge each <span class="math inline">\(k_y\)</span> gives one state of a level, centered at <span class="math inline">\(x_0=\hbar k_y/B\)</span>. Count the values of <span class="math inline">\(k_y\)</span> whose guiding center lies inside the sample, <span class="math inline">\(0\le x_0&lt;L_x\)</span>, and give the number for an area of <span class="math inline">\(1\,\mu\mathrm m^2\)</span> at <span class="math inline">\(1\)</span> T.</p>
+<p>A sample has the size <span class="math inline">\(L_x\times L_y\)</span> and is periodic along <span class="nobr"><span class="math inline">\(y\)</span>,</span> so <span class="math inline">\(k_y=2\pi j/L_y\)</span> with <span class="math inline">\(j\)</span> an integer. In the Landau gauge each <span class="math inline">\(k_y\)</span> gives one state of a level, centered at <span class="nobr"><span class="math inline">\(x_0=\hbar k_y/B\)</span>.</span> Count the values of <span class="math inline">\(k_y\)</span> whose guiding center lies inside the sample, <span class="nobr"><span class="math inline">\(0\le x_0&lt;L_x\)</span>,</span> and give the number for an area of <span class="math inline">\(1\,\mu\mathrm m^2\)</span> at <span class="nobr"><span class="math inline">\(1\)</span> </span>T.</p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>The guiding center is inside the sample when <span class="math inline">\(0\le k_y&lt;BL_x/\hbar\)</span>. The values of <span class="math inline">\(k_y\)</span> are spaced by <span class="math inline">\(2\pi/L_y\)</span>, so their number is</p>
+<p>The guiding center is inside the sample when <span class="nobr"><span class="math inline">\(0\le k_y&lt;BL_x/\hbar\)</span>.</span> The values of <span class="math inline">\(k_y\)</span> are spaced by <span class="nobr"><span class="math inline">\(2\pi/L_y\)</span>,</span> so their number is</p>
 <p><span class="math display">\[N=\frac{BL_x/\hbar}{2\pi/L_y}=\frac{BL_xL_y}{2\pi\hbar}=\frac{BA}{h},\]</span></p>
-<p>with <span class="math inline">\(A=L_xL_y\)</span> the area. With the charge written again, <span class="math inline">\(N=BA/(h/e)\)</span>, which is the flux through the sample in units of the flux quantum <span class="math inline">\(h/e=4.14\times10^{-15}\)</span> T m<span class="math inline">\(^2\)</span>. For <span class="math inline">\(A=1\,\mu\mathrm m^2\)</span> and <span class="math inline">\(B=1\)</span> T we get <span class="math inline">\(N=241.8\)</span>, and the count of the integers <span class="math inline">\(j\)</span> gives <span class="math inline">\(242\)</span>. The mass does not enter, so every Landau level of every parabolic band holds the same number of states.</p>
+<p>with <span class="math inline">\(A=L_xL_y\)</span> the area. With the charge written again, <span class="nobr"><span class="math inline">\(N=BA/(h/e)\)</span>,</span> which is the flux through the sample in units of the flux quantum <span class="math inline">\(h/e=4.14\times10^{-15}\)</span> T <span class="nobr">m<span class="math inline">\(^2\)</span>.</span> For <span class="math inline">\(A=1\,\mu\mathrm m^2\)</span> and <span class="math inline">\(B=1\)</span> T we get <span class="nobr"><span class="math inline">\(N=241.8\)</span>,</span> and the count of the integers <span class="math inline">\(j\)</span> gives <span class="nobr"><span class="math inline">\(242\)</span>.</span> The mass does not enter, so every Landau level of every parabolic band holds the same number of states.</p>
 <p>This is the number of electrons that one filled level holds. A sample with the density <span class="math inline">\(n\)</span> then fills <span class="math inline">\(\nu=nh/(eB)\)</span> levels, and this filling is what the Hall plateaus count when the field is swept.</p>
 </div>
 </details>
@@ -328,9 +331,9 @@ Notebook <code>session4.ipynb</code>, cell “Magnetic field dependence of Landa
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="11-numerical-check-of-the-landau-levels-and-edge-states-on-the-lattice.html#sec-4-12">4.12</a> the same oscillator appears without any choice of gauge, as <a href="11-numerical-check-of-the-landau-levels-and-edge-states-on-the-lattice.html#eq-4-8">(4.8)</a>.</li>
-<li>In Section <a href="16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a> the large degeneracy of a Landau level, one orbital per flux quantum, is what lets a fractional filling form the Laughlin state.</li>
-<li>In Section <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#sec-6-6">6.6</a> a flat band, with its large density of states, makes the Stoner criterion easy to satisfy.</li>
+<li>In Section <a href="11-numerical-check-of-the-landau-levels-and-edge-states-on-the-lattice.html#sec-4-12">4.12</a> the same oscillator appears without any choice of gauge, as <a href="11-numerical-check-of-the-landau-levels-and-edge-states-on-the-lattice.html#eq-4-8">(4.8)</a>.</li>
+<li>In Section <a href="16-fractional-filling-and-the-laughlin-wavefunction.html#sec-4-16">4.16</a> the large degeneracy of a Landau level, one orbital per flux quantum, is what lets a fractional filling form the Laughlin state.</li>
+<li>In Section <a href="../session6/06-the-stoner-threshold-as-a-criterion-for-magnetism.html#sec-6-6">6.6</a> a flat band, with its large density of states, makes the Stoner criterion easy to satisfy.</li>
 </ul>
 </div>
 

@@ -32,7 +32,7 @@ $$\delta A(q,\omega)=\chi(q,\omega)\,f(q,\omega).$$
 So a perturbation at one $(q,\omega)$ gives a response at the same $(q,\omega)$ only. In a crystal it can also give one at $q+G$, with $G$ a reciprocal lattice vector.
 :::
 
-::: {.steps title="From a response in real space to one in (q, omega)"}
+::: {.steps title="From a response in real space to one in (q, ω)"}
 The simplest case is a static response on a chain, where a perturbation $f(n)$ on the sites gives
 
 $$\delta A(n')=\sum_n\chi(n'-n)\,f(n).$$

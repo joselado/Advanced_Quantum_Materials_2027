@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -174,30 +177,30 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[|C_{\text{tot}}| = \Big|\sum_{n=0}^{N-1} C_n\Big| = N \quad\Longrightarrow\quad |\sigma_{xy}| = N\,\frac{e^2}{h}, \tag{4.2}\]</span></p>
 </div>
-<p>This is the Hall conductance of <span class="math inline">\(N\)</span> filled Landau levels, from Section <a href="03-from-the-kubo-formula-to-the-chern-number-briefly.html#sec-4-4">4.4</a>. Here <span class="math inline">\(C_n\)</span> is the Chern number of the level <span class="math inline">\(n\)</span>, and <span class="math inline">\(C_{\text{tot}}\)</span> is the Chern number of all the filled bands together.</p>
+<p>This is the Hall conductance of <span class="math inline">\(N\)</span> filled Landau levels, from Section <a href="03-from-the-kubo-formula-to-the-chern-number-briefly.html#sec-4-4">4.4</a>. Here <span class="math inline">\(C_n\)</span> is the Chern number of the level <span class="nobr"><span class="math inline">\(n\)</span>,</span> and <span class="math inline">\(C_{\text{tot}}\)</span> is the Chern number of all the filled bands together.</p>
 </div>
-<p>The answer is the same as in the general bulk-boundary argument of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>. The Chern number cannot change while the bulk gap stays open. So at an interface where it changes the gap has to close, and there we find protected, gapless and chiral edge modes, which propagate in only one direction. Here the interface is the boundary between a sample with a Chern number of magnitude <span class="math inline">\(N\)</span> and the vacuum, which has <span class="math inline">\(C=0\)</span>, so there are <span class="math inline">\(N\)</span> such modes.</p>
+<p>The answer is the same as in the general bulk-boundary argument of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>. The Chern number cannot change while the bulk gap stays open. So at an interface where it changes the gap has to close, and there we find protected, gapless and chiral edge modes, which propagate in only one direction. Here the interface is the boundary between a sample with a Chern number of magnitude <span class="math inline">\(N\)</span> and the vacuum, which has <span class="nobr"><span class="math inline">\(C=0\)</span>,</span> so the net number of these modes is <span class="nobr"><span class="math inline">\(N\)</span>.</span></p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
-<p>At an interface between two gapped regions with the Chern numbers <span class="math inline">\(C_1\)</span> and <span class="math inline">\(C_2\)</span>, the number of chiral modes is</p>
+<p>At an interface between two gapped regions with the Chern numbers <span class="math inline">\(C_1\)</span> and <span class="nobr"><span class="math inline">\(C_2\)</span>,</span> a chiral mode can move one way or the other way. The net number, which is the difference of the two counts, has the size</p>
 <p><span class="math display">\[N_{\text{modes}}=|C_1-C_2|.\]</span></p>
-<p>At the edge of a sample with <span class="math inline">\(N\)</span> filled Landau levels the vacuum has <span class="math inline">\(C=0\)</span>, so there are <span class="math inline">\(N\)</span> modes. All the modes of one edge move in the same direction, and the states that move the other way sit at the opposite edge. So a local impurity cannot backscatter an electron, and the edge carries the current with no dissipation.</p>
+<p>At the edge of a sample with <span class="math inline">\(N\)</span> filled Landau levels the vacuum has <span class="nobr"><span class="math inline">\(C=0\)</span>,</span> so the net number is <span class="nobr"><span class="math inline">\(N\)</span>.</span> When the levels only bend up towards the wall, there are exactly <span class="math inline">\(N\)</span> modes. Then all the modes of one edge move in the same direction, and the states that move the other way sit at the opposite edge. So a local impurity cannot backscatter an electron, and the edge carries the current with no dissipation.</p>
 </div>
 <p>Every real sample is finite, so it always has an edge, and the edge states are always there. A voltage between the top edge and the bottom edge of the sample creates an imbalance between the edge electrons that move to the right and the ones that move to the left. This imbalance is the quantized Hall current. Each chiral mode adds <span class="math inline">\(e^2/h\)</span> to the Hall conductance, so <span class="math inline">\(N\)</span> modes give the <span class="math inline">\(Ne^2/h\)</span> of <a href="03-from-the-kubo-formula-to-the-chern-number-briefly.html#eq-4-2">(4.2)</a>.</p>
-<p>The band structure of a ribbon, which is a sample that is infinite in <span class="math inline">\(y\)</span> and finite in <span class="math inline">\(x\)</span>, shows this picture directly. Each momentum <span class="math inline">\(k_y\)</span> gives a state at its own position along <span class="math inline">\(x\)</span>. When this position comes close to a wall, the state is squeezed and its energy grows, so the flat level bends up. The branches that bend up are the edge states. At the left edge they all propagate in one direction, and at the right edge in the opposite direction.</p>
-<p>Each propagation direction is then tied to a <em>location</em>. So an impurity on the left edge cannot scatter an electron into a state that moves the other way along <span class="math inline">\(y\)</span>, because these states are on the right edge, at a macroscopic distance. There is no available final state, so there is no backscattering, and the edge transport has no dissipation.</p>
+<p>The band structure of a ribbon, which is a sample that is infinite in <span class="math inline">\(y\)</span> and finite in <span class="nobr"><span class="math inline">\(x\)</span>,</span> shows this picture directly. Each momentum <span class="math inline">\(k_y\)</span> gives a state at its own position along <span class="nobr"><span class="math inline">\(x\)</span>.</span> When this position comes close to a wall, the state is squeezed and its energy grows, so the flat level bends up. The branches that bend up are the edge states. At the left edge they all propagate in one direction, and at the right edge in the opposite direction.</p>
+<p>Each propagation direction is then tied to a <em>location</em>. So an impurity on the left edge cannot scatter an electron into a state that moves the other way along <span class="nobr"><span class="math inline">\(y\)</span>,</span> because these states are on the right edge, at a macroscopic distance. There is no available final state, so there is no backscattering, and the edge transport has no dissipation.</p>
 <p>Figure <a href="#fig:s04:ribbon">4.1</a> shows the ribbon spectrum next to its real-space picture, together with the chiral modes that cross the chemical potential.</p>
 <figure id="fig:s04:ribbon">
 <img src="../figures/s04f01_ribbon.svg" loading="lazy" alt="The quantum Hall ribbon." />
-<figcaption><strong>Figure 4.1.</strong> The quantum Hall ribbon. (a) The spectrum of a strip that is infinite along <span class="math inline">\(y\)</span> and has hard walls along <span class="math inline">\(x\)</span>, with a width of <span class="math inline">\(12\,\ell_B\)</span>, where <span class="math inline">\(\ell_B=\sqrt{\hbar/B}\)</span> is the magnetic length. The flat Landau levels bend up near the walls. The balls are the crossings of the edge branches with the chemical potential, the red line. There is one per edge for each filled level, here <span class="math inline">\(N=2\)</span>. (b) The same states seen from above. The branches with <span class="math inline">\(k_y&gt;0\)</span> live on the right edge and have <span class="math inline">\(v_y=\hbar^{-1}\partial_{k_y}E&gt;0\)</span>, and the ones with <span class="math inline">\(k_y&lt;0\)</span> live on the left edge and move the other way. Look at how the edge state goes around the impurity.</figcaption>
+<figcaption><strong>Figure 4.1.</strong> The quantum Hall ribbon. (a) The spectrum of a strip that is infinite along <span class="math inline">\(y\)</span> and has hard walls along <span class="nobr"><span class="math inline">\(x\)</span>,</span> with a width of <span class="nobr"><span class="math inline">\(12\,\ell_B\)</span>,</span> where <span class="math inline">\(\ell_B=\sqrt{\hbar/B}\)</span> is the magnetic length. The flat Landau levels bend up near the walls. The balls are the crossings of the edge branches with the chemical potential, the red line. There is one per edge for each filled level, here <span class="nobr"><span class="math inline">\(N=2\)</span>.</span> (b) The same states seen from above. The branches with <span class="math inline">\(k_y&gt;0\)</span> live on the right edge and have <span class="nobr"><span class="math inline">\(v_y=\hbar^{-1}\partial_{k_y}E&gt;0\)</span>,</span> and the ones with <span class="math inline">\(k_y&lt;0\)</span> live on the left edge and move the other way. Look at how the edge state goes around the impurity.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>The absence of backscattering is measured with the longitudinal resistance of a Hall bar, which vanishes when the current flows with no dissipation. In films of V-doped (Bi,Sb)<span class="math inline">\(_2\)</span>Te<span class="math inline">\(_3\)</span> at zero magnetic field the longitudinal resistance goes down to <span class="math inline">\(0.00013\pm0.00007\)</span> in units of <span class="math inline">\(h/e^2\)</span>, which is <span class="math inline">\(3.35\pm1.76\ \Omega\)</span>, against <span class="math inline">\(h/e^2=25.8\)</span> k<span class="math inline">\(\Omega\)</span>. The measurement is in <a href="https://arxiv.org/abs/1412.3758">this article</a>. The state of these films is the quantum anomalous Hall state, which comes from spin-orbit coupling and ferromagnetism. In our reading it is a Chern insulator with <span class="math inline">\(|C|=1\)</span> and not a Landau level, and its chiral edge follows from the same argument of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>.</p>
+<p>The absence of backscattering is measured with the longitudinal resistance of a Hall bar, which vanishes when the current flows with no dissipation. In films of V-doped <span class="nobr">(Bi,Sb)<span class="math inline">\(_2\)</span>Te<span class="math inline">\(_3\)</span></span> at zero magnetic field the longitudinal resistance goes down to <span class="math inline">\(0.00013\pm0.00007\)</span> in units of <span class="nobr"><span class="math inline">\(h/e^2\)</span>,</span> which is <span class="nobr"><span class="math inline">\(3.35\pm1.76\ \Omega\)</span>,</span> against <span class="math inline">\(h/e^2=25.8\)</span> <span class="nobr">k<span class="math inline">\(\Omega\)</span>.</span> The measurement is in <a href="https://arxiv.org/abs/1412.3758">this article</a>. The state of these films is the quantum anomalous Hall state, which comes from spin-orbit coupling and ferromagnetism. In our reading it is a Chern insulator with <span class="math inline">\(|C|=1\)</span> and not a Landau level, and its chiral edge follows from the same argument of Section <a href="../session3/07-what-topology-means-for-a-hamiltonian-and-the-bulk-boundary-correspondence.html#sec-3-7">3.7</a>.</p>
 </div>
 <div class="quiz" data-correct="B" data-fb="1">
 <div class="quiz-label">
@@ -235,22 +238,22 @@ Question
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>From one to three, and from <span class="math inline">\(e^2/h\)</span> to <span class="math inline">\(3e^2/h\)</span>.</li>
-<li>The number of modes stays at one, and <span class="math inline">\(|\sigma_{xy}|\)</span> changes from <span class="math inline">\(e^2/h\)</span> to <span class="math inline">\(3e^2/h\)</span>.</li>
-<li>From one to two, and from <span class="math inline">\(e^2/h\)</span> to <span class="math inline">\(2e^2/h\)</span>.</li>
+<li>From one to three, and from <span class="math inline">\(e^2/h\)</span> to <span class="nobr"><span class="math inline">\(3e^2/h\)</span>.</span></li>
+<li>The number of modes stays at one, and <span class="math inline">\(|\sigma_{xy}|\)</span> changes from <span class="math inline">\(e^2/h\)</span> to <span class="nobr"><span class="math inline">\(3e^2/h\)</span>.</span></li>
+<li>From one to two, and from <span class="math inline">\(e^2/h\)</span> to <span class="nobr"><span class="math inline">\(2e^2/h\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The number of chiral modes at an edge is equal to the magnitude of the Chern number of the bulk, which counts the filled Landau levels. The magnitude of the Hall conductance is this number times <span class="math inline">\(e^2/h\)</span>.</p>
+<p>This is true. The number of chiral modes at an edge is equal to the magnitude of the Chern number of the bulk, which counts the filled Landau levels. The magnitude of the Hall conductance is this number times <span class="nobr"><span class="math inline">\(e^2/h\)</span>.</span></p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session04/ribbon_three.svg" loading="lazy" alt="Ribbon spectrum with five flat Landau levels, ticked at 0.5, 1.5, 2.5 and 3.5, that bend up at both walls, and the chemical potential at 3 with three crossings at each edge." />
-<figcaption>The continuum ribbon of width <span class="math inline">\(12\,\ell_B\)</span> with hard walls, with the energy in units of <span class="math inline">\(\hbar\omega_c\)</span> and the chemical potential <span class="math inline">\(\mu=3\hbar\omega_c\)</span> in the gap above the third Landau level. The momentum <span class="math inline">\(k_y\ell_B\)</span> is the guiding center in units of <span class="math inline">\(\ell_B\)</span>, with the walls at <span class="math inline">\(0\)</span> and <span class="math inline">\(12\)</span>. Each edge has three crossings, marked by the circles, which are the three chiral modes.</figcaption>
+<figcaption>The continuum ribbon of width <span class="math inline">\(12\,\ell_B\)</span> with hard walls, with the energy in units of <span class="math inline">\(\hbar\omega_c\)</span> and the chemical potential <span class="math inline">\(\mu=3\hbar\omega_c\)</span> in the gap above the third Landau level. The momentum <span class="math inline">\(k_y\ell_B\)</span> is the guiding center in units of <span class="nobr"><span class="math inline">\(\ell_B\)</span>,</span> with the walls at <span class="math inline">\(0\)</span> and <span class="nobr"><span class="math inline">\(12\)</span>.</span> Each edge has three crossings, marked by the circles, which are the three chiral modes.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. The number of modes is <span class="math inline">\(|C|\)</span>, and <span class="math inline">\(|\sigma_{xy}|=|C|e^2/h\)</span>. A single chiral mode carries <span class="math inline">\(e^2/h\)</span>, so <span class="math inline">\(3e^2/h\)</span> needs three modes.</p></li>
+<p>This is false. The number of modes is <span class="nobr"><span class="math inline">\(|C|\)</span>,</span> and <span class="nobr"><span class="math inline">\(|\sigma_{xy}|=|C|e^2/h\)</span>.</span> A single chiral mode carries <span class="nobr"><span class="math inline">\(e^2/h\)</span>,</span> so <span class="math inline">\(3e^2/h\)</span> needs three modes.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Two modes and <span class="math inline">\(2e^2/h\)</span> belong to the gap above the second level. The gap above the third level has three filled levels, so three modes.</p></li>
 </ul>
@@ -262,7 +265,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Each picture is the spectrum of a quantum Hall ribbon. The guiding center <span class="math inline">\(x_0=k_y\ell_B^2\)</span> is on the hard walls at <span class="math inline">\(k_y\ell_B=0\)</span> and <span class="math inline">\(12\)</span>. The dashed line is the chemical potential <span class="math inline">\(\mu\)</span>. Which ribbon has <span class="math inline">\(|\sigma_{xy}|=2e^2/h\)</span>?</p>
+<p>Each picture is the spectrum of a quantum Hall ribbon. The guiding center <span class="math inline">\(x_0=k_y\ell_B^2\)</span> is on the hard walls at <span class="math inline">\(k_y\ell_B=0\)</span> and <span class="nobr"><span class="math inline">\(12\)</span>.</span> The dashed line is the chemical potential <span class="nobr"><span class="math inline">\(\mu\)</span>.</span> Which ribbon has <span class="nobr"><span class="math inline">\(|\sigma_{xy}|=2e^2/h\)</span>?</span></p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -275,11 +278,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. Here <span class="math inline">\(\mu=\hbar\omega_c\)</span>, between the levels at <span class="math inline">\(\tfrac12\)</span> and <span class="math inline">\(\tfrac32\)</span> in units of <span class="math inline">\(\hbar\omega_c\)</span>. One branch crosses <span class="math inline">\(\mu\)</span> at each edge, so there is one chiral mode per edge and <span class="math inline">\(|\sigma_{xy}|=e^2/h\)</span>.</p></li>
+<p>This is false. Here <span class="nobr"><span class="math inline">\(\mu=\hbar\omega_c\)</span>,</span> between the levels at <span class="math inline">\(\tfrac12\)</span> and <span class="math inline">\(\tfrac32\)</span> in units of <span class="nobr"><span class="math inline">\(\hbar\omega_c\)</span>.</span> One branch crosses <span class="math inline">\(\mu\)</span> at each edge, so there is one chiral mode per edge and <span class="nobr"><span class="math inline">\(|\sigma_{xy}|=e^2/h\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Here <span class="math inline">\(\mu=3\hbar\omega_c\)</span>, so three levels are filled and three branches cross <span class="math inline">\(\mu\)</span> at each edge. This gives <span class="math inline">\(|\sigma_{xy}|=3e^2/h\)</span>.</p></li>
+<p>This is false. Here <span class="nobr"><span class="math inline">\(\mu=3\hbar\omega_c\)</span>,</span> so three levels are filled and three branches cross <span class="math inline">\(\mu\)</span> at each edge. This gives <span class="nobr"><span class="math inline">\(|\sigma_{xy}|=3e^2/h\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">C. ✓ True</span>
-<p>This is true. Here <span class="math inline">\(\mu=2\hbar\omega_c\)</span>, so two levels are filled. Two branches cross <span class="math inline">\(\mu\)</span> at each edge, which are two chiral modes, and each mode adds <span class="math inline">\(e^2/h\)</span>.</p></li>
+<p>This is true. Here <span class="nobr"><span class="math inline">\(\mu=2\hbar\omega_c\)</span>,</span> so two levels are filled. Two branches cross <span class="math inline">\(\mu\)</span> at each edge, which are two chiral modes, and each mode adds <span class="nobr"><span class="math inline">\(e^2/h\)</span>.</span></p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -295,10 +298,10 @@ Problem
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>Each half is a gapped quantum Hall state. The left half has a Chern number of magnitude <span class="math inline">\(2\)</span> and the right half of magnitude <span class="math inline">\(5\)</span>, with the same sign, since the field is the same. The key box gives</p>
+<p>Each half is a gapped quantum Hall state. The left half has a Chern number of magnitude <span class="math inline">\(2\)</span> and the right half of magnitude <span class="nobr"><span class="math inline">\(5\)</span>,</span> with the same sign, since the field is the same. The key box gives</p>
 <p><span class="math display">\[N_{\text{modes}}=|C_1-C_2|=|5-2|=3.\]</span></p>
 <p>We can also count the edge modes of each half. Along the line the right half has its own edge with five modes, and the left half has its edge with two modes. These two move in the opposite direction, since the two halves touch the line from opposite sides. Two pairs of opposite modes can mix and backscatter, and three modes remain, which move in the direction of the five modes of the right half.</p>
-<p>The continuum ribbon of the figures gives the same count. We take a ribbon of width <span class="math inline">\(24\,\ell_B\)</span> and the chemical potential <span class="math inline">\(\mu=5\hbar\omega_c\)</span>, with a step of the potential of <span class="math inline">\(3\hbar\omega_c\)</span> on its left half. So the left half has <span class="math inline">\(2\)</span> filled levels and the right half <span class="math inline">\(5\)</span>. Then <span class="math inline">\(2\)</span> branches cross <span class="math inline">\(\mu\)</span> at the left wall, <span class="math inline">\(3\)</span> at the step and <span class="math inline">\(5\)</span> at the right wall. The three modes at the step move in the same direction as the two at the left wall, and opposite to the five at the right wall. The count uses only the two Chern numbers, and a gate on one half of a Hall bar gives a line with three modes.</p>
+<p>The continuum ribbon of the figures gives the same count. We take a ribbon of width <span class="math inline">\(24\,\ell_B\)</span> and the chemical potential <span class="nobr"><span class="math inline">\(\mu=5\hbar\omega_c\)</span>,</span> with a step of the potential of <span class="math inline">\(3\hbar\omega_c\)</span> on its left half. So the left half has <span class="math inline">\(2\)</span> filled levels and the right half <span class="nobr"><span class="math inline">\(5\)</span>.</span> Then <span class="math inline">\(2\)</span> branches cross <span class="math inline">\(\mu\)</span> at the left wall, <span class="math inline">\(3\)</span> at the step and <span class="math inline">\(5\)</span> at the right wall. The three modes at the step move in the same direction as the two at the left wall, and opposite to the five at the right wall. The count uses only the two Chern numbers, and a gate on one half of a Hall bar gives a line with three modes.</p>
 </div>
 </details>
 </div>
@@ -318,9 +321,9 @@ Notebook <code>session4.ipynb</code>, cell “Localization of the edge states in
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> the edge of a chiral p-wave superconductor has the same structure, with Majorana branches instead of electron branches.</li>
-<li>In Section <a href="../session6/16-topological-magnons.html#sec-6-16">6.16</a> a topological magnon band has chiral magnon edge modes, which carry spin and energy and not charge.</li>
-<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy is a boundary of zero size, and in a Chern insulator it binds a state inside the gap.</li>
+<li>In Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> the edge of a chiral p-wave superconductor has the same structure, with Majorana branches instead of electron branches.</li>
+<li>In Section <a href="../session6/16-topological-magnons.html#sec-6-16">6.16</a> a topological magnon band has chiral magnon edge modes, which carry spin and energy and not charge.</li>
+<li>In Section <a href="../session9/08-impurities-as-diagnostics-iii-vacancies-in-topological-matter.html#sec-9-8">9.8</a> a vacancy is a boundary of zero size, and in a Chern insulator it binds a state inside the gap.</li>
 </ul>
 </div>
 

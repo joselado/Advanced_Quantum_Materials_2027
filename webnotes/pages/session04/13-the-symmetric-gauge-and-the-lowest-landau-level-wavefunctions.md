@@ -94,7 +94,7 @@ The state of $N$ electrons that fill the orbitals $z^0$ to $z^{N-1}$ of the lowe
 
 $$\Psi_1(z_1,\dots,z_N) = \prod_{i<j}(z_i-z_j)\; \exp\!\left(-\sum_i \frac{|z_i|^2}{4\ell_B^2}\right). \tag{4.11}$$
 
-It is one Slater determinant, and its density is flat, $1/2\pi\ell_B^2$, which is one electron per flux quantum, up to the edge of the droplet.
+It is one Slater determinant. For many electrons its density is flat inside the droplet, $1/2\pi\ell_B^2$, which is one electron per flux quantum. It falls to zero within a few magnetic lengths at the edge.
 :::
 
 The product $\prod_{i<j}(z_i-z_j)$, which is called the Vandermonde product, does two things at the same time. First, it is antisymmetric by construction, since the exchange of two coordinates $z_i\leftrightarrow z_j$ gives the overall minus sign that the Pauli principle requires.

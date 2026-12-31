@@ -6,7 +6,7 @@ How can the number of electrons in a superconductor fluctuate, while it is alway
 The first equation is the mean-field Hamiltonian of Section [5.5](#sec-5-5) for a chain, with the hopping $t$, the chemical potential $\mu$ and the pair amplitude $\Delta_n=U\langle c_{n\downarrow}c_{n\uparrow}\rangle$ of each site $n$, for an attractive $U<0$. The second one is the gauge transformation of Section [1.15](#sec-1-15), which changes the phase of every annihilation operator by the same angle $\varphi$.
 :::
 
-Section [1.15](#sec-1-15) stated that the electron number of a superconductor fluctuates, and now we show it. We take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$ for the Hamiltonian in [(5.4)](#eq-5-4), and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$. The hopping and chemical-potential terms in [(5.4)](#eq-5-4) conserve $N$, since each of them has one $c^\dagger$ and one $c$. The pairing terms $\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^* c_{n\downarrow}c_{n\uparrow}$ change $N$ by $+2$ and $-2$ respectively. The key point is that *no term in $H_{\text{MF}}$ ever changes $N$ by $\pm 1$*. So $H_{\text{MF}}$ only connects Fock states whose particle numbers differ by an even integer. For $|G\rangle$ to be an eigenstate, $a_N$ can then be nonzero only inside one fixed parity class of $N$, either all even or all odd.
+Section [1.15](#sec-1-15) stated that the electron number of a superconductor fluctuates, and now we show it. We take the eigenvalue equation $H_{\text{MF}}|G\rangle = E|G\rangle$ for the Hamiltonian in [(5.4)](#eq-5-4), and we expand the ground state in the occupation-number basis, which is the Fock basis, ordered by the total particle number $N$, as $|G\rangle = \sum_N a_N |N\rangle$. The hopping and chemical-potential terms in [(5.4)](#eq-5-4) conserve $N$, since each of them has one $c^\dagger$ and one $c$. The pairing terms $\Delta_n c_{n\uparrow}^\dagger c_{n\downarrow}^\dagger$ and $\Delta_n^* c_{n\downarrow}c_{n\uparrow}$ change $N$ by $+2$ and $-2$ respectively. The key point is that *no term in $H_{\text{MF}}$ ever changes $N$ by $\pm 1$*. So $H_{\text{MF}}$ only connects Fock states whose particle numbers differ by an even integer. If the ground state is not degenerate, $a_N$ can then be nonzero only inside one fixed parity class of $N$, either all even or all odd.
 
 However, this says nothing about which even or odd values of $N$ appear, and in general $a_N \ne 0$ for several values of $N$ in that class, for example $N=0,2,4,\dots$ at the same time. The mean-field ground state is therefore *not* an eigenstate of the total number operator $\hat N$, even though it has a well-defined fermion parity. We met this already in Section [1.5](#sec-1-5), in the superposition puzzle of the quantum dot.
 
@@ -15,7 +15,7 @@ Every term of the mean-field Hamiltonian changes the electron number by $0$ or $
 
 $$[H_{\text{MF}},(-1)^{\hat N}]=0, \qquad [H_{\text{MF}},\hat N]\neq0 .$$
 
-The ground state has a fixed fermion parity $(-1)^N$, and in general it is a superposition of several electron numbers of this parity.
+A ground state that is not degenerate has a fixed fermion parity $(-1)^N$, and in general it is a superposition of several electron numbers of this parity.
 :::
 
 ::: {.steps title="The ground state of one site with pairing"}

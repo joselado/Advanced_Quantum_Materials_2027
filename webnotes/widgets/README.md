@@ -57,7 +57,7 @@ neighbors, and the notes can be downloaded as a zip.
 
 ```python
 META = dict(id="chainband", title="...",
-            params=[dict(name="t2", label="second-neighbor hopping t2", min=0.0, max=1.0, step=0.05, value=0.3, fmt=2)],
+            params=[dict(name="t2", label="second-neighbor hopping *t*_2", min=0.0, max=1.0, step=0.05, value=0.3, fmt=2)],
             packages=["numpy"],      # Pyodide packages, any of numpy, scipy, matplotlib
             pyqula=False)            # True installs PyQula from PyPI, pinned in notes.js
 ```
@@ -66,8 +66,22 @@ META = dict(id="chainband", title="...",
 optional `xlim`, `ylim`, `xticks` (a list of `[value, label]`), `equal` for the same scale on both axes, `series` and
 `marks`. A series is `dict(x=..., y=..., kind=..., color=0 to 4, label=...)` with `kind` one of `line`, `dash`, `points`,
 `both`. A mark is `dict(x=..., y=...)`, drawn as a ring. Arrays can be numpy arrays, `precompute.py` and the Pyodide
-glue convert them and keep five significant digits. The words `phi`, `psi`, `mu`, `pi`, `omega`, `gamma`, `hbar`, `+-`
-and `^2` in labels and in the text are written as the Greek letters and the symbols by `notes.js`.
+glue convert them and keep five significant digits.
+
+The titles, the axis names, the legends, the slider names and the readout are written with a small markup, which
+`notes.js` draws in the page and in the SVG. The rules are in the functions `pretty` and `pieces`.
+
+- `*t*` is italic, `*E*_F` and `*t*_{12}` have a subscript, `*k*^2` and `10^{-3}` have a superscript.
+- `phi`, `psi`, `mu`, `pi`, `omega`, `gamma`, `hbar` and `+-` become the letters and the symbols.
+- A number such as `1.2e-05` is written as 1.2 x 10 to the power -5, and a hyphen before a number is a minus sign.
+- A single letter before `=` is italic without the stars.
+
+An axis name says the quantity and its unit, for example `energy in units of *t*`. `notes.js` draws the plot at the
+width that it has on the screen and draws it again when the width changes, so the text is 13 px also on a phone. Two
+plots stand next to each other only when the box is at least 608 px wide.
+
+A change of a label changes the hash of the def, so it needs a new precompute. Compare the new JSON with the committed
+one after that, since only the strings should differ.
 
 The grid has one JSON entry per value of the sliders, so a widget with two sliders needs the product of their values.
 Keep the grid small, the JSON of a widget is between 10 and 180 kB.

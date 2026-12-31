@@ -30,6 +30,6 @@ for i in bonds:
     row(y, t, hl=i)
     style.label(ax, -1.3, y, r"$s'$", fontsize=10)
     y -= 1.0
-ax.set_xlim(-1.9, L - 0.2); ax.set_ylim(y - 0.5, 0.8)
+ax.set_xlim(-1.9, L - 0.2); ax.set_ylim(y + 0.45, 0.65)
 ax.set_aspect('equal')
 style.save(fig, __file__)

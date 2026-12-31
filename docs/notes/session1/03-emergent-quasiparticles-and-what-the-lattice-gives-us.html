@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -167,7 +170,7 @@
   <p class="crumb">Page 3 of 12 of this session</p>
 <h1 id="sec-1-3"><span class="num">1.3</span> Emergent quasiparticles and what the lattice gives us</h1>
 <p>How can a lattice of identical atoms give rise to so many different kinds of collective behavior? This is the puzzle that motivates everything that follows. In this section we arrive at a list of the emergent quasiparticles that we will look for, with the vortex of a superconductor drawn as a winding of its phase.</p>
-<p>The phenomenology of the materials of Section <a href="02-a-tour-of-the-quantum-materials-we-will-meet.html#sec-1-2">1.2</a> is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. You can think of a quasiparticle as a collective motion of many atoms or electrons that behaves as a single particle, with its own energy, spin and charge. Some of the emergent quasiparticles that we will meet are the following.</p>
+<p>The phenomenology of the materials of Section <a href="02-a-tour-of-the-quantum-materials-we-will-meet.html#sec-1-2">1.2</a> is built from the same four ingredients, which are electrons, protons, neutrons and photons, and a single isolated atom shows none of it. In a single atom there is no fractionalization, there are no vortices, no magnons and no spinons. Before we build the formalism to answer the question above, it is useful to know what we are looking for. You can think of a quasiparticle as a collective motion of many atoms or electrons that behaves as a single particle, with its own energy, spin and charge. Some of the emergent quasiparticles that we will meet are the following.</p>
 <ul>
 <li><p><strong>Phonons.</strong> These are lattice vibrations, and they are the simplest quasiparticle of all, since they exist also in classical physics.</p></li>
 <li><p><strong>Magnons.</strong> These are spin-1 excitations of a magnetically ordered state, which are small precessions of the local moment that carry energy and spin through the material. Note that magnons can propagate also in a Mott insulator, which is insulating because its electrons repel each other. Charge cannot propagate there, but a magnetic insulator can still carry spin and heat.</p></li>
@@ -177,18 +180,18 @@
 </ul>
 <figure id="sch:s01:vortex_phase" class="schematic">
 <img src="../figures/web/session01/vortex_phase.svg" loading="lazy" alt="Two square grids of arrows with the axes x over xi and y over xi. In the first all arrows point to the right. In the second the arrows point away from a central point, which is marked by a small circle inside a larger red loop, so they turn once around it, and they shrink close to it." />
-<figcaption><strong>Schematic 1.4.</strong> The phase of the superconducting order parameter <span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span>, drawn at each point as an arrow with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="math inline">\(\theta\)</span>. The positions are in units of the coherence length <span class="math inline">\(\xi\)</span>. On the left the phase is the same everywhere. On the right there is one vortex. The amplitude goes to zero at its core, and along the red loop the phase winds by <span class="math inline">\(2\pi\)</span>. No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.</figcaption>
+<figcaption><strong>Schematic 1.4.</strong> The phase of the superconducting order parameter <span class="nobr"><span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span>,</span> drawn at each point as an arrow with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="nobr"><span class="math inline">\(\theta\)</span>.</span> The positions are in units of the coherence length <span class="nobr"><span class="math inline">\(\xi\)</span>.</span> On the left the phase is the same everywhere. On the right there is one vortex. The amplitude goes to zero at its core, and along the red loop the phase winds by <span class="nobr"><span class="math inline">\(2\pi\)</span>.</span> No smooth change of the arrows can remove this winding as long as the amplitude stays nonzero on the loop, and this is why we call a vortex a topological defect.</figcaption>
 </figure>
-<p>Two more emergent particles belong to this list. The first are Majorana fermions, which we meet in <a href="../session5/index.html">Session 5</a> in connection with chiral superconductors. The second are anyons, which belong to the fractional quantum Hall effect of <a href="../session4/index.html">Session 4</a>, and we mention them here only so that the name is familiar.</p>
+<p>Two more emergent particles belong to this list. The first are Majorana fermions, which we meet in <a href="../session5/index.html">Session 5</a> in connection with chiral superconductors. The second are anyons, which belong to the fractional quantum Hall effect of <a href="../session4/index.html">Session 4</a>, and we mention them here only so that the name is familiar.</p>
 <figure class="again">
 <img src="../figures/s08f01_magnon_spinon.svg" loading="lazy" alt="A chain of spins with one flipped spin, and a chain of singlet pairs with two unpaired spins." />
-<figcaption><strong><a href="../session8/01-two-classes-of-magnets-and-where-we-find-them.html#fig:s08:magnonspinon">Figure 8.1</a>, shown again.</strong> A magnon and a spinon, shown again from <a href="../session8/index.html">Session 8</a>. A magnon flips one spin of the ordered chain, so the total spin changes by one. A spinon carries only spin one half, and spinons are created in pairs when a singlet breaks.</figcaption>
+<figcaption><strong><a href="../session8/01-two-classes-of-magnets-and-where-we-find-them.html#fig:s08:magnonspinon">Figure 8.1</a>, shown again.</strong> A magnon and a spinon, shown again from <a href="../session8/index.html">Session 8</a>. A magnon flips one spin of the ordered chain, so the total spin changes by one. A spinon carries only spin one half, and spinons are created in pairs when a singlet breaks.</figcaption>
 </figure>
 <div class="lab">
 <div class="lab-label">
 In the lab
 </div>
-<p>Magnons carry spin through yttrium iron garnet, YIG, which is a magnetic insulator where the large band gap does not allow the electrons to move. The magnons are excited and detected fully electrically, and they carry spin angular momentum through YIG over distances as large as <span class="math inline">\(40\)</span> μm. In a thin film of <span class="math inline">\(200\)</span> nm at room temperature, the magnon spin diffusion length is <span class="math inline">\(9.4\pm0.6\)</span> μm. The measurement is in <a href="https://www.nature.com/articles/nphys3465">this article</a>.</p>
+<p>Magnons carry spin through yttrium iron garnet, YIG, which is a magnetic insulator where the large band gap does not allow the electrons to move. The magnons are excited and detected fully electrically, and they carry spin angular momentum through YIG over distances as large as <span class="nobr"><span class="math inline">\(40\)</span> </span>μm. In a thin film of <span class="nobr"><span class="math inline">\(200\)</span> </span>nm at room temperature, the magnon spin diffusion length is <span class="nobr"><span class="math inline">\(9.4\pm0.6\)</span> </span>μm. The measurement is in <a href="https://www.nature.com/articles/nphys3465">this article</a>.</p>
 </div>
 <div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
@@ -208,11 +211,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. Each unpaired site holds one electron, so its spin is <span class="math inline">\(1/2\)</span>. The two of them together give the spin <span class="math inline">\(1\)</span> of the magnon, which is why a spinon is a fraction of a magnon.</p></li>
+<p>This is true. Each unpaired site holds one electron, so its spin is <span class="nobr"><span class="math inline">\(1/2\)</span>.</span> The two of them together give the spin <span class="math inline">\(1\)</span> of the magnon, which is why a spinon is a fraction of a magnon.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. Breaking a singlet creates a triplet excitation with total spin <span class="math inline">\(1\)</span>. Two sites with spin zero would give a total spin of zero, so they cannot account for it.</p></li>
+<p>This is false. Breaking a singlet creates a triplet excitation with total spin <span class="nobr"><span class="math inline">\(1\)</span>.</span> Two sites with spin zero would give a total spin of zero, so they cannot account for it.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. A site with one electron has only <span class="math inline">\(S_z=\pm 1/2\)</span>, so spin one cannot sit there. Two spinons of spin one would also give a total spin of up to <span class="math inline">\(2\)</span>, more than the excitation that we created.</p></li>
+<p>This is false. A site with one electron has only <span class="nobr"><span class="math inline">\(S_z=\pm 1/2\)</span>,</span> so spin one cannot sit there. Two spinons of spin one would also give a total spin of up to <span class="nobr"><span class="math inline">\(2\)</span>,</span> more than the excitation that we created.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -240,10 +243,10 @@ Question
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
 <p>This is true. A magnon is a precession wave of the local moments. It carries spin and energy while every electron stays on its site.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
-<p>This is false. For <span class="math inline">\(U=10t\)</span>, putting a second electron on a site costs <span class="math inline">\(10t\)</span>. At a temperature well below this, which is the regime of the question, the electrons stay on their sites, and still the magnons carry spin.</p>
+<p>This is false. For <span class="nobr"><span class="math inline">\(U=10t\)</span>,</span> putting a second electron on a site costs <span class="nobr"><span class="math inline">\(10t\)</span>.</span> At a temperature well below this, which is the regime of the question, the electrons stay on their sites, and still the magnons carry spin.</p>
 <figure class="quiz-fig again panel">
 <img src="../figures/panel/s06f02_dimer_a.svg" loading="lazy" alt="Two sites with parallel spins and a blocked hop, and two sites with antiparallel spins and an allowed hop that costs the energy U." />
-<figcaption><strong><a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#fig:s06:dimer">Figure 6.2</a>, one panel shown again.</strong> The cost <span class="math inline">\(U\)</span> of a second electron on a site. A hop that puts two electrons on one site pays <span class="math inline">\(U\)</span>, and a hop between parallel spins is blocked by the Pauli principle.</figcaption>
+<figcaption><strong><a href="../session6/08-from-the-hubbard-dimer-to-the-heisenberg-model.html#fig:s06:dimer">Figure 6.2</a>, one panel shown again.</strong> The cost <span class="math inline">\(U\)</span> of a second electron on a site. A hop that puts two electrons on one site pays <span class="nobr"><span class="math inline">\(U\)</span>,</span> and a hop between parallel spins is blocked by the Pauli principle.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
 <p>This is false. Phonons are vibrations of the atoms and they carry no spin. In a Heisenberg model with the atoms fixed there are no phonons at all, and spin still propagates as a magnon.</p></li>
@@ -259,7 +262,7 @@ Question
 Question
 </div>
 <div class="quiz-q">
-<p>Each picture shows <span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span> as arrows, with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="math inline">\(\theta\)</span>. The positions are in units of the coherence length <span class="math inline">\(\xi\)</span>. Which picture holds a vortex inside the red loop?</p>
+<p>Each picture shows <span class="math inline">\(\Delta=|\Delta|e^{i\theta}\)</span> as arrows, with the length <span class="math inline">\(|\Delta|\)</span> and the angle <span class="nobr"><span class="math inline">\(\theta\)</span>.</span> The positions are in units of the coherence length <span class="nobr"><span class="math inline">\(\xi\)</span>.</span> Which picture holds a vortex inside the red loop?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -272,11 +275,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. All the arrows point the same way, so along the red loop the phase does not change, and its winding is <span class="math inline">\(0\)</span>.</p></li>
+<p>This is false. All the arrows point the same way, so along the red loop the phase does not change, and its winding is <span class="nobr"><span class="math inline">\(0\)</span>.</span></p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. Along the red loop the arrow turns once, so the phase winds by <span class="math inline">\(2\pi\)</span>, which is a winding of <span class="math inline">\(1\)</span>. The amplitude goes to zero at the center, which is the core of the vortex.</p></li>
+<p>This is true. Along the red loop the arrow turns once, so the phase winds by <span class="nobr"><span class="math inline">\(2\pi\)</span>,</span> which is a winding of <span class="nobr"><span class="math inline">\(1\)</span>.</span> The amplitude goes to zero at the center, which is the core of the vortex.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The phase is <span class="math inline">\(\theta=\pi y/(4\xi)\)</span>, so it turns, but it also turns back. Along the red loop it goes up to <span class="math inline">\(0.55\pi\)</span> at the top and down to <span class="math inline">\(-0.55\pi\)</span> at the bottom, and its winding is <span class="math inline">\(0\)</span>. A smooth change of the arrows makes this field uniform.</p></li>
+<p>This is false. The phase is <span class="nobr"><span class="math inline">\(\theta=\pi y/(4\xi)\)</span>,</span> so it turns, but it also turns back. Along the red loop it goes up to <span class="math inline">\(0.55\pi\)</span> at the top and down to <span class="math inline">\(-0.55\pi\)</span> at the bottom, and its winding is <span class="nobr"><span class="math inline">\(0\)</span>.</span> A smooth change of the arrows makes this field uniform.</p></li>
 </ul>
 </div>
 <div class="quiz-expl">
@@ -289,10 +292,10 @@ Question
 Where this comes back
 </div>
 <ul>
-<li>Magnons are built as fluctuations of the order parameter in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, and Section <a href="../session6/15-magnon-dispersions-in-ferromagnets-and-antiferromagnets.html#sec-6-15">6.15</a> gives their dispersion.</li>
-<li>Spinons come back in Section <a href="../session8/01-two-classes-of-magnets-and-where-we-find-them.html#sec-8-2">8.2</a>, and the parton construction of Section <a href="../session8/07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#sec-8-8">8.8</a> writes them as fermions.</li>
-<li>The Dirac fermions of graphene are derived in Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>.</li>
-<li>Flux quantization and the Josephson effect are in Section <a href="../session5/02-superconductivity-as-a-macroscopic-quantum-phenomenon.html#sec-5-2">5.2</a>, Majorana fermions in Section <a href="../session5/15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a>, and anyons in Section <a href="../session4/18-berry-phase-fractional-charge-and-anyonic-statistics.html#sec-4-18">4.18</a>.</li>
+<li>Magnons are built as fluctuations of the order parameter in Section <a href="../session6/13-magnons-as-fluctuations-of-the-order-parameter.html#sec-6-13">6.13</a>, and Section <a href="../session6/15-magnon-dispersions-in-ferromagnets-and-antiferromagnets.html#sec-6-15">6.15</a> gives their dispersion.</li>
+<li>Spinons come back in Section <a href="../session8/01-two-classes-of-magnets-and-where-we-find-them.html#sec-8-2">8.2</a>, and the parton construction of Section <a href="../session8/07-why-the-holstein-primakoff-magnon-approach-fails-for-qsl-excitations.html#sec-8-8">8.8</a> writes them as fermions.</li>
+<li>The Dirac fermions of graphene are derived in Section <a href="../session2/11-the-dirac-cone-of-the-honeycomb-lattice-of-graphene-and-flat-band-lattices.html#sec-2-11">2.11</a>.</li>
+<li>Flux quantization and the Josephson effect are in Section <a href="../session5/02-superconductivity-as-a-macroscopic-quantum-phenomenon.html#sec-5-2">5.2</a>, Majorana fermions in Section <a href="../session5/15-majorana-bound-states-and-how-to-split-an-electron-into-two-majoranas.html#sec-5-15">5.15</a>, and anyons in Section <a href="../session4/18-berry-phase-fractional-charge-and-anyonic-statistics.html#sec-4-18">4.18</a>.</li>
 </ul>
 </div>
 

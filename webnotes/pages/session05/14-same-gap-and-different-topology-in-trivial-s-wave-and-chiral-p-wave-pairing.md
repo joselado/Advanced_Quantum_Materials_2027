@@ -20,7 +20,7 @@ This pairing is an odd-parity, spin-triplet order, in agreement with [(5.12)](#e
 
 You can think of the Chern number as a count of this winding, as the fold below shows. The trivial s-wave state has Chern number $0$, while the chiral p-wave state has Chern number $\pm 2$. For a pocket around $\Gamma$ or $(\pi,\pi)$ the sign is set by the chirality, $p_x + ip_y$ or $p_x - ip_y$, together with the side of the Fermi surface, filled or empty states inside the pocket.
 
-::: {.steps title="Why the winding of Delta gives one Chern unit per block"}
+::: {.steps title="Why the winding of Δ gives one Chern unit per block"}
 Each spin block of the BdG Hamiltonian has the form [(5.8)](#eq-5-8), a $2\times2$ matrix that we write with the Pauli matrices $\tau$ that act on the electron and the hole,
 
 $$h_{\text{BdG}}(\mathbf k) = \begin{pmatrix} b_z & b_x - i b_y \\ b_x + i b_y & -b_z\end{pmatrix} = \mathbf b(\mathbf k)\cdot\boldsymbol\tau, \qquad \mathbf b = \left(\mathrm{Re}\,\Delta,\ -\mathrm{Im}\,\Delta,\ \varepsilon\right).$$

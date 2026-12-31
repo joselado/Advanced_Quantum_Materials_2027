@@ -55,7 +55,7 @@ for n, e in enumerate(parabolic):
 ax.set_yticks([0.5, 1.5, 2.5, 3.5, 4.5]); ax.set_yticklabels(['0.5', '1.5', '2.5', '3.5', '4.5'])
 ax.set_xticks([])
 ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False); ax.spines['bottom'].set_visible(False)
-ax.set_ylabel(r'$E/\hbar\omega_c$', labelpad=2)
+ax.set_ylabel(r'$E/\hbar\omega_c$', labelpad=6)
 ax.tick_params(length=2.5, width=0.6, labelsize=10)
 ax = axs[1]
 ax.set_xlim(0, 1.25); ax.set_ylim(-2.35, 2.35)

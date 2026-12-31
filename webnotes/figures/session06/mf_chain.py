@@ -39,7 +39,7 @@ for U in (20.0, 40.0):
 d = style.run_script('session06/g2_chain_meanfield.py')
 _g2_chain.check_meanfield(d)
 
-fig, axs = style.figure(height_cm=5.8, ncols=2)
+fig, axs = style.figure(height_cm=5.8, ncols=2, gridspec_kw=dict(wspace=0.3))
 # (a) the bands of the antiferromagnet at U=4t from pyqula, over the zone of the chain, and the crossing bands of U=0
 ax = axs[0]
 ks, baf, bpm = d['ks'], d['bands_afm'], d['bands_pm']
@@ -84,6 +84,6 @@ ax.set_xticks([0, 4, 8, 12]); ax.set_yticks([0, 0.2, 0.4])
 ax.tick_params(length=2.5, width=0.6)
 style.label(ax, Uk + 0.15, 0.445, r'$16t/\pi$', fontsize=8.5, ha='left')
 style.label(ax, 9.6, 0.27, r'$2t^2/U$', color=style.BROKEN, fontsize=8.5)
-style.label(ax, 2.6, 0.445, '(b) per site', fontsize=8.5)
+style.label(ax, 2.2, 0.445, '(b) per site', fontsize=8.5)
 ax.set_xlim(0, 12); ax.set_ylim(0, 0.5)
 style.save(fig, __file__)

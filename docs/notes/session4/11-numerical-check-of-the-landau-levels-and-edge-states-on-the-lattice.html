@@ -130,8 +130,11 @@
   .toc .q { display: block; font-size: 0.93rem; color: var(--muted); margin-bottom: 4px; }
   figure { margin: 24px 0; }
   figure img { width: 100%; height: auto; background: #fff; border-radius: 6px; display: block; }
+  /* a figure of the PDF notes is cut at its ink, so its labels need a margin inside the white card */
+  figure:not(.schematic) > img { padding: 8px 10px; }
   figcaption { font-size: 0.93rem; color: var(--muted); margin-top: 8px; }
   .eq { display: block; }
+  .nobr { white-space: nowrap; }      /* a formula that touches a word, as in Bi2Te3 (filters/web.lua) */
   .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
   mjx-assistive-mml { max-width: 100%; }
@@ -166,7 +169,7 @@
   <article>
   <p class="crumb">Page 8 of 13 of this session</p>
 <h1 id="sec-4-11"><span class="num">4.11</span> Numerical check of the Landau levels and edge states on the lattice</h1>
-<p>Do electrons on a lattice in a magnetic field have the Landau levels of the continuum? We will now see that a ribbon of the square lattice gives the equally spaced levels of parabolic electrons. A ribbon of the honeycomb lattice gives the <span class="math inline">\(\sqrt{B}\)</span> levels of Dirac electrons, and both have their edge branches. Then we build the ladder operators from the kinetic momentum <span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>. They give the oscillator <a href="#eq-4-8">(4.8)</a> in any gauge, so the Landau levels do not come from the choice of the Landau gauge.</p>
+<p>Do electrons on a lattice in a magnetic field have the Landau levels of the continuum? We will now see that a ribbon of the square lattice gives the equally spaced levels of parabolic electrons. A ribbon of the honeycomb lattice gives the <span class="math inline">\(\sqrt{B}\)</span> levels of Dirac electrons, and both have their edge branches. Then we build the ladder operators from the kinetic momentum <span class="nobr"><span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>.</span> They give the oscillator <a href="#eq-4-8">(4.8)</a> in any gauge, so the Landau levels do not come from the choice of the Landau gauge.</p>
 <div class="recall">
 <div class="recall-label">
 From before
@@ -180,29 +183,29 @@ From before
 <div class="eq-again">
 <p><span class="math display">\[E_n = \text{sgn}(n)\, v_F\sqrt{2\hbar B|n|}, \qquad n = 0,\pm1,\pm2,\dots, \tag{4.7}\]</span></p>
 </div>
-<p>The first equation is the Peierls substitution of Section <a href="06-quantized-hall-plateaus-in-experiment.html#sec-4-7">4.7</a>, which puts the field on a lattice as a phase of each hopping <span class="math inline">\(t_{ij}\)</span> between the sites <span class="math inline">\(\mathbf R_j\)</span> and <span class="math inline">\(\mathbf R_i\)</span>. The other two are the Landau levels of the continuum, for Schrödinger electrons with the cyclotron frequency <span class="math inline">\(\omega_c=B/m\)</span>, from Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>, and for Dirac electrons with the velocity <span class="math inline">\(v_F\)</span>, from Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a>.</p>
+<p>The first equation is the Peierls substitution of Section <a href="06-quantized-hall-plateaus-in-experiment.html#sec-4-7">4.7</a>, which puts the field on a lattice as a phase of each hopping <span class="math inline">\(t_{ij}\)</span> between the sites <span class="math inline">\(\mathbf R_j\)</span> and <span class="nobr"><span class="math inline">\(\mathbf R_i\)</span>.</span> The other two are the Landau levels of the continuum, for Schrödinger electrons with the cyclotron frequency <span class="nobr"><span class="math inline">\(\omega_c=B/m\)</span>,</span> from Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>, and for Dirac electrons with the velocity <span class="nobr"><span class="math inline">\(v_F\)</span>,</span> from Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a>.</p>
 </div>
-<p>We now check the continuum results on tight-binding lattices. The bulk Landau levels and the edge states of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a> then appear together in a single calculation. We take a ribbon of a square lattice with a finite width. The band bottom of this lattice is parabolic, so it plays the role of the Schrödinger 2DEG. We add a uniform orbital field with the Peierls substitution <a href="06-quantized-hall-plateaus-in-experiment.html#eq-4-4">(4.4)</a>. We put the chemical potential near the bottom of the band, so that the lattice model describes a dilute electron gas that is almost free.</p>
-<p>The band structure that we obtain shows what the continuum calculation predicted. There is a set of flat bulk bands, the Landau levels, together with dispersive edge bands. One branch is localized at each edge of the ribbon, and the two propagate in opposite directions, which is the chiral pair of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a>.</p>
-<p>Then we repeat the same construction on an armchair ribbon of the honeycomb lattice, where the low-energy physics is a real Dirac equation at the <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> points. We obtain the <span class="math inline">\(\sqrt{B}\)</span> Landau levels of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a>, together with their own chiral edge states. The level at zero energy is the one that only Dirac electrons have. The notebook box of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> asks you to build both ribbons yourself, for example with the width <code>N = 30</code> of its Core cells.</p>
-<p>The two ribbons computed with pyqula are in <a href="#sch:s04:lattice_ribbons">Schematic 4.9</a>. On the square lattice the lowest levels are at <span class="math inline">\(-3.88\,t\)</span>, <span class="math inline">\(-3.63\,t\)</span> and <span class="math inline">\(-3.40\,t\)</span>, just below the ones of the continuum, whose spacing is <span class="math inline">\(\hbar\omega_c=0.25\,t\)</span>. On the honeycomb lattice they are at <span class="math inline">\(0\)</span>, <span class="math inline">\(\pm0.37\,t\)</span> and <span class="math inline">\(\pm0.52\,t\)</span>, close to <span class="math inline">\(0\)</span> and <span class="math inline">\(\pm\sqrt{|n|}\,E_1\)</span> with <span class="math inline">\(E_1=0.38\,t\)</span>.</p>
+<p>We now check the continuum results on tight-binding lattices. The bulk Landau levels and the edge states of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a> then appear together in a single calculation. We take a ribbon of a square lattice with a finite width. The band bottom of this lattice is parabolic, so it plays the role of the Schrödinger 2DEG. We add a uniform orbital field with the Peierls substitution <a href="06-quantized-hall-plateaus-in-experiment.html#eq-4-4">(4.4)</a>. We put the chemical potential near the bottom of the band, so that the lattice model describes a dilute electron gas that is almost free.</p>
+<p>The band structure that we obtain shows what the continuum calculation predicted. There is a set of flat bulk bands, the Landau levels, together with dispersive edge bands. One branch is localized at each edge of the ribbon, and the two propagate in opposite directions, which is the chiral pair of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a>.</p>
+<p>Then we repeat the same construction on an armchair ribbon of the honeycomb lattice, where the low-energy physics is a real Dirac equation at the <span class="math inline">\(K\)</span> and <span class="math inline">\(K&#39;\)</span> points. We obtain the <span class="math inline">\(\sqrt{B}\)</span> Landau levels of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a>, together with their own chiral edge states. The level at zero energy is the one that only Dirac electrons have. The notebook box of Section <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> asks you to build both ribbons yourself, for example with the width <code>N = 30</code> of its Core cells.</p>
+<p>The two ribbons computed with pyqula are in <a href="#sch:s04:lattice_ribbons">Schematic 4.9</a>. On the square lattice the lowest levels are at <span class="nobr"><span class="math inline">\(-3.88\,t\)</span>,</span> <span class="math inline">\(-3.63\,t\)</span> and <span class="nobr"><span class="math inline">\(-3.40\,t\)</span>,</span> just below the ones of the continuum, whose spacing is <span class="nobr"><span class="math inline">\(\hbar\omega_c=0.25\,t\)</span>.</span> On the honeycomb lattice they are at <span class="nobr"><span class="math inline">\(0\)</span>,</span> <span class="math inline">\(\pm0.37\,t\)</span> and <span class="nobr"><span class="math inline">\(\pm0.52\,t\)</span>,</span> close to <span class="math inline">\(0\)</span> and <span class="math inline">\(\pm\sqrt{|n|}\,E_1\)</span> with <span class="nobr"><span class="math inline">\(E_1=0.38\,t\)</span>.</span></p>
 <figure class="again panel">
 <img src="../figures/panel/s04f01_ribbon_a.svg" loading="lazy" alt="Flat Landau levels of a ribbon with the edge branches that bend up and cross the gap." />
-<figcaption><strong><a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#fig:s04:ribbon">Figure 4.1</a>, one panel shown again.</strong> The spectrum of the quantum Hall ribbon, as the numerical check of the continuum result. This panel is computed in the continuum with hard walls. The flat bulk levels are the equally spaced Landau levels of Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>. The branches that bend up near the walls and cross the chemical potential are the edge states of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a>. The ribbon of the notebook gives the same picture on the lattice.</figcaption>
+<figcaption><strong><a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#fig:s04:ribbon">Figure 4.1</a>, one panel shown again.</strong> The spectrum of the quantum Hall ribbon, as the numerical check of the continuum result. This panel is computed in the continuum with hard walls. The flat bulk levels are the equally spaced Landau levels of Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>. The branches that bend up near the walls and cross the chemical potential are the edge states of Section <a href="05-edge-states-and-why-an-insulating-bulk-still-conducts.html#sec-4-5">4.5</a>. The ribbon of the notebook gives the same picture on the lattice.</figcaption>
 </figure>
 <figure id="sch:s04:lattice_ribbons" class="schematic has-script">
 <img src="../figures/web/session04/lattice_ribbons.svg" loading="lazy" alt="Two ribbon spectra against the momentum along the ribbon, with flat levels on dashed lines and branches that bend away at the two ends of each level, blue at one edge and red at the other, and a flat level at zero energy in the honeycomb ribbon." />
 <div class="script-row">
 <a href="../scripts/session04/g3_ribbons_in_field.py" class="script-dl" download="g3_ribbons_in_field.py">Download the pyqula script</a> <span class="script-name"><code>g3_ribbons_in_field.py</code></span>
 </div>
-<figcaption><strong>Schematic 4.9.</strong> The bands of two ribbons in a magnetic field. (a) The square lattice, <span class="math inline">\(40\)</span> sites wide, with the flux <span class="math inline">\(0.02\)</span> per plaquette. (b) The honeycomb lattice with armchair edges, <span class="math inline">\(51\)</span> bond lengths wide, with the flux <span class="math inline">\(0.005\)</span> per unit area. The fluxes are in units of <span class="math inline">\(h/e\)</span> and the lengths in units of the bond. The momentum <span class="math inline">\(k\)</span> along the ribbon, whose period is <span class="math inline">\(a\)</span>, plays the role of <span class="math inline">\(k_y\)</span>. The color is the position across the ribbon. The dashed lines are the levels <a href="09-landau-levels-of-schrodinger-electrons.html#eq-4-6">(4.6)</a> and <a href="10-landau-levels-of-dirac-electrons.html#eq-4-7">(4.7)</a> of the continuum. Look at the gap above the lowest level of (a), and at the middle of the gap above zero energy in (b), where one branch crosses at each edge.</figcaption>
+<figcaption><strong>Schematic 4.9.</strong> The bands of two ribbons in a magnetic field. (a) The square lattice, <span class="math inline">\(40\)</span> sites wide, with the flux <span class="math inline">\(0.02\)</span> per plaquette. (b) The honeycomb lattice with armchair edges, <span class="math inline">\(51\)</span> bond lengths wide, with the flux <span class="math inline">\(0.005\)</span> per unit area. The fluxes are in units of <span class="math inline">\(h/e\)</span> and the lengths in units of the bond. The momentum <span class="math inline">\(k\)</span> along the ribbon, whose period is <span class="nobr"><span class="math inline">\(a\)</span>,</span> plays the role of <span class="nobr"><span class="math inline">\(k_y\)</span>.</span> The color is the position across the ribbon. The dashed lines are the levels <a href="09-landau-levels-of-schrodinger-electrons.html#eq-4-6">(4.6)</a> and <a href="10-landau-levels-of-dirac-electrons.html#eq-4-7">(4.7)</a> of the continuum. Look at the gap above the lowest level of (a), and at the middle of the gap above zero energy in (b), where one branch crosses at each edge.</figcaption>
 </figure>
 <div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>In a ribbon, a Landau level bends up near a wall. The guiding center of the state is <span class="math inline">\(x_0=\hbar k_y/B\)</span>. Why does the energy grow when <span class="math inline">\(x_0\)</span> comes close to the wall?</p>
+<p>In a ribbon, a Landau level bends up near a wall. The guiding center of the state is <span class="nobr"><span class="math inline">\(x_0=\hbar k_y/B\)</span>.</span> Why does the energy grow when <span class="math inline">\(x_0\)</span> comes close to the wall?</p>
 </div>
 <div class="quiz-options">
 <ol type="A">
@@ -218,12 +221,12 @@ Question
 <p>This is true. The wall cuts the oscillator well, so a state with the guiding center at the wall has part of its wavefunction removed. A squeezed wavefunction has a larger kinetic energy, and this is what gives the dispersive edge branches.</p>
 <figure class="quiz-fig schematic">
 <img src="../figures/web/session04/wall_squeeze.svg" loading="lazy" alt="Three oscillator wells with a wall at the left, the wavefunction squeezed against the wall as the center of the well comes closer, and the energy of the level growing." />
-<figcaption>The lowest level of the oscillator of one <span class="math inline">\(k_y\)</span> with a hard wall at <span class="math inline">\(x=0\)</span>, with the energy in units of <span class="math inline">\(\hbar\omega_c\)</span> and the position in units of <span class="math inline">\(\ell_B\)</span>. The energy grows from <span class="math inline">\(0.50\)</span> to <span class="math inline">\(0.73\)</span> and to <span class="math inline">\(1.50\)</span> as the center <span class="math inline">\(x_0\)</span> of the well goes from <span class="math inline">\(3\,\ell_B\)</span> to <span class="math inline">\(\ell_B\)</span> and to the wall.</figcaption>
+<figcaption>The lowest level of the oscillator of one <span class="math inline">\(k_y\)</span> with a hard wall at <span class="nobr"><span class="math inline">\(x=0\)</span>,</span> with the energy in units of <span class="math inline">\(\hbar\omega_c\)</span> and the position in units of <span class="nobr"><span class="math inline">\(\ell_B\)</span>.</span> The energy grows from <span class="math inline">\(0.50\)</span> to <span class="math inline">\(0.73\)</span> and to <span class="math inline">\(1.50\)</span> as the center <span class="math inline">\(x_0\)</span> of the well goes from <span class="math inline">\(3\,\ell_B\)</span> to <span class="math inline">\(\ell_B\)</span> and to the wall.</figcaption>
 </figure></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The flux per plaquette is the same on the last row as in the bulk, since we use the same bond phases. The levels far from the wall stay flat at the same energies.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. The flat levels far from the wall stay at <span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span> in a ribbon that is wider than a few <span class="math inline">\(\ell_B\)</span>. Only the states within about <span class="math inline">\(\ell_B\)</span> of the wall move.</p></li>
+<p>This is false. The flat levels far from the wall stay at <span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span> in a ribbon that is wider than a few <span class="nobr"><span class="math inline">\(\ell_B\)</span>.</span> Only the states within about <span class="math inline">\(\ell_B\)</span> of the wall move.</p></li>
 </ul>
 </div>
 </details>
@@ -246,11 +249,11 @@ Question
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="false">A. ✗ False</span>
-<p>This is false. The flat levels are at <span class="math inline">\(-3.88\,t\)</span>, <span class="math inline">\(-3.63\,t\)</span> and <span class="math inline">\(-3.40\,t\)</span>, spaced by about <span class="math inline">\(0.24\,t\)</span>, close to <span class="math inline">\(\hbar\omega_c=0.25\,t\)</span>, and the lowest one is half a spacing above the bottom of the band at <span class="math inline">\(-4t\)</span>. This is the parabolic ladder <span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span> of a square lattice in a field.</p></li>
+<p>This is false. The flat levels are at <span class="nobr"><span class="math inline">\(-3.88\,t\)</span>,</span> <span class="math inline">\(-3.63\,t\)</span> and <span class="nobr"><span class="math inline">\(-3.40\,t\)</span>,</span> spaced by about <span class="nobr"><span class="math inline">\(0.24\,t\)</span>,</span> close to <span class="nobr"><span class="math inline">\(\hbar\omega_c=0.25\,t\)</span>,</span> and the lowest one is half a spacing above the bottom of the band at <span class="nobr"><span class="math inline">\(-4t\)</span>.</span> This is the parabolic ladder <span class="math inline">\(\hbar\omega_c(n+\tfrac12)\)</span> of a square lattice in a field.</p></li>
 <li><span class="quiz-verdict" data-verdict="true">B. ✓ True</span>
-<p>This is true. There is a flat level at zero energy, and the next ones are at <span class="math inline">\(\pm0.37\,t\)</span> and <span class="math inline">\(\pm0.52\,t\)</span>, with the ratio <span class="math inline">\(1.40\)</span>, close to <span class="math inline">\(\sqrt2\)</span> and far from <span class="math inline">\(2\)</span>. These are the levels <span class="math inline">\(0\)</span> and <span class="math inline">\(\pm\sqrt{|n|}\,E_1\)</span> of Dirac electrons, here an armchair ribbon of the honeycomb lattice with the flux <span class="math inline">\(0.005\)</span> per unit area.</p></li>
+<p>This is true. There is a flat level at zero energy, and the next ones are at <span class="math inline">\(\pm0.37\,t\)</span> and <span class="nobr"><span class="math inline">\(\pm0.52\,t\)</span>,</span> with the ratio <span class="nobr"><span class="math inline">\(1.40\)</span>,</span> close to <span class="math inline">\(\sqrt2\)</span> and far from <span class="nobr"><span class="math inline">\(2\)</span>.</span> These are the levels <span class="math inline">\(0\)</span> and <span class="math inline">\(\pm\sqrt{|n|}\,E_1\)</span> of Dirac electrons, here an armchair ribbon of the honeycomb lattice with the flux <span class="math inline">\(0.005\)</span> per unit area.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. No band is flat. The lowest band above zero energy goes from <span class="math inline">\(0.03\,t\)</span> at <span class="math inline">\(k=0\)</span> to <span class="math inline">\(0.48\,t\)</span> at <span class="math inline">\(ka=1\)</span>, which is the Dirac cone of the same honeycomb ribbon with no field.</p></li>
+<p>This is false. No band is flat. The lowest band above zero energy goes from <span class="math inline">\(0.03\,t\)</span> at <span class="math inline">\(k=0\)</span> to <span class="math inline">\(0.48\,t\)</span> at <span class="nobr"><span class="math inline">\(ka=1\)</span>,</span> which is the Dirac cone of the same honeycomb ribbon with no field.</p></li>
 </ul>
 </div>
 </details>
@@ -259,61 +262,61 @@ Question
 <div class="widget-label">
 Interactive
 </div>
-<p>Move the number of plaquettes per flux quantum <span class="math inline">\(q\)</span>, so that the flux per plaquette is <span class="math inline">\(\phi=1/q\)</span>. The solid curves are the lowest bands of the square lattice, and the dashed lines are the Landau levels <span class="math inline">\(-4t+(n+\tfrac12)\hbar\omega_c\)</span> with <span class="math inline">\(\hbar\omega_c=4\pi\phi t\)</span> of Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>, measured from the bottom of the band at <span class="math inline">\(-4t\)</span>. For small flux the two agree, and each band is flat in <span class="math inline">\(k_y\)</span>, which is the degeneracy of the Landau level. For large flux the lattice bends the levels away from the continuum result.</p>
+<p>Move the number of plaquettes per flux quantum <span class="nobr"><span class="math inline">\(q\)</span>,</span> so that the flux per plaquette is <span class="nobr"><span class="math inline">\(\phi=1/q\)</span>.</span> The solid curves are the lowest bands of the square lattice, and the dashed lines are the Landau levels <span class="math inline">\(-4t+(n+\tfrac12)\hbar\omega_c\)</span> with <span class="math inline">\(\hbar\omega_c=4\pi\phi t\)</span> of Section <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a>, measured from the bottom of the band at <span class="nobr"><span class="math inline">\(-4t\)</span>.</span> For small flux the two agree, and each band is flat in <span class="nobr"><span class="math inline">\(k_y\)</span>,</span> which is the degeneracy of the Landau level. For large flux the lattice bends the levels away from the continuum result.</p>
 <noscript><p class="widget-nojs">This widget needs JavaScript.</p></noscript>
 </div>
 <h1 class="sec-next" id="sec-4-12"><span class="num">4.12</span> Ladder operators and the Landau Hamiltonian</h1>
-<p>In Sections <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a> and <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> we found the structure of a harmonic oscillator by working in a specific gauge. We can show this structure in a way that does not depend on the gauge, if we define the ladder operators directly from the kinetic momentum,</p>
+<p>In Sections <a href="09-landau-levels-of-schrodinger-electrons.html#sec-4-9">4.9</a> and <a href="10-landau-levels-of-dirac-electrons.html#sec-4-10">4.10</a> we found the structure of a harmonic oscillator by working in a specific gauge. We can show this structure in a way that does not depend on the gauge, if we define the ladder operators directly from the kinetic momentum,</p>
 <p><span class="math display">\[a = \frac{\ell_B}{\sqrt{2}\hbar}(\pi_x + i\pi_y), \qquad a^\dagger = \frac{\ell_B}{\sqrt{2}\hbar}(\pi_x-i\pi_y),\]</span></p>
-<p>which satisfy the canonical bosonic commutation relation <span class="math inline">\([a,a^\dagger]=1\)</span>. In terms of these operators the <em>full</em> quantum Hall Hamiltonian for a Schrödinger electron becomes the harmonic oscillator.</p>
+<p>which satisfy the canonical bosonic commutation relation <span class="nobr"><span class="math inline">\([a,a^\dagger]=1\)</span>.</span> In terms of these operators the <em>full</em> quantum Hall Hamiltonian for a Schrödinger electron becomes the harmonic oscillator.</p>
 <div class="keybox">
 <div class="keybox-label">
 To remember
 </div>
 <p>For a Schrödinger electron in a uniform field, in any gauge,</p>
 <p><span id="eq-4-8" class="eq"><span class="math display">\[H = \hbar\omega_c\left(a^\dagger a + \frac{1}{2}\right), \tag{4.8}\]</span></span></p>
-<p>with <span class="math inline">\(a\)</span> and <span class="math inline">\(a^\dagger\)</span> built from the kinetic momentum <span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>, where <span class="math inline">\(\mathbf p\)</span> is the canonical momentum. It uses only the commutator <span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span>, which the field fixes and the gauge does not change.</p>
+<p>with <span class="math inline">\(a\)</span> and <span class="math inline">\(a^\dagger\)</span> built from the kinetic momentum <span class="nobr"><span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>,</span> where <span class="math inline">\(\mathbf p\)</span> is the canonical momentum. It uses only the commutator <span class="nobr"><span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span>,</span> which the field fixes and the gauge does not change.</p>
 </div>
 <div class="fold steps">
 <details class="fold-details"><summary><span class="fold-label">The steps</span> <span class="fold-title">From the Hamiltonian in a field to the oscillator (4.8)</span></summary>
 <div class="fold-body">
-<p>We start from <span class="math inline">\(H=(\pi_x^2+\pi_y^2)/2m\)</span> and from the commutator <span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span>, which the problem below shows in two gauges. The simplest step is the commutator of the ladder operators,</p>
+<p>We start from <span class="math inline">\(H=(\pi_x^2+\pi_y^2)/2m\)</span> and from the commutator <span class="nobr"><span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span>,</span> which the problem below shows in two gauges. The simplest step is the commutator of the ladder operators,</p>
 <p><span class="math display">\[[a,a^\dagger]=\frac{\ell_B^2}{2\hbar^2}\,[\pi_x+i\pi_y,\pi_x-i\pi_y]=\frac{\ell_B^2}{2\hbar^2}\big(-2i\,[\pi_x,\pi_y]\big)=1.\]</span></p>
 <p>Then we multiply the two operators in the other order,</p>
 <p><span class="math display">\[a^\dagger a=\frac{\ell_B^2}{2\hbar^2}(\pi_x-i\pi_y)(\pi_x+i\pi_y)=\frac{\ell_B^2}{2\hbar^2}\big(\pi_x^2+\pi_y^2+i\,[\pi_x,\pi_y]\big)=\frac{\ell_B^2}{2\hbar^2}\big(\pi_x^2+\pi_y^2\big)-\frac12,\]</span></p>
-<p>meaning that <span class="math inline">\(\pi_x^2+\pi_y^2=(2\hbar^2/\ell_B^2)(a^\dagger a+\tfrac12)\)</span>. The last step is the prefactor,</p>
+<p>meaning that <span class="nobr"><span class="math inline">\(\pi_x^2+\pi_y^2=(2\hbar^2/\ell_B^2)(a^\dagger a+\tfrac12)\)</span>.</span> The last step is the prefactor,</p>
 <p><span class="math display">\[H=\frac{\hbar^2}{m\ell_B^2}\Big(a^\dagger a+\frac12\Big)=\hbar\,\frac{B}{m}\Big(a^\dagger a+\frac12\Big)=\hbar\omega_c\Big(a^\dagger a+\frac12\Big),\]</span></p>
-<p>with <span class="math inline">\(\ell_B^2=\hbar/B\)</span> and <span class="math inline">\(\omega_c=B/m\)</span>. Since <span class="math inline">\([a,a^\dagger]=1\)</span>, the eigenvalues of <span class="math inline">\(a^\dagger a\)</span> are <span class="math inline">\(n=0,1,2,\dots\)</span>, as for any oscillator, and we get <a href="09-landau-levels-of-schrodinger-electrons.html#eq-4-6">(4.6)</a> without any choice of gauge.</p>
+<p>with <span class="math inline">\(\ell_B^2=\hbar/B\)</span> and <span class="nobr"><span class="math inline">\(\omega_c=B/m\)</span>.</span> Since <span class="nobr"><span class="math inline">\([a,a^\dagger]=1\)</span>,</span> the eigenvalues of <span class="math inline">\(a^\dagger a\)</span> are <span class="nobr"><span class="math inline">\(n=0,1,2,\dots\)</span>,</span> as for any oscillator, and we get <a href="09-landau-levels-of-schrodinger-electrons.html#eq-4-6">(4.6)</a> without any choice of gauge.</p>
 </div>
 </details>
 </div>
-<p>So the oscillator is a property of any electron in a uniform field, and it is not an artifact of the Landau gauge. The operator <span class="math inline">\(a^\dagger\)</span> takes the electron one Landau level up and <span class="math inline">\(a\)</span> takes it one level down. As a result, the states of the lowest Landau level are the ones with <span class="math inline">\(a\psi=0\)</span>, and in Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> we solve this equation.</p>
+<p>So the oscillator is a property of any electron in a uniform field, and it is not an artifact of the Landau gauge. The operator <span class="math inline">\(a^\dagger\)</span> takes the electron one Landau level up and <span class="math inline">\(a\)</span> takes it one level down. As a result, the states of the lowest Landau level are the ones with <span class="nobr"><span class="math inline">\(a\psi=0\)</span>,</span> and in Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> we solve this equation.</p>
 <div class="quiz" data-correct="A" data-fb="1">
 <div class="quiz-label">
 Question
 </div>
 <div class="quiz-q">
-<p>Why does the form <a href="#eq-4-8">(4.8)</a>, <span class="math inline">\(H=\hbar\omega_c(a^\dagger a+\tfrac12)\)</span>, not depend on the gauge?</p>
+<p>Why does the form <a href="#eq-4-8">(4.8)</a>, <span class="nobr"><span class="math inline">\(H=\hbar\omega_c(a^\dagger a+\tfrac12)\)</span>,</span> not depend on the gauge?</p>
 <div class="eq-again">
 <p><span class="math display">\[H = \hbar\omega_c\left(a^\dagger a + \frac{1}{2}\right), \tag{4.8}\]</span></p>
 </div>
 </div>
 <div class="quiz-options">
 <ol type="A">
-<li>Because it uses only the commutator of <span class="math inline">\(\pi_x\)</span> and <span class="math inline">\(\pi_y\)</span>.</li>
+<li>Because it uses only the commutator of <span class="math inline">\(\pi_x\)</span> and <span class="nobr"><span class="math inline">\(\pi_y\)</span>.</span></li>
 <li>Because the Landau gauge is the only allowed gauge.</li>
-<li>Because <span class="math inline">\(H\)</span> commutes with <span class="math inline">\(p_y\)</span>.</li>
+<li>Because <span class="math inline">\(H\)</span> commutes with <span class="nobr"><span class="math inline">\(p_y\)</span>.</span></li>
 </ol>
 </div>
 <details class="quiz-answer"><summary>Show the answers</summary>
 <div class="quiz-fbs">
 <ul>
 <li><span class="quiz-verdict" data-verdict="true">A. ✓ True</span>
-<p>This is true. The ladder operators are built from the kinetic momentum <span class="math inline">\(\boldsymbol{\pi}\)</span>. The commutator <span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span> is fixed by <span class="math inline">\(\mathbf{B}\)</span> and not by the choice of <span class="math inline">\(\mathbf{A}\)</span>, so the oscillator structure is the same in every gauge.</p></li>
+<p>This is true. The ladder operators are built from the kinetic momentum <span class="nobr"><span class="math inline">\(\boldsymbol{\pi}\)</span>.</span> The commutator <span class="math inline">\([\pi_x,\pi_y]=i\hbar^2/\ell_B^2\)</span> is fixed by <span class="math inline">\(\mathbf{B}\)</span> and not by the choice of <span class="nobr"><span class="math inline">\(\mathbf{A}\)</span>,</span> so the oscillator structure is the same in every gauge.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">B. ✗ False</span>
 <p>This is false. The symmetric gauge <span class="math inline">\(\mathbf{A}=(-By,Bx,0)/2\)</span> is equally allowed, and we use it in the section on the lowest Landau level. It gives the same oscillator.</p></li>
 <li><span class="quiz-verdict" data-verdict="false">C. ✗ False</span>
-<p>This is false. In the symmetric gauge <span class="math inline">\(H\)</span> does not commute with <span class="math inline">\(p_y\)</span>, since <span class="math inline">\(A_x=-By/2\)</span> depends on <span class="math inline">\(y\)</span>. The form <span class="math inline">\(\hbar\omega_c(a^\dagger a+\tfrac12)\)</span> holds there too.</p></li>
+<p>This is false. In the symmetric gauge <span class="math inline">\(H\)</span> does not commute with <span class="nobr"><span class="math inline">\(p_y\)</span>,</span> since <span class="math inline">\(A_x=-By/2\)</span> depends on <span class="nobr"><span class="math inline">\(y\)</span>.</span> The form <span class="math inline">\(\hbar\omega_c(a^\dagger a+\tfrac12)\)</span> holds there too.</p></li>
 </ul>
 </div>
 </details>
@@ -322,15 +325,15 @@ Question
 <div class="problem-label">
 Problem
 </div>
-<p>With the charge <span class="math inline">\(+e\)</span> and <span class="math inline">\(e=1\)</span>, the kinetic momentum is <span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>, where <span class="math inline">\(\mathbf p=-i\hbar\nabla\)</span> is the canonical momentum. Show that <span class="math inline">\([\pi_x,\pi_y]=i\hbar B\)</span> for the Landau gauge <span class="math inline">\(\mathbf A=(0,Bx,0)\)</span> and for the symmetric gauge <span class="math inline">\(\mathbf A=\tfrac B2(-y,x,0)\)</span>.</p>
+<p>With the charge <span class="math inline">\(+e\)</span> and <span class="nobr"><span class="math inline">\(e=1\)</span>,</span> the kinetic momentum is <span class="nobr"><span class="math inline">\(\boldsymbol\pi=\mathbf p-\mathbf A\)</span>,</span> where <span class="math inline">\(\mathbf p=-i\hbar\nabla\)</span> is the canonical momentum. Show that <span class="math inline">\([\pi_x,\pi_y]=i\hbar B\)</span> for the Landau gauge <span class="math inline">\(\mathbf A=(0,Bx,0)\)</span> and for the symmetric gauge <span class="nobr"><span class="math inline">\(\mathbf A=\tfrac B2(-y,x,0)\)</span>.</span></p>
 <div class="fold solution">
 <details class="fold-details"><summary><span class="fold-label">Solution</span></summary>
 <div class="fold-body">
-<p>We use <span class="math inline">\([x,p_x]=[y,p_y]=i\hbar\)</span>, and that <span class="math inline">\(x\)</span> commutes with <span class="math inline">\(p_y\)</span> and <span class="math inline">\(y\)</span> with <span class="math inline">\(p_x\)</span>. In the Landau gauge <span class="math inline">\(\pi_x=p_x\)</span> and <span class="math inline">\(\pi_y=p_y-Bx\)</span>, so</p>
+<p>We use <span class="nobr"><span class="math inline">\([x,p_x]=[y,p_y]=i\hbar\)</span>,</span> and that <span class="math inline">\(x\)</span> commutes with <span class="math inline">\(p_y\)</span> and <span class="math inline">\(y\)</span> with <span class="nobr"><span class="math inline">\(p_x\)</span>.</span> In the Landau gauge <span class="math inline">\(\pi_x=p_x\)</span> and <span class="nobr"><span class="math inline">\(\pi_y=p_y-Bx\)</span>,</span> so</p>
 <p><span class="math display">\[[\pi_x,\pi_y]=-B\,[p_x,x]=i\hbar B.\]</span></p>
-<p>In the symmetric gauge <span class="math inline">\(\pi_x=p_x+By/2\)</span> and <span class="math inline">\(\pi_y=p_y-Bx/2\)</span>, so</p>
+<p>In the symmetric gauge <span class="math inline">\(\pi_x=p_x+By/2\)</span> and <span class="nobr"><span class="math inline">\(\pi_y=p_y-Bx/2\)</span>,</span> so</p>
 <p><span class="math display">\[[\pi_x,\pi_y]=-\frac B2\,[p_x,x]+\frac B2\,[y,p_y]=\frac{i\hbar B}{2}+\frac{i\hbar B}{2}=i\hbar B.\]</span></p>
-<p>For any <span class="math inline">\(\mathbf A\)</span> the same steps give <span class="math inline">\([\pi_x,\pi_y]=i\hbar(\partial_xA_y-\partial_yA_x)=i\hbar B\)</span>, which is the field and not the gauge. With <span class="math inline">\(\ell_B^2=\hbar/B\)</span> this is <span class="math inline">\(i\hbar^2/\ell_B^2\)</span>, the commutator that gives <span class="math inline">\([a,a^\dagger]=1\)</span> and the oscillator <a href="#eq-4-8">(4.8)</a>. So a calculation can take the Landau gauge, which keeps <span class="math inline">\(k_y\)</span> for a band structure, or the symmetric gauge, which keeps the rotation, and the Landau levels are the same.</p>
+<p>For any <span class="math inline">\(\mathbf A\)</span> the same steps give <span class="nobr"><span class="math inline">\([\pi_x,\pi_y]=i\hbar(\partial_xA_y-\partial_yA_x)=i\hbar B\)</span>,</span> which is the field and not the gauge. With <span class="math inline">\(\ell_B^2=\hbar/B\)</span> this is <span class="nobr"><span class="math inline">\(i\hbar^2/\ell_B^2\)</span>,</span> the commutator that gives <span class="math inline">\([a,a^\dagger]=1\)</span> and the oscillator <a href="#eq-4-8">(4.8)</a>. So a calculation can take the Landau gauge, which keeps <span class="math inline">\(k_y\)</span> for a band structure, or the symmetric gauge, which keeps the rotation, and the Landau levels are the same.</p>
 </div>
 </details>
 </div>
@@ -346,9 +349,9 @@ Notebook <code>session4.ipynb</code>, cell “Bands in the conventional quantum 
 Where this comes back
 </div>
 <ul>
-<li>In Section <a href="19-the-haldane-model-and-the-quantum-hall-effect-without-landau-levels.html#sec-4-19">4.19</a> the notebook follows the same edge branch while the magnetic field is replaced by the Haldane coupling.</li>
-<li>In Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> a ribbon of a chiral p-wave superconductor has edge branches of the same kind, and in Section <a href="../session6/16-topological-magnons.html#sec-6-16">6.16</a> a ribbon of a topological magnet has chiral magnon edge modes.</li>
-<li>In Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> the ladder operators of <a href="#eq-4-8">(4.8)</a> give the wavefunctions of the lowest Landau level.</li>
+<li>In Section <a href="19-the-haldane-model-and-the-quantum-hall-effect-without-landau-levels.html#sec-4-19">4.19</a> the notebook follows the same edge branch while the magnetic field is replaced by the Haldane coupling.</li>
+<li>In Section <a href="../session5/14-same-gap-and-different-topology-in-trivial-s-wave-and-chiral-p-wave-pairing.html#sec-5-14">5.14</a> a ribbon of a chiral p-wave superconductor has edge branches of the same kind, and in Section <a href="../session6/16-topological-magnons.html#sec-6-16">6.16</a> a ribbon of a topological magnet has chiral magnon edge modes.</li>
+<li>In Section <a href="13-the-symmetric-gauge-and-the-lowest-landau-level-wavefunctions.html#sec-4-13">4.13</a> the ladder operators of <a href="#eq-4-8">(4.8)</a> give the wavefunctions of the lowest Landau level.</li>
 </ul>
 </div>
 

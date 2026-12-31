@@ -22,7 +22,7 @@ panels = [('uniform', 'gapless', 'uniform chain', r'$k$'), ('dimerized', 'gapped
           ('piflux', 'Dirac', r'$\pi$-flux lattice, $k_y=\pi/2$', r'$k_x$')]
 for ax, (name, cls, sub, xl) in zip(axs, panels):
     k, E = _g3_bands.panel(ax, d, name, xlabel=xl, fontsize=10.5, ylabel=r'$E/\chi$' if name == 'uniform' else None)
-    ax.set_title(cls, fontsize=10.5, pad=15)
+    ax.set_title(cls, fontsize=10.5, pad=18)
     ax.text(0.5, 1.035, sub, transform=ax.transAxes, ha='center', va='bottom', fontsize=9.5, color=style.MUTED)
 # the gap of the dimerized chain at the zone edge, and the Dirac points of the pi-flux lattice
 ax = axs[1]
