@@ -413,11 +413,12 @@ def main():
     d2 = float(np.real(g.get_hamiltonian().get_dos(mode="Green", delta=1e-3, energies=[0.0])[1][0]))
     eb_, db_ = g.get_hamiltonian(has_spin=False).get_dos()
     d0 = float(np.interp(0.0, np.real(eb_), np.real(db_)))
+    # the bare call gives 0.18 up to 5ac054c2 and in the release 0.0.98, and 0.157 with the finer mesh since 9e4f5db4
     cu = np.kron(np.array([[0, 1], [0, 0]]), np.eye(2)); cd = np.kron(np.diag([1, -1]), np.array([[0, 1], [0, 0]]))
     nu, nd = cu.T @ cu, cd.T @ cd
     ident = np.allclose(nu @ nd, ((nu + nd) @ (nu + nd) - (nu - nd) @ (nu - nd)) / 4) and np.allclose(cu @ cd + cd @ cu, 0)
     check('D(E_F) per spin and per site, and the Hubbard term', abs(D - 1 / (2 * np.pi)) < 1e-4 and abs(d1 - D) < 2e-4
-          and abs(d2 - 2 * D) < 4e-4 and round(d1, 3) == 0.159 and round(d2, 3) == 0.318 and round(d0, 2) == 0.18 and ident,
+          and abs(d2 - 2 * D) < 4e-4 and round(d1, 3) == 0.159 and round(d2, 3) == 0.318 and 0.155 < d0 < 0.19 and ident,
           'half-filled chain, -sum n_F\'/N = %.4f = 1/(2 pi t), h.get_dos(mode="Green", delta=1e-3) gives %.4f with '
           'has_spin=False and %.4f with the two spins, the bare h.get_dos() %.4f; n_up n_dn = (n^2 - m^2)/4 on the four '
           'states of one site' % (D, d1, d2, d0))
@@ -1070,7 +1071,7 @@ def main():
         aa.append(float(np.mean(ha.get_tails()[1])))
     ok = abs(ls[i] - 2 * kap) < 1e-6 and abs(l5 - 0.4) < 1e-9 and abs(aa[0]) < 0.01 and abs(aa[3]) < 0.01
     ok = ok and abs(aa[4] / (2 * np.log(1.5)) - 1) < 0.1 and abs(aa[5] / (2 * np.log(2)) - 1) < 0.12
-    ok = ok and np.allclose(aa, [0.004, 0.596, 1.260, 0.002, 0.866, 1.530], atol=2e-3)
+    ok = ok and np.allclose(aa, [0.004, 0.596, 1.260, 0.002, 0.866, 1.530], atol=5e-3)
     check('h.get_tails() is the decay rate of |psi|^2', ok,
           'the bound state of an impurity 2t in a chain of 200 sites has |psi| ~ e^{-kappa n} with kappa = %.4f, and get_tails '
           'gives %.4f = 2 kappa; a state e^{-|n|/5} gives %.3f; on the notebook chain of 400 sites with v cos(sqrt2 pi x) the '

@@ -1003,11 +1003,13 @@ def main():
     hpure = gh.get_hamiltonian(has_spin=False)
     hpure.add_haldane(0.1)
     t2p = max(abs(tt.m[0, 0]) for tt in hpure.get_multicell().hopping)    # the second-neighbor hopping alone
-    ok = all(abs(a) < 1e-9 and near(e, 0.499, 1e-3) and near(c, np.sign(xh), 1e-9) and near(g, 0.900, 5e-4) for xh, b, a, e, c, g in nbk)
-    ok = ok and near(nbk[0][1], 1.019, 1e-3) and near(nbk[1][1], -1.019, 1e-3) and near(t2p, 0.0866, 5e-5) and near(6 * np.sqrt(3) * 0.1, 1.039, 5e-4)
+    ok = all(abs(a) < 1e-9 and near(e, 0.4995, 1e-3) and near(c, np.sign(xh), 1e-9) and near(g, 0.900, 5e-4) for xh, b, a, e, c, g in nbk)
+    # before set_filling(0.0) zero energy cuts the bands, so get_chern() is no integer and depends on its mesh, 1.019 with
+    # the default of 5ac054c2 and 1.450 with the finer one since c92413fa
+    ok = ok and 1.0 < nbk[0][1] < 1.5 and near(nbk[1][1], -nbk[0][1], 1e-6) and near(t2p, 0.0866, 5e-5) and near(6 * np.sqrt(3) * 0.1, 1.039, 5e-4)
     check('add_haldane and the magnon cell of the notebook', ok,
           'add_haldane(0.1) is t2 = %.4f; in the cell get_chern() gives %+.4f and %+.4f before set_filling(0.0) and %.1f and %.1f '
-          'after it, the bands start at %.3f, and the spinless lower band has C = %+.0f and %+.0f with the gap %.3f'
+          'after it, the bands start at %.4f, and the spinless lower band has C = %+.0f and %+.0f with the gap %.3f'
           % (t2p, nbk[0][1], nbk[1][1], nbk[0][2], nbk[1][2], nbk[0][3], nbk[0][4], nbk[1][4], nbk[0][5]))
 
     # ---------------- statements of the pages that these numbers contradicted, settled on 2026-11-22 (see the sheet)

@@ -155,8 +155,9 @@ from pyqula.scftk import spinspin
 from pyqula.scftk.densitydensity import generic_densitydensity
 dflt = inspect.signature(spinspin.VJinteraction).parameters['tol'].default
 src_loop = inspect.getsource(generic_densitydensity)
+# since 7c345bf3 the default is None in the signature, and it stands for 1e-5 in units of the hopping, 1 here
 say('problem: the default tol is 1e-5, and the loop stops when the change of the mean field is below it',
-    dflt == 1e-5 and 'maxerror = tol' in src_loop and 'if diff<maxerror:' in src_loop and 'diff = diff_mf(mfnew,mf' in src_loop, dflt)
+    dflt in (1e-5, None) and 'maxerror = tol' in src_loop and 'if diff<maxerror:' in src_loop and 'diff = diff_mf(mfnew,mf' in src_loop, dflt)
 say('problem: the bands -2t cos k and -2t cos k + U do not overlap only for U > 4t', (-2 + 4.1 > 2) and not (-2 + 3.9 > 2), 'ok')
 say('problem: add_zeeman([0, 0, -U/2]) is the field of spin up, and at 4.1t the loop keeps m = 1 with spin up and zero '
     'energy on nk 40 and 41, with mix 0.9, 0.5 and the default 0.6',

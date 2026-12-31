@@ -16,7 +16,7 @@ them, with no change. A statement that is not on this sheet is checked before a 
   $-\frac1N\sum_k n_F'(\varepsilon_k)$, the same density of states averaged over the thermal window. The half-filled
   chain has $D(E_F)=1/(2\pi t)=0.159/t$, and `h.get_dos(mode="Green", delta=1e-3)` gives 0.159 with `has_spin=False`
   and 0.318 with the two spins, since it sums over the spins of the Hamiltonian. The bare `h.get_dos()` gives 0.18
-  with `has_spin=False`, on its default mesh and energy grid, so a page quotes the call with the Green mode. The
+  with `has_spin=False` (0.157 on git), on its default mesh and energy grid, so a page quotes the call with the Green mode. The
   identity $Un_\uparrow n_\downarrow=\frac U4(n^2-m^2)$
   of Section 9.5b holds as an operator on the four states of one site.
 - pyqula builds the BdG Hamiltonian in the basis (5.6). After `h.add_exchange([0,0,0.3])` and `h.add_swave(0.1)` the

@@ -236,8 +236,10 @@ MPS, and its line below says so.
   states, so its entropy at the cut of the notebook is close to $\ln2$, 0.6994 and 0.6995 at $B_x=0.30$ for 20 and 40
   sites. It rises a little to its largest value, 0.7053 at $B_x=0.37$ for 20 sites and 0.7313 at 0.44 for 40 sites on
   a grid of 0.01, and then falls through the transition to 0.4427 and 0.5050 at 0.5. The cell starts DMRG from a
-  ferromagnetic guess, and at $B_x=0.30$ on 20 sites DMRG stayed in the broken state in the runs of 2026-11-21, with
-  $S$ about 0.01 and a magnetization of 0.46 per site. So the peak of the scan sits on the ordered side, where DMRG
+  ferromagnetic guess. At $B_x=0.30$ on 20 sites the two lowest states are split only by $1.17\cdot10^{-5}$, so DMRG can
+  stop at any mixture of them. In the runs of 2026-11-21 it stayed in the broken state, with $S$ about 0.01 and a
+  magnetization of 0.46 per site. In the ones of 2027-01-01, with dmrgpy at a3f6035e, it stopped at $S$ about 0.34 and
+  0.37 per site, $2.3\cdot10^{-6}$ above the ground energy. So the peak of the scan sits on the ordered side, where DMRG
   first finds the even superposition or at the maximum of the exact curve. Its place changes from run to run, from
   0.36 to 0.45 in the runs of 2026-11-21.
 - The quench of `quench_entropy.py` evolves 12 sites from all spins up with
@@ -255,7 +257,7 @@ MPS, and its line below says so.
   $1.5\times10^{-5}$ above the exact $-4.258035$, so at $\chi=2$ the one-site sweep ends a little lower.
 - dmrgpy takes by default `maxm=30`, `nsweeps=15`, the truncation cutoff $10^{-12}$ and the two-site update. A chain
   of two sites does not run DMRG, since dmrgpy falls back to exact diagonalization and returns a state without
-  `get_bond_entropy`, which raises `AttributeError`. `sc.get_site_entropy(wf, 0)` gives the singlet entropy 0.69315
+  `get_bond_entropy`, which raises `AttributeError` (dmrgpy at a3f6035e gives 0.69315). `sc.get_site_entropy(wf, 0)` gives the singlet entropy 0.69315
   there. The notebook finds dmrgpy through the variable `DMRGROOT`.
 - The energy per site of the infinite Heisenberg chain is $\frac14-\ln2=-0.443147J$. Rings of 16 and 18 sites give
   $-0.44639$ and $-0.44571$, and $-0.44318$ and $-0.44317$ with the finite-size term $\pi^2/(12L^2)$ added. An open

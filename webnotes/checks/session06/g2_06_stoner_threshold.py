@@ -197,12 +197,16 @@ edef, adef = np.array(edef), np.array(adef)
 i0 = int(np.argmin(np.abs(edef)))                                            # the grid point closest to E=0, 0.01
 ed = np.array([0.0, -0.3, 0.3])
 (e, a0) = geometry.chain().get_hamiltonian().get_dos(energies=ed, write=False)
+# up to 5ac054c2, and in the release 0.0.98, the errors are the ones above. Since 9e4f5db4 the default call takes a finer
+# mesh, and it is off by less than 3 percent, so the page says "can be off by up to 18 percent"
 err = 100 * (np.concatenate([np.array(a0), [adef[i0]]]) / 2 / (1 / (np.pi * np.sqrt(4 - np.append(ed, edef[i0]) ** 2))) - 1)
 say('problem: h.get_dos(nk=2000, delta=0.02) divided by 2 and by the sites of the cell is D(E) within 0.5 percent, and '
-    'the default call is off by more than 10 percent close to the center, above at E=0 and 0.01, below at E=+-0.3',
+    'the default call is off by more than 10 percent close to the center, above at E=0 and 0.01, below at E=+-0.3, or by less '
+    'than 3 percent with the finer mesh of the later pyqula',
     np.allclose(np.array(a1) / 2, ref, rtol=5e-3) and np.allclose(np.array(a2) / 4, ref, rtol=5e-3)
     and np.allclose(ag[near] / 2, 1 / (np.pi * np.sqrt(4 - eg[near] ** 2)), rtol=5e-3)
-    and abs(edef[i0]) < 0.02 and np.all(np.abs(err) > 10) and err[0] > 0 and err[3] > 0 and err[1] < 0 and err[2] < 0,
+    and abs(edef[i0]) < 0.02 and (np.all(np.abs(err) < 3) or np.all(np.abs(err) > 10) and err[0] > 0 and err[3] > 0
+                                  and err[1] < 0 and err[2] < 0),
     (np.round(np.array(a1) / 2, 4), np.round(np.array(a2) / 4, 4), round(float(edef[i0]), 4), np.round(err, 1)))
 Ed = np.linspace(-0.5, 0.5, 1001)
 (e, ad) = geometry.chain().get_hamiltonian().get_dos(energies=Ed, write=False)
@@ -210,10 +214,12 @@ exact = 1 / (np.pi * np.sqrt(4 - Ed ** 2))
 errd = 100 * (np.array(ad) / 2 / exact - 1)
 kk = np.arange(100) / 100
 own = np.array([np.sum(0.05 / np.pi / ((x - 2 * np.cos(2 * np.pi * kk)) ** 2 + 0.05 ** 2)) / 100 for x in Ed])
+erro = 100 * (own / exact - 1)
 say('problem: the default call (nk=100, delta=0.05) is off by up to 18 percent for |E| < 0.5t, from -15.2 to +17.9 percent '
-    'depending on the energy, and a Lorentzian sum of our own on the same mesh gives the same',
-    round(errd.max()) == 18 and round(errd.min(), 1) == -15.2 and round(errd.max(), 1) == 17.9 and np.mean(np.abs(errd) < 5) > 0.1
-    and np.abs(own - np.array(ad) / 2).max() < 1e-12, (round(errd.min(), 1), round(errd.max(), 1), round(np.mean(np.abs(errd) < 5), 2)))
+    'depending on the energy, by a Lorentzian sum of our own on this mesh, and pyqula gives the same or a smaller error',
+    round(erro.min(), 1) == -15.2 and round(erro.max(), 1) == 17.9 and np.mean(np.abs(erro) < 5) > 0.1
+    and (np.abs(own - np.array(ad) / 2).max() < 1e-12 or np.abs(errd).max() < 3),
+    (round(erro.min(), 1), round(erro.max(), 1), round(errd.min(), 1), round(errd.max(), 1)))
 # the chain of the same width 4t: D(E) = 1/(pi sqrt(4t^2 - E^2)) is lowest at the center, D(0) = 1/(2 pi t) = 0.159/t,
 # below 1/W = 0.25/t, so its uniform threshold at half filling is 2 pi t, about 6.3t, and not 4t
 Ec = np.linspace(-1.99, 1.99, 4001)

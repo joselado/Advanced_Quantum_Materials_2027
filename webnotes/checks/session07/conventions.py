@@ -962,15 +962,22 @@ def main():
     wf = quiet(sc.get_gs, mode="DMRG", wf0=guess)
     s03 = wf.get_bond_entropy(10, 11)
     m03 = abs(wf.dot(sum(sc.Sz) * wf).real) / 20
-    broken = s03 < 0.05 and m03 > 0.4
+    # the even and the odd ground state are split by the smallest Bogoliubov energy, 1.17e-5 here, which is less than what
+    # DMRG resolves. So DMRG from the ferromagnetic guess can stop at any mixture cos(a) |even> + sin(a) |odd>, whose
+    # energy above the ground state is the splitting times sin(a)^2 and whose magnetization is the one of the broken state
+    # times sin(2a). The runs of 2026-11-21 stopped at the broken state, a = 45 degrees, the ones of 2027-01-01 at 26
+    split = np.linalg.svd(np.diag(np.full(20, 0.3)) - np.diag(np.full(19, 0.5), 1), compute_uv=False)[-1]
+    dE = wf.dot(hI * wf).real - tfim(20, 0.3)[0]
+    mixed = m03 / np.sin(2 * np.arcsin(np.sqrt(np.clip(dE / split, 1e-12, 1)))) if dE > 0.02 * split else np.nan
+    doublet = -1e-8 < dE < 1.05 * split and -1e-6 < s03 < scan[20][2] + 2e-3 and (np.isnan(mixed) or dE > 0.6 * split or abs(mixed - 0.46) < 0.02)
     check('the exact curve and the scan of the notebook', scan[20][2] > 0.69 and scan[40][2] > 0.69
           and 0.36 <= scan[20][0] <= 0.38 and 0.43 <= scan[40][0] <= 0.45 and scan[20][1] > exact[20] + 0.2
-          and scan[40][1] > exact[40] + 0.2 and (broken or abs(s03 - scan[20][2]) < 2e-3),
+          and scan[40][1] > exact[40] + 0.2 and abs(split - 1.17e-5) < 1e-7 and doublet,
           'the exact entropy at the cut of the notebook is %.4f and %.4f at Bx = 0.30, has its largest value %.4f at %.2f '
           'for 20 sites and %.4f at %.2f for 40 sites, and falls to %.4f and %.4f at 0.5; dmrgpy from the ferromagnetic '
-          'guess at Bx = 0.30 on 20 sites gives %.3f with %.2f per site, the %s state' % (
-              scan[20][2], scan[40][2], scan[20][1], scan[20][0], scan[40][1], scan[40][0], exact[20], exact[40], s03, m03,
-              'broken' if broken else 'symmetric'))
+          'guess at Bx = 0.30 on 20 sites gives %.3f with %.2f per site, %.1e above the ground energy, inside the splitting '
+          '%.2e of the two lowest states' % (
+              scan[20][2], scan[40][2], scan[20][1], scan[20][0], scan[40][1], scan[40][0], exact[20], exact[40], s03, m03, dE, split))
     R['scan'] = scan
 
     L = 12
@@ -1019,17 +1026,16 @@ def main():
     sc6 = _s.Spin_Chain(["S=1/2"] * 6)
     sc, h = spin_chain(2)
     wf2 = quiet(sc.get_gs, mode="DMRG")
-    try:
-        wf2.get_bond_entropy(0, 1)
-        fallback = ''
+    try:                         # the state of exact diagonalization has the method in dmrgpy at a3f6035e
+        fallback = '%.5f' % wf2.get_bond_entropy(0, 1)
     except AttributeError as err:
         fallback = str(err)
     site_s = quiet(sc.get_site_entropy, wf2, 0)
     check('the settings of dmrgpy', sc6.maxm == 64 and sc6.nsweeps == 15 and sc6.cutoff == 1e-12 and sc6.dmrg_method == 'TWO_SITE'
-          and "has no attribute 'get_bond_entropy'" in fallback and abs(site_s - LN2) < 1e-6 and 'DMRGROOT' in nb7[0],
+          and ("has no attribute 'get_bond_entropy'" in fallback or fallback == '%.5f' % LN2) and abs(site_s - LN2) < 1e-6 and 'DMRGROOT' in nb7[0],
           'maxm = %d, nsweeps = %d, cutoff %.0e and %s by default, two sites fall back to exact diagonalization and '
-          'get_bond_entropy raises AttributeError, sc.get_site_entropy(wf, 0) gives %.5f, and the notebook finds dmrgpy '
-          'through DMRGROOT' % (sc6.maxm, sc6.nsweeps, sc6.cutoff, sc6.dmrg_method, site_s))
+          'get_bond_entropy gives "%s", sc.get_site_entropy(wf, 0) gives %.5f, and the notebook finds dmrgpy '
+          'through DMRGROOT' % (sc6.maxm, sc6.nsweeps, sc6.cutoff, sc6.dmrg_method, fallback, site_s))
 
     ering = {}
     for L in (16, 18):

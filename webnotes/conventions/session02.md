@@ -90,8 +90,9 @@ signs. A statement that is not on this sheet is checked before a page claims it.
   $(1/3,1/3)$, on the kagome lattice "K" is $(-1/3,1/3)$, and "M" is $(1/2,0)$ on all three.
 - The labeled path takes for each point the copy closest to the point before, so on the honeycomb lattice
   `["G","K","M","G"]` walks to the corner $(-2\pi/3,\,2\pi/3\sqrt3)$. This corner is in the valley of the "K" of
-  `label2k`, at $(0,\,-4\pi/3\sqrt3)$, which is the $K$ of the notes minus $\mathbf b_1$. The default path writes "K"
-  in `BANDLINES.OUT` at the step of $(1/3,1/3)$, the corner $(0,\,4\pi/3\sqrt3)$ that `label2k` calls "K'", and the
+  `label2k`, at $(0,\,-4\pi/3\sqrt3)$, which is the $K$ of the notes minus $\mathbf b_1$. The default path of 0.0.98
+  writes "K" in `BANDLINES.OUT` at the step of $(1/3,1/3)$, the corner $(0,\,4\pi/3\sqrt3)$ that `label2k` calls "K'",
+  and the pyqula of git writes "K'" there since the end of December 2026. The
   recipe test of Session 3 also calls this corner $K$. So a page gives a corner by its coordinates and says which
   name it carries.
 - The default path of `h.get_bands()` in two dimensions is a straight line of 400 steps $s(1,1)$ for the honeycomb and

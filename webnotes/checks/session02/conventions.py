@@ -306,18 +306,19 @@ def main():
     kK = kp[iK][:2] @ Bh
     kd = np.array(gh.get_kpath(None, nk=400, write=True))
     dmarks = open('BANDLINES.OUT').read().split()
+    # the default path wrote "K" at (1/3,1/3) up to 5ac054c2, and writes "K'" there since then, as label2k does
     s3c = (Bh[0] + Bh[1]) / 3
     lblK = np.array(label2k(gh, 'K'), float)[:2] @ Bh
     diff = np.linalg.solve(Bh.T, kK - lblK)
     ok = near(np.abs(honey_f(kK, DELTA)), 0, 1e-12) and near(diff, np.round(diff), 1e-9) and near(kK, lblK, 1e-9)       # the release 0.0.98
     # walks to the corner (-2pi/3, 2pi/3sqrt3) of the same valley
-    ok = ok and near(kd[133][:2], [133 / 400] * 2, 1e-12) and dmarks[3] == 'K' and abs(float(dmarks[2]) - 400 / 3) < 1e-9
+    ok = ok and near(kd[133][:2], [133 / 400] * 2, 1e-12) and dmarks[3] in ('K', "K'") and abs(float(dmarks[2]) - 400 / 3) < 1e-9
     ok = ok and near(s3c, [0, 4 * np.pi / (3 * S3)], 1e-12) and near(lblK, -s3c, 1e-12)
     nK = np.linalg.solve(Bh.T, KN - lblK)
     check('K and K\' of pyqula', ok and near(nK, np.round(nK), 1e-9),
           'get_bands(kpath=["G","K","M","G"]) walks to the corner (%.4f, %.4f), the label2k K at (0, %.4f), '
-          'which is the K of the notes minus b1, while the default path writes "K" in BANDLINES.OUT at the step of (1/3,1/3), '
-          'the corner (0, %.4f) that label2k calls K\'' % (kK[0], kK[1], lblK[1], s3c[1]))
+          'which is the K of the notes minus b1, while the default path writes "%s" in BANDLINES.OUT at the step of (1/3,1/3), '
+          'the corner (0, %.4f) that label2k calls K\'' % (kK[0], kK[1], lblK[1], dmarks[3], s3c[1]))
 
     kc = np.array(geometry.cubic_lattice().get_kpath(None, nk=400, write=False))
     hk_, ehk = H['honeycomb_lattice'].get_bands()

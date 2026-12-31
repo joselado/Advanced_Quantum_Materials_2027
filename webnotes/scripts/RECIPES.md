@@ -464,7 +464,7 @@ velocity = e[1]/np.linalg.norm(q)  # slope of the cone
 the same for every direction of `q`. In units of the lattice constant $\sqrt3$ it is 0.866. The momentum that `hk`
 takes is $\mathbf k\cdot\mathbf a_i/2\pi$, which is why `kr` is built from the lattice vectors. `K` is the point that
 `h.get_bands(kpath=["G","K",...])` calls "K". The other corner, $(\mathbf b_1+\mathbf b_2)/3$, is "K'" there, while
-the default path of `h.get_bands()` names it "K" in `BANDLINES.OUT`, and the slope is the same at both.
+the default path of `h.get_bands()` in the release 0.0.98 names it "K" in `BANDLINES.OUT`. The slope is the same at both.
 
 ## The chain with two sites per cell of (2.13)
 
@@ -1147,9 +1147,11 @@ m = hf.get_vev("mz", nk=40)  # the moments, -1 on both sites
 ```
 
 The loop stays at the saturated ferromagnet, $m=-1$, with the energy 0, while the paramagnet has $-0.296$ per cell and
-is lower. At $U=3.9t$ the same seed goes back to the paramagnet, since the saturated state exists only from $U=4t$. A
-Hamiltonian passed as `mf` is taken whole, with its hoppings, so without `seed.clean()` the first step has twice the
-hopping, and at $U=4.5t$ the loop then ends close to the paramagnet, at $|m|=0.075$, a moment of three k-points. The
+is lower. At $U=3.9t$ the same seed goes back to the paramagnet, since the saturated state exists only from $U=4t$. In
+the release 0.0.98 the matrices of a Hamiltonian passed as `mf` are added to the ones of the loop, so without
+`seed.clean()` the first step has twice the hopping, and at $U=4.5t$ the loop then ends close to the paramagnet, at
+$|m|=0.075$, a moment of three k-points. The pyqula of git takes the seed as the full Hamiltonian of the first step, and
+there the loop reaches $m=-1$ with `seed.clean()` and without it. The
 seed is only the starting point of the loop and not a field that stays, unlike the field of the recipe "A seed field
 that stays in the Hamiltonian", so at $U=2$ with `filling=0.5` the seeds `seed.add_antiferromagnetism(0.5)` and
 `seed.add_antiferromagnetism(0.2)` in place of the Zeeman field give the same antiferromagnet, with the splitting
@@ -1805,8 +1807,8 @@ mirror symmetry of the chain. Without it, as in the notebook, a state and its mi
 so more than a third of the eigenstates have two peaks, one at each side of the center. The fit then gives a smaller
 mean, 0.60, and 0.76 with the release 0.0.98. The notebook takes
 `v*(np.random.random()-0.5)`, which is uniform in $[-v/2,v/2]$, so its `v` is $2W$ for the $w_n\in[-W,W]$ of Section
-9.10b. For this seed `xi_r` is 23 sites, and the seeds 2 and 3 give 21 and 28, near the $\xi\approx26\,(t/W)^2$ of the
-transfer matrix at $E=0$ on the conventions sheet of Session 9. The mean over all the states, `xi_all`, is 7.6, since
+9.10b. For this seed `xi_r` is 23 sites, and the seeds 2 and 3 give 21 and 28 (24, 21 and 29 on git), near the $\xi\approx26\,(t/W)^2$ of the
+transfer matrix at $E=0$ on the conventions sheet of Session 9. The mean over all the states, `xi_all`, is 7.6 (7.8 on git), since
 the states at the band edges are much more localized, so a number that a page quotes says at which energy it is taken,
 and a quantity of one realization is quoted as a range over several seeds.
 

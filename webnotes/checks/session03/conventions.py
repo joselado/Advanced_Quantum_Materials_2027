@@ -157,7 +157,8 @@ def main():
     for m in (0.40, 0.45, 0.50):
         h = haldane(g, 0.1, m)
         hk, B = pc.from_pyqula(h)
-        out.append((m, pc.gap(hk, B, 1, nk=60), pc.chern_links(hk, B, 0, nk=48) if m != 0.45 else np.nan, h.get_chern()))
+        out.append((m, pc.gap(hk, B, 1, nk=60), pc.chern_links(hk, B, 0, nk=48) if m != 0.45 else np.nan,
+                    h.get_chern() if m != 0.45 else np.nan))      # at the closing pyqula raises GapClosedError since be525e35
     ok = abs(out[0][1] - 0.1) < 1e-9 and out[1][1] < 1e-9 and abs(out[2][1] - 0.1) < 1e-9
     ok = ok and abs(out[0][2] - 1) < 1e-9 and abs(out[2][2]) < 1e-9 and abs(out[0][3] - 1) < 1e-6 and abs(out[2][3]) < 1e-6
     check('the closing at imbalance 0.45 with add_haldane(0.1)', ok,

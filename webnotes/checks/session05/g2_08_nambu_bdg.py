@@ -181,7 +181,7 @@ hq = g.get_hamiltonian()
 hq.set_filling(0.2, nk=20)
 x0 = hq.intra[0, 0].real
 shifts = {}
-for kw in ({}, {'nk': 10}):                         # the call without nk, and the default nk=10 of filling.set_average_filling
+for kw in ({}, {'nk': 10}):                         # the call without nk, which was nk=10 up to 5ac054c2 and is finer since 7bc847fb
     hd = geometry.square_lattice().get_hamiltonian()
     hd.set_filling(0.2, **kw)
     shifts[str(kw)] = hd.intra[0, 0].real
@@ -207,8 +207,9 @@ hi = [i for i, s in enumerate(cl) if s.startswith('## Nambu electronic structure
 check('notebook box: the cell is the square lattice with set_filling(0.2,nk=20), setup_nambu_spinor() and the electron weight',
       len(hi) == 1 and 'geometry.square_lattice()' in cl[hi[0] + 1] and 'h.set_filling(0.2,nk=20)' in cl[hi[0] + 1]
       and 'h.setup_nambu_spinor()' in cl[hi[0] + 1] and 'operator="electron"' in cl[hi[0] + 1], hi)
-check('caption: with the default nk=10 the same call adds 2.236, which is mu=-2.24', abs(shifts['{}'] - shifts["{'nk': 10}"]) < 1e-12
-      and abs(shifts['{}'] - 2.236) < 1e-3 and round(-shifts['{}'], 2) == -2.24, round(shifts['{}'], 5))
+check('caption: with nk=10 the same call adds 2.236, which is mu=-2.24, and the call without nk adds this or a value close to 1.866 of nk=100',
+      abs(shifts["{'nk': 10}"] - 2.236) < 1e-3 and (abs(shifts['{}'] - 2.236) < 1e-3 or abs(shifts['{}'] - 1.866) < 0.02),
+      {k: round(v, 5) for k, v in shifts.items()})
 q = np.linspace(0, 2 * np.pi, 600, endpoint=False)
 QX, QY = np.meshgrid(q, q)
 band = 2 * (np.cos(QX) + np.cos(QY)) + x0

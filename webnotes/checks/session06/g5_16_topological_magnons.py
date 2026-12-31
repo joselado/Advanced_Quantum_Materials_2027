@@ -451,9 +451,9 @@ for x in (0.1, -0.1):
         slope[name] = np.sign(np.polyfit(kk_, ee_, 1)[0]) if len(kk_) > 2 and np.ptp(kk_) > 0 else 0
     cellres[x] = (ch, eb.min(), lo_, hi_, slope)
 check('try-it: the cell does not call get_chern, get_chern() after set_filling(0.0) gives 0.0 for both signs since the bands '
-      'start at 0.499, and the branch of each edge in the gap of the ribbon runs the other way for -0.1',
+      'start at 0.499 to 0.500, and the branch of each edge in the gap of the ribbon runs the other way for -0.1',
       len(ih) == 1 and 'get_chern' not in cell and 'h.add_haldane(0.1)' in cell and 'h.set_filling(0.0) ; h.add_onsite(0.5)' in cell
-      and 'ribbon.bulk2ribbon(h,n=20)' in cell and all(abs(cellres[x][0]) < 1e-9 and abs(cellres[x][1] - 0.499) < 1e-3
+      and 'ribbon.bulk2ribbon(h,n=20)' in cell and all(abs(cellres[x][0]) < 1e-9 and abs(cellres[x][1] - 0.4995) < 1e-3
                                                         and cellres[x][3] - cellres[x][2] > 0.5 for x in (0.1, -0.1))
       and all(cellres[0.1][4][e] == -cellres[-0.1][4][e] != 0 for e in ('lower', 'upper'))
       and cellres[0.1][4]['lower'] == -cellres[0.1][4]['upper'],

@@ -244,9 +244,9 @@ statement that is not on this sheet is checked before a page claims it. The chec
 - `h.add_haldane(0.1)` of pyqula is a second-neighbor hopping $t_2=0.0866$, with the gap 0.900 on the honeycomb lattice
   of pyqula, while $DS=0.1$ in `_haldane.hk` gives 1.039, so a page says which one it quotes. `h.get_chern()` counts
   the states below zero energy. The magnon cell of the notebook builds the spinful lattice with `tij=[1.,0.2]` and
-  `add_haldane(0.1)`, then `set_filling(0.0)` and `add_onsite(0.5)`. There the bands start at 0.499, and
-  `h.get_chern()` gives 0.0 for both signs of `add_haldane`. Before `set_filling(0.0)` it gives $\pm1.019$, since zero
-  energy is inside the upper band, and the spinless lower band has $C=+1$ and $-1$ for `add_haldane(0.1)` and
+  `add_haldane(0.1)`, then `set_filling(0.0)` and `add_onsite(0.5)`. There the bands start at 0.499 (0.500 on git), and
+  `h.get_chern()` gives 0.0 for both signs of `add_haldane`. Before `set_filling(0.0)` it gives $\pm1.019$ ($\pm1.450$ on git), a number
+  that depends on the k-mesh, since zero energy is inside the upper band, and the spinless lower band has $C=+1$ and $-1$ for `add_haldane(0.1)` and
   `add_haldane(-0.1)`, with the gap 0.900. A magnon Chern number is computed band by band, or with zero energy moved
   into the gap, as the recipe "The Chern number of a magnon band" does.
 

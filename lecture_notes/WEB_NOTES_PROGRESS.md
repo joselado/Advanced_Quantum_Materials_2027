@@ -328,9 +328,8 @@ Result, the live path works, so every widget has the button "Run live in the bro
   corrections of the PDF to the web, which are in 2.11, 4.5, 4.14, 5.6, 5.9, 6.10, 8.4 and at (9.4).
   The gate is the private build with `--math`, 171 pages and 17021 math fragments with 0 errors, `lint.py` with 0 hits,
   `layout.py` with 0 findings on the 136 pages, and the button "Run live in the browser" of the ten widgets pressed in
-  Chrome. `build.py --verify` gives 113 of 124 OK with pyqula at b217ed96. The 11 others fail in the same way on
-  e2052ee, so this pass did not cause them. Ten of them pass with pyqula at 5ac054c2, so they need a repair for the
-  changes of pyqula since then. The last one, `checks/session07/conventions.py`, fails with both versions in its DMRG
-  part (the scan of the notebook at Bx=0.30), and its cause is not known.
+  Chrome. `build.py --verify` gave 113 of 124 OK with pyqula at b217ed96, and the 11 others failed in the same way on
+  e2052ee. They are repaired on 2027-01-01, and all 124 pass. The 11 also pass with pyqula at 5ac054c2. The causes are new
+  defaults and corrected behavior of pyqula and dmrgpy, listed in `webnotes/conventions/PYQULA_VERSIONS.md`.
   The build to `docs/notes/` and the commit are of 2027-01-01, on the word of the lecturer, and the push is left to the
   lecturer. After the push the zip of the web notes has to be made again (`webnotes/README.md`).

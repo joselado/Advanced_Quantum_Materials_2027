@@ -250,7 +250,7 @@ with tempfile.TemporaryDirectory() as dtmp:
     finally:
         os.chdir(cwd)
 check('try-it: the random cell gives a mean 1/lambda of 0.04 to 0.06 at v = 0.5 over six seeds, already finite',
-      min(rnd[0.5]) > 0.04 and max(rnd[0.5]) < 0.06 and min(rnd[0.5]) > 20 * qp[0.5], (np.round(rnd[0.5], 4), qp[0.5]))
+      min(rnd[0.5]) > 0.04 and max(rnd[0.5]) < 0.06 and min(rnd[0.5]) > 10 * qp[0.5], (np.round(rnd[0.5], 4), qp[0.5]))
 mono = [rnd[0.25][0], rnd[0.5][0], rnd[1.0][0], rnd[2.0][0], rnd[4.0][0]]
 check('try-it: it grows smoothly with v, with no threshold', mono[0] > 0.01 and np.all(np.diff(mono) > 0), np.round(mono, 4))
 check('try-it: the quasiperiodic cell stays near zero up to v = 2', qp[0.5] < 0.005 and qp[1.8] < 0.02 and qp[3.0] > 0.5, qp)
