@@ -135,8 +135,12 @@ Which lattice has $\sigma_{xy}\neq 0$?
     This is false. This lattice has the Haldane coupling $0.1$ and also a staggered potential of $0.8$. The two kinds of spots do not look the same, but the integral over each kind has the same size, so they cancel. The potential is larger than $0.45$, half of the gap $0.9$ that the Haldane coupling opens. At this value the gap closes at one Dirac point, and the integer changes from $1$ to $0$.
 :::
 
-::: {.widget name="berrysigma"}
-Move the staggered potential $M$ and the chemical potential $\mu$. The model is the honeycomb lattice with the Haldane coupling `h.add_haldane(0.1)`, which we build in Section [3.10](#sec-3-10). Alone it gives the mass $m_H=0.45t$ and the same sign of the curvature at all the corners of the zone. When $M$ grows, the gap closes at three of the six corners at $M=m_H$, and after it the curvature there has the opposite sign. The plateau of $\sigma_{xy}$ then goes from $1$ to $0$. The map does not depend on $\mu$. It is in units where its average over the zone is the Chern number, and the color stops at $\pm5$, since close to the transition the peak is narrow and very high. The Hall conductivity is at $k_BT=0.02t$. The exercise *Topological phase transitions in the bulk* of `session3.ipynb` goes through this transition with a smaller Haldane coupling.
+::: {.widget name="berrysigma" title="Berry curvature and Hall conductivity"}
+When the staggered potential $M$ grows, the gap closes and the Berry curvature changes its sign at three corners of the zone. The plateau of the Hall conductivity then goes from $e^2/h$ to zero.
+
+$$\begin{aligned}H&=-t\sum_{\langle ij\rangle}c_i^\dagger c_j+i\,t_2\sum_{\langle\langle ij\rangle\rangle}\eta_{ij}\,c_i^\dagger c_j\\&\quad +M\sum_i\xi_i\,c_i^\dagger c_i\end{aligned}$$
+
+The sign $\eta_{ij}$ is $+1$ when the second-neighbor path from $j$ to $i$ turns right and $-1$ when it turns left, and $\xi_i=\pm1$ on the two sublattices. We use $t_2=0.087t$. The model is the honeycomb lattice with the Haldane coupling `h.add_haldane(0.1)`, which we build in Section [3.10](#sec-3-10). Alone it gives the mass $m_H=0.45t$ and the same sign of the curvature at all the corners of the zone. When $M$ grows, the gap closes at three of the six corners at $M=m_H$, and after it the curvature there has the opposite sign. The plateau of $\sigma_{xy}$ then goes from $1$ to $0$. The map does not depend on $\mu$. It is in units where its average over the zone is the Chern number, and the color stops at $\pm5$, since close to the transition the peak is narrow and very high. The Hall conductivity is at $k_BT=0.02t$. The exercise *Topological phase transitions in the bulk* of `session3.ipynb` goes through this transition with a smaller Haldane coupling.
 :::
 
 :::: problem

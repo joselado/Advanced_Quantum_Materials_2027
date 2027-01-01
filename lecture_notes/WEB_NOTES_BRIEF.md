@@ -61,6 +61,10 @@ their results, the figure of the result, the lab box, the quizzes, the problem, 
 - A sign is claimed only after you checked the convention with a number. The Berry curvature of the notes is
   $\Omega_n=-2\,\mathrm{Im}\langle\partial_{k_x}u_n|\partial_{k_y}u_n\rangle$, and the usual link-variable plaquette
   phase is minus this. The overall sign of $\sigma_{xy}$ is a convention.
+- A widget has a short title, `title="..."`, and one or two sentences above its sliders, at most 40 words. Everything else goes to the second paragraph of
+  the block, which is shown in a fold below the plots.
+  Between the two goes the Hamiltonian that is computed, as a `$$...$$` paragraph of its own, when it fits in three lines
+  of a phone. Check the formula against the code with its eigenvalues.
 
 ## What went wrong in Session 3
 

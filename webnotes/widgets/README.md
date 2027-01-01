@@ -153,7 +153,12 @@ and the status line says that the live run needs a connection.
 1. Write `defs/ID.py` and test `compute` for a few values on the machine.
 2. Run `python3 webnotes/widgets/precompute.py ID`. A calculation with PyQula runs on Triton, with a batch script that stays local, one array
    task per widget. Copy `precompute.py`, `defs/` and this script there, submit, and copy `data/ID.json` back.
-3. Write `blocks/ID.md` and paste it at the end of the section.
+3. Write `blocks/ID.md` and paste it at the end of the section. It has a short title, `title="Hofstadter butterfly"`. After the first paragraph comes the Hamiltonian that the widget computes, as a `$$...$$` paragraph of its own with at most three short lines and the symbols of the sliders. It stays above the sliders, and a longer one goes to the fold. The first paragraph has one or two sentences, at most 40 words,
+   that say what the plot shows and what to look for. It is the only text above the sliders. Everything else, such as
+   the model, the parameters, the broadening and the exercise of the notebook, goes to a second paragraph, which
+   `notes.js` puts in the fold "More about this plot" below the plots. The build stops on a longer text. This is a
+   rule of the lecturer of 2027-01-01, so that one can look at the plots, move the sliders, read a couple of
+   sentences and understand what it is.
 4. Build privately, `python3 webnotes/build.py --out DIR`, and look at the widget in a browser, with the button too.
    For a first look `precompute.py --some 6 ID` computes six points, and a build of `docs/` refuses such a file.
    In a preview the points of a map that are not computed are grey.

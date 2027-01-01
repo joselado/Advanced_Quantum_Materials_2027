@@ -641,6 +641,16 @@ def copy_widgets(outputs):
     notes.js loads. The JSON is made by widgets/precompute.py."""
     import hashlib
     ids = sorted({m for t in outputs.values() for m in re.findall(r'data-widget="([^"]+)"', t)})
+    for t in outputs.values():                         # the text above the sliders is one or two short sentences
+        for wid, text in re.findall(r'data-widget="([^"]+)".*?<p>(.*?)</p>', t, re.S):
+            text = re.sub(r'<[^>]+>', '', re.sub(r'\\\(.*?\\\)', 'x', text, flags=re.S)).strip()
+            n, k = len(text.split()), len(re.findall(r'[.?](?=\s+[A-Z]|$)', text))
+            title = re.search(r'data-widget="%s">\s*<div class="widget-label">.*?</div>\s*<div class="widget-title">' % wid, t, re.S)
+            if not title:
+                check.ERRORS.append(f'widget {wid}: the block has no title="..."')
+            if n > 40 or k > 2:
+                check.ERRORS.append(f'widget {wid}: the first paragraph has {k} sentences and {n} words, and the limit is 2 and 40. '
+                                    'Put the rest in a second paragraph, which goes to the fold below the plots')
     for wid in ids:
         py = os.path.join(HERE, 'widgets', 'defs', wid + '.py')
         js = os.path.join(HERE, 'widgets', 'data', wid + '.json')

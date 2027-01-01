@@ -507,6 +507,11 @@
   // ----- one widget -----
   function initWidget(root) {
     var id = root.getAttribute('data-widget');
+    // The first paragraph of the block stays above the sliders. The other ones go to a fold below the plots.
+    var more = document.createElement('details'), ps = Array.prototype.filter.call(root.children, function (c) { return c.tagName === 'P'; });
+    more.className = 'widget-code widget-more';
+    more.innerHTML = '<summary>More about this plot</summary>';
+    ps.slice(1).forEach(function (q) { more.appendChild(q); });
     var box = document.createElement('div');
     box.className = 'widget-ui';
     root.appendChild(box);
@@ -515,12 +520,13 @@
     var readout = document.createElement('p'); readout.className = 'widget-text';
     readout.setAttribute('role', 'status'); readout.setAttribute('aria-live', 'polite');
     var actions = document.createElement('div'); actions.className = 'widget-actions';
-    var live = document.createElement('button'); live.type = 'button'; live.className = 'widget-live';
+    var live = document.createElement('button'); live.type = 'button'; live.className = 'widget-live'; live.hidden = true;
     var say = document.createElement('span'); say.className = 'widget-status';
     var code = document.createElement('details'); code.className = 'widget-code';
     code.innerHTML = '<summary>Show the Python code</summary><pre><code></code></pre>';
     actions.appendChild(live); actions.appendChild(say);
     box.appendChild(controls); box.appendChild(plots); box.appendChild(readout); box.appendChild(actions);
+    if (ps.length > 1) box.appendChild(more);
     box.appendChild(code);
     plots.textContent = 'Loading the curves.';
 
@@ -615,12 +621,11 @@
         inputs.push(inp); outputs.push(out);
       });
       var seconds = meta.pyqula ? 25 : 8;
-      live.textContent = 'Run live in the browser';
+      live.hidden = false; live.textContent = 'Run live in the browser';
       live.title = 'Loads Python (Pyodide) from the CDN, about ' + seconds + ' s the first time';
-      say.textContent = 'The curves are precomputed on the grid of the sliders.';
+      say.textContent = data.map ? 'A tap on the map moves the sliders.' : '';
       if (meta.live === false) {                     // a calculation that does not run in the browser
         live.hidden = true;
-        say.textContent = 'The results are computed in advance for all the values of the sliders.';
       }
       if (meta.partial) say.textContent = 'Preview, with ' + meta.partial[0] + ' of ' + meta.partial[1] + ' points computed.';
       live.addEventListener('click', function () {

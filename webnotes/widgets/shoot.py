@@ -10,6 +10,7 @@ import asyncio
 import base64
 import json
 import os
+import shutil
 import socket
 import subprocess
 import tempfile
@@ -23,8 +24,9 @@ async def shoot(a):
     with socket.socket() as s:                         # a free port, so that several runs can go together
         s.bind(('127.0.0.1', 0))
         port = s.getsockname()[1]
+    profile = tempfile.mkdtemp()
     chrome = subprocess.Popen(['google-chrome', '--headless=new', '--no-sandbox', '--hide-scrollbars',
-                               f'--remote-debugging-port={port}', f'--user-data-dir={tempfile.mkdtemp()}', 'about:blank'],
+                               f'--remote-debugging-port={port}', f'--user-data-dir={profile}', 'about:blank'],
                               stderr=subprocess.DEVNULL)
     try:
         for _ in range(100):
@@ -92,6 +94,8 @@ async def shoot(a):
         print('page', await ev('document.documentElement.scrollWidth'), 'px wide in a window of', a.width, 'px, errors:', errors or 'none')
     finally:
         chrome.terminate()
+        chrome.wait()
+        shutil.rmtree(profile, ignore_errors=True)
 
 
 if __name__ == '__main__':

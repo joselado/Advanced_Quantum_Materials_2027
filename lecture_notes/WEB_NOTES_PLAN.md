@@ -355,6 +355,16 @@ as the notebook box of the notes with a different title.
 
 ## Where the widgets and simulations plug in
 
+Above the sliders of a widget there are a short title and only one or two sentences, locked by the lecturer on 2027-01-01 ("a very short
+summary in 1-2 sentences that one can read, and then if there are more details can go below, so that one can just look at
+the pictures with the sliders, read a couple sentences, and understand what is that"). They say what the plot shows and
+what to look for. The model, the parameters and the exercise of the notebook go to a second paragraph, which is shown in
+a fold below the plots. The build stops when the first paragraph has more than two sentences or 40 words.
+Between the two sentences and the sliders comes the Hamiltonian that is computed, when it is short enough, asked by the
+lecturer on the same day ("it would also be nice to add the Hamiltonian that it's computed in each case, if it is short
+enough"). It is a formula of its own with at most three lines that fit in a phone of 390 px, with the symbols of the
+sliders. Symbols that are not on the sliders are defined at the start of the fold.
+
 The lecturer chose Pyodide, meaning that the calculation runs in the browser with the Python
 of the course. A widget is a block of the Markdown page with the pyqula code that computes it
 and the parameters the student can move.

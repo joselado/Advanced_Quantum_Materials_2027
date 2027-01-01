@@ -443,7 +443,17 @@ function Widget(d)
   local out = {
     pandoc.Div({ pandoc.Plain({ pandoc.Str('Interactive') }) }, pandoc.Attr('', { 'widget-label' })),
   }
-  for _, b in ipairs(d.content) do out[#out + 1] = b end
+  local title = d.attributes['title']
+  if title and title ~= '' then
+    out[#out + 1] = pandoc.Div({ pandoc.Plain({ pandoc.Str(title) }) }, pandoc.Attr('', { 'widget-title' }))
+  end
+  for _, b in ipairs(d.content) do
+    -- a paragraph with only a formula is the Hamiltonian of the widget, which stays above the sliders
+    if b.t == 'Para' and #b.content == 1 and b.content[1].t == 'Math' then
+      b = pandoc.Div({ pandoc.Plain(b.content) }, pandoc.Attr('', { 'widget-ham' }))
+    end
+    out[#out + 1] = b
+  end
   out[#out + 1] = pandoc.RawBlock('html', '<noscript><p class="widget-nojs">This widget needs JavaScript.</p></noscript>')
   return pandoc.Div(out, pandoc.Attr('', { 'widget' }, { { 'data-widget', id } }))
 end

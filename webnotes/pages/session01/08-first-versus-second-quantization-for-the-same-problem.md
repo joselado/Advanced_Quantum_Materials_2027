@@ -132,8 +132,12 @@ Run the loop over the lengths and look at the energy panel. Check that the level
 
 We will use two software tools in all sessions. The first one is **PyQula**, which is a Python library for tight-binding and mean-field calculations, topological properties and spectral functions, and which we use through the Jupyter notebooks of the course. The second one is **Quantum Lattice**, which is a graphical interface built on PyQula that does not need any coding. Both are open source, and it is useful to have both open next to these notes.
 
-::: {.widget name="island"}
-Move the number of sites $N$ of the finite chain. The lowest state has no node, and each higher state has one node more, as for a particle in a box. The dashed curve is the box wavefunction, and the PyQula result lies exactly on top of it. Note that the level spacing shrinks when $N$ grows, which is how the band of the infinite chain emerges in Session 2.
+::: {.widget name="island" title="A finite chain"}
+The lowest states of a chain with $N$ sites look like the ones of a particle in a box. The levels come closer when $N$ grows.
+
+$$H=-t\sum_n\left(c_n^\dagger c_{n+1}+\text{h.c.}\right)$$
+
+The lowest state has no node, and each higher state has one node more, as for a particle in a box. The dashed curve is the box wavefunction, and the PyQula result lies exactly on top of it. Note that the level spacing shrinks when $N$ grows, which is how the band of the infinite chain emerges in Session 2.
 :::
 
 ::: comesback

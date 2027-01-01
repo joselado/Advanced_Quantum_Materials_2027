@@ -182,8 +182,12 @@ Put the second neighbor hopping in the second place of `tij`, for example `tij=[
 
 The computational tool of the whole course is `pyqula`, a Python package that computes band structures such as this one in 1D, 2D, 3D and higher dimensions. It is installed with `pip install pyqula`, and the notebook is the place where you run the code of this section yourself.
 
-::: {.widget name="chainband"}
-Move the second-neighbor hopping $t_2$, which is $\eta$ in [(2.9)](#eq-2-9). For small $t_2$ the band keeps one minimum and one maximum, as for $t_2=0$ (dashed). Above $t_2=t/4$ the point $\varphi=\pi$ becomes a local minimum, and two new maxima appear next to it. Each extremum gives a Van Hove singularity in the density of states of Section [2.9](#sec-2-9).
+::: {.widget name="chainband" title="Second-neighbor hopping in the chain"}
+A second-neighbor hopping $t_2$ changes the shape of the band of the chain. Above $t_2=t/4$ two new maxima appear.
+
+$$\begin{aligned}H&=-t\sum_n\left(c_n^\dagger c_{n+1}+\text{h.c.}\right)\\&\quad -t_2\sum_n\left(c_n^\dagger c_{n+2}+\text{h.c.}\right)\end{aligned}$$
+
+The hopping $t_2$ is $\eta$ in [(2.9)](#eq-2-9). For small $t_2$ the band keeps one minimum and one maximum, as for $t_2=0$ (dashed). Above $t_2=t/4$ the point $\varphi=\pi$ becomes a local minimum, and two new maxima appear next to it. Each extremum gives a Van Hove singularity in the density of states of Section [2.9](#sec-2-9).
 :::
 
 ::: comesback
