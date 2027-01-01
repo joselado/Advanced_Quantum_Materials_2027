@@ -121,6 +121,10 @@ Here $t$ is the hopping of the electrons $c$, and $\gamma_K$ mixes them with $f$
     This is false. The bands are the same as in the insulator, with $\gamma_K=0.6\,t$, but there are only $0.6$ particles per $k$ and spin. The lower band holds one, so it is not full, and the Fermi level cuts it at $-0.37\,t$. This is a metal.
 :::
 
+::: {.widget name="kondospectral"}
+Move the hybridization $\gamma_K$ of [(8.21)](#eq-8-21) and the hopping $\chi$ of the spinons of [(8.15)](#eq-8-15), or tap a point of the map. We take the chain, where the conduction band is $-2t\cos k$ and the spinon band is $2\chi\cos k$. The color is the weight of the conduction electrons, with a broadening of $0.1\,t$, and ARPES measures the part below the Fermi level. For $\chi=0$ every $\gamma_K>0$ gives a gap. For $\chi<0$ the spinon band grows with $k$ as the conduction band does, and the indirect gap closes at $\chi=-\gamma_K^2/4t$. For $\chi>0$ the two bands have opposite slopes, and the gap becomes larger with $\chi$. Here $\gamma_K$ and $\chi$ are two free parameters, and we do not compute them self-consistently. The exercise *Quantum magnetism in the Kondo lattice* of `session8.ipynb` computes this weight on the triangular lattice.
+:::
+
 :::: problem
 Take the Kondo lattice on a chain, with $\varepsilon_k=-2t\cos k$, $t=1$ and $\gamma_K=0.6$. Compute the indirect gap between the two bands of [(8.21)](#eq-8-21), and compare it with $\gamma_K^2/t$.
 
@@ -135,10 +139,6 @@ so the indirect gap is $2(\sqrt{t^2+\gamma_K^2}-t)$, which is $2(\sqrt{1.36}-1)=
 
 ::: {.tryit notebook="session8.ipynb" cell="Spinon dispersion in the Kondo lattice"}
 Increase the spinon hopping `J` between the Kondo sites in the three panels. The flat band of the local moments should acquire a dispersion, and with `JK=0.5` the two bands already overlap in energy at `J=0.025`, so the gap between them closes. Then increase `JK` to `1.0` and check that the gap stays open for the three values of `J`.
-:::
-
-::: {.widget name="kondobands"}
-Move the hybridization $\gamma_K$ of [(8.21)](#eq-8-21) for a one-dimensional chain, per spin. The conduction band is $-2t\cos k$ and the $f$ level is flat at zero energy. At $\gamma_K=0$ the two bands cross at the Fermi level, and the system is a metal. For $\gamma_K>0$ the bands repel, the lower band is full, and for small $\gamma_K$ the indirect gap grows roughly as $\gamma_K^2/t$.
 :::
 
 ::: comesback

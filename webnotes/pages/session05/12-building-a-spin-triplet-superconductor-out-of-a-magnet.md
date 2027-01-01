@@ -1,6 +1,6 @@
 ## Building a spin-triplet superconductor out of a magnet {#sec-5-12 number="5.12"}
 
-Since spin-triplet order is so fragile, how could we ever build one on purpose? We will now see that an exchange field moves the bands of the two spins apart. A pair of opposite spins then costs an energy $2h$, while a pair of two $\uparrow$ electrons costs nothing. With an attraction, the pairing of equal spins, which is odd in $k$, can then win, and on a ribbon this state has modes at its edges.
+Since spin-triplet order is so fragile, how could we ever build one on purpose? We will now see that an exchange field moves the band structures of the two spin channels apart. A pair of opposite spins then costs an energy $2h$, while a pair of two $\uparrow$ electrons costs nothing. With an attraction, the pairing of equal spins, which is odd in $k$, can then win, and on a ribbon this state has modes at its edges.
 
 ::: {.recall eq="5.12"}
 This is the triplet line of the classification of Section [5.11](#sec-5-11). A pairing that is symmetric in spin, such as a pair of two $\uparrow$ electrons, has to be odd in $\mathbf k$. The other line of the same classification is the spin singlet, which is antisymmetric in spin and even in $\mathbf k$.
@@ -15,7 +15,7 @@ If we solve it self-consistently at the mean-field level, the pairing amplitude 
 The pairing that survives is spin-triplet once the exchange field is of the order of the smallest quasiparticle energy of the singlet, or, at weak coupling, when only one spin band crosses the Fermi level. The reason is that the exchange field explicitly splits the $\uparrow$ and $\downarrow$ Fermi surfaces, and in this way it suppresses the singlet channel, which needs them to be degenerate. Physically, s-wave singlet pairing is usually the leading instability because it can gap the *entire* Fermi surface, which gives the largest condensation energy. When the exchange field suppresses this channel, a different pairing channel becomes the leading instability instead, which here is the odd-parity, spin-triplet channel, which is effectively p-wave.
 
 ::: key
-An exchange field $h$ shifts the bands of the two spins in opposite directions,
+An exchange field $h$ shifts the band structures of the two spin channels in opposite directions,
 
 $$\varepsilon_{\uparrow,\downarrow}(k) = \varepsilon(k) \mp h.$$
 
@@ -30,7 +30,7 @@ $$\varepsilon_\downarrow(-k_{F\uparrow}) = \varepsilon(k_{F\uparrow}) + h = 2h.$
 So the partner is $2h$ above the Fermi level, and the two electrons of the pair cannot both sit at the Fermi level. A pair of two $\uparrow$ electrons at $k_{F\uparrow}$ and $-k_{F\uparrow}$ has $\varepsilon_\uparrow=0$ for both, so it pays nothing. For the chain of the figure below, $\varepsilon(k)=-2t\cos k-\mu$ with $t=1$, $\mu=0$ and $h=0.6$, the Fermi momenta are $k_{F\uparrow}=1.875$ and $k_{F\downarrow}=1.266$, and the partner sits at $2h=1.2$.
 :::
 
-![A chain with an exchange field $h$, computed with pyqula for $t=1$, $\mu=0$ and $h=0.6$, with the energy in units of $t$ and the momentum in units of the inverse lattice constant. The bands of the two spins are shifted by $\mp h$, so their Fermi momenta differ. A pair of two $\uparrow$ electrons sits on one Fermi surface. Look at the open circle at $-k_{F\uparrow}$, the $\downarrow$ partner of an $\uparrow$ electron at $k_{F\uparrow}$, which sits $2h=1.2$ above the Fermi level.](figures/web/session05/spin_split_pairing.svg){#sch:s05:spin_split_pairing alt="Two cosine bands for spin up and spin down, shifted in energy, with the Fermi points of each marked, an arrow between the two Fermi points of spin up, and an arrow of size 2h from the Fermi level up to the spin-down band at minus the Fermi momentum of spin up." script="g3_exchange_chain_bands.py"}
+![A chain with an exchange field $h$, computed with pyqula for $t=1$, $\mu=0$ and $h=0.6$, with the energy in units of $t$ and the momentum in units of the inverse lattice constant. The band structures of the two spin channels are shifted by $\mp h$, so their Fermi momenta differ. A pair of two $\uparrow$ electrons sits on one Fermi surface. Look at the open circle at $-k_{F\uparrow}$, the $\downarrow$ partner of an $\uparrow$ electron at $k_{F\uparrow}$, which sits $2h=1.2$ above the Fermi level.](figures/web/session05/spin_split_pairing.svg){#sch:s05:spin_split_pairing alt="Two cosine bands for spin up and spin down, shifted in energy, with the Fermi points of each marked, an arrow between the two Fermi points of spin up, and an arrow of size 2h from the Fermi level up to the spin-down band at minus the Fermi momentum of spin up." script="g3_exchange_chain_bands.py"}
 
 The chain shows the energy argument in its simplest form. The same argument holds in two dimensions, where each spin has its own Fermi surface. There the most interesting feature of this state appears when we put it on a finite ribbon instead of an infinite plane. The bulk spectrum is gapped, as we expect for a superconductor, but the edges of the ribbon have gapless excitations. A superconductor that is fully gapped in the bulk and gapless at the edge is a signature that we already know from Session 3 and Session 4, through the bulk-boundary correspondence of Section [3.7](#sec-3-7). These edge modes have a topological origin. They are tied to a finite Chern number of the BdG band structure, in the same way as the edge states of a Chern insulator are tied to its Chern number [(3.4)](#eq-3-4).
 
@@ -67,15 +67,15 @@ with the upper sign for $\uparrow$. Why does $h$ suppress $s$-wave singlet pairi
 ::: quiz
 Each plot shows the bands of a chain with $\mu=-1.5t$ and an exchange field $h$. Blue is spin $\uparrow$ and red is spin $\downarrow$. In which chain can only $\uparrow\uparrow$ pairs form at the Fermi level?
 
-- [ ] ![The bands of the two spins against k, a blue band and a red band slightly above it, both crossing zero energy.](figures/web/session05/g3_quiz_exch_both.svg)
+- [ ] ![The band structure in the two spin channels against k, a blue band and a red band slightly above it, both crossing zero energy.](figures/web/session05/g3_quiz_exch_both.svg)
 
     This is false. Here $h=0.2t$, and both bands cross $E=0$, at $k_{F\uparrow}=0.863$ and $k_{F\downarrow}=0.555$. So $\downarrow\downarrow$ pairs can also form at the Fermi level, and an $\uparrow\downarrow$ pair has the mismatch $2h=0.4t$.
 
-- [ ] ![The bands of the two spins against k, a red band that crosses zero energy and a blue band that stays above zero.](figures/web/session05/g3_quiz_exch_down.svg)
+- [ ] ![The band structure in the two spin channels against k, a red band that crosses zero energy and a blue band that stays above zero.](figures/web/session05/g3_quiz_exch_down.svg)
 
     This is false. Here $h=-1.2t$, a field in the opposite direction, and only the $\downarrow$ band crosses $E=0$. The bottom of the $\uparrow$ band is $0.7t$ above the Fermi level, so the pairs at the Fermi level are $\downarrow\downarrow$ pairs.
 
-- [x] ![The bands of the two spins against k, a blue band that crosses zero energy and a red band that stays above zero.](figures/web/session05/g3_quiz_exch_up.svg)
+- [x] ![The band structure in the two spin channels against k, a blue band that crosses zero energy and a red band that stays above zero.](figures/web/session05/g3_quiz_exch_up.svg)
 
     This is true. Here $h=1.2t$, and only the $\uparrow$ band crosses $E=0$, at $k_{F\uparrow}=1.420$. The bottom of the $\downarrow$ band is $0.7t$ above the Fermi level, so every electron at the Fermi level has spin $\uparrow$.
 :::

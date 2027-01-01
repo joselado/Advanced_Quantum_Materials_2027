@@ -48,8 +48,12 @@ One system has a field and Landau levels, and the other has no field. Why do we 
     This is true. A phase is defined by what cannot change without closing the gap. The Chern number is the same for both, and with it the chiral edge state. The field is only one of the two routes to it.
 :::
 
+::: {.widget name="halltochern"}
+Move $\nu$ from the Chern insulator to the quantum Hall state. The field is $\nu B$ on every bond, the Haldane coupling is $0.07\,t\,(1-\nu)$ and the onsite energy is $-0.2\,t\,\nu$. The gap of the bulk never closes and $C=1$ on the whole path, so the two ends are the same phase. One chiral branch stays at each edge. The second plot compares the bulk states of this ribbon of width 20 with the infinite lattice. The exercise *Topological equivalence between the Quantum Hall state and a Chern insulator* of `session4.ipynb` draws the ribbon at six values of $\nu$.
+:::
+
 ::: {.tryit notebook="session4.ipynb" cell="Topological equivalence between the Quantum Hall state and a Chern insulator"}
-Run the cell, which interpolates between the Chern insulator at `nu = 0` and the quantum Hall state at `nu = 1`. The cell follows the straight line $\nu H_\mathrm{QH}+(1-\nu)H_\mathrm{C}$ between the two. Follow the branch that crosses the gap in the first panel. It stays connected to the edge branch of the last panel, and it does not disappear at any step of the path. Only $H_\mathrm{QH}$ carries the Peierls phases, so this line keeps the gap open in the gauge of pyqula, but not in every gauge.
+Run the cell, which goes from the Chern insulator at `nu = 0` to the quantum Hall state at `nu = 1`. The field grows as $\nu$ and the Haldane coupling decreases as $1-\nu$, so the field is uniform at every step. Follow the branch that crosses the gap in the first panel. It stays connected to the edge branch of the last panel, and it does not disappear at any step of the path. Then make the ribbon wider with `W`, and the gap of the bulk stays open. Note that the sum $\nu H_\mathrm{QH}+(1-\nu)H_\mathrm{C}$ of the two matrices is another path. It does not describe a uniform field, and in a wide ribbon its gap closes.
 :::
 
 ::: comesback

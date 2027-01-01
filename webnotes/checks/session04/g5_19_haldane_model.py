@@ -78,7 +78,11 @@ H_chern.add_haldane(0.07)
 central = np.abs(g.y) < 0.5 * np.max(g.y)
 closest = []
 for nu in np.linspace(0., 1., 11):
-    hk = (H_hall * nu + H_chern * (1 - nu)).get_hk_gen()
+    h = g.get_hamiltonian(has_spin=False)
+    h.add_haldane(0.07 * (1 - nu))
+    h.add_orbital_magnetic_field(0.01 * nu)
+    h.add_onsite(-0.2 * nu)
+    hk = h.get_hk_gen()
     e_min = 10.
     for kk in np.linspace(-0.5, 0.5, 41):
         e, v = np.linalg.eigh(np.array(hk([kk, 0., 0.])))
@@ -130,11 +134,11 @@ check('path of the text: no bulk state closer to zero energy than 0.135 at zero 
       min(gaps) > 0.13 and abs(gaps[0] - 0.135) < 0.001 and abs(gaps[5] - 0.404) < 0.001 and abs(gaps[-1] - 0.198) < 0.001
       and all(r[1] == ((1,), (-1,)) for r in two_step), (np.round(gaps, 3), sorted(set(r[1] for r in two_step))))
 
-# the notebook takes instead the straight line nu H_QH + (1 - nu) H_C, where only H_QH carries the Peierls phases, so the
+# the notebook had until 2027-01-01 the straight line nu H_QH + (1 - nu) H_C, where only H_QH carries the Peierls phases, so the
 # Hamiltonians in between are not a uniform field, and the line depends on the gauge of H_QH. Moving the ribbon of H_QH
 # by 40 in y before the field is added changes the vector potential by a constant, a pure gauge change: the spectrum of
 # H_QH alone is the same up to a shift of k by -0.01 * 3 * 40 = -1.2, so -0.2 of the zone, and its gap stays at 0.198.
-# The straight line then closes the gap near nu = 0.5. This backs the sentence of the try-it box.
+# The straight line then closes the gap near nu = 0.5. This backs the last sentences of the try-it box.
 g_moved = geometry.honeycomb_armchair_ribbon(20)
 g_moved.y = g_moved.y + 40.
 g_moved.xyz2r()
@@ -211,7 +215,7 @@ check('topological domains: the halves have C = +2 and -2, with 4 branches acros
 # "Build the Haldane model and a quantum Hall ribbon, follow the straight line between the two Hamiltonians, and watch
 # the bulk gap and the edge branches of the ribbon", rewritten to match the cell "Topological equivalence between the
 # Quantum Hall state and a Chern insulator" by the rule of the coordinator. The code cell under that heading builds the
-# two Hamiltonians on one armchair ribbon, takes H_hall*nu + H_chern*(1-nu), and plots the bands colored by the position,
+# two Hamiltonians on one armchair ribbon, changes the field, the Haldane coupling and the shift with nu (since 2027-01-01), and plots the bands colored by the position,
 # with no Chern number. The bulk gap along this line is the check above, no bulk state closer than 0.198.
 import json  # noqa: E402
 nb = json.load(open(os.path.join(HERE, '..', '..', '..', 'jupyter-notebooks', 'session4.ipynb'), encoding='utf-8'))
@@ -224,8 +228,8 @@ page = open(os.path.join(HERE, '..', '..', 'pages', 'session04',
 box = page.split('::: notebookbox', 1)[1].split('\n:::', 1)[0]
 check('decided on 2026-11-22, the notebook box: the cell builds a ribbon in a field and the Haldane model on the same ribbon, '
       'follows the straight line and plots the bands with the position, and computes no Chern number',
-      cells[head[0] + 1]['cell_type'] == 'code' and 'honeycomb_armchair_ribbon' in code and 'H_hall.add_orbital_magnetic_field' in code
-      and 'H_chern.add_haldane' in code and 'H = H_hall*nu + H_chern*(1-nu)' in code and 'operator="yposition"' in code
+      cells[head[0] + 1]['cell_type'] == 'code' and 'honeycomb_armchair_ribbon' in code and 'H.add_orbital_magnetic_field(0.01*nu)' in code
+      and 'H.add_haldane(0.07*(1-nu))' in code and code.index('add_haldane') < code.index('add_orbital') and 'H.add_onsite(-0.2*nu)' in code and 'operator="yposition"' in code
       and 'get_chern' not in code and 'Chern number' not in box.split('"topological domains"')[0]
       and 'follow the straight line between the two Hamiltonians' in box, 'cell %d' % (head[0] + 1))
 print('all checks of page 19 hold')

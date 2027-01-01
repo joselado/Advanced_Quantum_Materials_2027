@@ -151,6 +151,10 @@ Each picture is the density $2\pi\ell_B^2\rho$ of $20$ electrons against the rad
     This is false. The density is flat at $1/3$ down to the origin, with no dip. This is the Laughlin state with $m=3$ and no quasihole, and the bump near $9\,\ell_B$ is the edge of the droplet.
 :::
 
+::: {.widget name="laughlinholes"}
+Move the exponent $m$ and the number $p$ of quasiholes at the origin, which put the factor $\prod_i z_i^{\,p}$ in the Laughlin state. We sample the state of $40$ electrons with Monte Carlo. The map is $2\pi\ell_B^2$ times the density, and the dashed circle has the area of $p$ flux quanta. The curve is the number of electrons that the holes remove from a disc of radius $R$. Away from the holes it is flat at $p$ for $m=1$, and it oscillates around $p/m$ for $m=3$ and $5$. At the edge of the droplet it goes back to zero, which the plot shows for $m=1$. The dark ring in the corners of the map for $m=3$ is this edge.
+:::
+
 ::: comesback
 - In Section [4.18](#sec-4-18) a Berry phase confirms that the charge of the quasihole has the magnitude $e/m$, and gives its anyonic statistics.
 - In Section [4.20](#sec-4-20) fractional Chern states appear at zero field in twisted MoTe$_2$.

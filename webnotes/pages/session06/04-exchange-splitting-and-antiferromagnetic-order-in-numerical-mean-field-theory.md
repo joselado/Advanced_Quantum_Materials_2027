@@ -118,6 +118,10 @@ What happens to this difference when $U$ doubles from $20t$ to $40t$?
     ![The energy difference $E_\mathrm{FM}-E_\mathrm{AFM}$ per cell of two sites of the mean-field chain, computed with pyqula, on logarithmic axes, with the line $4t^2/U$. The two large dots are $U=20t$ and $U=40t$.](figures/web/session06/ufactor.svg){alt="Dots on a straight line of slope minus one on logarithmic axes, close to the dashed line four over U, with two marked points, one at the energy 0.1995 and one at 0.0999." script="g2_chain_energy_difference.py"}
 :::
 
+::: {.widget name="hubbardphases"}
+Move the interaction $U$ and the number of electrons per site $n$, or tap a point of the map. For each point we solve the mean field from three guesses, a metal, a ferromagnet and an antiferromagnet, and we keep the solution with the lowest energy. At $n=1$ it is the antiferromagnet, which is an insulator. Far from half filling the chain goes from the metal to the saturated ferromagnet with a jump. Note that our cell has two sites, so we only compare states that repeat after one or two sites. Away from $n=1$ a magnetic wave with the momentum $2k_F=\pi n$ joins the two Fermi points and can have a lower energy, and this map leaves it out. The exercise *Magnetic order driven by interactions in a chain* of `session6.ipynb` compares the two magnets at $U=6t$.
+:::
+
 :::: problem
 In the saturated ferromagnet of the half-filled chain every site holds one electron with spin up, so $m=1$. Show that this state is a self-consistent solution of the mean field only for $U>4t$.
 

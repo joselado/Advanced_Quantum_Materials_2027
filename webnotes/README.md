@@ -716,7 +716,7 @@ reported as not found means the text is new or was reworded on the web.
 - `offline.py`, the zip of the notes to read without network, described above.
 - `widgets/notes.js`, `widgets/notes.css`, the shared script of the pages and the style of the added blocks,
   copied to `docs/notes/`. The CSS is linked only by a page that has one of those blocks.
-- `widgets/defs/`, `widgets/data/`, `widgets/blocks/`, `widgets/precompute.py`, the ten widgets, see `widgets/README.md`.
+- `widgets/defs/`, `widgets/data/`, `widgets/blocks/`, `widgets/precompute.py`, the widgets, see `widgets/README.md`.
 - `figures/style.py`, `figures/sessionNN/NAME.py`, the web schematics and their common look.
 - `manifest/frozen_urls.txt`, the URLs that must not disappear.
 

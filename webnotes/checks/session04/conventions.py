@@ -800,7 +800,7 @@ def main():
     ok = res['notebook'].min() > 0.19 and all(res[k].min() < 0.03 for k in ('haldane -0.07', 'field -0.01', 'onsite +0.2'))
     ok = ok and abs(np.linspace(0, 1, 11)[np.argmin(res['haldane -0.07'])] - 0.6) < 1e-9 and abs(res['notebook'].min() - 0.198) < 0.0015
     check('the path of Section 4.19', ok and np.allclose(nbm, [0.86, 0.97], atol=0.005),
-          'along nu H_QH + (1 - nu) H_C of the notebook no bulk state comes closer to zero energy than %.3f, at nu = %.1f, and the gap closes, '
+          'along the sum nu H_QH + (1 - nu) H_C in the ribbon of 20 no bulk state comes closer to zero energy than %.3f, at nu = %.1f, and the gap closes, '
           'to %.3f, %.3f and %.3f, with add_haldane(-0.07) (at nu = %.1f), with the field -0.01 and with add_onsite(+0.2); at nu = 0.5 the '
           'bonds of the edge site have the moduli %s' % (res['notebook'].min(), np.linspace(0, 1, 11)[np.argmin(res['notebook'])],
                                                           res['haldane -0.07'].min(), res['field -0.01'].min(), res['onsite +0.2'].min(),

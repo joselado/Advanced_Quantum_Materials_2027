@@ -111,6 +111,10 @@ Each picture shows the BdG levels $E_n$ of an open Kitaev chain of 10 sites. Whi
     This is false. There is a gap, but no level inside it, and the lowest level is at $0.71t$. This chain has $\Delta=t$ and $\mu=2.5t$, and the large $\mu$ binds the two halves of each site to each other.
 :::
 
+::: {.widget name="majoranalength"}
+Move the number of sites $L$, which is the $N$ of [(5.21)](#eq-5-21), and the chemical potential $\mu$, or tap a point of the map. This is the chain of [(5.19)](#eq-5-19) with $\Delta=0.14t$. For $\mu<2t$, the topological phase of [(5.22)](#eq-5-22) in the next section, the two end modes have tails, so they overlap and move away from zero energy. The overlap falls as $e^{-L/\xi}$ with $\xi=7$ sites. It also oscillates with $L$ and $\mu$, and it vanishes along the narrow lines of the map. The exercise *Emergence of Majorana modes as a function of the size of the superconductor* of `session5.ipynb` computes the densities of states for even $L$ at $\mu=-0.3t$. They are the ones at $\mu=0.3t$ with $E$ replaced by $-E$.
+:::
+
 :::: problem
 At $\Delta=t$ and $\mu=0$ the chain is $H=it\sum_{n=1}^{N-1}\gamma_{2n}\gamma_{2n+1}$. On each bond we define $d_n=\frac12(\gamma_{2n}+i\gamma_{2n+1})$. Show that $d_n$ is a fermion and that $it\gamma_{2n}\gamma_{2n+1}=t\,(2d_n^\dagger d_n-1)$. What does it cost to fill one bond, and what is left at the two ends?
 

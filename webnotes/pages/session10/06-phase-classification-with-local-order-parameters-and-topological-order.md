@@ -82,6 +82,10 @@ Each histogram shows $|m|$ of single snapshots of a $16\times16$ Ising lattice. 
     This is false. These snapshots are at $k_BT=2.27J$, at $T_c$. The histogram is wide, with snapshots from below $0.5$ to above $0.9$, since at the transition $m$ fluctuates strongly.
 :::
 
+::: {.widget name="isingsnap"}
+Move the temperature and the size $L$ of the lattice. The map is one snapshot of the spins from Monte Carlo. The ring in the other plot is $|m|$ of this snapshot, with the magnetization per site $m$ of [(10.9)](#eq-10-9), and the dots are other snapshots at the same temperature. A snapshot and the same one with all the spins reversed have the same energy, so we compare $|m|$. Look at how the dots spread close to $T_c=2.27J$, and at how $|m|$ above $T_c$ goes down when $L$ grows.
+:::
+
 :::: problem
 Take $N$ independent spins $\sigma_i=\pm1$, each up or down with probability $1/2$, which is the Ising model at infinite temperature. Show that the magnetization $m=\frac1N\sum_i\sigma_i$ has $\langle m\rangle=0$ and $\langle m^2\rangle=1/N$. What is the typical $|m|$ of one snapshot for $N=64^2=4096$, and how does it compare with $|m|$ at $k_BT=1.5J$?
 

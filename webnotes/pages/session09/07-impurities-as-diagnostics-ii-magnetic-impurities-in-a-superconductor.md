@@ -90,6 +90,10 @@ The exchange is increased until $\alpha$ is slightly larger than one. What chang
     This is false. The bulk gap stays $\Delta$ for every $\alpha$. At $\alpha=1.2$ the bound state sits at $-0.18\Delta$, inside the gap, and the continuum at $\pm\Delta$ has not moved.
 :::
 
+::: {.widget name="ysrstates"}
+Move the exchange $JS$ and the ordinary potential $V$ of one impurity in the half-filled chain with $\Delta=0.2t$, or tap a point of the map. The plot is the density of states of the impurity site and its two neighbors on one side. The map is the energy $E_b$ of the bound state. On the line $JS=0$ it stays at the gap edge for every $V$, so an ordinary potential alone gives no state in the gap. At $V=0$ the map is [(9.10)](#eq-9-10) with $\alpha=JS/2t$, and the peaks computed on the chain follow it. A potential $V$ moves the crossing to a larger exchange, close to $JS=\sqrt{4t^2+V^2}$. The density of states counts each state as an electron and as a hole, so it has a peak at $+E_b$ and one at $-E_b$ on both sides of the crossing. Only the sign of $E_b$ in the map shows that the ground state has changed. The exercise *Single magnetic impurity in a superconductor* of `session9.ipynb` scans the exchange for a chain away from half filling.
+:::
+
 :::: problem
 Use [(9.10)](#eq-9-10) to find the value of $\alpha$ where the bound state sits at half the gap, $E_b=\Delta/2$. Then show that $\alpha$ and $1/\alpha$ give bound states at opposite energies, $E_b(1/\alpha)=-E_b(\alpha)$.
 

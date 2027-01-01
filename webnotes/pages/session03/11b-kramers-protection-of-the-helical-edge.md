@@ -102,6 +102,10 @@ Each picture shows the bands of a ribbon close to $k=\pi$. The states of the low
     This is false. The branches cross at $k=\pi-0.2$, in units of the inverse lattice constant, and not at $k=\pi$. Time reversal maps $k$ to $-k$, so it needs the same spectrum on both sides of the line. This ribbon has an exchange field $0.1\,t$ along $z$, which breaks time reversal. The crossing stays only because this field conserves $s_z$.
 :::
 
+::: {.widget name="helicalexchange"}
+Move the Rashba coupling and the exchange field along $x$, which is the direction of the edge, or tap a point of the map. We draw the bands of the bulk in grey and only one of the two edges in color. The color is the expectation value of the spin operator $S_z$. The Rashba coupling mixes the spins, so $S_z$ is between $-1/2$ and $1/2$, but it keeps time reversal and the crossing at $k=\pi$ stays closed. This is the line of zero field of the map, where the gap is zero for every Rashba coupling. Any exchange field along $x$ opens a gap, for both signs of the field. Close to this gap the spin turns towards $x$, so $S_z$ goes to zero and the color becomes grey. The spin-orbit coupling is the one of [](#sch:s03:kramers_edge), and the bulk keeps its own gap at every point of the map. For a large Rashba coupling the top of the grey valence band, at another momentum, reaches the energies of the edge gap. So the map gives the gap of the edge at $k=\pi$, and not always a gap of the whole ribbon. The exercise *The robustness of the quantum spin Hall state* of `session3.ipynb` breaks time reversal with a random exchange field in place of a uniform one.
+:::
+
 :::: problem
 The time-reversal operator of a spin-$1/2$ electron is $T=i s_y K$, where $s_y$ is a Pauli matrix and $K$ is the complex conjugation. Show that $T^2=-1$. Then take a state $|\psi\rangle$, its partner $T|\psi\rangle$ and a Hermitian perturbation $V$ that keeps time reversal, $TV=VT$. Show that $\langle T\psi|V|\psi\rangle=0$.
 

@@ -84,6 +84,10 @@ Which ground state is the hardest for an MPS with a fixed bond dimension?
     This is false. A product of dimers has a cut that crosses at most one singlet, with entropy $\log2$ at most. It is an exact MPS with $\chi=2$.
 :::
 
+::: {.widget name="quenchentropy"}
+Move the transverse field $h$ after the quench and the bond dimension $\chi$. This is the chain of [](#sch:s07:quench_entropy), with $H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-h\sum_i\sigma^x_i$ and all the spins up at $t=0$. In a long chain each doubling of $\chi$ adds about the same time. The map is the entropy for each cut, which first grows in the same way for all of them. The fastest excitations move by $2\min(J,h)/\hbar$ sites per unit of time, which gives the dashed lines, called a light cone. After them a cut feels the closer end of the chain, and later its entropy stops growing.
+:::
+
 :::: problem
 A gapped model lives on a strip of width $W$. An MPS runs along the strip, and each of its cuts crosses $W$ singlets. Find the smallest bond dimension $\chi$, and the number $2\chi^2$ of complex numbers of one bulk tensor, for $W=10$ and for $W=20$.
 

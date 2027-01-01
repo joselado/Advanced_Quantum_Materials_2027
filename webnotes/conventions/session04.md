@@ -191,14 +191,21 @@ order, in about two minutes. A statement that is not on this sheet is checked be
   `add_haldane(x)` with $x>0$, and below the zero level it has $C=-1$. The gap above the first level has $C=+3$, since
   every level of the honeycomb lattice holds the two valleys. This was checked in the rotated cell of 80 sites with one
   flux quantum, $\phi=0.0096$, where `add_haldane(0.07)` gives $+1$.
-- Along $\nu H_\mathrm{QH}+(1-\nu)H_\mathrm C$ of the notebook cell "Topological equivalence between the Quantum Hall
-  state and a Chern insulator", the armchair ribbon of 20 with the field 0.01 and `add_onsite(-0.2)` against
-  `add_haldane(0.07)`, no bulk state comes closer to zero energy than 0.198, at $\nu=1$, so the bulk gap stays open, as
-  Section 4.19 says. A bulk state is one with more than half of its weight in the middle half of the ribbon. With
-  `add_haldane(-0.07)`, with the field $-0.01$, or with `add_onsite(+0.2)`, which puts zero energy below the zero level
-  where $C=-1$, the two ends have opposite Chern numbers and a bulk state comes to zero energy on the way, near
-  $\nu=0.6$ for the first. The mix adds the matrices bond by bond, so at $\nu=0.5$ the bonds at the edge have the
-  moduli 0.86 and 0.97, and it is not a field of half the strength.
+- The notebook cell "Topological equivalence between the Quantum Hall state and a Chern insulator" takes the armchair
+  ribbon of 20 with `add_haldane(0.07*(1-nu))`, then `add_orbital_magnetic_field(0.01*nu)`, then `add_onsite(-0.2*nu)`,
+  changed on 2027-01-01. The field is uniform at each step, and the order matters, since the Haldane bonds have to get
+  the Peierls phase too. The bulk states keep a gap from 0.67 at $\nu=0$ to 0.51 at $\nu=1$, and ribbons of 40, 80 and 130
+  too. The infinite lattice goes from 0.63 to 0.52 with $C=1$. A bulk state is one with more than half of its weight in
+  the middle half of the ribbon.
+- The sum $\nu H_\mathrm{QH}+(1-\nu)H_\mathrm C$ of the two matrices, which the cell had before, is another path. In the
+  ribbon of 20 no bulk state comes closer to zero energy than 0.198, at $\nu=1$. In the infinite lattice the gap closes,
+  for $\nu$ from about 0.25 to 0.73, and a ribbon of 130 has 0.015 at $\nu=0.5$. A bond with the Peierls phase $\theta$
+  becomes $\nu e^{i\theta}+1-\nu$, which vanishes at $\nu=0.5$ where $\theta=\pi$, at $y=50$ for the field 0.01. At the
+  edge of the ribbon of 20 the moduli are 0.86 and 0.97. The number of states below the gap per cell also has to change
+  from half filling to half filling plus the flux quanta, which a path in a fixed cell cannot do with the gap open.
+- For this sum in the ribbon of 20, with `add_haldane(-0.07)`, with the field $-0.01$, or with `add_onsite(+0.2)`, which
+  puts zero energy below the zero level where $C=-1$, the two ends have opposite Chern numbers and a bulk state comes to
+  zero energy on the way, near $\nu=0.6$ for the first.
 - The notebook cell "Topological domains in the quantum Hall state" is a square ribbon of 80 with the field 0.02, where
   `add_onsite(mufun)` gives the onsite energy $+3.5$ to the sites with $y>0$ and $-3.5$ to the others, with no Haldane
   coupling. A bulk with $+3.5$ has its band from $-0.5$ to $7.5$, two electron levels below zero energy and $C=+2$, and

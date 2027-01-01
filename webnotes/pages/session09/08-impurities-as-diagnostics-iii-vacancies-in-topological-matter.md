@@ -74,6 +74,10 @@ Each plot shows the LDOS next to one vacancy of a honeycomb insulator. The grey 
 The three pictures are computed in the same way, on a torus of $18\times18$ cells with one site removed, on the sublattice that has the onsite energy $+M$.
 :::
 
+::: {.widget name="vacancybound"}
+Move the staggered potential $M$ and the inverse strength $1/W$ of the impurity, or tap a point of the map. The impurity adds $W$ to one site with the onsite energy $+M$, and $1/W=0$ is the vacancy. This is the Haldane model with $t_2=0.1t$, and $C$ goes from $1$ to $0$ at $M=0.52t$. Follow the vacancy to larger $M$, and find where its peak joins the band. The map has no color where no state is separated from the band. The exercise *Single vacancy in a topological insulator* of `session9.ipynb` computes the vacancy at $M=0$.
+:::
+
 :::: problem
 The Haldane model with the second-neighbor hopping $t_2$ and the phase $\pi/2$ has the gap $6\sqrt3\,t_2$ at $K$ and $K'$. This is the gap of the whole band structure for $t_2<1/(3\sqrt3)\,t\approx0.19t$. Compute it for $t_2=0.15t$. Then find the sublattice mass $M$ of a trivial insulator, whose gap is $2M$, with the same gap.
 

@@ -131,6 +131,10 @@ Three ribbons of the honeycomb lattice have the same bulk gap, $0.9\,t$. Here $t
     This is false. The gap is empty here too. This ribbon has the Haldane mass $m_H=0.45\,t$ and a staggered potential $M=0.9\,t$. The masses of the two valleys are $1.35\,t$ and $0.45\,t$, with the same sign, so $C=0$, and the gap is again $0.9\,t$.
 :::
 
+::: {.widget name="haldaneribbon"}
+Move the Haldane mass $m_H=3\sqrt3\,t_2$ and the staggered potential $M$, or tap a point of the map. The map is the gap of the infinite lattice times the Chern number. For $|m_H|>|M|$ one branch at each edge crosses the gap, and the two edges are exchanged when $m_H$ changes its sign. On the lines $|m_H|=|M|$ the gap closes and $C$ changes. Close to these lines the edge states are wide, so a part of their weight is in the middle of the ribbon. The exercise *Topological phase transitions in the edge* of `session3.ipynb` goes through the same transition with zigzag edges.
+:::
+
 :::: problem
 In the Haldane model the second-neighbor hopping has a general phase, $t_2\,e^{i\phi}$, and the case of this page is $\phi=\pi/2$. Find the diagonal part of the Bloch Hamiltonian at the Dirac point $K$ for a general $\phi$, and the values of the staggered potential $M$ where the Chern number changes. Use that the three second-neighbor vectors $\mathbf b_i$ of the sublattice $A$ have $\mathbf K\cdot\mathbf b_i=-2\pi/3$ up to a multiple of $2\pi$, and that on the sublattice $B$ the phase of the hopping along $\mathbf b_i$ is $-\phi$.
 

@@ -129,6 +129,14 @@ At small $k$ we double the wave vector. How do the two energies change?
     This is false for the antiferromagnet. Its energy $|\sin k|$ is $0.0998$ at $k=0.1$ and $0.1987$ at $k=0.2$, a ratio of about $2$ and not $4$.
 :::
 
+::: {.widget name="magnongap"}
+What opens a gap in these bands? The exchange of [(6.8)](#eq-6-8) and [(6.9)](#eq-6-9) is the same in all directions. We add an easy axis, an exchange $J_z$ along the axis with the same sign as $J$ and $|J_z|>|J|$, so turning all the spins away from the axis costs energy. For $S=\tfrac12$ a term $(S_i^z)^2$ is a constant and opens no gap. In linear spin-wave theory, with $z$ neighbors, the bands become $|J|Sz\,(J_z/J-\gamma)$ and $JSz\sqrt{(J_z/J)^2-\gamma^2}$. We draw the square lattice on the diagonal of the zone, where $\gamma=\cos k$ as on the chain. The gap grows linearly in the ferromagnet and as a square root in the antiferromagnet.
+:::
+
+::: {.widget name="spinresponse"}
+Move $U$ in the half-filled Hubbard chain. The map is the transverse spin response of its mean-field antiferromagnet, an order that the exact chain does not have. When $U$ grows, a magnon leaves the continuum of electron-hole pairs, and at large $U$ it is [(6.9)](#eq-6-9) with $S=\tfrac12$ and $J=4t^2/U$. Its weight vanishes at $q=0$. The width of its line is the broadening $0.05t$ of the calculation. At $q=\pi$ the peak at zero energy is so strong that it looks wide. The exercise *Many-body spin response functions* of `session6.ipynb` stops at $q=\pi/2$, leaves out the terms between the two sites, and divides the response at each $q$ by its mean.
+:::
+
 :::: problem
 Expand the two magnon bands at small $\mathbf k$, with $k$ in units of the inverse lattice constant,
 

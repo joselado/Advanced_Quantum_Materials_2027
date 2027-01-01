@@ -129,7 +129,7 @@
   // browser for any value of the sliders.
   // ---------------------------------------------------------------------------------------------------------------
   var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
-  var PYQULA = 'pyqula==0.0.96';
+  var PYQULA = 'pyqula==0.0.98';
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   var GLUE = [
@@ -218,8 +218,9 @@
   // The strings of a widget are plain text with a small markup: *x* is italic, _F and _{10} a subscript, ^2 and ^{-3}
   // a superscript. The names of the Greek letters, hbar, +- and 1.2e-05 are written as symbols, a minus sign is a minus
   // sign, and a single letter before "=" is italic.
-  var GREEK = [[/\bhbar\b/g, '\u0127'], [/\bphi\b/g, '\u03c6'], [/\bpsi\b/g, '\u03c8'], [/\bDelta\b/g, '\u0394'], [/\bomega(?=\b|_)/g, '\u03c9'],
-               [/\bgamma(?=\b|_)/g, '\u03b3'], [/\bmu\b/g, '\u03bc'], [/\bpi\b/g, '\u03c0'], [/(\d)pi\b/g, '$1\u03c0'], [/\+-/g, '\u00b1'],
+  var GREEK = [[/\bhbar\b/g, '\u0127'], [/\bphi(?=\b|_)/g, '\u03c6'], [/\bpsi(?=\b|_)/g, '\u03c8'], [/\bDelta(?=\b|_)/g, '\u0394'], [/\bomega(?=\b|_)/g, '\u03c9'],
+               [/\bgamma(?=\b|_)/g, '\u03b3'], [/\bmu(?=\b|_)/g, '\u03bc'], [/\bchi(?=\b|_)/g, '\u03c7'], [/\bxi(?=\b|_)/g, '\u03be'], [/\btheta(?=\b|_)/g, '\u03b8'],
+               [/\balpha(?=\b|_)/g, '\u03b1'], [/\blambda(?=\b|_)/g, '\u03bb'], [/\bGamma\b/g, '\u0393'], [/\bpi\b/g, '\u03c0'], [/(\d)pi\b/g, '$1\u03c0'], [/\+-/g, '\u00b1'],
                [/\u0127 (?=\u03c9)/g, '\u0127']];
   function pretty(s) {
     GREEK.forEach(function (g) { s = s.replace(g[0], g[1]); });
@@ -231,11 +232,11 @@
     });
     s = s.replace(/(^|[^\w*|)])([A-Za-z])(?=\s*=)/g, '$1*$2*');
     s = s.replace(/\s*([=<>])\s*/g, '\u00a0$1\u00a0');
-    return s.replace(/(^|[\s(,{])-(?=[\d.\u03c0\u03c6])/g, '$1\u2212');
+    return s.replace(/(^|[\s(,{])-(?=[\d.\u03c0\u03c6\u0394]|\*[A-Za-z]\*)/g, '$1\u2212');
   }
   // [text, 'i' | 'sub' | 'sup' | ''] for every piece of a string
   function pieces(s) {
-    var out = [], last = 0, m, re = /\*([^*]+)\*|_\{([^}]*)\}|_(\w)|\^\{([^}]*)\}|\^(\w)|([\u03b3\u03bc\u03c6\u03c8\u03c9])/g;
+    var out = [], last = 0, m, re = /\*([^*]+)\*|_\{([^}]*)\}|_(\w)|\^\{([^}]*)\}|\^(\w)|([\u03b1\u03b3\u03b8\u03bb\u03bc\u03be\u03c6\u03c7\u03c8\u03c9])/g;
     s = pretty(s);
     while ((m = re.exec(s))) {
       if (m.index > last) out.push([s.slice(last, m.index), '']);
@@ -255,6 +256,62 @@
       if (p[1]) c.textContent = p[0];
       node.appendChild(c);
     });
+  }
+
+  // ----- packed data -----
+  // precompute.py stores the long arrays of a widget with pack=True once each, in data.pool, as base64 integers between
+  // lo and hi. Here {"$": i} becomes the array again, so that the plots get the same thing as from a live run.
+  function unpacked(data, i) {
+    var e = data.pool[i];
+    if (Array.isArray(e)) return e;
+    var s = atob(e.b), two = e.t === 16, n = two ? s.length / 2 : s.length, top = two ? 65535 : 255, a = new Array(n);
+    for (var j = 0; j < n; j++)
+      a[j] = e.lo + (e.hi - e.lo) * (two ? s.charCodeAt(2 * j) + 256 * s.charCodeAt(2 * j + 1) : s.charCodeAt(j)) / top;
+    if (e.n.length === 2) {
+      var rows = [];
+      for (var k = 0; k < e.n[0]; k++) rows.push(a.slice(k * e.n[1], (k + 1) * e.n[1]));
+      a = rows;
+    }
+    return (data.pool[i] = a);
+  }
+  function unpack(data, o) {
+    if (!o || typeof o !== 'object') return o;
+    if (o.$ != null) return unpacked(data, o.$);
+    if (Array.isArray(o)) return typeof o[0] === 'number' ? o : o.map(function (v) { return unpack(data, v); });
+    var out = {};
+    for (var k in o) out[k] = unpack(data, o[k]);
+    return out;
+  }
+
+  // ----- color scales -----
+  // "seq" goes from the background to blue, "div" from red over the background to blue, and "edge", for lines, from
+  // blue over grey to red, as the ribbons of the figures. They take the colors of the theme, light or dark.
+  function rgb(name) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace('#', '');
+    if (v.length === 3) v = v.replace(/./g, '$&$&');
+    return [0, 2, 4].map(function (i) { return parseInt(v.slice(i, i + 2), 16); });
+  }
+  function scale(cmap) {
+    var stops = (cmap === 'seq' ? ['--bg', '--w0'] : cmap === 'edge' ? ['--w0', '--wgrey', '--wred'] : cmap === 'divr' ? ['--w0', '--bg', '--wred']
+                                                                     : ['--wred', '--bg', '--w0']).map(rgb);
+    return function (t) {                            // t from 0 to 1
+      t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+      var i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
+      return [0, 1, 2].map(function (c) { return Math.round(stops[i][c] + f * (stops[i + 1][c] - stops[i][c])); });
+    };
+  }
+  function css(c) { return 'rgb(' + c.join(',') + ')'; }
+  function mapImage(M) {                             // one pixel per number, the browser makes it as large as the plot
+    var ny = M.z.length, nx = M.z[0].length, col = scale(M.cmap), cv = document.createElement('canvas');
+    var none = rgb('--wgrey');                       // a point of a preview that is not computed
+    cv.width = nx; cv.height = ny;
+    var ctx = cv.getContext('2d'), im = ctx.createImageData(nx, ny);
+    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var c = M.z[j][i] == null ? none : col((M.z[j][i] - M.vmin) / (M.vmax - M.vmin)), q = 4 * ((ny - 1 - j) * nx + i);
+      im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+    return cv.toDataURL();
   }
 
   // ----- plots -----
@@ -305,7 +362,8 @@
   // One panel, W px wide. The plot is drawn at its size on the screen, so the font of notes.css is the font that is read.
   var plotId = 0;
   function drawPanel(P, W) {
-    var ph = Math.round(Math.min(300, Math.max(200, 0.62 * W))), R = 14, T = 32;
+    var ph = Math.round(Math.min(300, Math.max(200, 0.62 * W))), R = 14, T = 32, map = P.map;
+    if (P.square) ph = Math.min(320, W - 78);
     var xs = [], ys = [];
     (P.series || []).forEach(function (s) {
       s.x.forEach(function (v) { xs.push(v); });
@@ -321,9 +379,10 @@
     }
     var xl = span(xs, P.xlim), yl = span(ys, P.ylim), yt, L, pw;
     function left() {                                // the margin at the left follows the widest number of the y axis
-      yt = ticksOf(yl[0], yl[1], ph / 45);
+      yt = P.yticks || ticksOf(yl[0], yl[1], ph / 45);
       L = 35 + Math.ceil(Math.max.apply(null, yt.map(function (t) { return widthOf(t[1], 'wtick'); })));
       pw = W - L - R;
+      if (P.square) pw = Math.min(pw, ph);
     }
     left();
     if (P.equal) {                                   // the same length for one unit on x and on y
@@ -341,7 +400,8 @@
       legend.push({ label: s.label, col: 'var(--w' + (s.color || 0) + ')', kind: s.kind || 'line', x: lx, row: row });
       lx += w + 16;
     });
-    var B = 48 + (legend.length ? 20 * (row + 1) + 4 : 0), Hh = T + ph + B;
+    var key = P.key, legH = legend.length ? 20 * (row + 1) + 4 : 0;
+    var B = 48 + legH + (key ? 42 : 0), Hh = T + ph + B;
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + Hh, width: W, height: Hh, role: 'img', 'class': 'wplot',
                           'aria-label': plain(P.title || '') });
     function X(v) { return L + (v - xl[0]) / (xl[1] - xl[0]) * pw; }
@@ -351,19 +411,50 @@
     clip.appendChild(el('rect', { x: L, y: T, width: pw, height: ph }));
     svg.appendChild(clip);
     svg.appendChild(el('rect', { x: L, y: T, width: pw, height: ph, 'class': 'wframe' }));
+    if (map) {                                       // the first and the last number sit at the ends of map.x and map.y
+      var dx = (map.x[1] - map.x[0]) / (map.z[0].length - 1) / 2, dy = (map.y[1] - map.y[0]) / (map.z.length - 1) / 2;
+      var mg = el('g', { 'clip-path': 'url(#' + cid + ')' });
+      mg.appendChild(el('image', { href: mapImage(map), x: X(map.x[0] - dx), y: Y(map.y[1] + dy),
+        width: X(map.x[1] + dx) - X(map.x[0] - dx), height: Y(map.y[0] - dy) - Y(map.y[1] + dy),
+        preserveAspectRatio: 'none', style: map.smooth ? '' : 'image-rendering:pixelated' }));
+      svg.appendChild(mg);
+      svg.appendChild(el('rect', { x: L, y: T, width: pw, height: ph, 'class': 'wframe over' }));
+    }
     var xt = P.xticks || ticksOf(xl[0], xl[1], pw / 55);
     xt.forEach(function (t) {
-      svg.appendChild(el('line', { x1: X(t[0]), x2: X(t[0]), y1: T, y2: T + ph, 'class': 'wgrid' }));
+      svg.appendChild(el('line', { x1: X(t[0]), x2: X(t[0]), y1: map ? T + ph - 4 : T, y2: T + ph, 'class': map ? 'waxis' : 'wgrid' }));
       svg.appendChild(richSvg({ x: X(t[0]), y: T + ph + 19, 'class': 'wtick', 'text-anchor': 'middle' }, t[1]));
     });
     yt.forEach(function (t) {
-      svg.appendChild(el('line', { x1: L, x2: L + pw, y1: Y(t[0]), y2: Y(t[0]), 'class': 'wgrid' }));
+      svg.appendChild(el('line', { x1: L, x2: map ? L + 4 : L + pw, y1: Y(t[0]), y2: Y(t[0]), 'class': map ? 'waxis' : 'wgrid' }));
       svg.appendChild(richSvg({ x: L - 6, y: Y(t[0]) + 4.5, 'class': 'wtick', 'text-anchor': 'end' }, t[1]));
     });
-    if (xl[0] < 0 && xl[1] > 0) svg.appendChild(el('line', { x1: X(0), x2: X(0), y1: T, y2: T + ph, 'class': 'waxis' }));
-    if (yl[0] < 0 && yl[1] > 0) svg.appendChild(el('line', { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), 'class': 'waxis' }));
+    if (!map && xl[0] < 0 && xl[1] > 0) svg.appendChild(el('line', { x1: X(0), x2: X(0), y1: T, y2: T + ph, 'class': 'waxis' }));
+    if (!map && yl[0] < 0 && yl[1] > 0) svg.appendChild(el('line', { x1: L, x2: L + pw, y1: Y(0), y2: Y(0), 'class': 'waxis' }));
     var g = el('g', { 'clip-path': 'url(#' + cid + ')' });
+    // The lines with one color value per point are drawn as one path per color, 13 colors, with the edges on top.
+    // One element per segment would be thousands of them at each move of a slider.
+    var NB = 13, bins = [], anyc = false;
+    for (var b = 0; b < NB; b++) bins.push('');
     (P.series || []).forEach(function (s) {
+      if (!s.c) return;
+      anyc = true;
+      var v0 = key ? key.vmin : -1, v1 = key ? key.vmax : 1, last = -1;
+      for (var i = 0; i + 1 < s.x.length; i++) {
+        if ((s.y[i] < yl[0] && s.y[i + 1] < yl[0]) || (s.y[i] > yl[1] && s.y[i + 1] > yl[1])) { last = -1; continue; }
+        var q = Math.round((NB - 1) * Math.max(0, Math.min(1, ((s.c[i] + s.c[i + 1]) / 2 - v0) / (v1 - v0))));
+        bins[q] += (q === last ? '' : 'M' + X(s.x[i]).toFixed(1) + ' ' + Y(s.y[i]).toFixed(1)) +
+                   'L' + X(s.x[i + 1]).toFixed(1) + ' ' + Y(s.y[i + 1]).toFixed(1);
+        last = q;
+      }
+    });
+    if (anyc) {
+      var ccol = scale(key ? key.cmap : 'edge'), mid = (NB - 1) / 2;
+      bins.map(function (d, q) { return [d, q]; }).sort(function (a, b) { return Math.abs(a[1] - mid) - Math.abs(b[1] - mid); })
+        .forEach(function (o) { if (o[0]) g.appendChild(el('path', { d: o[0], 'class': 'wline thin', stroke: css(ccol(o[1] / (NB - 1))) })); });
+    }
+    (P.series || []).forEach(function (s) {
+      if (s.c) return;
       var col = 'var(--w' + (s.color || 0) + ')', kind = s.kind || 'line';
       if (kind !== 'points') {
         var d = '';
@@ -377,10 +468,13 @@
           g.appendChild(el('circle', { cx: X(s.x[j]).toFixed(1), cy: Y(s.y[j]).toFixed(1), r: r, fill: col }));
       }
     });
-    (P.marks || []).forEach(function (m) {
-      g.appendChild(el('circle', { cx: X(m.x), cy: Y(m.y), r: 5.5, 'class': 'wmark' }));
-    });
     svg.appendChild(g);
+    (P.marks || []).forEach(function (m) {           // over the frame, so that a ring at the border is not cut
+      var far = 1e-6, fx = (m.x - xl[0]) / (xl[1] - xl[0]), fy = (m.y - yl[0]) / (yl[1] - yl[0]);
+      if (fx < -far || fx > 1 + far || fy < -far || fy > 1 + far) return;
+      if (map) svg.appendChild(el('circle', { cx: X(m.x), cy: Y(m.y), r: 7, 'class': 'wmark halo' }));
+      svg.appendChild(el('circle', { cx: X(m.x), cy: Y(m.y), r: map ? 7 : 5.5, 'class': 'wmark' }));
+    });
     legend.forEach(function (l) {
       var ly = T + ph + 64 + 20 * l.row;
       if (l.kind !== 'points') svg.appendChild(el('line', { x1: l.x, x2: l.x + 18, y1: ly - 4, y2: ly - 4, stroke: l.col,
@@ -388,6 +482,21 @@
       if (l.kind === 'points' || l.kind === 'both') svg.appendChild(el('circle', { cx: l.x + 9, cy: ly - 4, r: 2.8, fill: l.col }));
       svg.appendChild(richSvg({ x: l.x + 24, y: ly, 'class': 'wleg' }, l.label));
     });
+    if (key) {                                       // the color scale, under the legend, with its names
+      var kw = Math.min(pw, 260), kx = L + (pw - kw) / 2, ky = T + ph + 52 + legH, kc = scale(key.cmap), n = 40;
+      for (var q = 0; q < n; q++) svg.appendChild(el('rect', { x: kx + kw * q / n, y: ky, width: kw / n + 0.5, height: 9,
+                                                               fill: css(kc((q + 0.5) / n)) }));
+      svg.appendChild(el('rect', { x: kx, y: ky, width: kw, height: 9, 'class': 'wframe over' }));
+      key.ticks.forEach(function (t) {
+        var f = (t[0] - key.vmin) / (key.vmax - key.vmin), half = widthOf(t[1], 'wtick') / 2;
+        var tx = Math.max(half + 2, Math.min(W - half - 2, kx + kw * f));
+        svg.appendChild(richSvg({ x: tx, y: ky + 25, 'class': 'wtick', 'text-anchor': 'middle' }, t[1]));
+      });
+    }
+    svg._at = function (px, py) {                    // from a point of the picture to the axes, for a tap on a map
+      if (px < L || px > L + pw || py < T || py > T + ph) return null;
+      return [xl[0] + (px - L) / pw * (xl[1] - xl[0]), yl[1] - (py - T) / ph * (yl[1] - yl[0])];
+    };
     if (P.title) svg.appendChild(richSvg({ x: Math.max(2, Math.min(L, W - 4 - widthOf(P.title, 'wtitle'))), y: 19, 'class': 'wtitle' }, P.title));
     if (P.xlabel) svg.appendChild(richSvg({ x: L + pw / 2, y: T + ph + 39, 'class': 'wlabel', 'text-anchor': 'middle' }, P.xlabel));
     if (P.ylabel) svg.appendChild(richSvg({ x: 17, y: T + ph / 2, 'class': 'wlabel', 'text-anchor': 'middle',
@@ -419,10 +528,12 @@
     var data = null, meta = null, liveReady = false, seq = 0, timer = null, srcText = null;
     var inputs = [], outputs = [];
 
-    function values() { return inputs.map(function (i) { return parseFloat(i.value); }); }
+    // A slider with a list of values moves over the index of the list.
+    function val(p, k) { var v = parseFloat(inputs[k].value); return p.values ? p.values[Math.round(v)] : v; }
+    function values() { return meta.params.map(val); }
     function key() {
       return meta.params.map(function (p, k) {
-        return Math.round((parseFloat(inputs[k].value) - p.min) / p.step);
+        return p.values ? Math.round(parseFloat(inputs[k].value)) : Math.round((parseFloat(inputs[k].value) - p.min) / p.step);
       }).join(',');
     }
     function show(res) {
@@ -431,34 +542,61 @@
       richHtml(readout, res.text || '');
     }
     function draw() {                                // two panels side by side when each one gets 300 px, else one per row
-      var avail = shownW = plots.clientWidth || 340, n = shown.panels.length;
+      var avail = shownW = plots.clientWidth || 340, n = shown.panels.length + (data.map ? 1 : 0);
       var W = n > 1 && avail >= 608 ? Math.floor((avail - 8 * (n - 1)) / n) : Math.min(avail, 560);
       plots.textContent = '';
       shown.panels.forEach(function (P) { plots.appendChild(drawPanel(P, W)); });
+      if (data.map) plots.appendChild(phaseMap(W));
+    }
+    // The heat map of META["map"], one number per value of the two sliders, with a ring at the present values. A tap
+    // or a click on it moves the sliders there, which is easier on a phone than two sliders.
+    function phaseMap(W) {
+      var m = meta.map, names = meta.params.map(function (p) { return p.name; });
+      var ix = names.indexOf(m.x), iy = names.indexOf(m.y), px = meta.params[ix], py = meta.params[iy], v = values(), fine = m.fine || 1;
+      var svg = drawPanel({ title: m.title, xlabel: m.xlabel, ylabel: m.ylabel,
+        xlim: [px.min - px.step / 2 / fine, px.max + px.step / 2 / fine], ylim: [py.min - py.step / 2 / fine, py.max + py.step / 2 / fine],
+        map: { z: data.map, x: [px.min, px.max], y: [py.min, py.max], vmin: m.vmin, vmax: m.vmax, cmap: m.cmap },
+        key: { cmap: m.cmap, vmin: m.vmin, vmax: m.vmax, ticks: m.key }, marks: [{ x: v[ix], y: v[iy] }] }, W);
+      svg.classList.add('wtap');
+      svg.addEventListener('click', function (e) {
+        var r = svg.getBoundingClientRect(), at = svg._at((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * W / r.width);
+        if (!at) return;
+        [[ix, px, at[0]], [iy, py, at[1]]].forEach(function (a) {
+          var k = Math.round((a[2] - a[1].min) / a[1].step), kmax = Math.round((a[1].max - a[1].min) / a[1].step);
+          inputs[a[0]].value = a[1].min + Math.max(0, Math.min(kmax, k)) * a[1].step;
+        });
+        refresh();
+      });
+      return svg;
+    }
+    if (window.matchMedia) {                         // the maps are painted with the colors of the theme
+      var dark = window.matchMedia('(prefers-color-scheme: dark)'), again = function () { if (shown) draw(); };
+      if (dark.addEventListener) dark.addEventListener('change', again);
     }
     if ('ResizeObserver' in window) new ResizeObserver(function () {
       if (shown && plots.clientWidth && plots.clientWidth !== shownW) draw();
     }).observe(plots);
     function refresh() {
-      meta.params.forEach(function (p, k) { outputs[k].textContent = parseFloat(inputs[k].value).toFixed(p.fmt).replace('-', '\u2212'); });
+      meta.params.forEach(function (p, k) { outputs[k].textContent = val(p, k).toFixed(p.fmt).replace('-', '\u2212'); });
       if (liveReady) {
         var mine = ++seq, par = {};
-        meta.params.forEach(function (p, k) { par[p.name] = parseFloat(inputs[k].value); });
+        meta.params.forEach(function (p, k) { par[p.name] = val(p, k); });
         clearTimeout(timer);
         timer = setTimeout(function () {
           try {
             var res = JSON.parse(window.__aqmPy.globals.get('_w_run')(id, JSON.stringify(par)));
             if (mine === seq) show(res);
-          } catch (e) { say.textContent = 'The live run failed (' + e.message.split('\n').slice(-2)[0] + '). Back to the precomputed curves.'; goOffline(); }
+          } catch (e) { say.textContent = 'The live run failed (' + e.message.trim().split('\n').slice(-1)[0] + '). Back to the precomputed curves.'; goOffline(); }
         }, 60);
         return;
       }
       var r = data.grid[key()];
-      if (r) show(r);
+      if (r) show(data.pool ? unpack(data, r) : r);
+      else readout.textContent = 'This point is not computed yet.';
     }
     function goOffline() {
       liveReady = false;
-      meta.params.forEach(function (p, k) { inputs[k].step = p.step; });
+      meta.params.forEach(function (p, k) { inputs[k].step = p.values ? 1 : p.step; });
       live.disabled = false; live.textContent = 'Run live in the browser';
       refresh();
     }
@@ -467,7 +605,9 @@
         var row = document.createElement('label'); row.className = 'widget-row';
         var name = document.createElement('span'); name.className = 'widget-name'; richHtml(name, p.label);
         var inp = document.createElement('input');
-        inp.type = 'range'; inp.min = p.min; inp.max = p.max; inp.step = p.step; inp.value = p.value;
+        inp.type = 'range';
+        if (p.values) { inp.min = 0; inp.max = p.values.length - 1; inp.step = 1; inp.value = p.values.indexOf(p.value); }
+        else { inp.min = p.min; inp.max = p.max; inp.step = p.step; inp.value = p.value; }
         var out = document.createElement('output'); out.className = 'widget-value';
         inp.addEventListener('input', refresh);
         row.appendChild(name); row.appendChild(inp); row.appendChild(out);
@@ -478,6 +618,11 @@
       live.textContent = 'Run live in the browser';
       live.title = 'Loads Python (Pyodide) from the CDN, about ' + seconds + ' s the first time';
       say.textContent = 'The curves are precomputed on the grid of the sliders.';
+      if (meta.live === false) {                     // a calculation that does not run in the browser
+        live.hidden = true;
+        say.textContent = 'The results are computed in advance for all the values of the sliders.';
+      }
+      if (meta.partial) say.textContent = 'Preview, with ' + meta.partial[0] + ' of ' + meta.partial[1] + ' points computed.';
       live.addEventListener('click', function () {
         live.disabled = true;
         preparePython(meta, function (m) { say.textContent = m + '.'; }).then(async function (py) {
@@ -485,17 +630,17 @@
           say.textContent = 'Running the code once.';
           py.globals.get('_w_load')(id, srcText);
           var par = {};
-          meta.params.forEach(function (p, k) { par[p.name] = parseFloat(inputs[k].value); });
+          meta.params.forEach(function (p, k) { par[p.name] = val(p, k); });
           py.globals.get('_w_run')(id, JSON.stringify(par));
           liveReady = true;
-          meta.params.forEach(function (p, k) { if (p.step < 1) inputs[k].step = p.step / 5; });
+          meta.params.forEach(function (p, k) { if (!p.values && p.step < 1) inputs[k].step = p.step / 5; });
           live.textContent = 'Live: Python runs in your browser';
           say.textContent = 'Any value of the sliders is computed with the code below.';
           refresh();
         }).catch(function (e) {
           say.textContent = navigator.onLine === false
             ? 'The live run needs an internet connection, since Python is loaded from the CDN. The precomputed curves still work.'
-            : 'Python could not start here (' + (e && e.message ? e.message.split('\n').slice(-1)[0] : e) +
+            : 'Python could not start here (' + (e && e.message ? e.message.trim().split('\n').slice(-1)[0] : e) +
               '). The precomputed curves still work.';
           live.disabled = false;
         });

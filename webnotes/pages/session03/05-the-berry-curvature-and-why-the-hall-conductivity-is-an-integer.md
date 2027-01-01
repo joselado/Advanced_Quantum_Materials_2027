@@ -135,6 +135,10 @@ Which lattice has $\sigma_{xy}\neq 0$?
     This is false. This lattice has the Haldane coupling $0.1$ and also a staggered potential of $0.8$. The two kinds of spots do not look the same, but the integral over each kind has the same size, so they cancel. The potential is larger than $0.45$, half of the gap $0.9$ that the Haldane coupling opens. At this value the gap closes at one Dirac point, and the integer changes from $1$ to $0$.
 :::
 
+::: {.widget name="berrysigma"}
+Move the staggered potential $M$ and the chemical potential $\mu$. The model is the honeycomb lattice with the Haldane coupling `h.add_haldane(0.1)`, which we build in Section [3.10](#sec-3-10). Alone it gives the mass $m_H=0.45t$ and the same sign of the curvature at all the corners of the zone. When $M$ grows, the gap closes at three of the six corners at $M=m_H$, and after it the curvature there has the opposite sign. The plateau of $\sigma_{xy}$ then goes from $1$ to $0$. The map does not depend on $\mu$. It is in units where its average over the zone is the Chern number, and the color stops at $\pm5$, since close to the transition the peak is narrow and very high. The Hall conductivity is at $k_BT=0.02t$. The exercise *Topological phase transitions in the bulk* of `session3.ipynb` goes through this transition with a smaller Haldane coupling.
+:::
+
 :::: problem
 The phase of a Bloch state is not fixed. We can replace $|u_n(k)\rangle$ by $e^{i\varphi(k)}|u_n(k)\rangle$, with any smooth real function $\varphi(k)$, and it is still an eigenstate with the same energy. Show that $\langle u_n|\partial_{k_\mu}u_n\rangle$ changes under this replacement, and that the Berry curvature $\Omega_n(k)$ does not.
 

@@ -1,0 +1,3 @@
+::: {.widget name="magnongap"}
+What opens a gap in these bands? The exchange of [(6.8)](#eq-6-8) and [(6.9)](#eq-6-9) is the same in all directions. We add an easy axis, an exchange $J_z$ along the axis with the same sign as $J$ and $|J_z|>|J|$, so turning all the spins away from the axis costs energy. For $S=\tfrac12$ a term $(S_i^z)^2$ is a constant and opens no gap. In linear spin-wave theory, with $z$ neighbors, the bands become $|J|Sz\,(J_z/J-\gamma)$ and $JSz\sqrt{(J_z/J)^2-\gamma^2}$. We draw the square lattice on the diagonal of the zone, where $\gamma=\cos k$ as on the chain. The gap grows linearly in the ferromagnet and as a square root in the antiferromagnet.
+:::

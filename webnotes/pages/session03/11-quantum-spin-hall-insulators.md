@@ -70,7 +70,7 @@ An insulator has $C_\uparrow=+1$ and $C_\downarrow=-1$. What do we find in it?
 
     This is false. The formula gives $(e^2/h)(1-1)=0$. A value $e^2/h$ needs for example $C_\uparrow=1$ and $C_\downarrow=0$, and two sectors with $C=+1$ give $2e^2/h$.
 
-- [ ] $\sigma_{xy}=0$, and no edge states, since the two spins cancel.
+- [ ] $\sigma_{xy}=0$, and no edge states, since the two spin channels cancel.
 
     This is false. The cancellation is only in the Hall conductivity. Each spin sector alone is a Chern insulator with $|C|=1$ and has one edge mode. A clean ribbon of this insulator has the conductance $2e^2/h$ inside the gap, one $e^2/h$ for each edge, and not zero.
 :::
@@ -100,7 +100,7 @@ Each picture shows the bands of a ribbon against the momentum $k$ along the ribb
 
 - [x] ![The bands of a ribbon with a gap. A red branch and a blue branch cross the gap with opposite slopes and cross each other in the middle.](figures/web/session03/g4_quiz_ribbon_qsh.svg)
 
-    This is true. Inside the gap the lower edge has one red and one blue branch with opposite slopes. At the energy $0.2\,t$ they are $+0.44$ and $-0.44$, in units of $t$ times the lattice constant. So the two spins move in opposite directions on the same edge, which is a helical pair. The two branches cross at $k=\pi$. The ribbon has the intrinsic spin-orbit coupling of the notebook, with $C_\uparrow=-C_\downarrow$.
+    This is true. Inside the gap the lower edge has one red and one blue branch with opposite slopes. At the energy $0.2\,t$ they are $+0.44$ and $-0.44$, in units of $t$ times the lattice constant. So the two spin channels move in opposite directions on the same edge, which is a helical pair. The two branches cross at $k=\pi$. The ribbon has the intrinsic spin-orbit coupling of the notebook, with $C_\uparrow=-C_\downarrow$.
 
 - [ ] ![The bands of a ribbon with a gap. A red and a blue branch cross the gap next to each other, both going up to the right.](figures/web/session03/g4_quiz_ribbon_chern.svg)
 
@@ -112,7 +112,7 @@ Each picture shows the bands of a ribbon against the momentum $k$ along the ribb
 :::
 
 :::: problem
-Time reversal relates the Bloch Hamiltonians of the two spins by $H_\downarrow(k)=H_\uparrow(-k)^*$. Show that the Berry curvatures of the two filled bands obey $\Omega_\downarrow(k)=-\Omega_\uparrow(-k)$, and that $C_\downarrow=-C_\uparrow$ follows.
+Time reversal relates the Bloch Hamiltonians of the two spin channels by $H_\downarrow(k)=H_\uparrow(-k)^*$. Show that the Berry curvatures of the two filled bands obey $\Omega_\downarrow(k)=-\Omega_\uparrow(-k)$, and that $C_\downarrow=-C_\uparrow$ follows.
 
 ::: solution
 We write $|u_\uparrow(k)\rangle$ for the filled state of spin up, with $H_\uparrow(k)|u_\uparrow(k)\rangle=\varepsilon(k)|u_\uparrow(k)\rangle$. We take this equation at $-k$ and we take its complex conjugate. The energy is real, so

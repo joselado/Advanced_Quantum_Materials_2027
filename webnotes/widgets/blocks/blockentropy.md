@@ -1,0 +1,3 @@
+::: {.widget name="blockentropy"}
+Move the dimerization $\delta$ and the bond dimension $\chi$. The chain is infinite, with free spinless fermions at half filling and the hoppings $1\pm\delta$, which is also an XX chain of spins. A block has two ends, so an MPS holds at most $2\log\chi$, and $\chi$ has to be large enough for the blocks that cut strong bonds too. With a gap the entropy saturates. At $\delta=0$ the length of the longest block that fits grows as $\chi^6$. Note that the limit is necessary and not sufficient, since the error depends on the weights that we drop. The exercise *Bond dimension dependence of the entanglement entropy* of `session7.ipynb` shows for the Heisenberg chain how a small $\chi$ limits the entropy.
+:::

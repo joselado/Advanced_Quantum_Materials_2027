@@ -107,6 +107,10 @@ Each map shows its Fermi surface at one energy, as dark lines over the zone. The
 Perfect nesting makes the response of the metal diverge. For the square lattice the shift by $\mathbf Q$ nests the Fermi surface perfectly only at $\epsilon=0$.
 :::
 
+::: {.widget name="fermisquare"}
+Move the filling, which is the fraction of the states of the band [(2.14)](#eq-2-14) that are occupied. The map shows the states at the Fermi energy. For a low filling the Fermi surface is a small circle around $\Gamma$. At half filling it is the nested square, and the density of states has its peak. Above half filling the closed line is around $M$, and the empty states are inside. The levels have a broadening of $0.15t$, so the line is wider where the velocity is small. The exercise *Fermi surface of the honeycomb lattice* of `session2.ipynb` computes the same map for graphene.
+:::
+
 :::: problem
 Compute the density of states [(2.16)](#eq-2-16) of the chain band $\epsilon_\varphi=-2t\cos\varphi$, per site, with $a=1$ so that $\varphi=k$. Where does it diverge, and what is its value in the middle of the band?
 

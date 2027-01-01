@@ -650,6 +650,9 @@ def copy_widgets(outputs):
         sha = hashlib.sha1(open(py, 'rb').read()).hexdigest()[:12]
         if json.load(open(js))['meta'].get('sha') != sha:
             check.ERRORS.append(f'widget {wid}: widgets/defs/{wid}.py changed after its JSON, run widgets/precompute.py {wid}')
+        part = json.load(open(js))['meta'].get('partial')
+        if part and not PRIVATE:
+            check.ERRORS.append(f'widget {wid}: only {part[0]} of {part[1]} points are computed, run precompute.py {wid} with no --some')
         write(os.path.join(NOTES, 'widgets', wid + '.py'), open(py).read())
         write(os.path.join(NOTES, 'widgets', wid + '.js'), widget_js(wid, open(js).read(), open(py).read()))
         old = os.path.join(NOTES, 'widgets', wid + '.json')     # the form before the pages worked from a file

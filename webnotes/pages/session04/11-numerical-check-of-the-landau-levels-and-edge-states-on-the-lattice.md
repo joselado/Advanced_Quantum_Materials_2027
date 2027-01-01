@@ -52,8 +52,8 @@ Each picture shows the bands of a ribbon against the momentum $k$ along it. The 
     This is false. No band is flat. The lowest band above zero energy goes from $0.03\,t$ at $k=0$ to $0.48\,t$ at $ka=1$, which is the Dirac cone of the same honeycomb ribbon with no field.
 :::
 
-::: {.widget name="landaufan"}
-Move the number of plaquettes per flux quantum $q$, so that the flux per plaquette is $\phi=1/q$. The solid curves are the lowest bands of the square lattice, and the dashed lines are the Landau levels $-4t+(n+\tfrac12)\hbar\omega_c$ with $\hbar\omega_c=4\pi\phi t$ of Section [4.9](#sec-4-9), measured from the bottom of the band at $-4t$. For small flux the two agree, and each band is flat in $k_y$, which is the degeneracy of the Landau level. For large flux the lattice bends the levels away from the continuum result.
+::: {.widget name="butterfly"}
+Move the flux $\phi$ per plaquette and the Fermi energy $E_F$, or tap the map. The color is $C$ in the gaps, the Hall conductivity in units of $e^2/h$, with the sign of an electron as in Section [4.4](#sec-4-4). Points with no color are in a band, closer than $0.025\,t$ to one, or outside all the bands. At small flux the thin lines with no color are the Landau levels, of electrons at the bottom and of holes at the top. At larger flux they split into the **Hofstadter butterfly**. In a gap there are $n=s+C\phi$ electrons per site, with integers $s$ and $C$. The density of states has a broadening of $0.03\,t$, so it is not zero in a narrow gap. The exercise *Imaging the magnetic field dependence in the Landau levels* of `session4.ipynb` computes the corner at small flux.
 :::
 
 

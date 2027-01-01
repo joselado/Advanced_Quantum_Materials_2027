@@ -812,16 +812,16 @@ import numpy as np
 from pyqula import geometry
 
 g = geometry.honeycomb_armchair_ribbon(20)  # armchair ribbon of the honeycomb lattice
-H_hall = g.get_hamiltonian(has_spin=False)  # the quantum Hall state
-H_hall.add_orbital_magnetic_field(0.01)  # flux per unit area, the first level is at 0.52
-H_hall.add_onsite(-0.2)  # zero energy now sits in the gap above the zero level
-H_chern = g.get_hamiltonian(has_spin=False)  # the Chern insulator
-H_chern.add_haldane(0.07)  # Haldane coupling, C = 1 and the gap 0.63
+
 central = np.abs(g.y) < 0.5*np.max(g.y)  # the middle half of the ribbon
-nus = np.linspace(0., 1., 11)  # steps of the interpolation
+nus = np.linspace(0., 1., 11)  # from the Chern insulator at nu=0 to the quantum Hall state at nu=1
 closest = []  # for each step, the bulk state closest to zero energy
 for nu in nus:
-    hk = (H_hall*nu + H_chern*(1 - nu)).get_hk_gen()  # Bloch Hamiltonian of the interpolation
+    h = g.get_hamiltonian(has_spin=False)
+    h.add_haldane(0.07*(1 - nu))  # Haldane coupling, C = 1 and the gap 0.63 at nu=0
+    h.add_orbital_magnetic_field(0.01*nu)  # flux per unit area, the first level is at 0.52 at nu=1
+    h.add_onsite(-0.2*nu)  # zero energy sits in the gap above the zero level
+    hk = h.get_hk_gen()  # Bloch Hamiltonian at this step
     e_min = 10.
     for k in np.linspace(-0.5, 0.5, 41):
         (e, v) = np.linalg.eigh(np.array(hk([k, 0., 0.])))  # states at the momentum k
@@ -831,12 +831,11 @@ for nu in nus:
 ```
 
 `closest` is never below 0.198, which it reaches at `nu=1`, so no bulk state comes to zero energy along the path and
-the bulk gap stays open. The two ends have the same Chern number, $+1$, since the field of
-`add_orbital_magnetic_field(0.01)` has this sign above its zero level. With `add_haldane(-0.07)`, with the field
-$-0.01$, or with `add_onsite(+0.2)`, which puts zero energy below the zero level, the two ends have opposite Chern
-numbers and a bulk state comes to zero energy on the way. `H_hall*nu + H_chern*(1 - nu)` adds the matrices bond by
-bond, so at `nu=0.5` a bond with the Peierls phase $\theta$ becomes $(e^{i\theta}+1)/2$, of modulus 0.86 at the edge,
-and the mix is not a field of half the strength.
+the bulk gap stays open. A wider ribbon gives the same. The two ends have the same Chern number, $+1$, since the field of
+`add_orbital_magnetic_field(0.01)` has this sign above its zero level. The field has to be added after the Haldane
+coupling, so that all the bonds get the Peierls phase. The sum $\nu H_\mathrm{QH}+(1-\nu)H_\mathrm{C}$ of the two
+matrices is another path. There a bond with the Peierls phase $\theta$ becomes $\nu e^{i\theta}+1-\nu$, which vanishes at `nu=0.5`
+where $\theta=\pi$. So it is not a uniform field, and in a wide ribbon its gap closes.
 
 ## A domain wall in the onsite energy
 

@@ -95,9 +95,9 @@ figure.panel figcaption { text-align: left; }
 .sec-next { border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 52px; }
 
 /* widget: sliders and plots drawn by notes.js, the introduction is the text of the block */
-:root { --w0: #1a5fb4; --w1: #c64600; --w2: #2e7d32; --w3: #8e3fb0; --w4: #7b8088; }
+:root { --w0: #1a5fb4; --w1: #c64600; --w2: #2e7d32; --w3: #8e3fb0; --w4: #7b8088; --wred: #c62828; --wgrey: #b4b8bd; }
 @media (prefers-color-scheme: dark) {
-  :root { --w0: #8ab4f8; --w1: #ffab70; --w2: #81c995; --w3: #d7aefb; --w4: #9aa0a6; }
+  :root { --w0: #8ab4f8; --w1: #ffab70; --w2: #81c995; --w3: #d7aefb; --w4: #9aa0a6; --wred: #f28b82; --wgrey: #5f6368; }
 }
 .widget { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--w1);
           border-radius: 8px; padding: 10px 18px 14px; margin: 28px 0; }
@@ -113,10 +113,14 @@ figure.panel figcaption { text-align: left; }
 .widget-plots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; margin: 12px 0 8px; }
 .widget-plots > svg { flex: none; max-width: 100%; height: auto; }   /* notes.js draws each plot at its size on the screen */
 .wplot .wframe { fill: var(--bg); stroke: var(--rule); }
+.wplot .wframe.over { fill: none; stroke: var(--muted); }
+.wplot.wtap { cursor: pointer; }
 .wplot .wgrid { stroke: var(--rule); stroke-width: 0.6; }
 .wplot .waxis { stroke: var(--muted); stroke-width: 0.8; opacity: 0.6; }
 .wplot .wline { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .wplot .wline.dash { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.wplot .wline.thin { stroke-width: 1.4; }
+.wplot .wmark.halo { stroke: var(--bg); stroke-width: 4.5; }
 .wplot .wmark { fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .wplot text { fill: var(--muted); font: 13px system-ui, sans-serif; }
 .wplot .wtitle { fill: var(--fg); font-weight: 600; font-size: 14px; }
@@ -135,6 +139,7 @@ figure.panel figcaption { text-align: left; }
 .widget-code summary { cursor: pointer; color: var(--link); }
 .widget-code pre { max-height: 360px; overflow: auto; background: var(--bg); border: 1px solid var(--rule);
                    border-radius: 6px; padding: 8px 12px; font-size: 0.82rem; line-height: 1.4; }
+@media (pointer: coarse) { .widget-row input[type=range] { height: 34px; } }   /* room for a finger */
 @media (max-width: 560px) { .widget-row { grid-template-columns: 1fr 3.6em; } .widget-name { grid-column: 1 / -1; } }
 
 @media (max-width: 480px) {

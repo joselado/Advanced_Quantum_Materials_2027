@@ -98,6 +98,10 @@ Each picture is the BdG spectrum of a ribbon, for one of three pairings. The col
     This is false. This is the s-wave pairing. The gap of the ribbon is empty, with the smallest energy $0.40$, which is the $\Delta$ of the bulk, and the bulk has $C=0$.
 :::
 
+::: {.widget name="pwavemix"}
+How much s-wave pairing can we add before the topology is lost? In one spin block we take $\Delta(\mathbf k)=\Delta_0(\sin k_x+i\sin k_y)+i\Delta_s$, and in the other one $\Delta_0$ has the opposite sign. This mixture of a triplet and a singlet is an example that we add, and it needs a crystal without inversion symmetry. Move the chemical potential $\mu$ and $\Delta_s$, or tap a point of the map, which is the smallest energy of the infinite lattice times the Chern number. The gap closes when a zero of the pairing is on the Fermi surface, at $\Delta_s=\Delta_0|\sin k_F|$ with $\cos k_F=|\mu|/2t-1$. This holds for $|\mu|<4t$. For $\mu<0$ this $k_F$ is the Fermi momentum on the $k_y$ axis, and for $\mu>0$ it is measured from $(\pi,\pi)$ and not from $\Gamma$. For a smaller $\Delta_s$ we have $|C|=2$, and the edge branches cross zero energy. For a larger $\Delta_s$ we have $C=0$, and no edge branch does. We use $\Delta_0=0.8t$. The exercise *Trivial and topological superconducting order parameters, edge spectra* of `session5.ipynb` compares the two pairings alone, on the triangular lattice.
+:::
+
 :::: problem
 On a small Fermi pocket around $\Gamma$ we take the circle $\mathbf k=0.3\,(\cos\theta,\sin\theta)$. Show that the phase of $\Delta_{p+ip}(\mathbf k)=\Delta_0(\sin k_x+i\sin k_y)$ winds once around the origin as $\theta$ goes from $0$ to $2\pi$, and minus once for $p_x-ip_y$. Then find the smallest and the largest $|\Delta_{p+ip}|$ on the circle.
 

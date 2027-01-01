@@ -54,11 +54,7 @@ The singularity at $q=2k_F$ is the one that we found in Section [9.4b](#sec-9-4b
 
 ![The singularity that gives the Friedel oscillation. In panel (a) the vector $2k_F$ connects the two Fermi points of the chain, and in panel (b) the static Lindhard function has its logarithmic peak at that vector.](figures/s09f01_nesting.svg){panel="ab" alt="A one-dimensional band with its two Fermi points and the static Lindhard function with a logarithmic peak at twice the Fermi wavevector."}
 
-The widget below takes a ring, and Section [9.6b](#sec-9-6b) takes a chain and an insulator.
-
-::: {.widget name="friedel"}
-Move the number of electrons $N_e$ of a ring with 201 sites and one impurity of strength $1.5t$ at site 0. The density oscillates around the impurity with the period $\pi/k_F$, as in [(9.9)](#eq-9-9), and the dashed envelope decays as $1/x$. An STM map at low bias around a single impurity shows the same period. Note that the period changes with the filling, and that it is the same $2k_F$ that gave the singularity of $\chi_0(q)$.
-:::
+Section [9.6b](#sec-9-6b) takes a chain and an insulator.
 
 ::: lab
 On a stepped Au(111) surface, thermovoltage STM is used to study the local density of states at the Fermi level, which forms standing waves on the terraces between the steps. The band diagram of Au(111) gives the expected period $\lambda_F/2=1.8$ nm, while the measured period varies between $1.5$ and $2.1$ nm with the width of the terrace. The article says that this result is understood from the superposition of the incident and the reflected electron waves, which have the period $\lambda_F/2$. It also says that the change of the period is a direct consequence of the decay of the Friedel oscillations. The measurement is in [this article](https://doi.org/10.1103/PhysRevB.103.245311).
@@ -122,6 +118,10 @@ Each map shows the change of the LDOS at the Fermi level around one impurity. Th
 - [x] ![A map of red and blue rings around the impurity on the axes x and y, from minus 12 to 12 sites, with rings about 3 sites apart.](figures/web/session09/g4_quiz_ripples_e30.svg)
 
     This is true. The rings repeat every $3$ sites, the shortest period of the three. The change of the LDOS oscillates as $\cos(2k_Fr)$, so the period is $\pi/k_F$, and $\pi/k_F=3$ gives $k_F=\pi/3=1.05$, at the Fermi level $-3t$. In this way an STM map gives the size of the Fermi surface.
+:::
+
+::: {.widget name="impurityldos"}
+Move the energy $E$ at which the STM measures. The impurity is one site with the onsite energy $3t$, and the map is the LDOS around it minus the LDOS of the clean lattice. Each square is one site. When the contour is curved, the change falls as $1/r$ far from the impurity, and the broadening of $0.03t$ damps it further. Another strength of the impurity changes only the amplitude and the phase. Compare $E=-3.4t$ with $E=-0.6t$, which have the same period along $x$ and very different contours. The exercise *Impurities in a 2d metal* of `session9.ipynb` computes the LDOS at one energy for a stronger impurity.
 :::
 
 :::: problem

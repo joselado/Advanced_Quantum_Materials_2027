@@ -1,0 +1,3 @@
+::: {.widget name="halltochern"}
+Move $\nu$ from the Chern insulator to the quantum Hall state. The field is $\nu B$ on every bond, the Haldane coupling is $0.07\,t\,(1-\nu)$ and the onsite energy is $-0.2\,t\,\nu$. The gap of the bulk never closes and $C=1$ on the whole path, so the two ends are the same phase. One chiral branch stays at each edge. The second plot compares the bulk states of this ribbon of width 20 with the infinite lattice. The exercise *Topological equivalence between the Quantum Hall state and a Chern insulator* of `session4.ipynb` draws the ribbon at six values of $\nu$.
+:::

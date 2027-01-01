@@ -1,0 +1,3 @@
+::: {.widget name="spinonflux"}
+The square lattice can have the three classes. We put the fluxes $\phi$ and $-\phi$ on alternate plaquettes, with two sites $A$ and $B$ per cell. The hoppings are $\chi$, and $(1+d)\chi$ on the bond to the right of each $A$ site. Move $\phi$ and $d$, or tap a point of the map. The Fermi surface is only at $\phi=0$ and $d=0$. The flux alone never opens a gap, and without flux any $d>0$ does. In the gauge of the figure above the Dirac points are at other momenta. Here $\phi$ and $d$ are free parameters, and not self-consistent. The exercise *Spinon Fermi surface in gapless quantum spin liquids* of `session8.ipynb` shows the class with a Fermi surface on the triangular lattice.
+:::

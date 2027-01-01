@@ -104,6 +104,10 @@ Each plot shows the BdG bands of the triangular lattice along $\Gamma$, $K$, $M$
     This is true. This is the nodal $f$-wave pairing with `delta=0.2` of pyqula. The smallest quasiparticle energy between $\Gamma$ and $K$ is $0.91t$, but the pairing vanishes on the line from $\Gamma$ to $M$. The bands still cross at $E=0$ two thirds of the way from $\Gamma$ to $M$, which is a node.
 :::
 
+::: {.widget name="dsmixnodes"}
+What happens to the nodes when the superconductor also has an s-wave part? We take the sum of two terms of [(5.14)](#eq-5-14) with real weights, $\Delta(\mathbf k)=\Delta_s+\Delta_0(\cos k_x-\cos k_y)$, which is an example that we add. The symmetry of the square lattice keeps the two terms apart, so the mixture needs a distortion that makes $x$ and $y$ different. Move $\Delta_s$ and the chemical potential $\mu$. The nodes, drawn as rings, leave the diagonals and move along the Fermi surface towards the $k_x$ axis. There they meet in pairs, and a larger $\Delta_s$ opens a gap on the whole Fermi surface. The smaller the Fermi surface is, the smaller is the $\Delta_s$ that removes them. We use $\Delta_0=0.5t$, larger than in the figure above, which does not move the nodes. The exercise *Unconventional singlet superconducting orders* of `session5.ipynb` plots the two terms separately.
+:::
+
 :::: problem
 The extended $s$-wave gap is $\Delta_{\text{ext}}(\mathbf k)=\Delta_0(\cos k_x+\cos k_y)$, and the Fermi surface of the square lattice is $\varepsilon(\mathbf k)=-2t(\cos k_x+\cos k_y)-\mu=0$. Find $\Delta_{\text{ext}}$ on the Fermi surface for $\mu=-t$ and for $\mu=0$.
 

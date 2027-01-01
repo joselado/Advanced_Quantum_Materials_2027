@@ -116,6 +116,10 @@ Which state keeps its $\mathrm{IPR}$ when the ring grows?
     This is false. This is a critical state, at the self-dual point $V_0=2t$. Its $\mathrm{IPR}$ is $0.23$, $0.099$ and $0.062$ on rings of $55$, $233$ and $987$ sites. It falls as the ring grows, but more slowly than $1/N$. From $233$ to $987$ sites, $1/N$ falls to $0.24$ of its value, and this $\mathrm{IPR}$ only to $0.62$ of its value.
 :::
 
+::: {.widget name="aahstates"}
+Move the strength $V_0$ of the potential and the number of the state, counted from the lowest energy, or tap a point of the map. The plot is the density of this state on a ring of $233$ sites, on a logarithmic axis. The map is $1/\mathrm{IPR}$ of [(9.12)](#eq-9-12) for the states from the lowest to the highest energy, in steps of four. It is roughly the number of sites where each state lives. All the states change at $V_0=2t$, for every energy. Above it the density falls as $e^{-2|n-n_0|/\xi}$ around its center $n_0$, with the same $\xi=1/\ln(V_0/2t)$ for all of them, and the dashed line has this slope. The size of the center is not the same for all the states. At $V_0=0$ most states are standing waves, which give $2/3$ of the sites and not all of them. The exercise *Extended and localized states in quasicrystals* of `session9.ipynb` gives the inverse localization length of every state against the potential.
+:::
+
 :::: problem
 A localized state of an infinite chain has the amplitude $\psi_n\propto e^{-|n|/\xi}$. Compute its $\mathrm{IPR}$ [(9.12)](#eq-9-12) for $\xi=10$ sites. Then show that for a large $\xi$ it is about $1/(2\xi)$, with no size of the chain in it.
 
